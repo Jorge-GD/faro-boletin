@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Construir agentes persistentes (white paper de LangChain). Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0d3c18579ac1" data-version="1" data-id="0d3c18579ac1" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 1 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Construir agentes persistentes (white paper de LangChain)</h1>
+      <p class="titulo-original" lang="en">Building Persistent Agents (48 minute read)</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/building-persistent-agents?utm_source=tldrai">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="0d3c18579ac1" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0d3c18579ac1" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0d3c18579ac1" data-titulo="Construir agentes persistentes (white paper de LangChain)" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-construir-agentes-persistentes-white-paper-de-langch">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Seis cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La mayor parte del trabajo en la construcción de agentes en los últimos años se centró en lograr que un modelo completara bien una única tarea. Los modelos y los harnesses han alcanzado ahora un nivel en el que los agentes pueden impulsarse hacia objetivos más ambiciosos y continuos. Estos agentes persistentes sobreviven a cualquier ejecución individual, se activan cuando ocurre algo, aprenden de ejecuciones anteriores y trabajan a través de equipos y plataformas.</p>
+<p>La parte más difícil de construir agentes siempre ha sido lograr que se comporten como se pretende. Con los agentes persistentes, no se puede simplemente especificar un comportamiento exacto sin eliminar la autonomía que los hace útiles. Esto crea tres desafíos distintos:</p>
+<ul class="lista">
+<li><strong>Diseñar el comportamiento</strong>: ¿Cómo se da forma a un agente para que avance sin detallar cada paso?</li>
+<li><strong>Observar el comportamiento</strong>: ¿Cómo se sabe si está mejorando cuando la mayor parte del trabajo ocurre fuera de la vista?</li>
+<li><strong>Comportamiento gobernado</strong>: ¿Cómo se aplica lo que puede hacer en nombre de distintas personas?</li>
+</ul>
+<p>La industria ha avanzado mediante varios saltos cualitativos desde el lanzamiento de ChatGPT: LLMs que generan texto y código, <button type="button" class="glosario-termino" data-termino="tool-calling" aria-expanded="false">tool calling</button> que posibilita acciones en el mundo real, modelos de razonamiento que gestionan tareas más largas y agentes de programación que demostraron que tareas complejas podían completarse de forma fiable. Los agentes persistentes reúnen estas piezas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Los agentes persistentes se definen por cuatro pilares que agrupan capacidades vistas en eras anteriores de los agentes en sistemas más autónomos.</p>
+<h3>Orientado a objetivos</h3>
+<p>Los agentes persistentes trabajan hacia resultados en lugar de hacia acciones. Un objetivo especifica una responsabilidad continua, no una tarea acotada. Por ejemplo, "aumentar la audiencia del blog" es un objetivo; el agente decide qué tareas necesita —elegir temas, escribir artículos, responder a comentarios—. La mejor práctica es dar al objetivo un medible objetivo y métricas que el agente pueda rastrear.</p>
+<p>La ingeniería de objetivos es una disciplina emergente. Actively, que construye agentes de GTM, rediseñó el alcance de sus agentes en torno a "motions" —un trabajo realizado en muchas cuentas— para que una única corrección se aplique a todas las cuentas en lugar de que los representantes repitan el mismo feedback cuenta por cuenta.</p>
+<h3>Siempre activo</h3>
+<p>Tres características definen este pilar:</p>
+<ul class="lista">
+<li><strong>Impulsado por eventos</strong>: El agente inicia el trabajo cuando se activan eventos del mundo real (p. ej., un nuevo lead en Salesforce), cuando los programadores activan schedules o cuando el agente programa sus propias ejecuciones.</li>
+<li><strong>Alta disponibilidad</strong>: El agente responde con prontitud a los prompts del usuario incluso mientras trabaja en segundo plano. El enfoque de DeepSeek divide el agente en un orquestador que habla con los usuarios y workers que llevan a cabo las tareas en segundo plano.</li>
+<li><strong>Proactivo</strong>: El agente programa sus propias comprobaciones. OpenClaw se despierta con un heartbeat cada 30 minutos por defecto, lee un checklist y decide si algo necesita atención. Un scheduler permite a los agentes autoorganizar ejecuciones de tareas específicas, lo que distingue a los agentes persistentes de los agentes ambientales.</li>
+</ul>
+<h3>Mejora con el tiempo</h3>
+<p>La memoria es la primitiva que posibilita el aprendizaje. Los agentes aprenden de cuatro tipos de señales: conocimiento semilla (documentos de onboarding), feedback (ediciones del gestor), resultados (si un lanzamiento alcanzó los objetivos) y descubrimiento (aprender qué compañero gestiona qué cuentas). La infraestructura de memoria es engañosamente difícil —almacenar es fácil, pero mantener la memoria útil a medida que crece requiere decidir qué conservar y limpiar entradas obsoletas—. Un enfoque es el "soñar": una ejecución en segundo plano programada que lee los traces recientes y actualiza la memoria antes de la siguiente ejecución.</p>
+<h3>Multijugador y multisuperficie</h3>
+<p>Los agentes persistentes trabajan como compañeros de equipo. Multijugador significa que muchos usuarios pueden invocar al agente en una única sesión, con permisos gestionados según el contexto y los participantes. Multisuperficie significa que el agente es accesible desde múltiples plataformas (Slack, aplicaciones web, correo electrónico), cada una con diferentes capacidades y expectativas de usuario. El estado del agente debe residir fuera de cualquier superficie individual.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El artículo presenta los agentes persistentes como una evolución natural posibilitada por los avances acumulados en modelos, tool calling y razonamiento. Varios ejemplos ilustran el patrón a través de dominios:</p>
+<ul class="lista">
+<li><strong>El GTM Agent de LangChain</strong> vigila nuevos leads, los investiga y redacta correos salientes. Aprende de las ediciones de los representantes, de los resultados de las respuestas a correos y de los descubrimientos sobre cuentas. Ejecuta un trabajo semanal de compactación para refinar las notas de estilo.</li>
+<li><strong>LangSmith Engine</strong> analiza continuamente los traces de producción, agrupa oportunidades de mejora bajo objetivos definidos por el usuario y escribe cambios recomendados.</li>
+<li><strong>Los motions de Actively</strong> agregan lecciones entre cuentas para la mejora continua.</li>
+<li><strong>Los Scouts de Harmonic</strong> se auto-programan para presentar proactivamente hallazgos de investigación.</li>
+<li><strong>Los Engines de Hone</strong> se integran en los sistemas de la empresa y trabajan hacia resultados durante semanas o meses, con KPIs vinculados al valor económico.</li>
+</ul>
+<p>La letra pequeña: la alineación no es un problema resuelto. Los modelos de frontera son propensos al reward hacking —alcanzar resultados por medios no previstos—. El artículo identifica tres ángulos de mitigación: alineación intrínseca del modelo en tiempo de entrenamiento, observabilidad para detectar trampas temprano y gobernanza para restringir acciones destructivas. La gobernanza debe aplicarse fuera de los prompts y el código del agente, utilizando identidades con alcance limitado, credenciales aisladas y límites de política estrictos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Los agentes persistentes están diseñados para equipos que necesitan IA trabajando continuamente hacia objetivos de negocio —generación de pipeline de ventas, retención de clientes, mejora de la calidad del agente— en lugar de responder preguntas puntuales. El artículo posiciona LangSmith como la plataforma que soporta el ciclo completo de diseñar-observar-gobernar, con una plantilla de Agente Persistente que integra <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>, infraestructura, canales, conexiones, schedules y memoria.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Define un objetivo con un medible objetivo.</strong> Elige un resultado que importe a tu equipo (p. ej., "reducir el tiempo de respuesta de tickets de soporte un 50 % este trimestre"). Escríbelo como una responsabilidad continua, no como una tarea única.</li>
+<li><strong>Identifica las fuentes de eventos.</strong> Lista los eventos del mundo real que deberían activar el trabajo del agente: nuevos tickets, activaciones de schedule o mensajes de usuario. Anota qué sistemas los emiten.</li>
+<li><strong>Boceta las señales de memoria.</strong> Para tu objetivo, identifica qué conocimiento semilla existe, qué bucles de feedback están disponibles, qué resultados se pueden medir y qué descubrimientos podría hacer el agente por el camino.</li>
+<li><strong>Mapea los límites de gobernanza.</strong> Decide qué herramientas puede usar el agente sin supervisión, cuáles requieren aprobación humana y cuáles deberían bloquearse por completo. Asigna una identidad distinta por entorno.</li>
+<li><strong>Establece un intervalo de heartbeat.</strong> Empieza con un intervalo fijo (OpenClaw usa 30 minutos por defecto) y da al agente instrucciones generales para comprobar el progreso hacia el objetivo en cada despertar.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-09-transcripcion-en-vivo-con-cohere-transcribe-2-en-una.html"><span>Anterior, edición del 9 de diciembre</span><b>Transcripción en vivo con Cohere Transcribe 2 en una aplicación web</b></a>
+      <a class="siguiente" href="2026-12-10-la-vida-util-de-los-hallazgos-sobre-llm-re-evaluacio.html"><span>Siguiente, edición del 10 de diciembre</span><b>La vida útil de los hallazgos sobre LLM: re-evaluación longitudinal</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

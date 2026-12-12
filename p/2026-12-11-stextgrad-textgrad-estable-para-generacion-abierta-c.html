@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>STextGrad: TextGrad estable para generación abierta con magnitudes de gradiente textual. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="88be0f61a7bd" data-version="1" data-id="88be0f61a7bd" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">11</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 11 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">STextGrad: TextGrad estable para generación abierta con magnitudes de gradiente textual</h1>
+      <p class="titulo-original" lang="en">STextGrad: Stable TextGrad for Open-Ended Generation via Textual Gradient Magnitudes and Batch Gradient Accumulation</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.16044v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="88be0f61a7bd" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="88be0f61a7bd" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="88be0f61a7bd" data-titulo="STextGrad: TextGrad estable para generación abierta con magnitudes de gradiente textual" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-stextgrad-textgrad-estable-para-generacion-abierta-c">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>165 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Prompt engineering adapta LLMs preentrenados a tareas downstream sin actualizar los pesos del modelo. Métodos inspirados en gradiente como TextGrad interpretan el feedback en lenguaje natural como gradientes textuales y revisan los prompts iterativamente. Esta analogía funciona bien para tareas con respuestas objetivas, como clasificación o generación de código.</p>
+<p>Sin embargo, cuando se aplica a generación abierta de texto con tamaños de lote pequeños, TextGrad exhibe dinámicas de optimización inestables. La longitud del prompt fluctúa descontroladamente entre actualizaciones. Aumentar el tamaño del lote puede reducir esta inestabilidad, pero TextGrad vanilla concatena el feedback individual en lugar de acumularlo realmente. El feedback de cada ejemplo se considera por separado en el optimizador de prompts. Esto significa que los lotes grandes no producen direcciones de actualización coherentes y consolidadas.</p>
+<p>El problema es especialmente relevante para tareas de generación subjetivas como la simplificación de texto médico y el resumen clínico. Los buenos prompts en estos dominios deben codificar conocimiento tácito sobre el estilo de salida deseado, que no se puede inferir de un solo ejemplo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>STextGrad modifica el pipeline de TextGrad de dos maneras: estimación de magnitud del gradiente y acumulación de lotes consciente de la magnitud.</p>
+<p><strong>Generación del gradiente textual y su magnitud.</strong> En cada iteración, el modelo generador produce salidas para cada entrada de un mini-lote. Un evaluador basado en LLM compara las salidas con las referencias, produciendo una pérdida textual. Un modelo de feedback convierte esta evaluación en un gradiente textual: sugerencias accionables para mejorar el prompt. Crucialmente, el modelo de feedback también devuelve una etiqueta de magnitud: mayor, menor o insignificante. TextGrad vanilla devuelve solo la dirección del gradiente sin magnitud.</p>
+<p><strong>Acumulación de lotes consciente de la magnitud.</strong> En lugar de concatenar todos los gradientes de un lote, STextGrad usa un resumidor basado en LLM para consolidar las colecciones de gradientes y magnitudes en un único feedback a nivel de lote. Este resumidor considera tanto la magnitud como la frecuencia de los elementos de feedback. El resultado es una dirección de optimización concisa en lugar de una lista larga y potencialmente contradictoria.</p>
+<p><strong>Refinamiento del prompt.</strong> Un operador de actualización basado en LLM revisa el prompt actual usando el feedback consolidado del lote. Este proceso se repite durante un presupuesto de actualizaciones de mini-lotes. El modelo generador subyacente permanece fijo durante todo el proceso.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Estabilidad de la longitud del prompt.</strong> STextGrad reduce la fluctuación de la longitud del prompt en comparación con TextGrad vanilla en ambos tamaños de lote probados. Con tamaño de lote 16, la métrica de fluctuación F es 0.48 para STextGrad frente a 0.59 para TextGrad vanilla. Con tamaño de lote 100, STextGrad alcanza F = 0.29 frente a 0.48.</p>
+<p><strong>Calidad de generación.</strong> En Med-EASi con Qwen3-32B y tamaño de lote 100, STextGrad alcanza una media SARI de 42.83, frente a 39.99 para TextGrad vanilla y 40.25 para GEPA. En el resumen MIMIC-CXR, STextGrad alcanza F₁ CheXbert de 67.30 y F₁ RadGraph de 25.81. En el resumen MIMIC-III, STextGrad alcanza F₁ RadGraph de 25.77.</p>
+<p><strong>Sensibilidad al tamaño de lote.</strong> El tamaño de lote parece no tener efecto sobre la puntuación SARI de TextGrad vanilla. STextGrad, en cambio, muestra un aumento constante hasta tamaño de lote 100.</p>
+<p><strong>Significancia estadística.</strong> En Med-EASi, una prueba t de Welch bilateral estableció la superioridad de STextGrad con p sin ajustar &lt; 0.05 frente a los seis baselines en SARI y BLEU, y frente a todos los baselines excepto TSGD-M en METEOR.</p>
+<p><strong>Ablación.</strong> Eliminar la estimación de magnitud del gradiente (STextGrad w/o GM) reduce el SARI de Med-EASi de 42.83 a 40.88. Barajar aleatoriamente las etiquetas de magnitud también degrada el rendimiento respecto a las magnitudes estimadas en SARI y BLEU.</p>
+<p><strong>Coste en <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>.</strong> STextGrad usó 7.7M tokens por ejecución de media frente a 11.4M para TextGrad vanilla en Med-EASi.</p>
+<p><strong>Limitaciones.</strong> El límite de contexto del LLM sigue siendo una barrera para lotes muy grandes. El tamaño de lote óptimo depende de los datos y no se ha estudiado sistemáticamente. El framework se probó solo con texto en inglés y solo sobre un módulo único, no sobre módulos encadenados. Los resultados con MedGemma-27B-Text-IT muestran ganancias pero con desviaciones estándar mayores que Qwen3-32B.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>STextGrad está dirigido a tareas de generación abierta de texto donde la calidad del prompt depende del conocimiento estilístico y de dominio acumulado. Es adecuado para simplificación de texto médico, resumen clínico y potencialmente cualquier tarea de generación donde el feedback de muchos ejemplos deba consolidarse en instrucciones de prompt coherentes. El método está empaquetado para integrarse en workflows de optimización de prompts existentes.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno.</strong> Clona el repositorio de STextGrad desde GitHub (NEC-BMR-DHP/Stable-TextGrad). Instala las dependencias y configura el acceso a una API de LLM para los pasos de generación, evaluación, feedback y resumación.</p>
+</li>
+<li>
+<p><strong>Prepara un dataset pequeño.</strong> Selecciona 20–50 pares entrada–referencia de una tarea de simplificación o resumen de texto. Cada par debe contener un texto fuente y una referencia objetivo.</p>
+</li>
+<li>
+<p><strong>Ejecuta TextGrad vanilla como baseline.</strong> Ejecuta el loop estándar de TextGrad con tamaño de lote 16. Registra el prompt tras cada actualización y anota su longitud en tokens.</p>
+</li>
+<li>
+<p><strong>Ejecuta STextGrad.</strong> Activa el feedback consciente de la magnitud y la acumulación de lotes. Usa tamaño de lote 100 si tu <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> lo permite, o un lote más pequeño con la función de reducción jerárquica. Registra las longitudes del prompt de forma idéntica.</p>
+</li>
+<li>
+<p><strong>Compara la estabilidad.</strong> Calcula el log-ratio absoluto de longitudes de prompt consecutivas para ambos métodos. Una fluctuación media menor indica una optimización más estable. Compara las métricas finales de la tarea (p. ej., SARI para simplificación) para evaluar las ganancias de calidad.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-por-dentro-de-lovable-la-ingenieria-detras-de-su-maq.html"><span>Anterior, edición del 11 de diciembre</span><b>Por dentro de Lovable: la ingeniería detrás de su máquina de «vibe coding» valorada en 13.000 millones de dólares</b></a>
+      <a class="siguiente" href="2026-12-11-actualizacion-sobre-el-incidente-de-seguridad-de-git.html"><span>Siguiente, edición del 11 de diciembre</span><b>Actualización sobre el incidente de seguridad de GitHub de mayo de 2026</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

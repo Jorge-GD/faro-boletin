@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Qwen4-35B-A3B: modelo MoE multimodal con licencia Apache-2.0 y contexto de 1M tokens. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 4 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-04" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="dbb2285f26a4" data-version="2" data-id="dbb2285f26a4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">6</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 4 de diciembre de 2026</span><span>Pieza 6 de 6</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">Qwen4-35B-A3B: modelo MoE multimodal con licencia Apache-2.0 y contexto de 1M tokens</h1>
+      <p class="titulo-original" lang="en">Welcome Qwen 4: Cutting-edge intelligence on-device</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/qwen4">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="dbb2285f26a4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="dbb2285f26a4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="dbb2285f26a4" data-titulo="Qwen4-35B-A3B: modelo MoE multimodal con licencia Apache-2.0 y contexto de 1M tokens" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-04-qwen4-35b-a3b-modelo-moe-multimodal-con-licencia-apa">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>137 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Desplegar IA multimodal de alta calidad en dispositivos locales o edge ha sido difícil. Los modelos grandes exigen demasiada memoria y cómputo. Los modelos pequeños existentes a menudo sacrifican o la capacidad multimodal o la comprensión de contexto largo. Los desarrolladores necesitan un modelo que maneje texto, imágenes y vídeo de forma nativa, se ejecute eficientemente con pocos parámetros activos por <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button>, y se integre con las herramientas que ya usan.</p>
+<p>Qwen4-35B-A3B cubre ese vacío. Ofrece un rendimiento comparable al mucho mayor Qwen 3.8 Flash Next activando solo ~3.8B parámetros por token. El modelo está diseñado para configuraciones locales e inferencia en el dispositivo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura de decodificador híbrida</h3>
+<p>El decodificador de texto repite el mismo patrón de cuatro capas diez veces. Las tres primeras capas usan Gated DeltaNet, que actualiza una memoria de tamaño fijo a medida que lee cada token. La cuarta capa usa Qwen Sparse Attention (QSA). QSA permite que el token actual mire hacia atrás a tokens individuales desde cualquier punto del contexto. Un pequeño índice agrupa los tokens en grupos de cuatro y promedia sus claves. Para cada query, selecciona hasta 512 grupos. La capa de atención luego lee los tokens individuales dentro de esos grupos, dando hasta 2.048 tokens seleccionados más como máximo tres del último grupo sin terminar.</p>
+<h3>Flujos residuales con puerta</h3>
+<p>Cada token comienza con cuatro copias de su <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embedding</button> de 2.048 dimensiones, formando cuatro flujos residuales. Antes de cada bloque de atención o <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button>, puertas aprendidas mezclan los flujos en una única entrada. Los ocho expertos seleccionados y el experto compartido procesan esa entrada y producen una salida combinada. Cada flujo luego suma una copia escalada de esa salida, con una puerta aprendida que fija la escala por flujo.</p>
+<h3>Per-Layer N-gram Embedding (PLE)</h3>
+<p>La segunda capa del decodificador contiene una tabla PLE con 20.5B parámetros. Cada token lee solo 16 filas de la tabla PLE. Ocho búsquedas codifican los dos últimos tokens y ocho búsquedas codifican los tres últimos tokens. La capa une esos 16 embeddings en uno, regula su contribución a cada flujo residual mediante una puerta, y usa una convolución corta para mezclar patrones cercanos.</p>
+<h3>Codificador de visión</h3>
+<p>Un vision transformer codifica imágenes y vídeo. El ViT lee las imágenes en parches de 16 × 16 y fusiona cada grupo 2 × 2 de parches espaciales en un token visual. Para vídeo, el procesador muestrea 2 fotogramas por segundo y agrupa fotogramas muestreados consecutivos en pares. El ViT luego permite que cada parche atienda a todos los demás parches dentro de ese par de fotogramas.</p>
+<h3>Mixture-of-Experts</h3>
+<p>El modelo usa 256 expertos enrutados. Con ~35B parámetros principales y ~3.8B activos por token, el diseño MoE mantiene bajo el coste de inferencia mientras mantiene un gran número de parámetros.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Benchmarks</h3>
+<p>Qwen4-35B-A3B rinde muy por encima de su tamaño y categoría en varios benchmarks. Es comparable al mucho mayor Qwen 3.8 Flash Next, o incluso mejor en algunas tareas.</p>
+<h3>Resultados de fine-tuning en ciberdefensa</h3>
+<p>Usando el AsyncGRPOTrainer de TRL con adaptadores <button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button>, el equipo entrenó el modelo para el triaje de alertas de seguridad. En 12 tareas de CyberDefense Bench retenidas, el modelo base pasó 4/12, el adaptador update-50 pasó 6/12, y el adaptador update-100 pasó 3/12. El checkpoint anterior rindió mejor en esta muestra, incluso mientras la recompensa global de entrenamiento tendía al alza.</p>
+<h3>Ganancias de velocidad de inferencia</h3>
+<p>Con MTP <button type="button" class="glosario-termino" data-termino="speculative-decoding" aria-expanded="false">speculative decoding</button> activado usando 3 draft tokens, la velocidad de generación aumentó un 22 % en un Apple Silicon M5 con la <button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">cuantización</button> Q4.</p>
+<h3>Checkpoints y formatos</h3>
+<p>Los checkpoints están disponibles en versiones cuantizadas BF16, FP8, OMLX y <button type="button" class="glosario-termino" data-termino="gguf" aria-expanded="false">GGUF</button> (Q4_K_M, Q6_K, Q8_0).</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El modelo requiere librerías específicas para inferencia de vídeo (torchcodec y ffmpeg).</li>
+<li>El soporte de mlx-lm para el modelo de lenguaje se indicaba como "en camino" en el momento de la publicación.</li>
+<li>El parámetro reasoning_effort acepta cuatro valores: "xhigh", "high", "low" u "off", con "high" como valor por defecto.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Qwen4-35B-A3B es adecuado para:</p>
+<ul class="lista">
+<li><strong>Asistentes multimodales locales</strong> que necesitan procesar texto, imágenes y vídeo sin APIs en la nube.</li>
+<li><strong>Tareas de contexto largo</strong> de hasta 1M tokens, como análisis de documentos o revisión de código.</li>
+<li><strong>Despliegue en el dispositivo</strong> mediante llama.cpp, MLX o formatos GGUF cuantizados.</li>
+<li><strong><button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">Fine-tuning</button> para tareas especializadas</strong> usando TRL con adaptadores LoRA.</li>
+<li><strong>Agentes con tool-calling</strong> que pueden invocar funciones externas.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p><strong>Paso 1 — Instala las dependencias</strong></p>
+<pre><code>pip install transformers accelerate torch
+</code></pre>
+<p><strong>Paso 2 — Ejecuta una inferencia de texto rápida</strong></p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = "Qwen/Qwen4-35B-A3B"
+processor = AutoProcessor.from_pretrained("huggingface/Qwen4-35B-A3B-processor")
+model = AutoModelForMultimodalLM.from_pretrained(model_id, device_map="auto")
+
+messages = [{"role": "user", "content": "What is 17 * 23?"}]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors="pt",
+    reasoning_effort="off",
+).to(model.device)
+
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(processor.batch_decode(outputs, skip_special_tokens=True))
+</code></pre>
+<p><strong>Paso 3 — Prueba la entrada de imagen</strong></p>
+<p>Añade una imagen a la lista de mensajes:</p>
+<pre><code>messages = [
+    {
+        "role": "user",
+        "content": [
+            {"type": "image", "image": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pills.jpg"},
+            {"type": "text", "text": "Do the components of these drugs interact with each other?"},
+        ],
+    }
+]
+</code></pre>
+<p><strong>Paso 4 — Prueba la inferencia local con llama.cpp</strong></p>
+<pre><code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K
+</code></pre>
+<p>Activa MTP speculative decoding para una generación más rápida:</p>
+<pre><code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3
+</code></pre>
+<p><strong>Paso 5 — Explora el <button type="button" class="glosario-termino" data-termino="tool-calling" aria-expanded="false">tool calling</button></strong></p>
+<p>Pasa una función Python como herramienta a <code>apply_chat_template</code> y deja que el modelo decida cuándo invocarla. El modelo soporta function calling de forma nativa a través del chat template.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html"><span>Anterior, edición del 4 de diciembre</span><b>Los agentes de código escriben de más, y un prompt corto lo reduce</b></a>
+      <a class="siguiente" href="2026-12-05-medir-las-capacidades-de-los-modelos-para-marcar-el.html"><span>Siguiente, edición del 5 de diciembre</span><b>Medir las capacidades de los modelos para marcar el ritmo de la frontera</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

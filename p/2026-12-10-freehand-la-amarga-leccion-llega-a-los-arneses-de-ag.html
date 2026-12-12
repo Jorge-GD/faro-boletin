@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Freehand: la amarga lección llega a los arneses de agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a4e36b23cff6" data-version="1" data-id="a4e36b23cff6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">19</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 19 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Freehand: la amarga lección llega a los arneses de agentes</h1>
+      <p class="titulo-original" lang="en">Freehand: The Bitter Lesson Comes to Agent Harnesses</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.02442">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="a4e36b23cff6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a4e36b23cff6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a4e36b23cff6" data-titulo="Freehand: la amarga lección llega a los arneses de agentes" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-freehand-la-amarga-leccion-llega-a-los-arneses-de-ag">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>716 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes construidos sobre large language models ahora escriben software, operan ordenadores y ejecutan flujos de trabajo científicos largos. Cada agente empareja un modelo con un <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>: el bucle que envía contexto, ejecuta acciones y devuelve observaciones. Los harnesses mainstream se han vuelto pesados alrededor de este bucle.</p>
+<p>Codex empareja una especificación de comportamiento de varios miles de palabras con más de veinte puntos de entrada invocables. Claude Code agrupa más de veinte herramientas con recordatorios de runtime recurrentes. Gemini CLI impone un ciclo de vida de investigación–estrategia–ejecución. Incluso precursores minimalistas como Pi mantienen herramientas de ficheros y compactación por umbral.</p>
+<p>Cada uno de estos presets es una decisión tomada en nombre del modelo antes de que este haya visto la tarea. Considere un timeout de comando fijo. Rescata a un agente atascado en un prompt interactivo, pero en una tarea larga de optimización corta una computación que el modelo esperaba ejecutar durante minutos. Con un corte de 30 segundos, una sola ejecución de Terminal-Bench 4 convierte una espera única en 334 llamadas de polling, a más de diez veces el coste de un agente que fija su propio timeout.</p>
+<p>Estos presets no son errores. Codifican lecciones aprendidas a base de esfuerzo sobre modelos que aún no podían planificar a largo plazo ni construir sus propias herramientas. Para modelos más débiles, un preset resulta rentable mientras los errores que previene superen a los ajustes correctos que bloquea. Pero un preset se fija antes de que la tarea comience, mientras que el modelo decide con la evidencia que la propia tarea produce por el camino: un mensaje de error, un resultado de test, una estimación de cuánto va a durar un trabajo.</p>
+<p>A medida que los modelos mejoran en el uso de esa evidencia, el equilibrio se invierte. El mismo flujo de trabajo, conjunto de herramientas o regla de compactación deja de catching errores y empieza a sobrescribir decisiones mejores. Sigue cobrando su overhead en <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> y turnos en cada paso. Lo que servía como muleta para modelos más débiles se convierte, para modelos frontier, en una jaula.</p>
+<p>El patrón refleja la Bitter Lesson: el conocimiento humano incorporado ayuda al principio y más tarde es superado por métodos generales. Aquí, el método general es el juicio propio del modelo en tiempo de ejecución.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Las tres decisiones que toman los harnesses mainstream</h3>
+<p>Cada turno de un bucle de agente resuelve tres preguntas. Los harnesses mainstream responden las tres por adelantado:</p>
+<ul class="lista">
+<li><strong>Estrategia (A1):</strong> Qué hacer a continuación. Los harnesses incorporan flujos de trabajo prescritos, convenciones de programación y recordatorios de runtime. El prompt de ~3.3K palabras de Codex codifica la búsqueda rg-first y el batching en paralelo. El prompt de ~3.9K palabras de Gemini CLI prescribe un ciclo de vida Investigación → Estrategia → Ejecución con un verificador adaptativo de bucle desde el turno 30.</li>
+<li><strong>Ejecución (A2):</strong> Cómo actuar y cuánto esperar. Los harnesses fijan suites de herramientas y timeouts. Codex incluye 23 herramientas por defecto con un prefijo estático de ~15.1K tokens. Claude Code incluye 22 herramientas con ~8.5K tokens. DeepSeek Harness incluye 34 herramientas con ~6.5K tokens.</li>
+<li><strong>Memoria (A3):</strong> Qué llevar al siguiente turno. Los harnesses activan la compactación en umbrales de contexto fijos. Codex auto-resume al 90 % de la ventana. DeepSeek Harness poda la salida a 8,192 caracteres y auto-resume al 80 %.</li>
+</ul>
+<h3>El diseño de Freehand</h3>
+<p>Freehand devuelve las tres decisiones al modelo. Su superficie orientada al modelo consta de tres componentes:</p>
+<p><strong>Un prompt de ~200 palabras (A1).</strong> El prompt de Freehand describe únicamente cómo opera el bucle de ejecución, qué interfaz está disponible y qué métricas de recursos aparecen en el pie de estado. No especifica flujos de trabajo, ni convenciones de programación, ni preferencias de uso de herramientas. No inyecta recordatorios de runtime.</p>
+<p><strong>Una única primitiva bash (A2).</strong> Freehand expone una única function tool—<code>bash(command, timeout_s?)</code>—sin wrappers específicos de tarea. El modelo fija la duración de ejecución por comando, invoca libremente utilidades del sistema y escribe scripts personalizados y herramientas de dominio sobre la marcha. Responder sin una llamada a herramienta termina el bucle limpiamente.</p>
+<p><strong>Autogestión directa del contexto y feedback de coste (A3).</strong> En lugar de delegar la memoria a compactadores con umbrales fijos, Freehand expone el historial activo de la conversación como un fichero JSON mutable (<code>transcript.json</code>). El modelo puede inspeccionar, podar, condensar o reorganizar turnos históricos directamente. Después de cada turno, el harness añade un pie de estado de una línea que informa del índice de turno, el tamaño de contexto activo, los tokens acumulados y el coste, y el tiempo transcurrido. Armado con este feedback, el modelo decide si, cuándo y cómo curar su memoria de trabajo.</p>
+<p>El prefijo estático se reduce a ~0.35K tokens: una reducción del 93 %–98 % en comparación con los harnesses first-party. Solo se expone una herramienta (bash). El host retiene únicamente los límites: permisos, sandboxing y presupuestos totales.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados principales</h3>
+<p>Freehand fue evaluado en cinco benchmarks—Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1 y AutomationBench—usando GPT-6-astra, Claude Opus 5.5 y Gemini 4 Carbon. Esto produce 11 configuraciones modelo–benchmark, todas con high reasoning effort.</p>
+<p>En las 11 configuraciones, Freehand logra tanto la puntuación oficial más alta como el coste por tarea más bajo de cualquier harness evaluado. Supera al harness first-party de cada modelo (Codex, Claude Code y Gemini CLI) en las 11 configuraciones, con 5.1 puntos de media y un 45 % menos de coste. En una re-ejecución controlada lado a lado, cada uno de los demás harnesses tarda un 17–62 % más.</p>
+<p>Promediando las diez configuraciones de GPT-6-astra y Claude Opus 5.5, Freehand puntuó 63.2 % frente a 58.4 % para los harnesses first-party, 59.3 % para Pi, 57.4 % para DeepSeek Harness y 56.8 % para OpenCode. El coste por tarea es de $3.41 frente a $6.48 para los harnesses first-party. El runtime neto normalizado es de 31.7 minutos por tarea, el más rápido de cualquier harness probado.</p>
+<p>Freehand también domina estrictamente a cada harness third-party tanto en puntuación como en coste en todas las configuraciones. En OSWorld 2.1, supera a los stacks first-party equipados con GUI tanto en Astra (76.2 %) como en Opus (80.1 %) con menos de la mitad del coste first-party.</p>
+<h3>Fuentes de reducción de coste</h3>
+<p>Ablaciones factoriales controladas trazan los ahorros a tres mecanismos:</p>
+<ol class="lista">
+<li><strong>Sin overhead procedimental prescrito (A1).</strong> Los modelos ajustan el ritmo del trabajo en torno a la estructura de cada tarea, convergiendo en menos turnos pero de mayor densidad.</li>
+<li><strong>Ejecución directa de comandos (A2).</strong> Reemplazar docenas de herramientas integradas por bash elimina el prefijo estático y permite al modelo abordar los problemas en su nivel natural de abstracción. Los tokens de entrada acumulados caen un 44 %–91 % en relación con los harnesses first-party.</li>
+<li><strong>Curación de memoria selectiva por horizonte (A3).</strong> En flujos de trabajo cortos (~14 turnos), los modelos dejan el historial intacto en el 97.8–99.8 % de las tareas, incurriendo en un overhead de gestión casi nulo.</li>
+</ol>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>Con modelos de gama inferior, los harnesses first-party vuelven a ganar. La ventaja de los harnesses minimalistas es específica de los modelos frontier.</li>
+<li>Todos los harnesses se fijaron en sus últimas versiones por defecto en el momento de la evaluación y se ejecutaron en contenedores idénticos.</li>
+<li>La desviación estándar de puntuación entre rondas para Freehand es de 0.2–4.0 puntos porcentuales.</li>
+<li>Freehand usa el prompt y la interfaz idénticos en todos los modelos y benchmarks: sin ajuste específico por modelo o dominio.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Freehand demuestra que, para modelos frontier, las decisiones que un harness fija por adelantado cuestan más de lo que ahorran. La implicación práctica es clara: al desplegar agentes con modelos frontier, reduce el harness a su mínimo y deja que el modelo decida estrategia, ejecución y memoria. Los límites de seguridad—permisos, sandboxing y presupuestos totales—deben permanecer en el entorno de ejecución, no en reglas a nivel de prompt.</p>
+<p>Los autores identifican varias direcciones abiertas. Mapear dónde se encuentra el punto de cruce—cómo la escala del modelo y el horizonte de la tarea desplazan el punto en el que los presets dejan de ayudar—orientaría a los practicantes. Entrenar modelos directamente con un shell, una memoria editable y un medidor podría ampliar aún más estas ganancias. El mismo principio se extiende a configuraciones multi-agente, dejando que los modelos decidan cómo dividir el trabajo entre sub-agentes.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura un harness minimalista.</strong> Crea un bucle que envíe un <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">prompt de sistema</button> de ~200 palabras a cualquier modelo frontier. El prompt debe describir únicamente la mecánica del bucle y los recursos disponibles. No prescribas flujos de trabajo, preferencias de herramientas ni convenciones de programación.</p>
+</li>
+<li>
+<p><strong>Expón una única herramienta bash.</strong> Define una función: <code>bash(command, timeout_s?)</code>. Deja que el modelo fije su propio timeout por comando. No añadas wrappers específicos de ficheros, herramientas de búsqueda ni puntos de entrada específicos de dominio.</p>
+</li>
+<li>
+<p><strong>Dale al modelo su propia memoria.</strong> Expón el historial de la conversación como un fichero mutable que el modelo pueda leer y editar. Después de cada turno, añade un pie de una línea mostrando el índice de turno, el tamaño de contexto, el coste acumulado y el tiempo transcurrido.</p>
+</li>
+<li>
+<p><strong>Ejecuta una tarea y observa.</strong> Dale al agente una tarea de varios pasos (p. ej., una tarea de programación o de sistemas). Observa cómo el modelo organiza su propio flujo de trabajo, fija timeouts y gestiona el contexto. Compara el recuento de tokens y el número de turnos frente a un harness más pesado en la misma tarea.</p>
+</li>
+<li>
+<p><strong>Abla un componente a la vez.</strong> Añade de vuelta un timeout fijo y mide el overhead de polling. Añade de vuelta un flujo de trabajo prescrito y mide los turnos extra. Elimina el medidor de coste y observa si el modelo sigue curando su contexto de forma efectiva. Cada ablación aísla la contribución de una decisión devuelta al modelo.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-costa-enrutado-de-modelos-segun-el-estado-de-la-conv.html"><span>Anterior, edición del 10 de diciembre</span><b>CoSTA: enrutado de modelos según el estado de la conversación multi-turno</b></a>
+      <a class="siguiente" href="2026-12-10-dos-cadenas-visualmente-identicas-tres-veces-la-fact.html"><span>Siguiente, edición del 10 de diciembre</span><b>Dos cadenas visualmente idénticas, tres veces la factura de tokens: la trampa NFC vs NFD</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gemma 4 E4B en una tarjeta de 4 GB: las mismas respuestas que en 8 GB, a cambio de tiempo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 28 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-28" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="dab0d2101d0d" data-version="2" data-id="dab0d2101d0d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 28 de noviembre de 2026</span><span>Pieza 4 de 4</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">Gemma 4 E4B en una tarjeta de 4 GB: las mismas respuestas que en 8 GB, a cambio de tiempo</h1>
+      <p class="titulo-original" lang="en">Thinking on Constrained Deployments: Gemma E4B on 4GB 1650</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="dab0d2101d0d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="dab0d2101d0d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="dab0d2101d0d" data-titulo="Gemma 4 E4B en una tarjeta de 4 GB: las mismas respuestas que en 8 GB, a cambio de tiempo" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-28-gemma-4-e4b-en-una-tarjeta-de-4-gb-las-mismas-respue">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>473 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Una GPU de portátil de 4 GB no puede contener a la vez los pesos de un modelo de 4B parámetros, la <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button> y la tabla de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> por capa. La pregunta es si aun así puede servir Gemma 4 E4B con la misma precisión que una tarjeta de sobremesa de 8 GB.</p>
+<p>El estudio cruzó tres factores en una GTX 1650 Ti Max-Q: thinking activado y desactivado, dos compilaciones de pesos de 4 bits, y un drafter activado o desactivado. Cada combinación se ejecutó en todos los problemas de prueba de GSM8K (1.319) y en los 30 problemas de AIME 2025. Las mismas 16 configuraciones ya se habían ejecutado en una RTX 3050 de 8 GB con la misma compilación de llama.cpp y los mismos tres archivos por SHA-256.</p>
+<p>La preocupación práctica es si la tarjeta más pequeña cambia alguna respuesta, y cuánto cuesta en tiempo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Ajustar E4B en 4 GB.</strong> La tabla de embeddings por capa (1,59 GB) permanece en la memoria del sistema y se lee fila a fila. Esto permite que un archivo de 4,2 GB se sirva con 3.355 MiB de memoria de tarjeta. El brazo más grande, el archivo de Google con el drafter, ocupó 3.661 MiB de 4.096 con 36.864 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de contexto.</p>
+<p><strong>Dos compilaciones de pesos.</strong> Se compararon el repack exacto Q4_0 y el <button type="button" class="glosario-termino" data-termino="gguf" aria-expanded="false">GGUF</button> QAT Q4_0 de Google. Ambos son cuantizaciones de 4 bits del mismo modelo.</p>
+<p><strong>El drafter.</strong> El modelo asistente E4B QAT de Google redacta dos tokens por adelantado. El modelo principal acepta entre 0,828 y 0,835 de ellos en GSM8K. El drafter añade 102 MiB de memoria de tarjeta.</p>
+<p><strong>Thinking.</strong> Activar thinking añade una fase de cadena de pensamiento antes de la respuesta. En GSM8K produce unos 500 tokens de pensamiento por delante de una respuesta más corta.</p>
+<p><strong>Método de comparación.</strong> El veredicto de correcto o incorrecto de cada problema se emparejó entre las dos tarjetas. Las pruebas estadísticas usaron comparaciones emparejadas en las 16 configuraciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Mismas respuestas en 15 de 16 configuraciones.</strong> Configuración por configuración, las dos tarjetas difieren en −11 a +9 problemas de GSM8K y −1 a +3 problemas de AIME en esas 15, sin ninguna prueba emparejada por debajo de p = 0,0708.</p>
+<p><strong>Un caso atípico.</strong> El archivo de Google con el drafter y thinking activado puntuó 1.227 de 1.319 aquí frente a 1.245 en la 3050: 18 problemas por debajo (p = 0,0029). En 16 pruebas entre tarjetas, un p tan bajo supera un umbral por prueba de 0,05 / 16 = 0,0031. Una sola ejecución de cada configuración no puede decir si se repite.</p>
+<p><strong>Texto distinto, mismos veredictos.</strong> Entre 318 y 353 de las 1.319 respuestas de GSM8K con thinking desactivado salieron idénticas byte a byte en las dos tarjetas. El veredicto de correcto o incorrecto coincidió en 1.285 a 1.299.</p>
+<p><strong>Coste de thinking.</strong> GSM8K tardó entre 2,13 y 2,24 veces más con thinking activado. No movió ninguna puntuación más allá del azar una vez contados los 24 tests en esta tarjeta. Su mayor cambio, +20 problemas, es p = 0,0105 por separado y 0,24 tras corrección.</p>
+<p><strong>Ganancia del drafter.</strong> La generación subió entre 1,88 y 1,90 veces en GSM8K, de 36,1–38,1 a 67,9–72,3 tokens por segundo. Esto es menor que las 2,23 a 2,29 veces en la RTX 3050.</p>
+<p><strong>Repack frente al archivo de Google.</strong> El repack exacto Q4_0 y el archivo QAT Q4_0 de Google puntuaron empatados en todas las pruebas emparejadas. El repack usó 204 MiB menos de memoria de tarjeta y generó entre un 4,2 y un 5,7 % más rápido.</p>
+<p><strong>Advertencias.</strong> Una sola ejecución de cada configuración, <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> 0. Los 30 problemas de AIME solo pueden mostrar efectos grandes. El contexto es de 36.864 tokens frente a los 131.072 de la 3050.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Para una tarjeta de 4 GB: sirve E4B con los pesos del repack y el drafter, deja thinking desactivado, y espera aproximadamente dos tercios de la velocidad de la 3050 sin el drafter y poco más de la mitad con él.</p>
+<ul class="lista">
+<li>Una tarjeta de portátil de 4 GB responde como la tarjeta de sobremesa de 8 GB para E4B. Elige la tarjeta por tiempo.</li>
+<li>Sirve E4B con el drafter a dos tokens redactados; añade 102 MiB y entre 1,88 y 1,90 veces la velocidad.</li>
+<li>Deja thinking desactivado para matemáticas de nivel básico; duplica el tiempo en esta tarjeta.</li>
+<li>Entre las dos compilaciones de 4 bits, elige el repack: mismas respuestas, 204 MiB menos de memoria de tarjeta, generación más rápida.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Obtén los archivos.</strong> Descarga el repack exacto Q4_0 (<code>gemma-4-E4B-it-q4_0-exact.gguf</code>, 4.215.695.712 bytes) y el drafter (<code>gemma-4-E4B-it-qat-assistant-q4_0-exact.gguf</code>, 59.678.368 bytes). Verifica por SHA-256.</p>
+</li>
+<li>
+<p><strong>Compila llama.cpp con CUDA.</strong> Usa el commit 7182ef7 o posterior. Confirma que CUDA se detecta en tiempo de compilación.</p>
+</li>
+<li>
+<p><strong>Sirve E4B con el drafter.</strong> Lanza el servidor con los pesos del repack y el drafter a dos tokens redactados. La tabla de embeddings por capa permanece en la memoria del sistema. La memoria de tarjeta debería situarse cerca de 3.355 MiB sin el drafter y 3.457 MiB con él.</p>
+</li>
+<li>
+<p><strong>Ejecuta una prueba rápida.</strong> Envía un prompt estilo GSM8K a temperatura 0. Comprueba que la respuesta se completa sin alcanzar el límite de tokens. Mide tokens por segundo.</p>
+</li>
+<li>
+<p><strong>Compara con y sin el drafter.</strong> Ejecuta el mismo prompt dos veces: una con el drafter, otra sin él. Espera aproximadamente entre 1,88 y 1,90 veces la velocidad de generación con el drafter activado.</p>
+</li>
+<li>
+<p><strong>Comprueba el coste de thinking.</strong> Activa thinking en el mismo prompt. Espera aproximadamente entre 2,13 y 2,24 veces el tiempo en problemas de longitud GSM8K.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-28-deepcrossattention-de-google-misma-calidad-hasta-3-v.html"><span>Anterior, edición del 28 de noviembre</span><b>DeepCrossAttention de Google: misma calidad hasta 3 veces más rápido</b></a>
+      <a class="siguiente" href="2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html"><span>Siguiente, edición del 29 de noviembre</span><b>¿Cambia el enfoque de la tarea el comportamiento de Claude Code? Estudio preliminar</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

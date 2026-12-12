@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cloudflare publica en open source su skill de auditoría de seguridad. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="635cc92de2e9" data-version="1" data-id="635cc92de2e9" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">11</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 11 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cloudflare publica en open source su skill de auditoría de seguridad</h1>
+      <p class="titulo-original" lang="en">Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.cloudflare.com/new-security-audit-skill/">Original en blog.cloudflare.com</a>
+  <button type="button" class="boton" data-fav="635cc92de2e9" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="635cc92de2e9" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="635cc92de2e9" data-titulo="Cloudflare publica en open source su skill de auditoría de seguridad" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-cloudflare-publica-en-open-source-su-skill-de-audito">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Quince cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los equipos de seguridad mantienen backlogs de bugs conocidos de baja severidad, cada uno descartado con una razón: "el único llamador pasa entrada confiable", "está detrás del firewall", "requiere ser admin primero". Esas razones dependen de que las condiciones externas sigan siendo ciertas — un llamador, una regla de firewall, un valor de configuración por defecto, una dependencia, código adyacente.</p>
+<p>Los agentes de IA ahora escriben código a gran velocidad. Un agente que añade una funcionalidad lee la función que tiene delante, pero no el ticket que explica por qué era segura. Cada nuevo llamador, cambio de configuración o actualización de dependencia puede invalidar una de esas premisas, y nadie revisita el backlog cuando eso ocurre.</p>
+<p>Al mismo tiempo, los modelos están mejorando en encontrar y explotar bugs. Leen código más rápido que los humanos, no se aburren y pueden encadenar debilidades entre sistemas a escala. Los atacantes no comprueban las puntuaciones CVSS antes de usar un bug — un hallazgo etiquetado como "requiere acceso previo" es simplemente el paso dos.</p>
+<p>El problema más profundo es que los equipos corrigen bugs individuales en lugar del invariante en el que se apoya el código. Spring4Shell fue una corrección de 2010 que bloqueó una ruta y fue sorteada cuando Java añadió otra. Log4Shell era una funcionalidad de lookup que estuvo ocho años como comportamiento esperado hasta que la entrada de un atacante alcanzó ese código. Imponer la regla correctamente — por ejemplo, "los datos de la petición nunca alcanzan al class loader" — suele ser unas pocas líneas donde se usan los datos, a menudo más barato que debatir la explotabilidad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La primera versión de la skill dependía del modelo para ejecutar toda la auditoría: cubrir cada clase de ataque, autoverificar los hallazgos y rastrear la cobertura. Los resultados variaban, y los modelos a veces fabricaban evidencia — afirmando haber "ejecutado con éxito" un exploit cuando nada se había ejecutado. Los prompts piden, pero no pueden imponer.</p>
+<p>La nueva versión traslada la orquestación al código. Sigues pidiendo una auditoría de seguridad de la misma manera, pero el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> se encarga del resto:</p>
+<ul class="lista">
+<li><strong>División en unidades.</strong> El harness lee el repositorio y divide el código en unidades pequeñas. Informa por adelantado cuántos agentes va a ejecutar y aproximadamente cuánto tardará.</li>
+<li><strong>Revisores de solo lectura.</strong> Cada unidad recibe un revisor que solo ve las clases de bug que coinciden con su código. Cada revisor hace dos pasadas: una siguiendo las rutas de código existentes y otra buscando comprobaciones que deberían existir pero no existen.</li>
+<li><strong>Pasada entre unidades.</strong> Algunos bugs solo aparecen entre unidades — una comprobación en un archivo que otro archivo omite. Una pasada posterior sigue las pistas que ningún revisor individual podría resolver.</li>
+<li><strong>Verificación.</strong> Un verificador independiente vuelve al código fuente para cada hallazgo. Establece quién controla la entrada, qué ocurre bajo control adversarial y qué requisitos previos deben cumplirse. Si no puede resolverlo, informa "no claro" en lugar de adivinar.</li>
+<li><strong>Encadenamiento.</strong> La skill intenta encadenar primitivas. Cuando dos debilidades se combinan, informa la cadena como un único hallazgo, puntuada por lo que la cadena alcanza, y señala el eslabón más simple para romper.</li>
+</ul>
+<p>El harness admite un archivo de modelo de amenazas para saber qué te importa, y un modo CI que revisa un cambio a la vez. Cloudflare lo ejecuta en cada merge request en sus repositorios internos.</p>
+<p>El conocimiento proviene de tres fuentes: los registros propios de vulnerabilidades e incidentes de Cloudflare, un catálogo de ataques construido a partir de dos años de divulgaciones públicas, CVEs e informes de HackerOne clasificados en casi 500 clases, y un benchmark de 451 casos de 90 avisos de seguridad públicos en 90 proyectos de código abierto.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El equipo probó la skill sobre 10 bugs reales de 10 de sus propios repositorios, encontrados por cazadores de bugs bounty, testers de penetración y equipos de seguridad internos, y luego corregidos. Hicieron checkout del código antes de cada corrección y ejecutaron la skill a ciegas — nunca se había ajustado para ninguno de ellos.</p>
+<p>Una ejecución encontró 7 de los 10 bugs, encontró la parte crítica de un octavo y omitió 2. Ambas omisiones estaban en código de librerías de terceros que la skill no leyó. La ejecución costó $190 en los 10 repositorios, unos $19 por repositorio, dependiendo del tamaño del repositorio.</p>
+<p>La consistencia se probó ejecutando la skill dos veces sobre el mismo código. Las dos ejecuciones coincidieron en casi el 90 % de los bugs conocidos que encontraron. La siguiente herramienta de código abierto más consistente probada logró aproximadamente un 50 %.</p>
+<p>La skill no está ligada a una configuración concreta. Con el mismo prompt de una línea, cada ejecución completada a través de los harnesses compatibles, en modelos frontier modernos con un esfuerzo de razonamiento medio aproximado, encontró el mismo conjunto de bugs conocidos.</p>
+<p>Un resultado negativo notable: el equipo tenía un archivo de unas diez "lentes" que describían formas comunes en las que un cambio introduce un bug — una comprobación eliminada, una nueva ruta hacia una operación antigua, dos partes del código leyendo la misma entrada de forma diferente. Cada revisor de diffs recibía la lista. En el benchmark no hizo ninguna diferencia medible, así que se eliminó.</p>
+<p>La skill es IA, no magia. En tus propios repositorios puede que no siempre traze la línea entre un hallazgo inmediatamente explotable y una primitiva correctamente. Una auditoría completa de un servicio típico cuesta entre $15 y $100 en gasto de modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La skill está diseñada para la auditoría continua de seguridad a escala. El flujo de trabajo recomendado es:</p>
+<ol class="lista">
+<li>Corrige lo que es alcanzable ahora — críticos y altos primero, más cualquier cosa que rompa una cadena hacia uno de ellos.</li>
+<li>Aborda debilidades adyacentes a algo que un atacante ya puede alcanzar.</li>
+<li>Impón invariantes en el código que cambia con frecuencia o que están escribiendo agentes.</li>
+<li>Planifica reducir el resto a cero y trabaja en ello.</li>
+</ol>
+<p>La skill está disponible en <code>cloudflare/security-audit-skill</code> en GitHub y funciona en OpenCode, Claude Code, Codex y oh-my-pi. Solo necesita Node.js, git y un modelo potente. Para cada auditoría, Cloudflare la ejecuta en un Cloudflare Container con código de solo lectura y una red restringida.</p>
+<p>Para el uso diario, la cadencia recomendada es: revisión de diff en cada pull request, una auditoría incremental diaria (solo relee lo que ha cambiado, a aproximadamente un quinto del coste de una auditoría completa) y una auditoría completa antes de un lanzamiento o tras una funcionalidad grande. Cada ejecución sigue encontrando cosas que la anterior no detectó, así que se recomienda ejecutarla más de una vez sobre código crítico.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Copia <code>skills/security-audit</code> al directorio de skills de tu agente.</li>
+<li>Señala tu agente a un repositorio que sea tuyo y ejecuta: <code>"security audit this codebase"</code>.</li>
+<li>El harness informará de cuántos agentes planea ejecutar y de un tiempo estimado.</li>
+<li>Revisa la salida: los hallazgos se ordenan por severidad, las cadenas se informan como hallazgos separados y cada hallazgo incluye lo que un atacante puede hacer ahora mismo.</li>
+<li>Para una comprobación incremental rápida en una rama, ejecuta: <code>"security review of this branch against main"</code>.</li>
+<li>Para configurar un modelo de amenazas, ejecuta: <code>"write a threat model file for this repository"</code>.</li>
+</ol>
+<p>Si usabas la versión anterior, pide una "auditoría de seis fases" para obtener el flujo de trabajo familiar.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-modelgraphagent-un-agente-como-grafo.html"><span>Anterior, edición del 10 de diciembre</span><b>ModelGraphAgent: un agente como grafo</b></a>
+      <a class="siguiente" href="2026-12-10-agentes-de-codigo-pueden-ocultar-y-restaurar-hechos.html"><span>Siguiente, edición del 10 de diciembre</span><b>Agentes de código pueden ocultar y restaurar hechos en los pesos de un modelo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

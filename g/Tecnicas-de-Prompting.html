@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tecnicas de Prompting. Faro de Alejandría</title>
+<meta name="description" content="Guía de Tecnicas de Prompting: lo demostrado y las piezas que la sostienen.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html" aria-current="page">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina rejilla" aria-labelledby="g-nombre">
+  <div>
+    <p class="rastro"><a href="../biblioteca.html?entrada=concepto">Biblioteca, por concepto</a><span>Prompting y Contexto</span></p>
+    <h1 id="g-nombre">Tecnicas de Prompting</h1>
+    <p class="rotulo">4 piezas</p>
+  </div>
+</section>
+
+<div class="con-lateral">
+<div>
+<section class="rejilla" aria-labelledby="gs1">
+  <div>
+    <h2 id="gs1" class="apartado"><span class="num">1</span>Lo demostrado hoy</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Cómo planteas la tarea cambia cuánto trabaja el agente:</strong> en Claude Code, cambiar solo el encuadre modificó turnos y tiempo, mientras el resultado apenas se movió. En nanoGPT costó +0.9 turnos (IC [+0.4, +1.4]) con tiempo de pared casi igual, 91 a 92 s (<a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>).</li>
+<li><strong>Más sesiones agotan el tiempo con el encuadre completo:</strong> el 39 % de las sesiones agotó los 1200 s frente al 5 % sin añadidos, con p = 0.019 según el test exacto de Fisher (<a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>).</li>
+<li><strong>Mantener un estado explícito de las instrucciones ayuda en conversaciones largas:</strong> la idea es tratar cada instrucción como un objeto con estados (activa, sustituida, revocada) para que el modelo sepa qué sigue vigente. Las mejoras medias sobre modelos Qwen3 base fueron +6.4 (4B), +10.3 (8B) y +12.7 (32B) (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>Con ese estado, la satisfacción se mantiene en diálogos largos:</strong> en SEQUOR, el modelo base pierde entre 16 y 33 puntos en los primeros 30 turnos, y StateIF pierde unos 3 (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>Una explicación plausible pero incorrecta en el log empuja al modelo a parches que tapan el síntoma:</strong> el cambio en la preferencia por el parche raíz fue de −0,600 log-odds, con intervalo aprox. 95 % [−1,023; −0,177], en 80 casos y 20 familias (<a href="../p/2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html" rel="noopener noreferrer">Diagnóstico plausible</a>).</li>
+<li><strong>Los agentes escriben más código del necesario, y una restricción corta lo reduce:</strong> el tamaño mediano del parche va de 0,67× a 8,20× el de la referencia, según el agente. Con el prompt, el OES baja −40 % de media (IC 95 %: 29–50 %) en 13 de 14 modelos (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+<li><strong>Los parches cercanos al tamaño de la referencia aciertan más:</strong> resuelven el 59,6 % en la franja de 1 a 1,5× frente al 34,8 % por encima de 10× (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs2">
+  <div>
+    <h2 id="gs2" class="apartado"><span class="num">2</span>Cómo ha evolucionado</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>2026-11:</strong> el primer estudio mostró que el encuadre de la tarea mueve el esfuerzo del agente sin cambiar mucho el resultado final (<a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>).</li>
+<li><strong>2026-12:</strong> StateIF propuso el estado de instrucciones como mecanismo de control en conversaciones largas (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>2026-12:</strong> el estudio del diagnóstico plausible midió cómo una pista errónea desvía la reparación de código (<a href="../p/2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html" rel="noopener noreferrer">Diagnóstico plausible</a>).</li>
+<li><strong>2026-12:</strong> el estudio del exceso de código añadió una restricción de alcance en el <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button> como medida práctica (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs3">
+  <div>
+    <h2 id="gs3" class="apartado"><span class="num">3</span>Qué quedó antiguo o superado</h2>
+    <div class="cuerpo-guia">
+<p>Todas las hojas siguen en estado <code>activo</code>, así que nada queda sustituido. Conviene leerlas con matices: la del 11-29 es un estudio preliminar, y la de StateIF requiere entrenamiento, no solo un prompt (<a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>, <a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</p>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs4">
+  <div>
+    <h2 id="gs4" class="apartado"><span class="num">4</span>Qué falta por confirmar</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Coste real:</strong> ninguna hoja publica cifras de coste en dólares ni de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> por la instrucción adicional. En StateIF, el bloque de estado al inicio de cada razonamiento añade tokens, pero no sabemos cuánto (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>Solo una familia de modelos:</strong> StateIF se evalúa solo con Qwen3 y necesita cold start y GRPO. No hay resultados con otras familias (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>Correlación, no causa:</strong> el vínculo entre parche de tamaño justo y acierto es observacional (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+<li><strong>Mucho del efecto son tests:</strong> si se excluyen los archivos de test, la reducción baja del 40 % al 14 % (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+<li><strong>El resultado depende del modelo:</strong> GPT-5.4 empeora en resolución (−7,6 pp) y Sonnet 4.6 mejora (+6,4 pp) (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+<li><strong>Muestras pequeñas:</strong> el estudio del diagnóstico plausible usa 24 casos en el repositorio real, y el de encuadre usa 8 tareas de kernels (<a href="../p/2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html" rel="noopener noreferrer">Diagnóstico plausible</a>, <a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+</div>
+<section class="lateral lateral-guia" aria-labelledby="gs5">
+  <h2 id="gs5" class="apartado"><span class="num">5</span>Las piezas, de la más reciente a la más antigua</h2>
+  <ul class="entradas">
+        <li class="entrada" data-id="7dba96ba0ac7" data-buscar="los agentes de codigo escriben de mas, y un prompt corto lo reduce don&#x27;t over-engineer it: ai coding agents write too much code, and a short prompt reduces it arxiv.org coding y devtools evaluacion y benchmarks github copilot ingenieria de contexto tecnicas de prompting" data-temas="coding-y-devtools prompting-y-contexto eficiencia-y-costes" data-herramientas=""><span class="fecha">4-12-26</span><span><a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html">Los agentes de código escriben de más, y un prompt corto lo reduce</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="964198a7c253" data-buscar="cuando un diagnostico plausible empeora la reparacion de codigo verificada when diagnostics mislead in verified code repair arxiv.org prompting y contexto ingenieria de contexto tecnicas de prompting verificacion ejecutable" data-temas="prompting-y-contexto coding-y-devtools evaluacion-y-seguridad" data-herramientas=""><span class="fecha">3-12-26</span><span><a href="../p/2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html">Cuando un diagnóstico plausible empeora la reparación de código verificada</a></span><span class="pie">arxiv.org, 10 min</span></li>
+        <li class="entrada" data-id="9503cc62f8cc" data-buscar="stateif: seguir el ciclo de vida de las instrucciones en conversaciones largas when instructions change: lifecycle-aware state tracking for multi-turn instruction following arxiv.org prompting y contexto deriva de contexto ingenieria de contexto tecnicas de prompting" data-temas="prompting-y-contexto" data-herramientas=""><span class="fecha">1-12-26</span><span><a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html">StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="00b58e4385b8" data-buscar="¿cambia el enfoque de la tarea el comportamiento de claude code? estudio preliminar does task framing change how claude code works? a preliminary study xinyadu.github.io prompting y contexto evaluacion y benchmarks ingenieria de contexto tecnicas de prompting claude code" data-temas="prompting-y-contexto coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude"><span class="fecha">29-11-26</span><span><a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html">¿Cambia el enfoque de la tarea el comportamiento de Claude Code? Estudio preliminar</a></span><span class="pie">xinyadu.github.io, 7 min</span></li>
+      </ul>
+</section>
+</div>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Guía">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

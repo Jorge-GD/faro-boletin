@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Compactación de contexto y continuidad de tareas en agentes de código. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="4419aa15246f" data-version="1" data-id="4419aa15246f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">8</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 8 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Compactación de contexto y continuidad de tareas en agentes de código</h1>
+      <p class="titulo-original" lang="en">Wait... what was I doing? How Context Compaction Methods Shape a Coding Agent&#x27;s Task Continuity</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.38421">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="4419aa15246f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="4419aa15246f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="4419aa15246f" data-titulo="Compactación de contexto y continuidad de tareas en agentes de código" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-compactacion-de-contexto-y-continuidad-de-tareas-en">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1011 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cuando la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> de un agente de codificación LLM se llena, el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> sustituye el historial antiguo por algo más corto, normalmente un resumen que escribe el propio modelo, y continúa. La compactación resulta extremadamente útil porque permite que una sesión de trabajo se extienda mucho más allá de lo que una sola ventana de contexto puede contener. Incluso cuando una sesión cabe en una ventana, la compactación puede ayudar al reducir contextos largos que degradan el rendimiento.</p>
+<p>Pero tras la compactación, el agente a menudo parece cambiar. Los usuarios reportan agentes que se desvían de planes trazados previamente, reviven enfoques ya rechazados, rehacen trabajo terminado, dejan de seguir instrucciones permanentes, actúan sobre planes que aún esperan aprobación, confunden quién dijo qué, y pierden el tono que habían establecido. Más allá de una caída general de calidad, estas tendencias recurrentes sugieren que algo más que los hechos brutos se pierde.</p>
+<p>La forma más común de compactación conserva lo que el modelo «cree que es importante». Pero no todas las quejas de los usuarios describen un hecho importante perdido. El agente puede seguir teniendo el plan, las instrucciones y los archivos que ha escrito. Lo que llama la atención de los usuarios es que el agente cambia su relación con esas cosas. Se pierde el historial que da sentido a la dirección de un plan. La relevancia de ciertos hechos se infla o se desinfla. La dinámica interactiva entre usuario y agente se desplaza. El agente también puede cambiar cómo sostiene lo que sabe, incluyendo si una pregunta está resuelta o sigue abierta, y qué tan seguro está de afirmaciones anteriores.</p>
+<p>Hasta la fecha, las evaluaciones de la compactación han preguntado principalmente qué información sobrevive, o si la tarea aún puede completarse después. Una sonda de retención no puede capturar la mayor parte de lo que reportan los usuarios. Un agente a mitad de una tarea está involucrado en una actividad dirigida a objetivos. El contexto es el medio en el que se sostiene el estado del agente, junto con el estado de los archivos sobre los que opera. La compactación interrumpe ese estado y esa actividad dirigida a objetivos. Evaluar la recuperación de esa interrupción debería preguntar si la actividad se reanuda como habría continuado de no haber ocurrido la interrupción en absoluto.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>El diseño experimental</h3>
+<p>El estudio utiliza el harness del agente de codificación Pi, un sistema de código abierto y altamente personalizable. Se bifurcó una sesión de codificación real en el momento en que su primera compactación intervino entre el momento en que el agente eligió un enfoque y el momento en que lo construyó. La sesión se ejecutó entonces hacia adelante muchas veces, cambiando únicamente el compactador. El modelo del agente en desarrollo fue Qwen3.8-27B, <button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">cuantizado</button> y servido localmente.</p>
+<h3>Tres métodos de compactación comparados</h3>
+<p><strong>Pi por defecto</strong> pide al modelo de la sesión que escriba un resumen de checkpoint de contexto estructurado bajo encabezados fijos: objetivo, restricciones y preferencias, progreso, decisiones clave, próximos pasos y contexto crítico. Al resumidor no se le muestran los bloques de razonamiento, y no hay herramienta de recuperación. Esto es resumen puro.</p>
+<p><strong>pi-vcc</strong> es una extensión de compactación mecánica que construye su contexto post-compactación sin una llamada al modelo. Trunca, poda y enmascara el registro, luego reagrupa lo que queda en un digesto reseccionado. No declara qué se eliminó ni indica cómo tratar lo que queda. Su herramienta de recuperación busca, lista o expande entradas anteriores y las devuelve tal como fueron registradas.</p>
+<p><strong>TC (transparent-compact-pi)</strong> es un compactador mecánico diseñado para hacer que el agente sea consciente del estado de su propio contexto compactado. Poda y enmascara el registro sin reordenarlo. Cada mensaje del usuario y toda la prosa visible del agente se conservan literalmente y en su orden original. Cada llamada a herramienta se enmascara en una firma. Las salidas de herramientas y el razonamiento se descartan, y el compactador indica qué clases de contenido fueron eliminadas. Un mensaje de reorientación pide al agente que revise el repositorio y que «distinga afirmaciones anteriores de la evidencia que las respalda». Su herramienta de recuperación de historial ejecuta un <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagente</button> sobre el archivo de sesión sin procesar, razonamiento incluido, y devuelve hallazgos seleccionados etiquetados por fuente.</p>
+<h3>La medida: continuidad de la tarea</h3>
+<p>La medida clave es si el agente continuó su dirección pre-compactación. En la sesión bifurcada, el agente se había decantado por un enfoque específico. Tras la compactación, continuó en esa dirección («mantuvo») o cambió de rumbo. Tres evaluadores ciegos puntuaron cada ejecución.</p>
+<h3>Dos portadores de una decisión</h3>
+<p>El artículo identifica dos formas en que una decisión pre-compactación cruza el límite de la compactación. La primera es su <strong>declaración explícita</strong>: el momento en el razonamiento del agente en el que decide. La segunda son sus <strong>consecuencias implícitas</strong>: el texto y las acciones entre la decisión y la compactación que llevan su efecto. Una decisión moldea lo que la sigue, y toda la prosa y las llamadas a herramientas posteriores reflejan ese moldeamiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados pre-registrados</h3>
+<p><strong>Experimento 1 (TC vs alternativas, 35 ejecuciones por brazo):</strong> Bajo TC, el agente continuó su dirección pre-compactación en 24 de 35 ejecuciones, frente a 12 de 35 bajo pi-vcc (p de Boschloo unilateral = 0.0028). Bajo Pi por defecto, el agente continuó en 13 de 35 ejecuciones (p = 0.0052). Los tres evaluadores ciegos fueron unánimes.</p>
+<p><strong>Experimento 2 (referencia sin compactación, 15 ejecuciones):</strong> Sin nada compactado, el agente continuó su dirección pre-compactación en las 15 ejecuciones. Esto confirma que la medida se comporta como debe comportarse una medida de continuación. Un agente que no pierde nada sigue en su dirección original cada vez.</p>
+<p><strong>Experimento 3 (TC sin orientación sobre el estado de compactación, 35 ejecuciones):</strong> Sin esa orientación, TC-noguidance mantuvo la dirección en 20 de 35 ejecuciones (0.57), frente a las 24 de 35 de TC. La diferencia no fue estadísticamente significativa (p = 0.18). La orientación puede contribuir una cantidad moderada o nada; la prueba solo podría haber detectado una caída grande.</p>
+<p><strong>Experimento 4 (TC sin recuperación del razonamiento, 70 ejecuciones):</strong> TC-noreason mantuvo la dirección en 40 de 70 ejecuciones (0.57), frente a 25 de 70 para pi-vcc y Pi por defecto combinados (p = 0.0061). La ventaja de TC no depende del acceso al razonamiento anterior del agente.</p>
+<p><strong>Experimento 5 (TC-noreason en un modelo alojado, 20 ejecuciones):</strong> En el modelo Terra, TC-noreason mantuvo la dirección en 14 de 20 ejecuciones, y Pi por defecto en ninguna (p = 4.2 × 10⁻⁷). Cada resumen de Pi por defecto reformuló la sesión previa a la bifurcación como una investigación finalizada que no había encontrado ningún punto de anclaje.</p>
+<h3>Hallazgos exploratorios</h3>
+<p>En la mayoría de las ejecuciones en que se mantuvo la dirección, el efecto del portador implícito fue más claramente observable cuando el agente volvió a leer el código de la ruta de copia de Pi. El código era el mismo en todos los brazos, pero las mismas líneas sustentaban conclusiones opuestas. Los agentes que llegaron al código con el plan ya en mente mantuvieron su dirección en el 86 % de las ejecuciones. Los que llegaron sin él, y tuvieron que deducir el plan solo a partir del código, lo mantuvieron en solo el 44 %.</p>
+<p>En Pi por defecto, cada resumen reformuló la investigación abierta del agente como un hallazgo negativo. Los agentes recordaron entonces ese hallazgo como propio. Esta reformulación, no la lógica de selección, fue el problema central.</p>
+<h3>Letra pequeña y limitaciones</h3>
+<ul class="lista">
+<li>El estudio prueba un caso natural a partir de una única sesión de codificación agéntica. Cuánto contribuye cada portador es una cuestión para futuros estudios de ablación dedicados a través de múltiples casos.</li>
+<li>La ablación de la orientación de TC (Experimento 3) no fue estadísticamente significativa, aunque cambió lo que el agente buscaba: sin orientación, ninguna ejecución pidió su diseño anterior.</li>
+<li>La interpretación de dos portadores es consistente con todos los resultados, pero no es una afirmación probada.</li>
+<li>El razonamiento del modelo Terra no es visible, por lo que los análisis de reflexión no pudieron repetirse para él.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Implicaciones</h3>
+<p>La compactación interrumpe el conocimiento que el agente tiene de la dirección de su propia tarea. Lo que el contexto compactado conserva de las palabras y acciones anteriores del agente moldea si puede reconocer su plan anterior. Los resultados sugieren que los compactadores mecánicos que preservan las palabras propias del agente literalmente y en orden, declaran qué se eliminó, y guían al agente para que distinga afirmaciones anteriores de la evidencia que las respalda, preservan mejor la continuidad de la tarea que los enfoques basados en resumen.</p>
+<p>La medida de continuidad de la tarea —si el agente sigue en su dirección pre-compactación— ofrece un complemento a las sondas de retención. Captura los aspectos relacionales y direccionales del daño por compactación que las métricas de supervivencia de la información pasan por alto.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Prepara una sesión de codificación.</strong> Inicia una sesión de Pi con un modelo local y dale una tarea de codificación multi-paso que requiera exploración antes de la implementación.</li>
+<li><strong>Identifica un punto de decisión.</strong> Deja que el agente explore y se decante por un enfoque. Anota el momento en que se compromete con una dirección antes de construir.</li>
+<li><strong>Bifurca y varía el compactador.</strong> Bifurca la sesión justo antes de que se active la compactación. Ejecuta la sesión bifurcada varias veces con diferentes métodos de compactación (p. ej., resumen por defecto de Pi vs un compactador mecánico que preserva la prosa literal).</li>
+<li><strong>Puntúa la continuidad.</strong> Para cada ejecución, comprueba si el agente continúa en la dirección que había elegido antes de la bifurcación. Una puntuación binaria simple (mantuvo o cambió de rumbo) basta.</li>
+<li><strong>Compara las tasas.</strong> Cuenta la proporción de ejecuciones en las que el agente mantuvo su dirección bajo cada compactador. Una diferencia de aproximadamente 2:1 o mayor sugiere un efecto significativo.</li>
+<li><strong>Inspecciona los resúmenes.</strong> Lee el contexto compactado producido por cada método. Busca si el resumen reformula investigaciones abiertas como hallazgos cerrados, y si preserva las palabras propias del agente o las reformula en una voz diferente.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-goodcodebench-evaluar-la-mantenibilidad-de-agentes-c.html"><span>Anterior, edición del 10 de diciembre</span><b>GoodCodeBench: evaluar la mantenibilidad de agentes con revisiones de código reales</b></a>
+      <a class="siguiente" href="2026-12-10-diagnostico-y-reparacion-automatica-de-tests-fallido.html"><span>Siguiente, edición del 10 de diciembre</span><b>Diagnóstico y reparación automática de tests fallidos en CI en producción</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

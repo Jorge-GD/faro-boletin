@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ModelGraphAgent: un agente como grafo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="59e9b3c89e0f" data-version="1" data-id="59e9b3c89e0f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">10</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 10 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">ModelGraphAgent: un agente como grafo</h1>
+      <p class="titulo-original" lang="en">Inside ModelGraphAgent: your agent as a graph</p>
+      <div class="acciones">
+  <a class="boton" href="https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent">Original en spring.io</a>
+  <button type="button" class="boton" data-fav="59e9b3c89e0f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="59e9b3c89e0f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="59e9b3c89e0f" data-titulo="ModelGraphAgent: un agente como grafo" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-modelgraphagent-un-agente-como-grafo">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un bucle de agente simple —el modelo responde, pide herramientas, las ejecuta y repite— es notablemente capaz para problemas abiertos. Pero las aplicaciones reales necesitan más control.</p>
+<p>Quieres que el primer paso sea siempre una llamada concreta a una herramienta. Quieres una barrera de control sobre la respuesta final antes de que salga del sistema. Quieres que un humano apruebe antes de que ocurra nada con efectos secundarios. Quieres un modelo más barato para una etapa y un prompt más estricto para otra. En un bucle simple, cada uno de estos es una petición que le haces al modelo y esperas que salga bien.</p>
+<p>El problema de fondo es que un bucle oculta la forma del trabajo dentro del código del framework. No puedes dibujarlo, revisarlo ni probar su cableado de forma independiente del modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>El grafo como fundamento</h3>
+<p>Un grafo convierte la forma del trabajo en algo que escribes de forma explícita. Los nodos hacen el trabajo: una llamada al modelo, una ejecución de herramienta, una función Java normal o un agente entero distinto. Las aristas deciden qué ocurre después, y pueden inspeccionar la salida del nodo anterior para ramificar. Se permiten ciclos, acotados por un presupuesto de iteraciones: por defecto, un agente se detiene tras 100 ejecuciones de nodo, subgrafos y <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> incluidos.</p>
+<p>De este diseño se derivan tres propiedades:</p>
+<ul class="lista">
+<li><strong>Cableado comprobado por el compilador.</strong> Los nodos y las aristas están tipados. Conectar un <code>Forecast</code> a una entrada de <code>Approval</code> es un error de compilación, no una sorpresa en producción.</li>
+<li><strong>Una unidad natural de progreso.</strong> La frontera entre dos nodos es un lugar bien definido para guardar estado, pausar para un humano, emitir un evento o reanudar tras un fallo.</li>
+<li><strong>Una estructura que puedes ver.</strong> Un grafo es tanto datos como código, así que se puede dibujar, revisar y discutir.</li>
+</ul>
+<h3>Contrato tipado</h3>
+<p>Un agente está tipado como <code>Agent&lt;I, O&gt;</code>. Recibe un tipo de dominio rico y produce otro. El ejemplo a lo largo de todo el documento usa <code>Trip</code> → <code>Forecast</code> → <code>Approval</code> → <code>PackingList</code>. Quien llama nunca ve un prompt. La conversación con el modelo se mantiene en un canal paralelo (<code>ExecutionContext.getConversation()</code>), mientras que los datos que fluyen por las aristas siguen siendo tus propios tipos.</p>
+<h3>Nodos y aristas</h3>
+<p>Un <code>Node&lt;I, O&gt;</code> convierte un <code>I</code> en un <code>O</code>. Un <code>Graph&lt;I, O&gt;</code> está tipado por lo que entra al inicio y lo que sale al final. Las aristas también están tipadas. Para líneas rectas, <code>Graph.sequence(..)</code> basta. Para ramas o ciclos, <code>Graph.builder()</code> te permite añadir aristas condicionales tú mismo.</p>
+<p>Un nodo declara el contexto que necesita. Un nodo normal no necesita nada. Un nodo que lee o escribe datos de la ejecución pide un <code>ExecutionContext</code>. Un nodo que habla con el modelo pide un <code>ModelExecutionContext</code>. Un <code>GraphAgent</code> sin modelo se niega a construirse si uno de sus nodos necesita un contexto de modelo, así que el error aparece en tiempo de compilación.</p>
+<h3>ModelGraphAgent</h3>
+<p>Un <code>ModelGraphAgent</code> posee un modelo y sus herramientas. Sus nodos pueden pedir un <code>ModelExecutionContext</code>, lo que permite a un nodo llamar al modelo y ejecutar herramientas sin exponerlas. El contexto ofrece <code>call(..)</code> para una llamada normal al modelo, <code>callStructured(..)</code> para una respuesta tipada y <code>executeToolCalls(..)</code> para ejecutar las llamadas a herramientas que el modelo ha solicitado. Una herramienta que falla con una excepción en tiempo de ejecución no hace fallar la ejecución; su mensaje de error se devuelve al modelo para que pueda recuperarse.</p>
+<h3>El bucle de herramientas es solo un grafo</h3>
+<p>El <code>ToolCallLoop</code> no es una maquinaria especial. Es un grafo normal construido con tres nodos ya hechos: <code>nodeSendInput</code> llama al modelo, <code>nodeExecuteTool</code> ejecuta las herramientas solicitadas y <code>nodeSendToolResult</code> devuelve los resultados. Cuando el modelo responde sin herramientas, el grafo termina. Como es un grafo, puedes incrustarlo como subgrafo, añadir una barrera de control después o sustituirlo por completo.</p>
+<h3>Contextos y almacenamiento</h3>
+<p>Un <code>ExecutionContext</code> contiene la identificación de la ejecución, la conversación, el almacenamiento, los atributos y el pipeline de eventos. Los contextos forman un árbol. Un subgrafo recibe un contexto anidado que comparte la conversación del padre pero tiene su propio almacenamiento. Un subagente recibe su propia conversación. Las ramas paralelas se ejecutan en su propio hilo —hilos virtuales en Java 21 y superiores— con una conversación bifurcada por defecto.</p>
+<p>El almacenamiento contiene lo que produce la ejecución y se serializa con los checkpoints. Los atributos se pasan a la ejecución (tenant, trace id), se heredan en los contextos anidados, son inmutables y no se serializan.</p>
+<h3>Composición</h3>
+<p>Los grafos se componen de exactamente tres formas:</p>
+<ul class="lista">
+<li><code>AgentNodes.subgraph(name, graph)</code> — incrusta un grafo como nodo de otro grafo, compartiendo modelo, herramientas y conversación.</li>
+<li><code>AgentNodes.subAgent(name, agent)</code> — incrusta un agente completo con su propio modelo, herramientas e instrucciones.</li>
+<li><code>AgentTools.asToolCallback(agent)</code> — expone un agente como callback de herramienta.</li>
+</ul>
+<p><code>AgentNodes.parallel(..)</code> ejecuta varios nodos a la vez. Un <code>SelectionPolicy</code> decide qué cuenta como terminado: esperar a todos, tomar el primer éxito, exigir un quórum o escribir la tuya propia. Un combinador fusiona las salidas en un único resultado.</p>
+<h3>Funcionalidades y durabilidad</h3>
+<p>Una funcionalidad se instala en el pipeline de ejecución mediante hooks, interceptores o listeners. El grafo no sabe nada de ellas. <code>CheckpointFeature</code> instala un interceptor que guarda un checkpoint tras cada nodo completado. Si el proceso falla, volver a ejecutar con la misma identificación de ejecución retoma desde el último nodo completado. <code>AgentNodes.interrupt(..)</code> pausa la ejecución con una pregunta. No se ejecuta nada mientras la pregunta espera, lo que puede tardar minutos o días, incluso a través de reinicios de la aplicación.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>Las mismas primitivas de grafo funcionan a cualquier escala. Un bucle de herramientas, un subagente y un flujo de trabajo multiagente usan todos el mismo <code>Node</code>, <code>Graph</code>, <code>ExecutionContext</code> y funcionalidades. Acercarse o alejarse no enseña nada nuevo.</li>
+<li>El tipado comprobado por el compilador detecta errores de cableado en tiempo de compilación. Un <code>GraphAgent</code> sin modelo se niega a construirse si algún nodo requiere un <code>ModelExecutionContext</code>.</li>
+<li>La durabilidad y la intervención humana no requieren maquinaria adicional más allá de <code>CheckpointFeature</code> y <code>AgentNodes.interrupt(..)</code>.</li>
+<li>El presupuesto de iteraciones es de 100 ejecuciones de nodo por defecto y se puede ajustar por agente o reducir para un subagente.</li>
+<li>Las ramas paralelas son atómicas para la durabilidad: una ejecución interrumpida a mitad de un paralelo se reanuda ejecutando de nuevo el nodo paralelo completo.</li>
+<li>Las condiciones de las aristas deben ser funciones puras de la salida del último nodo completado, porque el grafo reevalúa las aristas desde ese punto al reanudar.</li>
+<li>La API está en fase pre-lanzamiento y sujeta a cambios antes de estabilizarse en Spring AI 3.0.</li>
+<li>Una advertencia honesta: un grafo no siempre es la respuesta. Si el flujo de control no es la parte difícil de tu problema, código normal llamando a un modelo es más simple.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>ModelGraphAgent está dirigido a aplicaciones que necesitan control estructurado sobre el comportamiento del agente: primeros pasos obligatorios, barreras de control sobre las salidas, puertas de aprobación humana, estrategias de modelo mixtas y flujos de trabajo largos resistentes a fallos. Está diseñado para aplicaciones Java que quieren lógica de agente tipada y testeable en lugar de prompt-engineering por esperanza.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Define tus tipos de dominio.</strong> Crea dos records, por ejemplo <code>Trip(String city, int days)</code> y <code>Forecast(String summary, boolean rainExpected)</code>.</p>
+</li>
+<li>
+<p><strong>Construye un grafo tipado.</strong> Usa <code>Graph.sequence(..)</code> para conectar un subgrafo (el bucle de herramientas) a un nodo posterior. El compilador exige que las salidas coincidan con las entradas.</p>
+</li>
+<li>
+<p><strong>Envuélvelo en un ModelGraphAgent.</strong> Proporciona un <code>ChatModel</code>, registra herramientas y define las instrucciones. El builder del agente rechazará la construcción si un nodo solicita un contexto de modelo que el agente no puede suministrar.</p>
+</li>
+<li>
+<p><strong>Activa <code>CheckpointFeature</code>.</strong> Pasa un almacén de checkpoints basado en ficheros. Ejecuta el agente con una entrada simple como <code>new Trip("Lisbon", 4)</code>.</p>
+</li>
+<li>
+<p><strong>Añade una interrupción.</strong> Inserta <code>AgentNodes.interrupt(..)</code> entre dos nodos. La ejecución lanzará una <code>InteractionRequiredException</code>. Reanuda con <code>agent.resumeResult(runId, answer)</code> y observa que el modelo no se vuelve a llamar para los pasos anteriores: la ejecución retoma desde el último checkpoint.</p>
+</li>
+<li>
+<p><strong>Inspecciona el grafo.</strong> Como el grafo son datos, imprímelo o dibújalo. Verifica que el bucle de herramientas aparece como subgrafo y que las aristas transportan tus tipos de dominio, no cadenas crudas.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-diagnostico-y-reparacion-automatica-de-tests-fallido.html"><span>Anterior, edición del 10 de diciembre</span><b>Diagnóstico y reparación automática de tests fallidos en CI en producción</b></a>
+      <a class="siguiente" href="2026-12-10-cloudflare-publica-en-open-source-su-skill-de-audito.html"><span>Siguiente, edición del 10 de diciembre</span><b>Cloudflare publica en open source su skill de auditoría de seguridad</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

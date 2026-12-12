@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>StackEvolve: optimización autónoma de sistemas de IA con agentes de código. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d4a931f13fb6" data-version="1" data-id="d4a931f13fb6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">17</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 17 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">StackEvolve: optimización autónoma de sistemas de IA con agentes de código</h1>
+      <p class="titulo-original" lang="en">StackEvolve: Autonomous Optimization of AI Systems with Coding Agents</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.16914v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="d4a931f13fb6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d4a931f13fb6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d4a931f13fb6" data-titulo="StackEvolve: optimización autónoma de sistemas de IA con agentes de código" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-stackevolve-optimizacion-autonoma-de-sistemas-de-ia">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1574 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Optimizar sistemas de IA distribuidos en producción de extremo a extremo es fundamentalmente más difícil que sintetizar kernels independientes. Durante una campaña de RL de agente de programación en producción con contexto de 262k en un clúster de 8 GPU, el stack de cómputo GPU funcionó 3.32× más rápido que la línea base, mientras que el paso de entrenamiento tardó un 9.7 % más. La causa: un pool externo de contenedores sin modificar derivó un +235 % a lo largo de los días.</p>
+<p>Esta paradoja ilustra por qué la búsqueda ingenua de generar-y-benchmark falla en stacks en producción. Tres modos de fallo recurrentes rompen tales enfoques:</p>
+<ol class="lista">
+<li><strong>Telemetría de extremo a extremo confundida.</strong> La variabilidad del pool compartido o los denominadores de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> cambiantes sepultan las ganancias genuinas de GPU de varios órdenes de magnitud.</li>
+<li><strong>Propuestas sesgadas por orden y rápidas pero inválidas.</strong> Las aceleraciones de una sola ejecución cambian de signo cuando se invierte el orden entre línea base y candidata en el mismo nodo, o ganan benchmarks de timing al violar la paridad de gradientes, la diversidad de semillas aleatorias o los contratos de latencia de cola.</li>
+<li><strong>Regresiones entre fases y distribuidas.</strong> Parches que pasan reproducciones aisladas de etapas provocan fallos de memoria insuficiente (OOM) durante el despertar de motores colocados o deadlocks en colectivas de paralelismo 3D.</li>
+</ol>
+<p>Los stacks de entrenamiento y serving de IA distribuidos en producción no tienen un oráculo determinista barato. Acoplan estrechamente kernels de atención híbrida y Mixture-of-Experts (<button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button>), colectivas distribuidas, traspasos de memoria train–rollout colocados y pools externos compartidos. Un parche candidato puede cambiar el trabajo efectivo realizado, alterar el comportamiento numérico o de servicio, o pasar una reproducción aislada solo para fallar en la siguiente transición de fase distribuida.</p>
+<p>Las reglas a nivel de prompt y los jueces LLM genéricos no pueden cerrar estas brechas. Cuando un agente puede tocar el entorno de evaluación o los comentarios con los que se le juzga, la verificación pierde integridad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>StackEvolve acopla un plano de exploración autónomo multi-agente con un pequeño núcleo de verificación congelado a través de una estricta frontera de confianza de lectura/escritura. Durante una ejecución, solo evolucionan el código del repositorio objetivo y el contexto compartido de solo lectura. Los pesos de los agentes, los benchmarks y el arnés de verificación permanecen fijos.</p>
+<h3>Plano de exploración</h3>
+<p>Agentes de programación efímeros concurrentes se coordinan sin chat mediante:</p>
+<ul class="lista">
+<li><strong>Arrendamientos de reclamo con expiración a nivel de archivo</strong> para evitar ediciones en conflicto.</li>
+<li><strong>Mapas de subsistemas compartidos</strong> para la conciencia entre agentes.</li>
+<li><strong>Microsondeos de hardware acotados</strong> para mediciones dirigidas.</li>
+<li><strong>Un estratega asíncrono</strong> que reasigna la atención a medida que cambian los cuellos de botella (por ejemplo, de las actualizaciones del actor a la generación de rollout), separando fallos corregibles de callejones sin salida falsificados por pares.</li>
+</ul>
+<p>Los agentes editan solo el código objetivo dentro de git <button type="button" class="glosario-termino" data-termino="worktree" aria-expanded="false">worktrees</button> aislados y leen hallazgos previos a través de un espejo de solo lectura en lista blanca. Solo el diff del parche cruza la frontera de confianza.</p>
+<h3>Núcleo de verificación congelado de cuatro puertas</h3>
+<p>El núcleo de verificación tiene cuatro responsabilidades:</p>
+<ol class="lista">
+<li><strong>Puerta 1 — Aplicación de invariantes estáticas.</strong> Verificaciones de árbol de sintaxis abstracta (AST) sin GPU bloquean ediciones en rutas congeladas, cambios de precisión no autorizados, violaciones de telemetría y diffs duplicados antes de asignar una GPU.</li>
+<li><strong>Puerta 2 — Benchmarking secuencial en el mismo nodo equilibrado por orden.</strong> Benchmarking AB/BA intercalado en el mismo nodo bajo denominadores de trabajo igual fijo, con gating Empirical-Bayes (EB) conservador para muestras pequeñas.</li>
+<li><strong>Puerta 3 — Revisión semántica y de fidelidad basada solo en evidencia.</strong> Revisión de fidelidad de dominio y de objetivo a nivel de servicio (SLO) usando solo veredictos y fallos sellados como contexto de solo lectura.</li>
+<li><strong>Puerta 4 — Rollback periódico de paso completo post-merge.</strong> Protege contra regresiones que solo se manifiestan después del merge.</li>
+</ol>
+<p>Cada stack objetivo se conecta mediante un adaptador ligero que proporciona cuatro definiciones específicas del stack: rutas del repositorio editables frente a congeladas y contratos de precisión, descomposición de etapas y contadores de conservación de carga de trabajo, verificaciones deterministas de paridad/diversidad/fidelidad SLO, y una prueba de integración de extremo a extremo.</p>
+<h3>Medición des-confundida</h3>
+<p>El tiempo de ejecución de reloj de pared se particiona en cómputo de ruta crítica controlado por el stack objetivo más espera externa fuera del control del stack. Para despliegues de RL de agente de programación colocados, el adaptador separa las etapas no-entorno (actor, generación, frontera) de las esperas del pool externo de contenedores, cuya latencia fluctúa más de un 200 % a lo largo de los días. Optimizar directamente el tiempo de reloj de pared bruto falla porque la deriva externa puede enmascarar o fabricar ganancias.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Auditoría de verificación</h3>
+<p>En 471 propuestas sobre tres stacks de 8 GPU dirigidos a Qwen3.5-35B-A3B (verl: 297, vLLM: 142, Slime: 32), una reproducción offline de la puerta sin GPU particionó cada propuesta en siete disposiciones finales mutuamente excluyentes. Las preverificaciones estáticas de la Puerta 1 bloquearon 65 propuestas antes de asignar una GPU, ahorrando un estimado de 478.5 media (309.1 mediana) horas-GPU. En 239 propuestas multi-bloque, la validación de la Puerta 2 identificó regresiones por inversión de orden y vetos de ganadores de timing que una sola comprobación de timing pasaría por alto.</p>
+<h3>Resultados principales en RL de agente de programación con verl</h3>
+<p>La prueba más profunda apuntó a un stack de RL de agente de programación con verl de 8 GPU ejecutando Qwen3.5-35B-A3B con contexto completo de 262,144 tokens sin truncamiento. La línea base inicial congelada ya incorporaba CUDA graphs de decodificación vLLM, caché de prefijo Mamba alineada, rollout parcial asíncrono de un paso, concurrencia de sandbox de 192 vías, autotuning de Flash Linear Attention y tokenización incremental de gateway.</p>
+<p>En emparejamiento AB/BA de paso completo balanceado y controlado en la misma ventana:</p>
+<ul class="lista">
+<li>El tiempo de etapa no-entorno se redujo <strong>2.47×</strong> (1,297.9 → 526.0 s).</li>
+<li>El tiempo de reloj de pared de paso completo se redujo <strong>2.32×</strong> (1,715.3 → 731.3 s; 2.18× normalizado por tokens).</li>
+<li>El tiempo de reloj de pared de actualización del actor se redujo <strong>5.06×</strong> (872.1 → 174.1 s).</li>
+<li>El tiempo de generación de rollout se redujo <strong>1.20×</strong> (410.2 → 336.6 s).</li>
+</ul>
+<p>En instantáneas de campaña entre distintos momentos, el stack completo evolucionado alcanzó <strong>3.81×</strong> en etapa no-entorno (1,467.2 → 385.3 s) y <strong>3.09×</strong> en tiempo de reloj de pared de paso completo (1,986.2 → 642.0 s).</p>
+<p>La progresión abarcó tres olas de optimización autónoma: parches de kernel y planificación en BF16, luego <button type="button" class="glosario-termino" data-termino="speculative-decoding" aria-expanded="false">decodificación especulativa</button> de predicción multi-token (MTP) diseñada por el agente (k=3), y luego FP8 selectivo de expertos enrutados. El parche de decodificación especulativa ganó 8/8 bloques de rollout multi-fase emparejados (+5.36 % de extremo a extremo, p=0.00155) y aceleró la generación de rollout directo en 1.33×.</p>
+<h3>Paridad de aprendizaje</h3>
+<p>En la comparación principal emparejada, 4 evaluaciones SWE-Pro 730 con denominador fijo muestran que el stack de verl evolucionado iguala a la línea base congelada en el Paso 66 (44.32 % vs. 44.42 %, −0.10 puntos porcentuales). El MTP especulativo en el lado del rollout y el FP8 selectivo de expertos enrutados preservan la alineación rollout-to-actor en BF16 (0.00128 vs. 0.00132 de media de KL PPO multi-turno, cero valores atípicos con ratio &gt;3).</p>
+<h3>Transferencia entre stacks</h3>
+<p>El mismo núcleo de verificación se transfirió directamente a serving con vLLM y a Slime. En vLLM estándar maduro, las optimizaciones implementadas elevaron el rendimiento en estado estacionario en caliente en 1.214× (1,772.6 → 2,152.4 <button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tok/s</button>), reduciendo el tiempo de prefill 2.36× y el <button type="button" class="glosario-termino" data-termino="ttft" aria-expanded="false">TTFT</button> mediano en concurrencia C=1 en 3.03×. Reutilizar el verl evolucionado sin cambios aceleró un RL de matemáticas de 200 pasos en <strong>1.65×</strong> con precisión equivalente.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>Las cifras de instantánea de 3.81× y 3.09× comparan a través de distintas ventanas temporales y no están emparejadas directamente como el resultado de 2.32× en la misma ventana.</li>
+<li>La cifra de 2.18× normalizada por tokens ajusta por diferencias de rendimiento; el 2.32× bruto es la razón de reloj de pared.</li>
+<li>Los resultados de Slime se basaron en 32 propuestas auditadas dentro de la cohorte; la campaña completa de Slime continuó hasta 10 merges verificados en 146 propuestas.</li>
+<li>Todos los stacks se ejecutaron en nodos de 8 GPU dirigidos específicamente a Qwen3.5-35B-A3B.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>StackEvolve apunta a la evolución sostenida de eficiencia que preserva la semántica en stacks de IA distribuidos en producción, donde la deriva del sandbox externo, las transiciones de fase colocadas y la convergencia de RL a largo horizonte dominan. Está diseñado para equipos que operan infraestructura de entrenamiento o serving multi-GPU y quieren optimización autónoma sin arriesgar regresiones numéricas o de servicio silenciosas.</p>
+<p>Los casos de uso clave incluyen:</p>
+<ul class="lista">
+<li><strong>RL de agente de programación con contexto largo</strong> (verl, Slime) donde las optimizaciones de kernel, planificación y decodificación especulativa se acumulan.</li>
+<li><strong>Serving multi-GPU</strong> (vLLM) donde la compilación por tramos y los parches de kernel mejoran el rendimiento bajo SLOs de latencia estrictos.</li>
+<li><strong>Transferencia entre stacks</strong> donde un núcleo de verificación congelado gobierna sistemas heterogéneos mediante adaptadores ligeros.</li>
+</ul>
+<p>El diseño del framework asegura que, una vez que los contratos estrictos anclan el bucle, los agentes de programación descubren optimizaciones de sistemas transferibles más allá de las recetas conocidas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Identifica la frontera de confianza de tu stack.</strong> Lista qué rutas del repositorio son editables por los agentes y cuáles están congeladas (arnés de verificación, benchmarks, pesos de los agentes).</li>
+<li><strong>Define tu adaptador.</strong> Proporciona cuatro definiciones: rutas editables/congeladas con contratos de precisión, descomposición de etapas con contadores de conservación de carga de trabajo, verificaciones deterministas de paridad o fidelidad SLO, y una prueba de integración de extremo a extremo.</li>
+<li><strong>Configura worktrees aislados.</strong> Asegúrate de que los agentes de programación editen solo el código objetivo dentro de git worktrees aislados y lean hallazgos previos a través de un espejo de solo lectura en lista blanca.</li>
+<li><strong>Configura las verificaciones estáticas de la Puerta 1.</strong> Bloquea ediciones en rutas congeladas, cambios de precisión no autorizados y violaciones de telemetría antes de cualquier asignación de GPU.</li>
+<li><strong>Implementa benchmarking AB/BA.</strong> Ejecuta benchmarks emparejados en el mismo nodo equilibrados por orden bajo denominadores de trabajo igual fijo. Usa gating secuencial conservador para muestras pequeñas para decidir la aceptación.</li>
+<li><strong>Añade revisión basada solo en evidencia.</strong> Alimenta veredictos y fallos sellados de vuelta como contexto de solo lectura para guiar la búsqueda posterior sin permitir que los agentes modifiquen el entorno de evaluación.</li>
+<li><strong>Habilita el rollback de paso completo.</strong> Programa rollback periódico de paso completo post-merge para detectar regresiones que solo se manifiestan después del merge.</li>
+<li><strong>Valida con una campaña corta.</strong> Ejecuta un lote pequeño de propuestas (p. ej., 20–30) y audita las disposiciones finales en todas las puertas para confirmar que el núcleo de verificación bloquea falsos positivos antes del merge.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-entrenando-el-proximo-olmo-con-tpus-de-google-cloud.html"><span>Anterior, edición del 11 de diciembre</span><b>Entrenando el próximo Olmo con TPUs de Google Cloud</b></a>
+      <a class="siguiente" href="2026-12-11-unidades-portables-de-conocimiento-para-sistemas-cie.html"><span>Siguiente, edición del 11 de diciembre</span><b>Unidades portables de conocimiento para sistemas científicos de agentes sin framework</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

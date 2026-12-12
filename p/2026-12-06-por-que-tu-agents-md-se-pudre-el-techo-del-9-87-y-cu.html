@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Por qué tu AGENTS.md se pudre: el techo del 9,87 % y cuándo convertir una regla en código. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 6 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-06" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="f141579e806b" data-version="2" data-id="f141579e806b" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 6 de diciembre de 2026</span><span>Pieza 4 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Por qué tu AGENTS.md se pudre: el techo del 9,87 % y cuándo convertir una regla en código</h1>
+      <p class="titulo-original" lang="en">Why Your AGENTS.md Rots: The 9.87 % Reflex Ceiling, the D &lt; N * C Law, and Keeping Agent Guardrails Fresh After Compaction</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/gde/why-your-agentsmd-rots-the-987-reflex-ceiling-the-d-n-c-law-and-keeping-agent-guardrails-3dj4">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="f141579e806b" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="f141579e806b" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="f141579e806b" data-titulo="Por qué tu AGENTS.md se pudre: el techo del 9,87% y cuándo convertir una regla en código" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>212 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>En 375 tickets de producción evaluados (216 de código abierto + 159 industriales comerciales), las regresiones repetidas de dominio y código se mantuvieron en 0.0 % (0 / 375). Una vez que una fuga de limpieza asíncrona o una carrera de disposición de estado se compilaba en una cicatriz y se conectaba a la planificación y a la revisión de contexto fresco, quedaba muerta.</p>
+<p>Sin embargo, 37 tickets (9.87 %) siguieron tropezando con fallos repetidos. Casi todos los fallos se concentraron en los Tickets 302–375, justo después de que nuevas herramientas de IDE en tiempo de ejecución entraran en el bucle. Los fallos se agruparon en tres patrones:</p>
+<ul class="lista">
+<li><strong>Colisiones de modal vacío</strong> (SCAR-HCI-05 / SCAR-HCI-08 / SCAR-HCI-11): lanzar un modal interactivo con texto de chat vacío en lugar de imprimir primero la matriz de revisión.</li>
+<li><strong>Bucles de sondeo de <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button></strong> (SCAR-PROC-176): ignorar las notificaciones de reactivación y llamar repetidamente a manage_subagents(list).</li>
+<li><strong>Banners de puerta prematuros</strong> (SCAR-PROC-174 / SCAR-PROC-179): declarar una puerta de revisión lista antes de que el subagente Critic devolviera su veredicto.</li>
+</ul>
+<p>Cada único fallo fue un reflejo de bajo nivel de llamada a herramientas. El post-entrenamiento de uso de herramientas del modelo pesó más que un párrafo en inglés en Markdown.</p>
+<p>Dos auditorías empíricas de 2026 explican por qué estos resbalones tempranos se acumulan. Zhao, Li, Li, Zhao, Barr, Sarro e Ye encontraron que el fallo de un agente rara vez es un error dramático de última hora. Es un error epistémico de inicio temprano sembrado en los pasos iniciales. Una vez que el modelo mental del agente diverge de la realidad del disco en el paso t₀, la probabilidad de recuperación decae exponencialmente con cada turno posterior.</p>
+<p>Buchanan, Zhou, Linderman y Ré encontraron que hasta un 30 % de los fallos aparentes de agentes provienen de deuda de mantenimiento del benchmark —imágenes de contenedor desviadas, lockfiles obsoletos, aserciones de test rotas— en lugar de límites de capacidad del modelo. Esto obliga a una estricta Descomposición de Varianza Tri-Eje: separar las brechas genuinas de modelo/cicatriz de la varianza de muestreo estocástico y la deuda de mantenimiento del arnés antes de escribir cualquier nueva regla en prosa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>La ley de cruce D &lt; N × C</h3>
+<p>Supón que una clase de defecto escapa a una tasa por ensayo p. Para atraparla con probabilidad objetivo q mediante muestreo estocástico, necesitas N = ⌈ln(1 − q) / ln(1 − p)⌉ ensayos independientes. Una verificación determinista cuesta D construirla una vez y 0 por ejecución. Gradúa la cicatriz siempre que D &lt; N × C.</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Clase de Fallo</th>
+<th>Tasa de Escape (p)</th>
+<th>Atrapado por 5 Ensayos</th>
+<th>Ensayos para Detección del 90 %</th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trampa de Generador Ruidoso</td>
+<td>0.30</td>
+<td>83.2 %</td>
+<td>7</td>
+<td>Económicamente vigilado por crítica de contexto fresco</td>
+</tr>
+<tr>
+<td>Cicatriz de Producción Rara</td>
+<td>0.02</td>
+<td>9.6 %</td>
+<td>114</td>
+<td>El muestreo es ciego — gradúa a código</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con p = 0.02, cinco ensayos dejan pasar el 90.4 % de los fallos. Atrapar el 90 % por muestreo requiere 114 ensayos independientes. Incluso con una llamada de modelo modesta de 30 segundos, 114 ensayos queman aproximadamente 57 minutos de cómputo por detección. Casi toda verificación determinista acaba en el lado ganador de D &lt; N × C.</p>
+<p>El coste marginal C nunca es fijo. Un ensayo real de producción dentro de una <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> completa de agente paga tres facturas: coste de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> a la longitud de contexto real, coste esperado de reintento en caso de fallo e impuesto de atención humana. A medida que las longitudes de contexto del agente se inflan, C_marginal sube más rápido de lo que baja D. Cada actualización empuja el cruce aún más hacia eliminar la regla en Markdown.</p>
+<h3>Ciclo de vida de la cicatriz: Activa → Adormecida → Graduada</h3>
+<p>Una lista de veto de 689 cicatrices se podre si se trata como un cajón de sastre de solo adición. La solución trata el registro como software con recolección de basura en tres estados:</p>
+<ul class="lista">
+<li><strong>Activa</strong>: vinculada estrictamente a la fase del flujo de trabajo donde aplica. Las cicatrices de planificación se cargan en Target 15/20; las trampas de implementación en Target 30; las verificaciones de revisión en Target 40. Nada irrelevante viaja junto a ellas.</li>
+<li><strong>Adormecida</strong>: movida fuera del prompt activo cuando un modelo más nuevo deja de tropezar con la línea base limpia. Cero tokens desperdiciados. Sigue siendo ejecutable mediante <code>--scars=dormant</code> porque las capacidades del modelo son no monótonas —un cambio futuro puede resucitar un bug.</li>
+<li><strong>Graduada</strong>: eliminada de la prosa permanentemente una vez que se activa D &lt; N × C. La mejor regla de prompt es la que eliminas porque la cadena de herramientas la aplica en 15 ms.</li>
+</ul>
+<h3>Puerta de deriva en el Turno 2</h3>
+<p>Los benchmarks de un solo turno ocultan la deriva de "funciona una vez". En el Turno 2, después de que el modelo lee su propia salida del Turno 1, aparecen el auto-ancoraje y el scope creep. Puntuar el Turno 2 sobre las mismas filas saca a la luz la deriva que los promedios de un solo turno pasan por alto. Si el Turno 2 es tan predecible y anodino como el Turno 1, tienes un sistema de ingeniería.</p>
+<h3>Sobrevivir a la compactación</h3>
+<p>Los resumidores preservan el impulso narrativo hacia adelante. Las restricciones negativas condicionales precisas se recortan primero. El objetivo del camino feliz sobrevive; el veto del caso extremo se vaporiza. Dos reglas mecánicas contrarrestan esto:</p>
+<ol class="lista">
+<li>Mantén al orquestador ligero bifurcando subagentes efímeros, y gradúa las restricciones de alto valor a verificaciones deterministas en disco.</li>
+<li>Trata la reactivación post-compactación como el Turno 1: recarga frescos los archivos de habilidad canónicos vinculados a fase y las tarjetas de estado en disco antes de emitir cualquier llamada a herramienta.</li>
+</ol>
+<h3>Anti-ancoraje y denominadores explícitos</h3>
+<p>La extrapolación-n26 de Blankline Research encontró que los procedimientos se transfieren pero las soluciones no. Omitir el resultado vigente durante la exploración manteniéndolo para turnos de mutación dirigidos produjo el mayor salto estructural de la ejecución. La conciencia en prosa nunca vence por sí sola a la gravedad del pre-entrenamiento.</p>
+<p>Para que una afirmación de regresión repetida del 0.0 % sea significativa, publica dos denominadores:</p>
+<ul class="lista">
+<li><strong>N_exposed</strong>: cuántos tickets posteriores tocaron el límite protegido.</li>
+<li><strong>W_soak</strong>: el invariante monitorizado, la duración de soak transcurrida tras el despliegue y el estado de rollback/hotfix.</li>
+</ul>
+<p>Cero regresiones con N_exposed = 0 es una hipótesis no probada. Cero regresiones con un N_exposed alto y un W_soak completado es confianza ganada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La afirmación empírica central: las cicatrices en prosa mantienen las regresiones repetidas de código de dominio en 0.0 % (0 / 375) mientras aún pierden el 9.87 % (37 / 375) de las ejecuciones por reflejos de herramientas en tiempo de ejecución. La cifra del 0.0 % se aplica solo a las regresiones de lógica de dominio y código, no a los fallos de llamadas a herramientas de bajo nivel.</p>
+<p>La ley D &lt; N × C es un cruce económico, no una constante universal. Depende de la tasa de escape p, la probabilidad de detección objetivo q, el coste por ensayo C y el coste de construcción D. A medida que crecen las longitudes de contexto, C_marginal aumenta, empujando la línea aún más hacia las verificaciones deterministas. El artículo señala que los precios de inferencia por token caen junto con el coste de escritura de verificaciones asistidas por IA D, pero el crecimiento de la longitud de contexto supera a ambos.</p>
+<p>La descomposición Tri-Eje advierte que hasta un 30 % de los fallos aparentes pueden ser deuda de mantenimiento del arnés en lugar de limitaciones del modelo. Saltarse esta separación conduce a una acumulación falsa de cicatrices —rellenar reglas de prosa para dar una lección a un LLM sobre un fixture de test roto.</p>
+<p>El ciclo de vida de la cicatriz se apoya en sondas de titulación automatizadas (CleanRate vs. LoadedRate) para mover cicatrices entre estados. El artículo reconoce que las capacidades del modelo son no monótonas, por lo que las cicatrices adormecidas deben seguir siendo ejecutables.</p>
+<p>Los hallazgos de anti-ancoraje provienen de una única ejecución de 32 horas con 91 intentos, con un modelo congelado y memoria procedimental externa. Los resultados son específicos de esa configuración experimental. El artículo los presenta como extrapolaciones a flujos de trabajo de codificación multiagente.</p>
+<p>La afirmación de regresión del 0.0 % requiere denominadores explícitos. Sin N_exposed y W_soak, la métrica es ininterpretable. El artículo los trata como condiciones necesarias para la confianza ganada, no como metadatos opcionales.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este marco es para equipos que ejecutan agentes de codificación con IA en producción y mantienen <button type="button" class="glosario-termino" data-termino="guardrails" aria-expanded="false">guardrails</button> basados en prosa (AGENTS.md, .cursorrules o similares). Se aplica cuando:</p>
+<ul class="lista">
+<li>Tu agente sigue repitiendo los mismos errores a pesar de las reglas documentadas.</li>
+<li>Tu archivo de guardrail ha crecido más allá de unos cientos de líneas y nadie confía en él.</li>
+<li>Necesitas decidir qué reglas mantener en prosa y cuáles compilar a código.</li>
+<li>Tus sesiones largas alcanzan la compactación de contexto y pierden restricciones críticas.</li>
+</ul>
+<p>Las acciones inmediatas:</p>
+<ol class="lista">
+<li>Audita tu lista de cicatrices existente. Identifica qué cicatrices tienen N_exposed = 0 y deberían marcarse como no probadas.</li>
+<li>Para cada cicatriz, estima p (tasa de escape) y calcula N para tu objetivo q. Si D &lt; N × C, gradúala a un lint, test o hook.</li>
+<li>Implementa carga con alcance por fase para que las cicatrices solo se carguen en el target del flujo de trabajo donde aplican.</li>
+<li>Añade una puerta de Turno 2 a tu arnés de evaluación. Puntúa el segundo turno después de que el modelo lea su propia salida.</li>
+<li>Tras cualquier evento de compactación, fuerza una recarga fresca en disco de los invariantes antes de la siguiente llamada a herramienta.</li>
+</ol>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p><strong>Objetivo</strong>: Determinar si una de tus reglas de prosa existentes debería graduarse a código determinista.</p>
+<ol class="lista">
+<li><strong>Elige una cicatriz</strong> de tu AGENTS.md o archivo equivalente que se haya activado al menos dos veces.</li>
+<li><strong>Estima p</strong>: divide el número de veces que el defecto escapó entre el número de veces que se tocó el límite protegido (N_exposed). Si no tienes N_exposed, usa una estimación aproximada basada en el volumen de tickets.</li>
+<li><strong>Calcula N</strong>: usa N = ⌈ln(1 − 0.9) / ln(1 − p)⌉ para una detección del 90 %. Para p = 0.02, N = 114. Para p = 0.30, N = 7.</li>
+<li><strong>Estima C</strong>: el coste de un ensayo estocástico (tokens + latencia + tiempo de revisión humana). Conviértelo a una única moneda (por ejemplo, minutos o dólares).</li>
+<li><strong>Estima D</strong>: el coste de escribir una verificación determinista (lint AST, test unitario, validación de esquema, hook de git). Sé honesto —incluye el tiempo de investigación.</li>
+<li><strong>Compara</strong>: si D &lt; N × C, escribe la verificación determinista hoy. Si D &gt; N × C, mantén la regla en prosa pero añade una sonda de titulación para monitorizar si p está disminuyendo.</li>
+<li><strong>Valida</strong>: ejecuta la verificación determinista contra tus últimos 10 tickets que tocaron el límite protegido. Confirma que atrapa cada instancia que la regla en prosa dejó pasar.</li>
+</ol>
+<p>Si la verificación pasa, elimina la regla en prosa y confirma la versión determinista. Si falla, has encontrado un caso donde la regla en prosa estaba haciendo un trabajo real que el código aún no puede replicar. Documenta por qué y revisítalo en 30 días.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-06-aislar-peticiones-de-ia-concurrentes-en-nestjs-con-a.html"><span>Anterior, edición del 6 de diciembre</span><b>Aislar peticiones de IA concurrentes en NestJS con AsyncLocalStorage</b></a>
+      <a class="siguiente" href="2026-12-07-que-hacia-realmente-mi-agente-de-codigo-y-por-que-un.html"><span>Siguiente, edición del 7 de diciembre</span><b>¿Qué hacía realmente mi agente de código? (y por qué un modelo más barato solía bastar)</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

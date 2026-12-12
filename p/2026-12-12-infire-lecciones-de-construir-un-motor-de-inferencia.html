@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e524b05c97ae" data-version="1" data-id="e524b05c97ae" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">21</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 21 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto</h1>
+      <p class="titulo-original" lang="en">Open-sourcing Infire: Lessons from building an inference engine in Rust</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.cloudflare.com/open-sourcing-infire/">Original en blog.cloudflare.com</a>
+  <button type="button" class="boton" data-fav="e524b05c97ae" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e524b05c97ae" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e524b05c97ae" data-titulo="Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-infire-lecciones-de-construir-un-motor-de-inferencia">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>124 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La demanda de IA estaba creciendo, y también lo estaba la necesidad de Cloudflare de capacidad de GPU. Las GPUs son caras. El equipo quería servir la misma carga de trabajo con menos GPUs sin sacrificar latencia. El objetivo era mayor throughput por GPU.</p>
+<p>Construir un motor propio dio mejor control sobre el batching, el uso de memoria y los kernels de CUDA en comparación con depender únicamente de proyectos de código abierto. El equipo tenía experiencia limitada previa con GPUs y con los detalles internos de la inferencia. Construir Infire proporcionó una comprensión más profunda del stack de inferencia.</p>
+<p>Infire está ahora una generación por detrás de otros motores de inferencia populares en su soporte para modelos más nuevos y funcionalidades de serving. Cumplió su propósito como proyecto de investigación. El equipo aprendió lo que un motor propio podía hacer.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Soporte de modelos y arquitectura</h3>
+<p>Infire carga los pesos del modelo en una o más GPUs, agrupa peticiones, gestiona la <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button> y ejecuta cálculos para generar <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de salida. Llama 3.1-8B solo requirió una GPU. Llama 4 Scout requirió cuatro GPUs H100, lo que lo convirtió en el primer modelo multi-GPU que soportó Infire.</p>
+<p>Kimi K2.5 usa una arquitectura diferente a la de Llama 4 Scout. Ambos son mezclas de expertos (<button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button>), pero Llama 4 selecciona un experto enrutado por token mientras que Kimi elige varios y los combina. Kimi K2.5 usa Multi-head Latent Attention (MLA). En lugar de almacenar en caché los vectores completos de clave y valor para cada cabeza KV, almacena en caché un vector KV latente compacto y una clave posicional por token.</p>
+<p>Kimi K2.7 Code comparte una arquitectura de inferencia compatible con Kimi K2.5, así que cargar sus pesos fue mayormente directo. El trabajo más difícil fue hacer que los modelos fueran rápidos. Los agentes de IA se guiaron para ajustar los kernels de GPU, alternando entre cambios de código y ejecuciones de benchmarks. El paralelismo de pipeline se mejoró intercalando peticiones para que diferentes etapas de GPU pudieran trabajar de forma concurrente.</p>
+<h3>Prefill/decode desagregado</h3>
+<p>El prefill suele estar limitado por cómputo. El decode suele estar limitado por el ancho de banda de memoria. Cuando comparten GPUs, el trabajo de prefill puede retrasar el decode, dejando parte de la potencia de GPU sin usar. Separarlos en servidores distintos permite ajustar cada uno a su función, escalarlos de forma independiente y ejecutarlos en hardware diferente.</p>
+<p>La configuración desagregada de Infire usa tres servidores independientes: un router, un servidor de prefill y un servidor de decode. El servidor de prefill se ejecuta con topología TP4 / PP2. El servidor de decode se ejecuta con topología TP8 / PP1. Ambos usan máquinas dedicadas con 8x GPUs H200 cada una. El prefill y el decode necesitan interfaces de red compatibles con RDMA.</p>
+<p>El router acepta peticiones de completado compatibles con OpenAI vía HTTP. Para cada petición, genera un ID de petición y suministra una semilla de muestreo. Reenvía la petición tanto al servidor de prefill como al de decode.</p>
+<p>El servidor de prefill tokeniza y procesa el prompt, rellena la KV cache y muestrea el primer token de salida. El servidor de decode tokeniza de forma independiente la misma entrada para determinar cuántas páginas de caché necesita el prompt. Envía al servidor de prefill información de destino incluyendo detalles de layout y datos del endpoint de Mooncake. El servidor de prefill transfiere la KV cache vía RDMA usando el Transfer Engine de Mooncake, sin almacenarla previamente en memoria de CPU.</p>
+<p>Antes de transferir, Infire compara el conteo de tokens del prompt y un digest de los IDs de tokens, y luego comprueba que el layout de la KV cache de destino sea compatible. Tras la transferencia, el servidor de prefill libera sus páginas de KV cache. El servidor de decode emite el primer token y comienza a generar los tokens subsiguientes. La respuesta fluye a través del router hacia el cliente.</p>
+<p>Si no llega ningún destino, Infire retiene la caché completada hasta 300 segundos antes de liberar esas páginas. La desagregación de Infire solo soporta FP8, reduciendo a la mitad el tamaño de la caché en comparación con BF16.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Infire alcanzó hasta un ~44 % de prefill más rápido y un ~14 % de decode más rápido que SGLang 0.5.18 a niveles de concurrencia más altos. Los benchmarks se ejecutaron contra Kimi K2.7 Code en máquinas con 8x GPUs H200 cada una en un entorno aislado similar a producción.</p>
+<p>Después de que Workers AI migró el tráfico de producción a serving desagregado, el tiempo p90 por token cayó aproximadamente 3x. Workers AI sirve Kimi K2.7 Code usando esta arquitectura.</p>
+<p>Una caché BF16 para Kimi K2.7 Code totaliza unos 4.50 GB para 8k tokens de prompt y 144 GB para 256k tokens a través de 8 GPUs H200. Con ocho enlaces InfiniBand independientes de 400 Gb/s completamente utilizados, los tiempos de transferencia teóricos son 11.2 ms y 360 ms respectivamente. Los tiempos reales dependen de otros factores.</p>
+<p>Infire es un proyecto de investigación y debe considerarse una implementación de referencia en lugar de estar listo para producción. Cloudflare actualmente no planea usarlo para despliegues de nuevos modelos. El despliegue de Workers AI no usó Infire para Llama 4. Mantener Infire al día con nuevos modelos ha restado tiempo para experimentar con nuevas ideas.</p>
+<p>El espacio de infraestructura de inferencia cambia con frecuencia. Nuevos modelos, técnicas de serving y arquitecturas se anuncian regularmente. Proyectos como SGLang y vLLM tienen grandes comunidades de contribuidores. Los pesos de Kimi K3.1 Pro se publicaron durante la redacción, creciendo de 1T a 2.8T parámetros con una arquitectura de atención modificada y diferentes tipos de datos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Infire se publica como código abierto bajo la licencia Apache 2.0 para que otros puedan explorarlo y experimentar con sus propias mejoras de rendimiento. Está escrito en Rust para aplicaciones de alto rendimiento y seguridad de memoria. Una API de Python está disponible para generación síncrona y streaming basado en polling.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p><strong>Requisitos previos:</strong> toolchain de Rust, driver de NVIDIA y CUDA toolkit (al menos 13.0). Se necesita un servidor con 8x GPUs H200 para el ejemplo de Kimi K2.7 Code.</p>
+<p><strong>Paso 1 — Compila y ejecuta el servidor:</strong></p>
+<pre><code>./infire-server \
+  --model-path /path/to/Kimi-K2.7-Code \
+  --listen-ip 127.0.0.1 \
+  --listen-port 1234 \
+  --tensor-parallel-size 8
+</code></pre>
+<p><strong>Paso 2 — Envía una petición:</strong></p>
+<pre><code>curl -H 'Content-Type: application/json' \
+  -d '{"messages":[{"role":"user","content":"What is the capital of France?"}]}' \
+  http://127.0.0.1:1234/v1/chat/completions
+</code></pre>
+<p><strong>Paso 3 — Prueba la API de Python:</strong></p>
+<pre><code>import infire
+llm = infire.LLM.load(model_path="/models/Llama-3.1-8B-Instruct")
+response = llm.chat(
+  "Explain RoPE in one sentence.",
+  infire.SamplingParams(max_tokens=80, temperature=0.6),
+)
+print(response.text)
+print(f"Generated tokens: {response.usage.generated_tokens}")
+</code></pre>
+<p><strong>Paso 4 — Transmite tokens con la API de polling:</strong></p>
+<pre><code>with llm.generate(
+  "Explain RoPE in one sentence.",
+  infire.SamplingParams(max_tokens=80),
+) as stream:
+    while not stream.is_done():
+        text = stream.poll(llm)
+        if text is not None:
+            print(text, end="", flush=True)
+</code></pre>
+<p>Cada llamada a <code>poll()</code> ejecuta el siguiente paso en el executor de Rust de Infire y devuelve texto generado. Esto permite que una UI de chat muestre los tokens de la respuesta a medida que llegan en lugar de esperar la respuesta completa.</p>
+<p>Para serving desagregado, mantén los servidores de prefill/decode en una red privada. La desagregación de Infire no tiene autenticación a nivel de aplicación. Explora el código completo en el repositorio de GitHub de Infire.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-pregunte-a-gpt-que-tienen-en-comun-mis-mejores-posts.html"><span>Anterior, edición del 12 de diciembre</span><b>Pregunté a GPT qué tienen en común mis mejores posts de LinkedIn; no supo contar, así que dejé el cálculo al código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

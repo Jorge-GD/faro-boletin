@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Más agentes, menos puntos ciegos: cómo funciona la revisión de código de GitHub Copilot. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 1 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-01" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7d2ca2b8649f" data-version="2" data-id="7d2ca2b8649f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 1 de diciembre de 2026</span><span>Pieza 2 de 4</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">Más agentes, menos puntos ciegos: cómo funciona la revisión de código de GitHub Copilot</h1>
+      <p class="titulo-original" lang="en">More agents, fewer blind spots: Inside GitHub Copilot code review</p>
+      <div class="acciones">
+  <a class="boton" href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/">Original en github.blog</a>
+  <button type="button" class="boton" data-fav="7d2ca2b8649f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7d2ca2b8649f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7d2ca2b8649f" data-titulo="Más agentes, menos puntos ciegos: cómo funciona la revisión de código de GitHub Copilot" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-01-mas-agentes-menos-puntos-ciegos-como-funciona-la-rev">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>47 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes escriben más código cada día, y cada pull request aún necesita una revisión antes de fusionarse. Los revisores humanos no pueden leer cada línea de ese volumen creciente, así que los equipos recurren a revisores de IA para obtener ayuda.</p>
+<p>Un revisor de IA se enfrenta a un listón difícil. Si pasa por alto bugs reales, nadie confía en su silencio. Si entierra bugs reales entre falsas alarmas, nadie lee sus comentarios. Lograr ambas cosas a la vez significa encontrar bugs accionables, mantener bajos los falsos positivos y controlar la latencia y el coste.</p>
+<p>Un único revisor impulsado por un solo modelo tiene puntos ciegos inherentes moldeados por su entrenamiento. Ejecutar repetidamente el mismo revisor produce rendimientos decrecientes después del tercer pase. Algunos bugs siguen siendo difíciles de señalar para un modelo dado, sin importar cuántas veces revise un pull request.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Los revisores independientes aumentan la probabilidad de detección</h3>
+<p>Considera un agente de revisión con un prompt, un modelo y un conjunto de herramientas fijos. Supongamos que tiene un 60 % de probabilidades de señalar un bug concreto. Si ejecutamos ese revisor dos veces de forma independiente y en paralelo, la probabilidad de que al menos una ejecución encuentre el bug sube al 84 %, mientras que el coste se duplica. Con tres ejecuciones independientes, la probabilidad sube al 94 %, mientras que el coste se triplica.</p>
+<p>Más generalmente, si cada revisor tiene una probabilidad p de encontrar un bug concreto, la probabilidad de que al menos uno de n revisores independientes lo encuentre es 1 − (1 − p)^n. En el ejemplo, p = 0.6. La idea clave es que solo un revisor necesita encontrar el bug.</p>
+<h3>Los modelos mixtos cubren más puntos ciegos</h3>
+<p>Cada modelo tiene fortalezas particulares y puntos ciegos específicos. Ejecutar repetidamente el mismo revisor solo llega hasta cierto punto. Usando ReviewBench, el equipo midió el porcentaje de bugs críticos encontrados usando GPT-6.1 Sol (razonamiento alto), Claude Opus 5.5 (razonamiento alto) y combinaciones de ambos.</p>
+<p>A $3 por pull request, combinar estos dos modelos eleva la proporción de bugs críticos detectados en ReviewBench en 4.9 puntos porcentuales, del 61.3 % al 66.2 %. La línea sólida (modelos mixtos) siempre está en o por encima de la línea discontinua (modelo único), lo que muestra una mejora consistente de la mezcla.</p>
+<h3>Agregar hallazgos en una sola revisión</h3>
+<p>Cuando múltiples revisores independientes examinan el mismo código, pueden encontrar algunos de los mismos bugs y cada uno puede encontrar problemas que los demás pasan por alto. Copilot code review usa dos estrategias para combinar hallazgos:</p>
+<ul class="lista">
+<li><strong>Votación</strong> deduplica los hallazgos de todos los revisores y cuenta cuántos señalaron cada uno. Los hallazgos con menos votos que un umbral establecido se suprimen. La votación es rápida y rentable porque la deduplicación requiere solo llamadas LLM de un solo paso.</li>
+<li><strong>Agregación agéntica</strong> usa un agente para conciliar los hallazgos en una sola revisión. El agente puede curar y refinar hallazgos, resolver desacuerdos y verificar la precisión. A cambio, la revisión tarda más y cuesta más.</li>
+</ul>
+<p>En un ejemplo práctico, tres revisores examinaron un cambio en un archivo Python. Dos hallazgos fueron verdaderos positivos: una expiración de caché usando las unidades incorrectas y un renombramiento de producto que dejaba datos en caché obsoletos. Un tercer hallazgo sobre productos faltantes que bloqueaban el endpoint fue un falso positivo, porque una guarda existente en un archivo sin cambios ya devolvía un 404.</p>
+<p>Con un umbral de votación de 1, la revisión produjo 2 verdaderos positivos y 1 falso positivo (67 % de precisión, 100 % de recall). Subir el umbral a 2 eliminó el falso positivo (100 % de precisión, 100 % de recall). Subirlo a 3 descartó un verdadero positivo (100 % de precisión, 50 % de recall). Un agregador agéntico que verificara el archivo sin cambios podría descartar el falso positivo y conservar ambos bugs reales, a costa de una revisión más larga y más cara.</p>
+<h3>Los tres niveles</h3>
+<p>Cada nivel revisa pull requests con configuraciones específicas de agentes:</p>
+<ul class="lista">
+<li><strong>Lite</strong>: 4× revisores GPT-5.6 Luna, combinados con votación.</li>
+<li><strong>Balanced</strong>: 3× revisores GPT-6.1 Sol, combinados con agregación agéntica por GPT-6 Astra.</li>
+<li><strong>Max</strong>: 4× GPT-6.1 Sol, 2× Claude Opus 5.5 y 2× revisores GPT-6 Astra, combinados con agregación agéntica por GPT-6.1 Sol.</li>
+</ul>
+<p>Los costes objetivo aumentan aproximadamente 6× de un nivel al siguiente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Experimentos en línea</h3>
+<p>En total, 1.4 millones de pull requests, incluidos los externos, participaron en los experimentos en línea para diseñar los niveles Lite y Balanced entre el 16 de septiembre y el 7 de octubre. El equipo usó 30K revisiones internas dentro de GitHub y Microsoft entre el 2 y el 7 de octubre para diseñar y probar el nivel Max.</p>
+<h3>Calidad y cobertura</h3>
+<p>Max proporciona la mayor cobertura, especialmente de problemas críticos. Lite y Balanced producen un número total similar de hallazgos por revisión. Lite produce más hallazgos críticos y de baja severidad. Balanced encuentra menos problemas que Lite, pero más de ellos merecen corrección.</p>
+<p>Los desarrolladores actúan sobre más hallazgos a medida que se pasa de Lite a Balanced y luego a Max. Eso hace que Lite sea mejor para revisiones frecuentes mientras se itera, y que Balanced y Max sean mejores a medida que se avanza hacia la versión final.</p>
+<h3>Compromisos entre coste y latencia</h3>
+<p>Max deja unos dos hallazgos por revisión, frente a unos 1.1 a 1.2 para Lite y Balanced, así que hay más que leer. Lite y Balanced normalmente terminan en unos cuatro minutos. Max tarda unos 12 minutos en la mediana y puede tardar 20 minutos en el percentil 90.</p>
+<h3>Definiciones de medición</h3>
+<ul class="lista">
+<li><strong>Severidad</strong>: Cada hallazgo se etiqueta como crítico, moderado o bajo mediante un agente separado que usa una rúbrica.</li>
+<li><strong>Precisión</strong>: La proporción de hallazgos que son problemas reales.</li>
+<li><strong>Recall</strong>: La proporción de problemas reales que Copilot code review encontró, estimada en el momento de la revisión comparando con comentarios e problemas identificados por otros agentes o humanos.</li>
+<li><strong>Atendido/Ignorado/Falso positivo</strong>: Un agente separado comprueba si un comentario fue atendido (corregido cuando el pull request se fusiona), ignorado (el usuario no actúa sobre él) o marcado explícitamente como incorrecto.</li>
+</ul>
+<h3>Letra pequeña</h3>
+<p>Los niveles son una instantánea de dónde se encuentran hoy. A medida que estén disponibles nuevos modelos, cada nivel se actualizará. El equipo trabaja hacia una revisión de código dinámica que despache revisores de un catálogo de perfiles de revisión hacia partes específicas de un pull request.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El enfoque apunta a una necesidad práctica: detectar bugs importantes en código generado por IA sin abrumar a los desarrolladores con ruido. El diseño por niveles permite a los equipos ajustar el esfuerzo de revisión a las implicaciones de cada pull request.</p>
+<ul class="lista">
+<li>Usa <strong>Lite</strong> para revisiones frecuentes mientras iteras.</li>
+<li>Usa <strong>Balanced</strong> como término medio entre la iteración rápida y una revisión final.</li>
+<li>Usa <strong>Max</strong> para un pase exhaustivo antes de fusionar pull requests de alto riesgo, donde un bug no detectado normalmente costaría más que la revisión.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Abre un pull request en un repositorio donde Copilot code review esté habilitado.</li>
+<li>Lanza una revisión usando el nivel <strong>Lite</strong> y anota el número de hallazgos, sus etiquetas de severidad y el tiempo hasta completarse (espera unos cuatro minutos).</li>
+<li>Lanza una revisión usando el nivel <strong>Max</strong> sobre el mismo pull request y compara el número de hallazgos, especialmente los críticos, y el tiempo hasta completarse (espera unos 12 minutos en la mediana).</li>
+<li>Comprueba si los hallazgos del nivel Max incluyen problemas que el nivel Lite pasó por alto, y si algún hallazgo fue marcado como falso positivo.</li>
+<li>Evalúa si la cobertura adicional de Max justifica la latencia extra para el tipo de cambio que enviaste.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html"><span>Anterior, edición del 1 de diciembre</span><b>El estado de la evaluación de IA: modelos, agentes, productos e IA física</b></a>
+      <a class="siguiente" href="2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html"><span>Siguiente, edición del 1 de diciembre</span><b>StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

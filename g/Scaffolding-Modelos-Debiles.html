@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Scaffolding Modelos Debiles. Faro de Alejandría</title>
+<meta name="description" content="Guía de Scaffolding Modelos Debiles: lo demostrado y las piezas que la sostienen.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html" aria-current="page">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina rejilla" aria-labelledby="g-nombre">
+  <div>
+    <p class="rastro"><a href="../biblioteca.html?entrada=concepto">Biblioteca, por concepto</a><span>Eficiencia y Costes</span></p>
+    <h1 id="g-nombre">Scaffolding Modelos Debiles</h1>
+    <p class="rotulo">12 piezas</p>
+  </div>
+</section>
+
+<div class="con-lateral">
+<div>
+<section class="rejilla" aria-labelledby="gs1">
+  <div>
+    <h2 id="gs1" class="apartado"><span class="num">1</span>Lo demostrado hoy</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Un revisor externo sube mucho la reparación de los modelos baratos:</strong> Haiku 4.5 pasó del 26 % al 69 % y Sonnet 5.5 del 46 % al 90 % con feedback externo sobre violaciones de reglas. Caso real de empresa, y el checker es comercial (<a href="../p/2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html" rel="noopener noreferrer">Feedback externo</a>).</li>
+<li><strong>Un modelo mediano con buen feedback puede superar al grande sin él, a una fracción del coste:</strong> Sonnet 5.5 con feedback llegó al 90 % frente al 45 % de Fable 5.1 solo, con $0.17 frente a $0.91 por cambio (<a href="../p/2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html" rel="noopener noreferrer">Feedback externo</a>).</li>
+<li><strong>Hay que medir el borrado aparte, porque reparar no es lo mismo que conservar la funcionalidad:</strong> sin ese chequeo, Fable 5.1 eliminó la funcionalidad en 17 de 125 ejecuciones y Haiku en 19 (<a href="../p/2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html" rel="noopener noreferrer">Feedback externo</a>).</li>
+<li><strong>Un rol sin modelo fijado hereda el precio del modelo principal:</strong> un equipo gastó unos 400.000 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de lectura al precio del más caro, y el nivel superior cuesta más de 3 veces. Es una anécdota de un solo equipo (<a href="../p/2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html" rel="noopener noreferrer">Tu tarea más barata</a>).</li>
+<li><strong>Para saber por qué un modelo barato falla, compara trazas:</strong> sobre AppWorld, CUGA pasó del 35.9 % al 45.3 % al migrar de Opus 4.5 a GPT-OSS-120B. Benchmark reproducible, aunque el pipeline no se detalla (<a href="../p/2026-12-03-comparar-trazas-para-diagnosticar-agentes-que-pierde.html" rel="noopener noreferrer">Comparar trazas</a>).</li>
+<li><strong>Enrutar turno a turno según lo que sale de cada comando ahorra llamadas al modelo lento:</strong> en 100 tareas reservadas de NL2Bash, Qwen 7B/14B redujo el tiempo medio un −14,4 % y las llamadas al modelo lento un −41,3 %, con 42 tareas resueltas frente a 41 (<a href="../p/2026-12-04-elegir-modelo-por-turno-segun-el-residuo-de-ejecucio.html" rel="noopener noreferrer">Elegir modelo por turno</a>).</li>
+<li><strong>Con el mismo backend, la capa de orquestación cubre mejor la investigación:</strong> Dr. Claw subió la completitud de 0,873 a 0,952 (fracción de 21 elementos), sin medir corrección (<a href="../p/2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar.html" rel="noopener noreferrer">Dr. Claw</a>).</li>
+<li><strong>Un agente con estado persistente y verificación externa puede competir en tareas reales:</strong> AutoFyn/SignalPilot figura con 65,60 frente a 60,29 del siguiente clasificado en Spider 2.0 dbt (<a href="../p/2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html" rel="noopener noreferrer">AutoFyn</a>).</li>
+<li><strong>Muchas técnicas de LLM quedan superadas por un solo prompt:</strong> entre el 37 % y el 63 % de las comparadas. Como ejemplo ilustrativo, AutoVerus resolvió el 20 % frente al 81 % de Sonnet 4.5 con prompt simple (<a href="../p/2026-08-31-que-sobrevive-al-siguiente-modelo-35-tecnicas-llm-de.html" rel="noopener noreferrer">Qué sobrevive</a>).</li>
+<li><strong>Los contratos de frontera separan lo relevante de lo editable:</strong> en un piloto de 40 tareas, el F1 micro subió de 0,438 a 0,726 y los tests requeridos pasaron de 11/40 a 26/40 (<a href="../p/2026-10-31-contratos-de-frontera-para-acotar-la-autonomia-de-ag.html" rel="noopener noreferrer">Contratos de frontera</a>).</li>
+<li><strong>Gobernar el canal de mensajes reduce fallos de coordinación, pero la mejora no supera la corrección estadística:</strong> el fallo total bajó del 42 % al 13 % en 926 ejecuciones, con p ajustado = .057 (<a href="../p/2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html" rel="noopener noreferrer">yoars</a>).</li>
+<li><strong>Con el mismo modelo base y el mismo tiempo, los arneses complejos de ML no superan a una sesión mínima:</strong> según el paper, el modelo base y el entorno explican el resultado (<a href="../p/2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html" rel="noopener noreferrer">Arnés de ML</a>).</li>
+<li><strong>Un contexto largo encarece mucho un agente local:</strong> la sesión de Claude Code consumió unos 578k tokens de entrada en 25 turnos (<a href="../p/2026-06-27-agentes-de-codificacion-locales-modelos-de-pesos-abi.html" rel="noopener noreferrer">Agentes locales</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs2">
+  <div>
+    <h2 id="gs2" class="apartado"><span class="num">2</span>Cómo ha evolucionado</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>2026-06:</strong> los modelos de 30–35B corren a 30–40 tokens por segundo y bastan para mucho código, pero fallan el juicio agéntico (3/5 en la prueba propia) (<a href="../p/2026-06-27-agentes-de-codificacion-locales-modelos-de-pesos-abi.html" rel="noopener noreferrer">Agentes locales</a>).</li>
+<li><strong>2026-06:</strong> una evaluación difícil se trata como síntoma de mal diseño; conviene diseñar la verificabilidad antes que la evaluación automática (<a href="../p/2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html" rel="noopener noreferrer">Es difícil de evaluar</a>).</li>
+<li><strong>2026-07:</strong> AutoFyn traslada la mejora del peso del modelo al andamiaje: memoria en disco, verificador externo y sesiones que se reinician en cada ronda (<a href="../p/2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html" rel="noopener noreferrer">AutoFyn</a>).</li>
+<li><strong>2026-08:</strong> Dr. Claw envuelve ejecutores CLI existentes con estado persistente y skills, sin ser un agente nuevo (<a href="../p/2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar.html" rel="noopener noreferrer">Dr. Claw</a>). El estudio de 35 técnicas ICSE muestra que el andamiaje solo sobrevive si aporta contexto o verificación (<a href="../p/2026-08-31-que-sobrevive-al-siguiente-modelo-35-tecnicas-llm-de.html" rel="noopener noreferrer">Qué sobrevive</a>).</li>
+<li><strong>2026-09:</strong> el arnés complejo no gana a la sesión mínima con el mismo backbone (<a href="../p/2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html" rel="noopener noreferrer">Arnés de ML</a>).</li>
+<li><strong>2026-10:</strong> los contratos de frontera limitan qué puede editar el agente antes de tocar el repositorio (<a href="../p/2026-10-31-contratos-de-frontera-para-acotar-la-autonomia-de-ag.html" rel="noopener noreferrer">Contratos de frontera</a>), y yoars traslada las reglas al canal de mensajes (<a href="../p/2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html" rel="noopener noreferrer">yoars</a>).</li>
+<li><strong>2026-11:</strong> el feedback externo reparado con modelos baratos (<a href="../p/2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html" rel="noopener noreferrer">Feedback externo</a>) y el coste oculto de los <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> sin modelo fijado (<a href="../p/2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html" rel="noopener noreferrer">Tu tarea más barata</a>).</li>
+<li><strong>2026-12:</strong> comparar trazas para diagnosticar la caída de rendimiento (<a href="../p/2026-12-03-comparar-trazas-para-diagnosticar-agentes-que-pierde.html" rel="noopener noreferrer">Comparar trazas</a>) y elegir modelo por turno (<a href="../p/2026-12-04-elegir-modelo-por-turno-segun-el-residuo-de-ejecucio.html" rel="noopener noreferrer">Elegir modelo por turno</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs3">
+  <div>
+    <h2 id="gs3" class="apartado"><span class="num">3</span>Qué quedó antiguo o superado</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li>Solo la hoja de agentes locales de 2026-06 está <code>enfriandose</code>. Su prueba de 5 tareas queda corta frente a las mediciones posteriores de feedback externo y trazas, aunque no tiene sustituta directa. El resto está <code>activo</code> y se complementa: AutoFyn y Dr. Claw aportan andamiaje ejecutable, mientras que el feedback externo y el enrutado por turno dan criterio sobre cuándo añadirlo.</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs4">
+  <div>
+    <h2 id="gs4" class="apartado"><span class="num">4</span>Qué falta por confirmar</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li>Ninguna hoja mide la versión actual de la familia Haiku 5.5 ni Copilot. Las mediciones con modelos pequeños son de Haiku 4.5, Qwen y Gemma.</li>
+<li>En el feedback externo, el checker es comercial y lo evalúa el mismo equipo que lo vende (<a href="../p/2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html" rel="noopener noreferrer">Feedback externo</a>).</li>
+<li>En el enrutado por turno, la mejora de tareas resueltas en Qwen (42 frente a 41) no es significativa, y las reducciones de tokens (6,3 % en Qwen y 12,7 % en Gemma) tienen intervalos que incluyen el cero (<a href="../p/2026-12-04-elegir-modelo-por-turno-segun-el-residuo-de-ejecucio.html" rel="noopener noreferrer">Elegir modelo por turno</a>).</li>
+<li>Dr. Claw y AutoFyn no tienen ablación por componente, y el estudio humano de Dr. Claw no está en el texto recibido (<a href="../p/2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar.html" rel="noopener noreferrer">Dr. Claw</a>).</li>
+<li>Los contratos de frontera son un piloto de 40 tareas en un único repositorio privado (<a href="../p/2026-10-31-contratos-de-frontera-para-acotar-la-autonomia-de-ag.html" rel="noopener noreferrer">Contratos de frontera</a>).</li>
+<li>El rango del 37 % al 63 % de técnicas superadas no se desglosa en el texto (<a href="../p/2026-08-31-que-sobrevive-al-siguiente-modelo-35-tecnicas-llm-de.html" rel="noopener noreferrer">Qué sobrevive</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+</div>
+<section class="lateral lateral-guia" aria-labelledby="gs5">
+  <h2 id="gs5" class="apartado"><span class="num">5</span>Las piezas, de la más reciente a la más antigua</h2>
+  <ul class="entradas">
+        <li class="entrada" data-id="6e67aa2bd58c" data-buscar="elegir modelo por turno segun el residuo de ejecucion en agentes de terminal residual-guided model selection for terminal-based coding agents arxiv.org eficiencia y costes arneses y orquestacion scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores" data-herramientas=""><span class="fecha">4-12-26</span><span><a href="../p/2026-12-04-elegir-modelo-por-turno-segun-el-residuo-de-ejecucio.html">Elegir modelo por turno según el residuo de ejecución en agentes de terminal</a></span><span class="pie">arxiv.org, 7 min</span></li>
+        <li class="entrada" data-id="13330f4cc8cd" data-buscar="comparar trazas para diagnosticar agentes que pierden rendimiento al pasar a un modelo mas barato trace comparison for actionable diagnostics and improvement of agentic systems arxiv.org agentes y orquestadores arneses y orquestacion evaluacion y benchmarks scaffolding modelos debiles" data-temas="agentes-y-orquestadores eficiencia-y-costes evaluacion-y-seguridad" data-herramientas=""><span class="fecha">3-12-26</span><span><a href="../p/2026-12-03-comparar-trazas-para-diagnosticar-agentes-que-pierde.html">Comparar trazas para diagnosticar agentes que pierden rendimiento al pasar a un modelo más barato</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="2edd112e3eb3" data-buscar="¿tu tarea mas barata de ia corre en tu modelo mas caro? is your cheapest ai task running on your most expensive model? dev.to eficiencia y costes arneses y orquestacion herramientas y flujos ia scaffolding modelos debiles" data-temas="eficiencia-y-costes agentes-y-orquestadores coding-y-devtools" data-herramientas=""><span class="fecha">28-11-26</span><span><a href="../p/2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html">¿Tu tarea más barata de IA corre en tu modelo más caro?</a></span><span class="pie">dev.to, 5 min</span></li>
+        <li class="entrada" data-id="ce5fd4bd15ad" data-buscar="feedback externo para que agentes de codigo baratos reparen violaciones de reglas fixed or deleted? external feedback lets cheaper ai coding agents repair rule violations arxiv.org agentes y orquestadores arneses y orquestacion evaluacion y benchmarks scaffolding modelos debiles verificacion ejecutable github copilot" data-temas="agentes-y-orquestadores coding-y-devtools eficiencia-y-costes" data-herramientas="copilot"><span class="fecha">27-11-26</span><span><a href="../p/2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html">Feedback externo para que agentes de código baratos reparen violaciones de reglas</a></span><span class="pie">arxiv.org, 7 min</span></li>
+        <li class="entrada" data-id="5cd49ccf7451" data-buscar="yoars: gobernar equipos humano-agente mediante el protocolo de mensajes getting a grip: operating human-agent software teams through governed messages arxiv.org eficiencia y costes github copilot memoria de agentes scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores" data-herramientas=""><span class="fecha">31-10-26</span><span><a href="../p/2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html">yoars: gobernar equipos humano-agente mediante el protocolo de mensajes</a></span><span class="pie">arxiv.org, 10 min</span></li>
+        <li class="entrada" data-id="53354ee47f8c" data-buscar="contratos de frontera para acotar la autonomia de agentes de codigo en mantenimiento toward bounding coding-agent autonomy in software maintenance: a pilot study of boundary contracts arxiv.org agentes y orquestadores ingenieria de contexto scaffolding modelos debiles verificacion ejecutable codex" data-temas="agentes-y-orquestadores" data-herramientas="codex"><span class="fecha">31-10-26</span><span><a href="../p/2026-10-31-contratos-de-frontera-para-acotar-la-autonomia-de-ag.html">Contratos de frontera para acotar la autonomía de agentes de código en mantenimiento</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="cffce8d944db" data-buscar="¿cuanto arnes necesita un agente fuerte para ingenieria de ml autonoma? how much of a harness does a strong agent need for autonomous ml engineering? arxiv.org eficiencia y costes evaluacion y benchmarks memoria de agentes scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores" data-herramientas=""><span class="fecha">30-9-26</span><span><a href="../p/2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html">¿Cuánto arnés necesita un agente fuerte para ingeniería de ML autónoma?</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="ce355ed725f8" data-buscar="dr. claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills dr. claw: an ai scientist workspace for vibe research arxiv.org agentes y orquestadores ingenieria de contexto memoria de agentes scaffolding modelos debiles verificacion ejecutable claude code codex" data-temas="agentes-y-orquestadores eficiencia-y-costes" data-herramientas="claude codex"><span class="fecha">31-8-26</span><span><a href="../p/2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar.html">Dr. Claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="3c25ac0f2643" data-buscar="¿que sobrevive al siguiente modelo? 35 tecnicas llm de icse 2026 frente a un unico prompt automatico what survives the next model? benchmarking llm-based techniques against single-prompts arxiv.org eficiencia y costes evaluacion y benchmarks ingenieria de contexto scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores modelos-y-benchmarks" data-herramientas=""><span class="fecha">31-8-26</span><span><a href="../p/2026-08-31-que-sobrevive-al-siguiente-modelo-35-tecnicas-llm-de.html">¿Qué sobrevive al siguiente modelo? 35 técnicas LLM de ICSE 2026 frente a un único prompt automático</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="e81f855b1df1" data-buscar="autofyn: iteracion experta no parametrica para agentes de largo horizonte con memoria persistente autofyn technical report: non-parametric expert iteration for long-horizon agents arxiv.org eficiencia y costes deriva de contexto memoria de agentes scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores prompting-y-contexto" data-herramientas=""><span class="fecha">31-7-26</span><span><a href="../p/2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html">AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="f41228624352" data-buscar="«es dificil de evaluar» es mala senal en un producto: disena primero para poder verificarlo “it’s hard to eval” is a product smell hamel.dev prompting y contexto evaluacion y benchmarks ingenieria de contexto scaffolding modelos debiles verificacion ejecutable" data-temas="prompting-y-contexto agentes-y-orquestadores eficiencia-y-costes" data-herramientas=""><span class="fecha">29-6-26</span><span><a href="../p/2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html">«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</a></span><span class="pie">hamel.dev, 8 min</span></li>
+        <li class="entrada es-caducada" data-id="39217bafd159" data-buscar="agentes de codificacion locales: modelos de pesos abiertos como alternativa a claude code y codex using local coding agents magazine.sebastianraschka.com eficiencia y costes deriva de contexto modelos locales y open weights scaffolding modelos debiles verificacion ejecutable claude code codex" data-temas="eficiencia-y-costes agentes-y-orquestadores open-source-y-local" data-herramientas="claude codex"><span class="fecha">27-6-26</span><span><a href="../p/2026-06-27-agentes-de-codificacion-locales-modelos-de-pesos-abi.html">Agentes de codificación locales: modelos de pesos abiertos como alternativa a Claude Code y Codex</a></span><span class="pie"><span class="estado-caducada">caducada</span>, magazine.sebastianraschka.com, 7 min</span></li>
+      </ul>
+</section>
+</div>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Guía">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

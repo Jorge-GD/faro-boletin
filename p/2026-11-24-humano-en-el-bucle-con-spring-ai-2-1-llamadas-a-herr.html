@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Humano en el bucle con Spring AI 2.1: llamadas a herramientas que sobreviven a un reinicio. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 24 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-24" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a283193da833" data-version="2" data-id="a283193da833" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 24 de noviembre de 2026</span><span>Pieza 1 de 1</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">Humano en el bucle con Spring AI 2.1: llamadas a herramientas que sobreviven a un reinicio</h1>
+      <p class="titulo-original" lang="en">Human in the Loop with Spring AI 2.1: Tool Calls That Survive a Restart</p>
+      <div class="acciones">
+  <a class="boton" href="https://spring.io/blog/2026/11/24/spring-ai-tool-call-confirmation-park-resume/">Original en spring.io</a>
+  <button type="button" class="boton" data-fav="a283193da833" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a283193da833" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a283193da833" data-titulo="Humano en el bucle con Spring AI 2.1: llamadas a herramientas que sobreviven a un reinicio" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-24-humano-en-el-bucle-con-spring-ai-2-1-llamadas-a-herr">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>37 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un agente de soporte bancario puede consultar por qué falló el pago de una hipoteca. Eso es lectura, y el modelo puede hacerlo por su cuenta. Cobrar el pago mueve dinero, y una persona debe aprobarlo primero.</p>
+<p>Preguntar «¿puedo?» es la parte fácil. La parte difícil es la espera. Quien aprueba responde minutos u horas después, quizá en otra instancia de la aplicación, quizá tras un reinicio. Todo lo que el agente estaba haciendo debe seguir ahí cuando llegue la respuesta.</p>
+<p>En Spring AI 2.0, aprobar una tool call significaba ejecución de herramientas controlada por el usuario: desactivabas el bucle de herramientas y ejecutabas tú cada ronda. Eso es mucho trabajo asumir por una sola llamada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Marcar una herramienta</h3>
+<p>Spring AI 2.1 añade la confirmación de tool calls. Marcas una herramienta con <code>requiresConfirmation = true</code>, y el bucle ejecuta las herramientas inocuas como siempre y se pausa solo cuando el modelo pide una marcada.</p>
+<pre><code>@Tool(description = "Collects the planned retry of a failed mortgage payment today.",
+      requiresConfirmation = true)
+public String retryMortgagePaymentNow(
+        @ToolParam(description = "The month of the payment, as YYYY-MM") String month,
+        ToolContext toolContext) { ... }
+</code></pre>
+<p>Hay dos vías más que cubren los casos que la anotación no puede:</p>
+<ul class="lista">
+<li><strong>Propiedad para herramientas que no son tuyas</strong> (como las herramientas <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button>): <code>spring.ai.tools.confirmation.tools=deleteFile,transferMoney</code>.</li>
+<li><strong>Bean de política para reglas dependientes de los argumentos</strong> (como una transferencia por encima de un importe): un bean <code>ToolCallConfirmationPolicy</code>.</li>
+</ul>
+<p>Spring Boot combina las tres fuentes. Una llamada necesita confirmación cuando cualquiera de ellas lo dice.</p>
+<h3>Pausar el bucle</h3>
+<p>Cuando el modelo pide una herramienta marcada, no se ejecuta ninguna tool call de esa respuesta. La respuesta vuelve a tu aplicación y nombra las llamadas que esperan una decisión.</p>
+<pre><code>ChatResponse reply = chatClient.prompt()
+    .user("I have the money now. Please collect it today.")
+    .call()
+    .chatResponse();
+
+List&lt;String&gt; awaiting = ToolCallDecisions.awaitingDecision(reply);
+</code></pre>
+<p>El texto de una respuesta pausada suele estar vacío, así que <code>content()</code> no da ninguna señal de que el bucle se haya pausado. Lee la respuesta con <code>chatResponse()</code>.</p>
+<h3>Reanudar con decisiones</h3>
+<p>Tu aplicación recoge una decisión por llamada y se las devuelve:</p>
+<pre><code>ToolCallDecisions decisions = ToolCallDecisions.of(ToolCallDecision.allow(key));
+// o: ToolCallDecision.deny(key, "The approver declined the collection.")
+
+ToolExecutionResult result = toolCallingManager.executeToolCalls(prompt, reply, decisions);
+String answer = chatClient.prompt()
+    .messages(result.conversationHistory())
+    .call()
+    .content();
+</code></pre>
+<p>Una llamada permitida se ejecuta. Una llamada denegada no. El bucle no retiene nada mientras espera. La pausa es una respuesta ordinaria, y la reanudación es una petición ordinaria.</p>
+<h3>Persistir la pausa con Session Extensions</h3>
+<p>Spring AI 2.1 ya tiene un almacén: la Session API conserva una conversación como un log de eventos de solo inserción en una base de datos. La memoria de sesión se ejecuta dentro del bucle de herramientas, así que el log contiene cada ronda de un turno, incluida la respuesta que pausó.</p>
+<p>Lo que falta es un registro que diga: esta sesión está esperando a una persona, y esta es la pregunta. Spring AI Session Extensions añade ese registro. Se construye sobre los puntos de extensión de la Session API y da a cada sesión un estado de turno. Un turno que espera a una persona está <strong>parked</strong>, con su pregunta en el log.</p>
+<p>Añade el turn advisor junto al starter de sesión JDBC:</p>
+<pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-starter-model-session-jdbc&lt;/artifactId&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springaicommunity&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-session-turn-advisor&lt;/artifactId&gt;
+    &lt;version&gt;0.11.0&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p><code>TurnAdvisors</code> sustituye a <code>SessionAdvisors.builder(...)</code>. Contiene los session advisors de Spring AI y envuelve los suyos propios alrededor de ellos.</p>
+<pre><code>ChatClient agent = chatClientBuilder
+    .defaultTools(accounts, mortgages)
+    .defaultAdvisors(TurnAdvisors.builder(sessionService)
+        .toolCallingManager(toolCallingManager)
+        .build())
+    .build();
+</code></pre>
+<p>Otro proceso lee la pregunta parkada del log usando solo el id de sesión:</p>
+<pre><code>TurnService turns = new TurnService(sessionService);
+if (turns.status(sessionId).isParked()) {
+    ToolConfirmationQuestion question =
+        ToolConfirmationQuestion.from(turns.pendingQuestion(sessionId));
+    List&lt;ToolCallDecision&gt; decisions = question.toolCalls().stream()
+        .map(call -&gt; !call.awaitingDecision() || approved
+                ? ToolCallDecision.allow(call.key())
+                : ToolCallDecision.deny(call.key(), "Declined."))
+        .toList();
+    String answer = agent.prompt()
+        .advisors(TurnStatusAdvisor.decisions(sessionId, new ToolCallDecisions(decisions)))
+        .call()
+        .content();
+}
+</code></pre>
+<p>La llamada que reanuda lleva las decisiones y ningún mensaje de usuario. El advisor ejecuta las llamadas permitidas, guarda sus resultados justo después de la respuesta pausada, y el modelo termina el turno que empezó en el otro proceso. No hay <code>executeToolCalls</code> en tu código ni prompt que reconstruir.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Recorrido por la demo</h3>
+<p>La demo es una aplicación de línea de comandos con una base de datos H2 basada en fichero. Se ejecuta dos veces en dos JVM.</p>
+<p><strong>Ejecución 1</strong> envía dos mensajes del cliente. El segundo activa la herramienta marcada. El turno se parquea y el proceso sale. El log de sesión termina en:</p>
+<pre><code>TURN.QUESTION  toolConfirmation
+TURN.STATUS    IDLE / REQUIRES_ACTION   &lt;- parked
+</code></pre>
+<p>No existe respuesta de herramienta para <code>retryMortgagePaymentNow</code>. No se ejecutó nada.</p>
+<p><strong>Ejecución 2</strong> es una JVM nueva. Encuentra el turno parqueado, imprime la llamada pendiente y pregunta al aprobador. El saldo de la cuenta es CHF 2180.55. Con la aprobación, la herramienta se ejecuta y cobra CHF 1450.00. El nuevo saldo es CHF 730.55. El saldo quedó intacto mientras el turno estuvo parqueado.</p>
+<h3>Casos límite</h3>
+<ul class="lista">
+<li><strong>El aprobador deniega.</strong> La herramienta no se ejecuta. Su resultado es el mensaje del aprobador, y el modelo se lo comunica al cliente.</li>
+<li><strong>El cliente escribe algo nuevo.</strong> Un texto nuevo siempre mueve una sesión parqueada. El turn advisor cierra primero la pregunta guardando una denegación por cada tool call abierta.</li>
+<li><strong>Nadie responde.</strong> La sesión sigue parqueada. Un turno parqueado no tiene timeout, así que cerrar una pregunta vieja es tarea de tu aplicación.</li>
+</ul>
+<h3>Consideraciones de seguridad</h3>
+<ul class="lista">
+<li>Toma la respuesta pausada del almacenamiento que el usuario final no puede cambiar, nunca de una petición del cliente.</li>
+<li>Comprueba quién aprueba. Si una persona puede aprobar una llamada es decisión de tu aplicación.</li>
+<li>Haz que la reanudación sea segura de repetir. El turn advisor registra la respuesta antes de que las herramientas se ejecuten, así que una llamada permitida se ejecuta como mucho una vez.</li>
+<li>Trata un mensaje de denegación como entrada del modelo. El modelo lee lo que haya escrito el aprobador.</li>
+</ul>
+<h3>Límites conocidos de Session Extensions 0.11.0</h3>
+<ul class="lista">
+<li>No hay lease. Un turno cuyo proceso murió sigue en ejecución hasta que alguien llame a interrupt.</li>
+<li>Las decisiones nombran las tool calls por key, no por la pregunta a la que responden. Con modelos que envían tool calls sin ids, una decisión vieja puede tomarse por la respuesta a una pregunta más nueva del mismo turno.</li>
+</ul>
+<h3>Estado del proyecto</h3>
+<p>Todo lo que va hasta la confirmación de tool calls y la Session API forma parte del proyecto core de Spring AI 2.1. Session Extensions es un proyecto de Spring AI Community. 0.11.0 es su primer lanzamiento, así que su API todavía puede cambiar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La confirmación de tool calls te permite construir agentes que leen con libertad pero se pausan antes de actuar en operaciones sensibles. Session Extensions hace que esa pausa sobreviva entre procesos, reinicios y tiempo, de modo que un aprobador distinto en otra instancia puede reanudar el turno.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Añade las dependencias.</strong> Incluye <code>spring-ai-starter-model-session-jdbc</code> y <code>spring-ai-session-turn-advisor</code> (versión 0.11.0) en tu proyecto.</p>
+</li>
+<li>
+<p><strong>Configura un datasource.</strong> Usa una base de datos H2 basada en fichero y ajusta <code>spring.ai.session.repository.jdbc.initialize-schema=always</code> para que el repositorio cree sus tablas.</p>
+</li>
+<li>
+<p><strong>Marca una herramienta.</strong> Añade <code>requiresConfirmation = true</code> a un método <code>@Tool</code> que ejecute una acción sensible.</p>
+</li>
+<li>
+<p><strong>Conecta el turn advisor.</strong> Sustituye <code>SessionAdvisors.builder(...)</code> por <code>TurnAdvisors.builder(sessionService)</code> y pasa el <code>ToolCallingManager</code> configurado automáticamente.</p>
+</li>
+<li>
+<p><strong>Envía un prompt que active la herramienta marcada.</strong> Llama a <code>ToolCallDecisions.awaitingDecision(response)</code> para confirmar que el turno se parqueó.</p>
+</li>
+<li>
+<p><strong>Inspecciona el log de sesión.</strong> Verifica que el log termina con <code>TURN.QUESTION toolConfirmation</code> y <code>TURN.STATUS IDLE / REQUIRES_ACTION</code>.</p>
+</li>
+<li>
+<p><strong>Reanuda desde un segundo proceso.</strong> Usa <code>TurnService</code> para leer el estado parqueado y la pregunta pendiente. Construye las decisiones y llama al agente con <code>TurnStatusAdvisor.decisions(sessionId, decisions)</code>.</p>
+</li>
+<li>
+<p><strong>Verifica el resultado.</strong> Confirma que la herramienta se ejecutó una vez, que el saldo cambió y que el modelo produjo una respuesta final.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-23-como-construir-y-mantener-una-evaluacion-agentica.html"><span>Anterior, edición del 23 de noviembre</span><b>Cómo construir y mantener una evaluación agéntica</b></a>
+      <a class="siguiente" href="2026-11-25-cuanto-sobreeditan-los-agentes-de-codigo-y-por-que-e.html"><span>Siguiente, edición del 25 de noviembre</span><b>¿Cuánto sobreeditan los agentes de código y por qué? Estudio empírico de ediciones innecesarias en parches de repositorio</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

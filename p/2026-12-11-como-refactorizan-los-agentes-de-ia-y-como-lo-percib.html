@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo refactorizan los agentes de IA y cómo lo perciben los desarrolladores. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="371685fc9429" data-version="1" data-id="371685fc9429" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 2 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo refactorizan los agentes de IA y cómo lo perciben los desarrolladores</h1>
+      <p class="titulo-original" lang="en">How AI Agents Refactor, and How We Perceive It</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.17282v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="371685fc9429" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="371685fc9429" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="371685fc9429" data-titulo="Cómo refactorizan los agentes de IA y cómo lo perciben los desarrolladores" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-como-refactorizan-los-agentes-de-ia-y-como-lo-percib">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1666 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La refactorización es fundamental para reducir la deuda técnica y sostener la calidad del software. A pesar de su amplia adopción, no existe un consenso sobre cómo y por qué los desarrolladores refactorizan código. Esta ambigüedad puede derivar en una refactorización mal utilizada que propulse código propenso a errores, o en una erosión arquitectónica donde el código refactorizado se desvía del diseño previsto.</p>
+<p>Los agentes de codificación de IA se utilizan ahora ampliamente en tareas de ingeniería de software, incluida la refactorización. Sin embargo, se sabe poco sobre cómo estos agentes refactorizan código cuando se les encarga explícitamente hacerlo. Los estudios existentes se centran en el código como artefacto principal, dejando un vacío en la comprensión de los aspectos sociotécnicos de la colaboración humano-IA. Evaluar un pull request de refactorización requiere comprender no solo qué cambió, sino también por qué se emprendió la reestructuración.</p>
+<p>El problema central es triple. En primer lugar, no sabemos cómo desarrolladores y agentes articulan las necesidades de refactorización en la documentación del PR. En segundo lugar, nos falta evidencia sobre si la documentación del agente refleja con precisión los cambios de código que describe. En tercer lugar, el proceso de revisión para PRs elaborados por agentes sigue estando mal caracterizado, lo cual importa porque los revisores se basan en las descripciones del PR para decidir si aprobarlo o solicitar cambios.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El estudio analiza 11.345 PRs relacionados con refactorización extraídos del dataset AIDev, que cubre cinco agentes de codificación y 939.409 PRs en total de 116.213 repositorios de GitHub con 74.353 desarrolladores. El dataset se recopiló entre diciembre de 2024 y julio de 2025.</p>
+<p>El método procede en tres pasos. Primero, los investigadores extraen texto de los PRs de GitHub para identificar cambios relacionados con refactorización mediante RefactoringMiner, una herramienta de detección de refactorización con alta precisión y exhaustividad. Segundo, clasifican la documentación del PR extrayendo patrones de refactorización de los títulos y descripciones. Tercero, comparan cuatro dimensiones entre PRs humanos y de agentes: patrones de documentación (RQ1), intención de refactorización declarada (RQ2), operaciones de refactorización detectadas (RQ3) e indicadores del proceso de revisión (RQ4).</p>
+<p>Para garantizar una alta confianza, el dataset se restringe a PRs abiertos por agentes con autoría principal del agente. Los investigadores distinguen la autoría principal de otras formas de participación como el prompting humano, el crédito de coautoría, la revisión o la integración. También señalan que las cuentas de bot no son necesariamente agentes de IA, y que los PRs etiquetados como humanos pueden implicar asistencia de IA.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Volumen y diversidad de la documentación.</strong> Los PRs de agentes contienen más patrones de documentación de refactorización que los PRs humanos en promedio: 4,39 patrones distintos por PR (10,30 ocurrencias) frente a 2,65 (5,96 ocurrencias) para humanos. Una proporción mayor de PRs de agentes contiene al menos un patrón (92,9 % frente a 83,6 %). Sin embargo, al comparar muestras aleatorias del mismo tamaño de 1.141 PRs de agentes, el número promedio de patrones distintos desciende a 82,8 (rango 71–93), aproximadamente lo mismo que el grupo humano. El vocabulario más amplio de los agentes refleja por tanto el mayor número de PRs de agentes, y no una documentación inherentemente más diversa.</p>
+<p><strong>Nombramiento explícito de la refactorización.</strong> Ambos grupos raramente nombran la refactorización de forma explícita. El término "refactor<em>" aparece en el 9,7 % de los PRs humanos y en el 8,5 % de los PRs de agentes en títulos y descripciones. Ambos grupos se apoyan fuertemente en patrones genéricos como "add</em>", "chang<em>" y "fix</em>". Los agentes usan "add*" considerablemente más a menudo (77,6 % frente a 50,3 % de los PRs).</p>
+<p><strong>Atributos de calidad.</strong> La documentación de los PRs de agentes menciona atributos de calidad con mucha más frecuencia que la documentación de los PRs humanos. Esto se alinea con trabajos previos que encontraron que la refactorización agéntica se centra en atributos como la mantenibilidad y la legibilidad.</p>
+<p><strong>Operaciones de refactorización.</strong> Las operaciones de refactorización detectadas revelan diferencias dependientes del lenguaje entre PRs de agentes y humanos. Estas diferencias ponen de relieve variaciones en el volumen y la composición de las operaciones detectadas, más que estrategias o intenciones de refactorización distintas.</p>
+<p><strong>Capacidad de respuesta en la revisión.</strong> Los PRs de agentes implican menos interacciones. Cuando se revisan, las revisiones llegan significativamente antes para los PRs de agentes (p Holm &lt; 0,001), con un tamaño de efecto medio (δ = −0,463). La espera mediana para una revisión es de 0,64 horas para los PRs de agentes frente a 10,40 horas para los PRs humanos. Este indicador mide cuánto espera un PR a una revisión, no cuánto tiempo dedican los revisores a él.</p>
+<p><strong>Letra pequeña y amenazas a la validez.</strong> El grupo de agentes está dominado por Devin y Copilot, por lo que los resultados pueden no generalizarse a otros agentes. La rápida evolución de los agentes de IA plantea una amenaza a la generalizabilidad temporal. El análisis depende de la precisión de RefactoringMiner, que puede pasar por alto algunas refactorizaciones. Las refactorizaciones pueden mezclarse con otros cambios, por lo que las conversaciones seleccionadas no pueden afirmarse como exclusivamente relacionadas con actividades de refactorización. La explicitud en la documentación no implica precisión; el estudio caracteriza cómo se documenta la refactorización, no si la documentación representa correctamente los cambios implementados.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Los hallazgos proporcionan una base para herramientas de refactorización conscientes de la IA, verificadores automatizados y generadores narrativos que faciliten la colaboración humano-IA. Para los profesionales, los resultados motivan una documentación que vincule la intención de refactorización declarada con los cambios de código y que permita verificar esas intenciones. Para los investigadores, el impacto cognitivo del estilo de documentación explícito frente al narrativo es una pregunta abierta que podría explorarse empíricamente.</p>
+<p>El estudio también destaca una preocupación práctica: cuando la documentación del agente no está alineada con el código, los revisores pueden ser inducidos a error. Asegurar la alineación entre código y documentación es crítico para verificar la corrección y la intención de las refactorizaciones agénticas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Recopila una pequeña muestra.</strong> Visita el dataset AIDev en Hugging Face y descarga un subconjunto de PRs de agentes y humanos de cualquier repositorio que utilice uno de los cinco agentes estudiados.</li>
+<li><strong>Ejecuta RefactoringMiner.</strong> Instala RefactoringMiner y ejecútalo sobre los commits de cada PR para detectar operaciones de refactorización. Anota los tipos y recuentos de las operaciones detectadas.</li>
+<li><strong>Extrae patrones de documentación.</strong> Para cada PR, busca en el título y la descripción los 20 patrones de refactorización más frecuentes identificados en el estudio (p. ej., "add<em>", "chang</em>", "refactor<em>", "creat</em>", "enhanc*"). Registra qué patrones aparecen.</li>
+<li><strong>Compara el volumen.</strong> Calcula el número promedio de patrones distintos por PR para tus muestras de agentes y humanos. Comprueba si la proporción 4,39 frente a 2,65 se mantiene en tu subconjunto.</li>
+<li><strong>Verifica los tiempos de revisión.</strong> Para los PRs que recibieron al menos una revisión, registra el tiempo entre la creación del PR y la primera revisión. Compara los tiempos de espera medianos entre PRs de agentes y humanos con los 0,64 frente a 10,40 horas reportados.</li>
+<li><strong>Inspecciona la alineación.</strong> Para tres PRs de agentes, compara manualmente la justificación de refactorización declarada en la descripción con el diff real del código. Anota cualquier discrepancia entre la documentación y la implementación.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-gitlab-inyecta-un-prompt-en-todas-las-paginas-de-ele.html"><span>Anterior, edición del 11 de diciembre</span><b>GitLab inyecta un prompt en todas las páginas de elementos de trabajo para dirigir a los agentes hacia su propia CLI</b></a>
+      <a class="siguiente" href="2026-12-11-modelos-de-decision-de-acciones-para-uso-de-ordenado.html"><span>Siguiente, edición del 11 de diciembre</span><b>Modelos de decisión de acciones para uso de ordenador</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

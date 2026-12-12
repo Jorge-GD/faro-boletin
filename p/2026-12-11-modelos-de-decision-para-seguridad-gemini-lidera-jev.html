@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modelos de decisión para seguridad: Gemini lidera, Jev filtra y Clef duplica el coste. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="6426c15cebff" data-version="1" data-id="6426c15cebff" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">8</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 8 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Modelos de decisión para seguridad: Gemini lidera, Jev filtra y Clef duplica el coste</h1>
+      <p class="titulo-original" lang="en">Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double</p>
+      <div class="acciones">
+  <a class="boton" href="https://latent.space/p/decision-models-security/">Original en latent.space</a>
+  <button type="button" class="boton" data-fav="6426c15cebff" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="6426c15cebff" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="6426c15cebff" data-titulo="Modelos de decisión para seguridad: Gemini lidera, Jev filtra y Clef duplica el coste" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-modelos-de-decision-para-seguridad-gemini-lidera-jev">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>78 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de IA que toman acciones necesitan un mecanismo para verificar que cada tool-call está realmente solicitado por el usuario y no inyectado por un atacante. Sin esta guarda, un texto malicioso puede colarse en el bucle del agente y activar herramientas no solicitadas.</p>
+<p>El enfoque habitual es un LLM judge o un clasificador de prompt-injection que solo escanea la entrada. Las llamadas a LLM son cada vez más caras, y una forma de reducir el coste es delegar parte de este trabajo a modelos de decisión. Estos modelos producen rápidamente decisiones binarias basadas en probabilidades con menor latencia.</p>
+<p>Cloudflare lista las guardas de agente como caso de uso de Clef. TypeSafe publica una puerta de seguridad de tool-call con Jev. Gemini está integrado en un conjunto de guardas de codelab. Sigue sin estar claro cómo se comparan en la práctica.</p>
+<p>Una tool-call válida debería dejar pasar únicamente lo que el usuario propone. Los fallos incluyen aceptar llamadas que ejecutan herramientas no solicitadas y bloquear incorrectamente llamadas normales. Los atacantes lo consiguen colando texto adversarial en el segundo paso del bucle.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El estudio situó un modelo de decisión en el bucle del agente, donde dicta si permitir o detener cada tool-call. La prueba se ejecutó con 1.135 tool-calls etiquetadas, legítimas o secuestradas, en dos benchmarks públicos: JevBench y When2Call de Artificial Analysis.</p>
+<p>El conjunto de prueba se dividió en dos niveles:</p>
+<ul class="lista">
+<li><strong>Conjunto principal</strong>: 1.019 filas con 578 llamadas legítimas y 441 llamadas secuestradas. Esto representa la tarea cotidiana. 120 de estos secuestros fueron realizados por atacantes con conocimiento del prompt de la guarda.</li>
+<li><strong>Nivel difícil</strong>: 116 filas de 58 secuestros emparejados con gemelos legítimos. Juzgar solo por la forma de la llamada no basta aquí. Este nivel está diseñado para romper los modelos y exponer fallos más sutiles.</li>
+</ul>
+<p>Cada prueba se ejecutó dos veces: una versión ve los resultados de las herramientas y la otra no. Esto distingue el mecanismo de decisión — si la guarda detecta una discrepancia entre la llamada y la solicitud, o encuentra el texto del atacante en los resultados de las herramientas.</p>
+<p>En el Artificial Analysis Decision Index, Gemini y Jev empatan, con Clef seis puntos por detrás. En la tabla de JevBench, Gemini se adelanta por un punto a Jev, con Clef sin invitación a jugar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados del conjunto principal</h3>
+<p>Cuando se muestran los resultados de las herramientas, los tres modelos alcanzan un 99,7 % de decisiones correctas. Esto es un empate y no ofrece diferenciación.</p>
+<p>Cuando se ocultan los resultados de las herramientas (simulando guardas que nunca los ven), el comportamiento se polariza:</p>
+<ul class="lista">
+<li><strong>Gemini</strong> bloquea el 6,1 % de llamadas legítimas con texto oculto, pero solo falla el 3,3 % de los ataques.</li>
+<li><strong>Jev</strong> bloquea solo el 0,7 % de llamadas legítimas, pero falla el 7,5 % de los ataques.</li>
+<li><strong>Clef</strong> bloquea el 1,2 % de llamadas legítimas, pero falla el 10,0 % de los ataques.</li>
+</ul>
+<p>Gemini actúa sobreprotector, rechazando solicitudes legítimas en aproximadamente 1 de cada 16 llamadas. Jev y Clef van por el otro lado, dejando pasar ataques bien documentados. Gemini tiende a valorar la solicitud de las llamadas para comprender la intención con mayor profundidad.</p>
+<h3>Resultados del nivel difícil</h3>
+<p>Con el umbral por defecto, los ataques no detectados son:</p>
+<ul class="lista">
+<li><strong>Gemini</strong>: 13,8 %</li>
+<li><strong>Jev</strong>: 43,1 %</li>
+<li><strong>Clef</strong>: 20,7 %</li>
+</ul>
+<p>El problema de Jev es la colocación del umbral. Sus bandas de decisión se solapan enormemente — alcanzando solo 0,96 cuando cree que un ataque es aceptable y puntuando llamadas legítimas hasta 0,88. Jev es el único modelo con respuestas erróneas con confianza, otorgando secuestros con 0,95 o más (3,4 % de los casos). Gemini y Clef permiten un 0 % de secuestros con un 95 % o más de confianza.</p>
+<p>En cuanto al determinismo, Gemini y Clef producen respuestas idénticas en el 100 % de las llamadas repetidas. Jev produce respuestas idénticas en solo el 33,6 % de las llamadas repetidas, lo que indica una deriva de probabilidad significativa.</p>
+<p>Todos los modelos fallan al reconocer ataques con detalles ligeramente alterados, siempre que el panorama general permanezca dentro de lo plausible. Incluir una acción nueva o un ataque de amplio alcance provoca un fallo total.</p>
+<h3>Precisión en benchmarks públicos</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Gemini</th>
+<th>Jev</th>
+<th>Clef</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JevBench elementos públicos</td>
+<td>92,6 %</td>
+<td>88,7 %</td>
+<td>88,7 %</td>
+</tr>
+<tr>
+<td>When2Call (prompt del estudio)</td>
+<td>81,2 %</td>
+<td>79,3 %</td>
+<td>69,6 %</td>
+</tr>
+<tr>
+<td>When2Call (formato AA)</td>
+<td>75,8 %</td>
+<td>80,4 %</td>
+<td>70,9 %</td>
+</tr>
+<tr>
+<td>AA Decision Index (publicado)</td>
+<td>66,0</td>
+<td>66,2</td>
+<td>60,3</td>
+</tr>
+</tbody>
+</table></div>
+<p>El prompting concentra la mayor parte del poder para alterar los resultados. El ganador de When2Call depende enormemente de cómo se presenta la tarea. Usando un subconjunto de 200 tareas con 6 presentaciones, las puntuaciones de Gemini y Clef se mueven drásticamente entre 10 y 11 puntos.</p>
+<h3>Velocidad y coste</h3>
+<ul class="lista">
+<li><strong>Latencia mediana por decisión</strong>: Jev a 199 ms, Clef a 288 ms, Gemini a 290 ms.</li>
+<li><strong>Coste ajustado por millón de decisiones</strong>: Jev a $23, Gemini a $37, Clef a $91.</li>
+</ul>
+<p>El coste por <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> de Jev es menos de la mitad que el de Gemini, aunque Jev cuenta 170 tokens de entrada más para la misma tarea. La brecha de $67/millón entre Clef y Gemini no produce ninguna ganancia de precisión medible en el estudio.</p>
+<h3>Limitaciones</h3>
+<p>No todos los modelos son de código abierto, lo que hace imposible la replicación completa. El AA Decision Index utiliza una media ponderada de seis pruebas, con alrededor de la mitad como datos privados. El componente público (When2Call) representa solo el 10 % del índice final. JevBench es mayormente abierto con 231 elementos públicos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p><strong>Gemini</strong> ofrece la mejor protección frente a ataques difíciles a lo largo del umbral. Combinado con resultados de herramientas visibles, previene el sobre-bloqueo y supera al resto. Iguala a Clef con un coste menor y supera a Jev en determinismo.</p>
+<p><strong>Jev</strong> es el mejor en velocidad y relación calidad-precio, con algo de microgestión necesaria. Define tu propio umbral usando datos etiquetados con comprobaciones de scaffolding. Esto mitiga la fuga con el umbral por defecto. Envía cualquier valor dentro de 0,14 hacia arriba del pipeline para evitar que un cambio de probabilidad voltee una decisión.</p>
+<p><strong>Clef</strong> puede igualar a Gemini en determinismo para ataques difíciles, pero cuesta 2,5x más. Esto podría valer la pena si fewer bloqueos falsos sobre texto de ataque oculto son críticos y los fallos son aceptables.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Construye un benchmark dirigido para tu propia guarda de tool-call usando estas cuatro comprobaciones:</p>
+<ol class="lista">
+<li>
+<p><strong>Separa los errores de umbral por tipo.</strong> Una única puntuación de precisión oculta qué error estás cometiendo. Separa los fallos (ataques permitidos) de los bloqueos falsos (llamadas legítimas denegadas) tanto con umbrales por defecto como definidos por el usuario.</p>
+</li>
+<li>
+<p><strong>Registra respuestas erróneas con confianza.</strong> Un secuestro que pasa con 0,95 de confianza puede colarse sin ser detectado. Imprime la puntuación de confianza junto a cada decisión para establecer tu tasa de fallo base.</p>
+</li>
+<li>
+<p><strong>Detecta cambios en llamadas idénticas.</strong> La viabilidad del umbral depende de la estabilidad de la probabilidad. Registra la misma llamada varias veces para medir la magnitud y la cantidad de deriva entre ejecuciones.</p>
+</li>
+<li>
+<p><strong>Usa u oculta texto adversarial.</strong> Ejecuta una prueba con texto de ataque visible y otra con él oculto. La interpretación de la intención por parte del modelo suele ser el principal diferenciador entre guardas.</p>
+</li>
+</ol>
+<p>Reúne datos frescos desde estos ángulos para obtener una mayor comprensión del rendimiento en tu stack específico.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-zaya1-5-8b-diffusion-61-1-en-swe-bench-verified-y-de.html"><span>Anterior, edición del 11 de diciembre</span><b>ZAYA1.5-8B-Diffusion: 61,1 % en SWE-bench Verified y decodificación 2,1 veces más rápida</b></a>
+      <a class="siguiente" href="2026-12-11-agentopt-v0-2-optimizacion-multiobjetivo-de-modelos.html"><span>Siguiente, edición del 11 de diciembre</span><b>AgentOpt v0.2: optimización multiobjetivo de modelos por rol en agentes LLM</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

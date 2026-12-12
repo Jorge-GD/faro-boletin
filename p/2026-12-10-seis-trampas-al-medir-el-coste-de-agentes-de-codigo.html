@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seis trampas al medir el coste de agentes de código (code mode frente a llamadas nativas). Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e326e88ef6b1" data-version="1" data-id="e326e88ef6b1" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">27</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 27 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Seis trampas al medir el coste de agentes de código (code mode frente a llamadas nativas)</h1>
+      <p class="titulo-original" lang="en">Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.15434">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="e326e88ef6b1" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e326e88ef6b1" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e326e88ef6b1" data-titulo="Seis trampas al medir el coste de agentes de código (code mode frente a llamadas nativas)" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-seis-trampas-al-medir-el-coste-de-agentes-de-codigo">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1035 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los benchmarks de agentes ahora reportan el coste en dólares junto a la precisión. Sin embargo, el coste suele estimarse multiplicando el recuento de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> por el precio de lista de un único proveedor, en una sola suite de tareas, en una sola ejecución, en un único orden de ejecución fijo. Cada una de estas decisiones puede sesgar una comparación de costes, y ninguna suele someterse a verificación.</p>
+<p>La programación agéntica consume órdenes de magnitud más tokens que el chat de código. Las ejecuciones de la misma tarea varían enormemente. Los rankings basados solo en precisión premian agentes innecesariamente caros. Las métricas cost-of-pass combinan precio y éxito. Los artículos sobre agentes de programación reportan el coste en dólares en SWE-bench. Las implicaciones son reales, pero la metodología de medición ha recibido mucha menos atención crítica que la medición de la precisión.</p>
+<p>El estudio comparó code mode —el modo de <button type="button" class="glosario-termino" data-termino="tool-calling" aria-expanded="false">tool calling</button> programático de un <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> en el que el modelo escribe un programa que llama a herramientas— frente al tool calling nativo, donde el modelo emite una llamada a herramienta por solicitud. Se probaron seis modelos de cinco proveedores junto a cuatro harnesses open-source adicionales en dos suites de tareas, con un total de 8.520 celdas planificadas. El protocolo fue preregistrado con 23 enmiendas documentadas. Un gateway registró el uso y la contabilidad de caché de cada proveedor, validado con un 0,023 % de error en un piloto de desarrollo de Anthropic de 62 ejecuciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El estudio diseñó diez brazos por modelo. Seis brazos cruzaron los modos nativo y PTC de DeepSeek Harness con políticas de contexto e instrucciones de concisión. Cuatro brazos externos ejecutaron OpenCode, Cline, OpenHands y Goose con sus configuraciones predeterminadas. El contraste central fue DSH PTC frente a DSH nativo.</p>
+<p>Los regímenes de caché diferían por proveedor. DeepSeek y Z.ai cachean automáticamente. Qwen recibió un breakpoint inyectado por el gateway. gpt-6-luna usó la ruta OpenAI Responses, donde los breakpoints configurados son inactivos. Anthropic usó breakpoints estáticos inyectados por el gateway más el campo de caché de nivel superior.</p>
+<p>El análisis procedió por capas. Una «primera lectura» reportó el coste bruto emparejado por tarea. A continuación se abordaron secuencialmente seis errores: facturación con conocimiento de caché, configuración de caché, completitud de la contabilidad, ajuste del orden de ejecución, comprobaciones de calidad y replicación. Cada corrección se aplicó a los datos del propio estudio para cuantificar su impacto.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Error 1 — El volumen de tokens no es coste.</strong> Fijar precios por tokens sin contabilidad de caché invierte el signo de la estimación puntual en 3 de 6 modelos. Un análisis de volumen de tokens reportaría code mode como un 10–21 % más barato en esos modelos. Sus estimaciones facturadas son nulas. Tras la corrección de Holm, solo Haiku sobrevive en el lote 1.</p>
+<p><strong>Error 2 — La configuración de caché es parte del tratamiento.</strong> La ubicación del breakpoint de caché determinó si code mode se cacheaba o no. Moverlo hizo que la misma matriz fuera 3,4 veces más barata.</p>
+<p><strong>Error 3 — La contabilidad puede estar incompleta.</strong> En el endpoint de compatibilidad de un proveedor, 128,1M tokens de entrada llegaron sin un desglose de caché. La propia herramienta de costes del estudio reportó más dinero del que se había gastado.</p>
+<p><strong>Error 4 — El orden de ejecución arrastra coste.</strong> El coste de una configuración varió entre 1,75 y 3,82 veces según su posición. El efecto de orden fue significativo en 1 de 9 filas de re-ejecución. Una re-ejecución contrabalanceada no recuperó el ahorro invertido de GLM, que se encontraba dentro de la deriva del brazo nativo de −8,1 % a +8,0 %.</p>
+<p><strong>Error 5 — El coste sin calidad engaña.</strong> En Claude Haiku 4.5, code mode parecía un 54 % más caro por tarea, pero era un 101 % más caro por tarea resuelta, porque resolvió menos tareas (46 frente a 60 de 62). La re-ejecución reprodujo este patrón.</p>
+<p><strong>Error 6 — Una suite, una muestra, una resolución.</strong> Un diseño A/A intercalado midió un suelo de ruido con una semiamplitud de intervalo del 11,6 %. Resolver ±5 % requeriría unas 170 tareas emparejadas.</p>
+<p><strong>Qué sobrevivió.</strong> En la segunda suite, code mode fue más barato para DeepSeek (−21,8 % [−37,46, −9,38]) y gpt-6-luna (−16,6 % [−24,35, −8,55]) por tarea. Ambos intervalos excluyen el cero y ambos sobreviven a la corrección de Holm. En las celdas que ambos modos resolvieron, los ahorros fueron −22,64 % [−39,77, −9,19] y −18,01 % [−25,14, −10,61]. Una re-ejecución contrabalanceada reprodujo los ahorros por tarea (−16,8 % [−29,8, −6,3] y −19,0 % [−29,0, −9,4]). Ninguno de estos ahorros aparece en el lote 1. El patrón del lote 1 no se replicó.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El estudio proporciona una lista de verificación de seis prácticas, una por error. Ninguna resulta costosa si se planifica antes de la recolección. Varias son costosas de reparar después. La lista de verificación se aplica a cualquier equipo que mida el coste de agentes, ya sea comparando harnesses, modelos o configuraciones.</p>
+<p>Las prácticas clave incluyen: fijar precios a partir del bloque de uso propio del proveedor, incluyendo el desglose de caché; reportar el coste facturado y el de caché fría lado a lado; aleatorizar el orden de ejecución de forma independiente por configuración; comprobar si los brazos resuelven las mismas tareas; ejecutar un A/A intercalado para medir el suelo de ruido; y replicar en una segunda suite antes de afirmar una dirección.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Comprueba tu contabilidad de caché.</strong> Extrae los bloques de uso sin procesar de una ejecución reciente de agente desde el panel de tu proveedor. Compara el coste facturado con un cálculo simple de recuento de tokens × precio de lista. Si difieren en más de unos pocos porcentajes, tus informes de coste son engañosos.</p>
+</li>
+<li>
+<p><strong>Prueba la sensibilidad al orden de ejecución.</strong> Ejecuta la misma configuración dos veces en posiciones diferentes dentro de un lote. Si el coste varía en más de un 20 %, tu orden está arrastrando señal.</p>
+</li>
+<li>
+<p><strong>Añade un filtro de calidad a tu comparación de costes.</strong> Para cualquier par de configuraciones que compares, cuenta cuántas tareas resuelve cada una. Si los recuentos de resolución difieren, reporta el coste por tarea resuelta, no solo por tarea. Una penalización del 54 % por tarea puede ocultar una penalización del 101 % por tarea resuelta.</p>
+</li>
+<li>
+<p><strong>Mide tu suelo de ruido.</strong> Ejecuta una configuración dos veces con entradas idénticas. La semiamplitud del intervalo de la diferencia te indica la resolución de tu comparación. Si supera tu tamaño de efecto esperado, necesitas más tareas.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-opticslab-pueden-los-agentes-llm-hacer-experimentos.html"><span>Anterior, edición del 10 de diciembre</span><b>OpticsLab: ¿pueden los agentes LLM hacer experimentos de laboratorio?</b></a>
+      <a class="siguiente" href="2026-12-10-filtros-de-severidad-para-la-revision-de-codigo-de-g.html"><span>Siguiente, edición del 10 de diciembre</span><b>Filtros de severidad para la revisión de código de GitHub Copilot ya disponibles (GA)</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

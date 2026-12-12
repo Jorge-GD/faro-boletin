@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reparación de trayectorias de agentes multi-turno mediante replay parcial con intervención. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="f0ba1b7a76af" data-version="1" data-id="f0ba1b7a76af" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">21</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 21 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Reparación de trayectorias de agentes multi-turno mediante replay parcial con intervención</h1>
+      <p class="titulo-original" lang="en">Intervened partial replay for multi-turn agent trajectory repair</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.17271v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="f0ba1b7a76af" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="f0ba1b7a76af" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="f0ba1b7a76af" data-titulo="Reparación de trayectorias de agentes multi-turno mediante replay parcial con intervención" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-reparacion-de-trayectorias-de-agentes-multi-turno-me">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>483 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de IA construidos sobre grandes modelos de lenguaje presentan una alta tasa de fallo en despliegues del mundo real. Los fallos en interacciones multi-turno suelen emerger en horizontes largos que resultan difíciles de prever cuando la tarea comienza. La degradación del rendimiento se atribuye a limitaciones en los mecanismos de memoria inherentes, acumulación de errores y efectos compuestos a lo largo de turnos secuenciales.</p>
+<p>Actualizar los pesos del modelo no siempre es práctico. Las actualizaciones pueden introducir efectos secundarios no anticipados, y ajustar otros componentes del pipeline conlleva un coste significativo. Los enfoques existentes en tiempo de inferencia, como la autocorrección, sufren de sesgo propio, donde el modelo no puede detectar de forma fiable sus propios errores. Los métodos de escalado en tiempo de prueba enfrentan un crecimiento desproporcionado de coste, latencia y una orientación no específica que afecta a las aplicaciones posteriores.</p>
+<p>El desafío central es que los fallos del agente dependen del contexto y resultan laboriosos de corregir caso por caso. Se necesita un mecanismo de reparación ligero y localizado que no requiera ni reentrenamiento ni regeneración completa de la trayectoria.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El enfoque se inspira en dos tradiciones de reparación: la reparación conversacional (correcciones en la toma de turnos entre hablantes) y la reparación de programas (localización iterativa de fallos y aplicación de parches). Las interacciones con agentes se sitúan entre ambos mundos, por lo que el diseño combina elementos de cada una.</p>
+<p><strong>Arquitectura de tres agentes.</strong> El sistema implica un agente trabajador (que ejecuta la tarea), un agente usuario (que proporciona información) y un agente interventor (que detecta fallos y propone correcciones). El interventor es un agente separado que delega externamente la intervención de la trayectoria, eliminando la capacidad cognitiva necesaria para la autoreparación.</p>
+<p><strong>Prueba de vida indexada por turno.</strong> La fiabilidad se mide mediante un marco de prueba de vida tomado de la ingeniería. Cada interacción multi-turno se trata como una prueba discreta que genera pares de datos de número total de turnos y un registro de éxito/fallo. El turno medio hasta el fallo (MTTF) se calcula como un promedio poblacional sobre todos los casos de prueba. La función de supervivencia R(T) representa la probabilidad marginal de no fallo hasta el turno T.</p>
+<p><strong>Intervención de instrucciones Best-of-N mediante replay parcial (BoNIPR).</strong> El agente interventor analiza la trayectoria del trabajador, identifica el punto de inicio del fallo y genera intervenciones de instrucciones candidatas mediante muestreo best-of-N. Se inserta una única retroalimentación localizada alrededor del punto de fallo. Esto induce un cambio de comportamiento en la trayectoria del agente que conduce a la reparación. El método utiliza un enfoque de replay offline, lo que significa que no requiere autocorrección online durante la ejecución.</p>
+<p><strong>Análisis de la transcripción.</strong> Un modelo de inferencia rápida designado (GPT-4o-mini para configuraciones propietarias, Llama-4-Maverick para configuraciones de pesos abiertos) realiza el análisis de la transcripción para identificar los puntos de fallo. El agente trabajador se ejecuta a <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> cero para garantizar determinismo, mientras que el agente usuario se ejecuta a temperatura uno para simular la variabilidad del usuario.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Resultados clave en modelos de pesos abiertos (ensayos individuales):</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Trabajador e Interventor</th>
+<th>τ-bench Airline</th>
+<th>τ-bench Retail</th>
+<th>CRAFT-MD Infectious Diseases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin intervención</td>
+<td>48.0</td>
+<td>49.6</td>
+<td>27.0</td>
+</tr>
+<tr>
+<td>Reflexion (autorreflexión)</td>
+<td>64.0 (+33.3 %)</td>
+<td>68.7 (+38.6 %)</td>
+<td>40.9 (+51.4 %)</td>
+</tr>
+<tr>
+<td>Interventor DeepSeek-V3.2</td>
+<td>62.0 (+29.2 %)</td>
+<td>64.3 (+29.8 %)</td>
+<td>38.0 (+40.5 %)</td>
+</tr>
+<tr>
+<td>Interventor Mistral-Large-3</td>
+<td>54.0 (+12.5 %)</td>
+<td>67.8 (+36.8 %)</td>
+<td>32.1 (+18.9 %)</td>
+</tr>
+<tr>
+<td>Interventor Llama-4-Maverick</td>
+<td>60.0 (+25.0 %)</td>
+<td>60.9 (+22.8 %)</td>
+<td>43.1 (+59.5 %)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Resultados clave a nivel Best-of-5 (modelos de pesos abiertos):</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Trabajador e Interventor</th>
+<th>τ-bench Airline</th>
+<th>τ-bench Retail</th>
+<th>CRAFT-MD Infectious Diseases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek-V3.2 (BoN 5)</td>
+<td>68.0 (+41.7 %)</td>
+<td>82.6 (+66.7 %)</td>
+<td>54.0 (+100 %)</td>
+</tr>
+<tr>
+<td>Mistral-Large-3 (BoN 5)</td>
+<td>68.0 (+41.7 %)</td>
+<td>76.5 (+54.4 %)</td>
+<td>56.9 (+111 %)</td>
+</tr>
+<tr>
+<td>Llama-4-Maverick (BoN 5)</td>
+<td>70.0 (+45.8 %)</td>
+<td>76.5 (+54.4 %)</td>
+<td>54.7 (+103 %)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Comparación con rerolling.</strong> Se compararon los rerolls completos y los rerolls parciales (que también requieren identificar los puntos de fallo). El efecto de la intervención de instrucciones no puede replicarse plenamente solo con rerolling parcial de trayectorias, incluso utilizando el mismo número de ensayos y la misma identificación del punto de fallo.</p>
+<p><strong>La elección del modelo interventor importa.</strong> Diferentes modelos interventores producen distintas ganancias de rendimiento, lo que indica que el modelo base del interventor es una palanca de ajuste independiente sin modificar los agentes trabajador ni usuario.</p>
+<p><strong>Letra pequeña y limitaciones:</strong></p>
+<ul class="lista">
+<li>El enfoque asume que los fallos del agente son discretos e independientes, lo cual no siempre es así.</li>
+<li>No es aplicable cuando las herramientas del agente están envenenadas maliciosamente con docstrings adversariales o cuando el agente se ve influenciado por información falsa de la web abierta.</li>
+<li>Si las conexiones entre acciones a lo largo de los turnos no son lo suficientemente estrechas (es decir, tareas no relacionadas), la efectividad puede degradarse.</li>
+<li>Para modelos propietarios en tareas biomédicas más grandes, el coste se redujo utilizando N=3 en BoNIPR en lugar de N=5.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El método está dirigido a sistemas de agentes de IA a nivel de producción que operan sobre interacciones multi-turno en dominios como soporte al cliente, diagnóstico médico y programación generativa. Proporciona un marco para cuantificar la fiabilidad de sistemas agénticos mediante métricas de supervivencia indexadas por turno y MTTF. También ofrece una prueba de concepto para establecer límites de horizonte en el uso de agentes con fines de reducción de riesgo.</p>
+<p>Las direcciones futuras incluyen diseñar la planificación de intervenciones a lo largo de horizontes de interacción sin requerir señales de retroalimentación completas al finalizar la tarea, y utilizar el enfoque para generar datos con fines de entrenamiento continuo en tiempo de prueba a escala.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura el agente trabajador.</strong> Implementa un agente de uso de herramientas tipo ReAct utilizando cualquier LLM disponible (p. ej., GPT-4o-mini o Llama-3.3-70B). Establece la temperatura en 0.</li>
+<li><strong>Configura el agente usuario.</strong> Utiliza el mismo modelo o uno diferente a temperatura 1. Proporciónale un escenario de tarea (p. ej., una solicitud de servicio al cliente de τ-bench airline o retail).</li>
+<li><strong>Ejecuta una interacción base.</strong> Ejecuta una conversación multi-turno entre el trabajador y el usuario. Registra el número de turnos y si la tarea tiene éxito o fracasa.</li>
+<li><strong>Añade el interventor.</strong> Tras una interacción fallida, utiliza un modelo de inferencia rápida (GPT-4o-mini o Llama-4-Maverick) para analizar la transcripción e identificar el turno de inicio del fallo.</li>
+<li><strong>Genera una intervención.</strong> Utiliza muestreo best-of-N (N=3 o N=5) para producir intervenciones de instrucciones candidatas en el punto de fallo. Selecciona la mejor candidata.</li>
+<li><strong>Reproduce con la intervención.</strong> Vuelve a ejecutar la interacción desde el punto de fallo con la instrucción seleccionada insertada. Compara la tasa de éxito y el número de turnos frente a la base.</li>
+<li><strong>Mide el MTTF.</strong> A lo largo de múltiples casos de prueba, calcula la función de supervivencia R(T) y el turno medio hasta el fallo antes y después de la intervención para cuantificar la mejora de fiabilidad.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-assay-probar-las-ediciones-del-arnes-del-agente-dond.html"><span>Anterior, edición del 11 de diciembre</span><b>ASSAY: probar las ediciones del arnés del agente donde falla</b></a>
+      <a class="siguiente" href="2026-12-12-cuando-los-agentes-escriben-el-codigo-las-reglas-de.html"><span>Siguiente, edición del 12 de diciembre</span><b>Cuando los agentes escriben el código, las reglas de lint deben hacerlas cumplir</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

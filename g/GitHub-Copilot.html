@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GitHub Copilot. Faro de Alejandría</title>
+<meta name="description" content="Guía de GitHub Copilot: lo demostrado y las piezas que la sostienen.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html" aria-current="page">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina rejilla" aria-labelledby="g-nombre">
+  <div>
+    <p class="rastro"><a href="../biblioteca.html?entrada=concepto">Biblioteca, por concepto</a><span>Eficiencia y Costes</span></p>
+    <h1 id="g-nombre">GitHub Copilot</h1>
+    <p class="rotulo">12 piezas</p>
+  </div>
+</section>
+
+<div class="con-lateral">
+<div>
+<section class="rejilla" aria-labelledby="gs1">
+  <div>
+    <h2 id="gs1" class="apartado"><span class="num">1</span>Lo demostrado hoy</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Código sano, revisión más barata (correlación, no causa):</strong> en los 465 PRs analizados, revisar un PR de código sano cuesta entre un 22 a 35 % menos con agentes que uno enredado, con una salud media de 2.8 frente a 9.7. Compara PRs distintos y no el mismo código antes y después de refactorizar (<a href="../p/2026-11-20-fragmentos-del-20-de-noviembre-el-codigo-sano-sale-m.html" rel="noopener noreferrer">Fragmentos del 20 de noviembre</a>).</li>
+<li><strong>Parte del código del agente sobra:</strong> el método revierte bloque a bloque los parches y el 11 % de los bloques de código sobran, aunque el 89 % de ellos sí cambia el comportamiento. El análisis cubre 7.660 trayectorias de 18 modelos (<a href="../p/2026-11-25-cuanto-sobreeditan-los-agentes-de-codigo-y-por-que-e.html" rel="noopener noreferrer">Cuánto sobreeditan los agentes</a>).</li>
+<li><strong>Un prompt corto reduce la sobreedición:</strong> con la restricción en el <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button>, el código de más baja −40 % de media (IC 95 %: 29–50 %) en 13 de 14 modelos. Si excluyes los archivos de test, la reducción baja del 40 % al 14 %, así que actúa sobre todo como límite de alcance (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Los agentes escriben de más</a>).</li>
+<li><strong>Tamaño justo y acierto:</strong> el 59,6 % de resolución aparece en la zona de 1 a 1,5× el parche de referencia, frente al 34,8 % por encima de 10×. Es observacional, así que no prueba que el código extra cause los fallos (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Los agentes escriben de más</a>).</li>
+<li><strong>Varios revisores mejoran la detección:</strong> en ReviewBench, mezclar dos modelos a 3 $ por PR sube los bugs críticos cazados del 61,3 % al 66,2 %. Es un benchmark interno de GitHub y no es reproducible (<a href="../p/2026-12-01-mas-agentes-menos-puntos-ciegos-como-funciona-la-rev.html" rel="noopener noreferrer">Más agentes, menos puntos ciegos</a>).</li>
+<li><strong>Los tests verdes no bastan:</strong> en un sistema construido por agentes, los tests detectaron solo 6 de 95 defectos que los humanos tuvieron que pedir corregir (<a href="../p/2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec.html" rel="noopener noreferrer">Localmente correcto, globalmente incorrecto</a>).</li>
+<li><strong>Secretos en <code>settings.local.json</code>:</strong> Apiiro encontró 1.122 secretos en ese fichero de Claude Code, que el <code>.gitignore</code> del repositorio no cubre (<a href="../p/2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html" rel="noopener noreferrer">La opción «no volver a preguntar»</a>).</li>
+<li><strong>Los escáneres fallan:</strong> alrededor del 20 % de esos secretos pasó por alto gitleaks y TruffleHog, y según Sysdig los logs del agente no registraron las lecturas de credenciales en el 82 % de los casos (<a href="../p/2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html" rel="noopener noreferrer">La opción «no volver a preguntar»</a>).</li>
+<li><strong>Conflictos entre instrucciones:</strong> el 20,83 % de los repositorios tiene al menos un conflicto entre sus archivos de instrucciones (IC 95 %: 12,87–29,44), y el acuerdo entre anotadores fue del 89,63 % (<a href="../p/2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen.html" rel="noopener noreferrer">Context Clash</a>).</li>
+<li><strong>Atribución de cambios en el IDE:</strong> SmartLens atribuyó bien 8 de 12 escenarios scriptados, y encontró hasta 253 skills de agentes que no aparecían en el historial de un repositorio (<a href="../p/2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e.html" rel="noopener noreferrer">SmartLens</a>).</li>
+<li><strong>⚪ Revisión cruzada en un proyecto real:</strong> el autor obtuvo 8 hallazgos del revisor independiente, todos P2, y uno resultó erróneo. Es la experiencia de un solo proyecto (<a href="../p/2026-12-07-que-hace-fiable-a-un-agente-de-programacion-con-ia.html" rel="noopener noreferrer">Qué hace fiable a un agente</a>).</li>
+<li><strong>⚪ Copilot en VS Code:</strong> Browser Use requiere Node.js 22 o superior y sigue en Preview. El anuncio no publica cifras de rendimiento (<a href="../p/2026-12-05-novedades-de-github-copilot-en-vs-code-versiones-de.html" rel="noopener noreferrer">Novedades de Copilot en VS Code</a>).</li>
+<li><strong>⚪ Mistral Vibe:</strong> el plan de pago cuesta 14,99 $/mes, pero la página no publica límites de uso ni benchmarks (<a href="../p/2026-12-06-mistral-vibe-agente-de-programacion-para-bases-de-co.html" rel="noopener noreferrer">Mistral Vibe</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs2">
+  <div>
+    <h2 id="gs2" class="apartado"><span class="num">2</span>Cómo ha evolucionado</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>2026-10:</strong> yoars propone gobernar equipos humano-agente con mensajes tipados y un registro solo de adición. Su mejora (42 % → 13 % de fallo total de coordinación) no supera la corrección por pruebas múltiples (p ajustado = .057) (<a href="../p/2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html" rel="noopener noreferrer">yoars</a>).</li>
+<li><strong>2026-11:</strong> aparecen las primeras medidas sobre código y parches. Se compara la salud del código con el coste de revisión (<a href="../p/2026-11-20-fragmentos-del-20-de-noviembre-el-codigo-sano-sale-m.html" rel="noopener noreferrer">Fragmentos del 20 de noviembre</a>) y se mide la sobreedición de los agentes (<a href="../p/2026-11-25-cuanto-sobreeditan-los-agentes-de-codigo-y-por-que-e.html" rel="noopener noreferrer">Cuánto sobreeditan los agentes</a>). También se atribuyen cambios en el IDE (<a href="../p/2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e.html" rel="noopener noreferrer">SmartLens</a>) y se documentan secretos guardados en settings de Claude Code (<a href="../p/2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html" rel="noopener noreferrer">La opción «no volver a preguntar»</a>).</li>
+<li><strong>2026-12:</strong> el foco pasa a la calidad y al control. Se miden conflictos entre instrucciones (<a href="../p/2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen.html" rel="noopener noreferrer">Context Clash</a>), defectos que los tests no cazan (<a href="../p/2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec.html" rel="noopener noreferrer">Localmente correcto</a>) y el efecto de un prompt corto (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Los agentes escriben de más</a>). Luego llegan las novedades de VS Code (<a href="../p/2026-12-05-novedades-de-github-copilot-en-vs-code-versiones-de.html" rel="noopener noreferrer">Novedades en VS Code</a>), Mistral Vibe (<a href="../p/2026-12-06-mistral-vibe-agente-de-programacion-para-bases-de-co.html" rel="noopener noreferrer">Mistral Vibe</a>) y el flujo de revisión cruzada (<a href="../p/2026-12-07-que-hace-fiable-a-un-agente-de-programacion-con-ia.html" rel="noopener noreferrer">Qué hace fiable a un agente</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs3">
+  <div>
+    <h2 id="gs3" class="apartado"><span class="num">3</span>Qué quedó antiguo o superado</h2>
+    <div class="cuerpo-guia">
+<p>Todas las hojas siguen <code>activo</code> y ninguna queda superada. Conviene vigilar las funciones de VS Code que aún están en Preview o son experimentales, porque cambiarán con las próximas versiones.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs4">
+  <div>
+    <h2 id="gs4" class="apartado"><span class="num">4</span>Qué falta por confirmar</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Copilot no aparece medido directamente.</strong> Las hojas no publican resultados con los modelos de Copilot: yoars no publica datos con Haiku ni Luna.</li>
+<li><strong>Benchmarks no reproducibles.</strong> ReviewBench es interno de GitHub, y no hay datos abiertos para contrastar la mejora de los revisores múltiples.</li>
+<li><strong>Coste sin cuantificar.</strong> El texto de la revisión cruzada no cuantifica <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> ni tiempo, y el de Context Clash no mide coste ni latencia de sus detectores.</li>
+<li><strong>Dependencia del modelo.</strong> El efecto del prompt cambia por modelo: GPT-5.4 empeora en resolución (−7,6 pp) y Sonnet 4.6 mejora (+6,4 pp).</li>
+<li><strong>Límites no publicados.</strong> Mistral Vibe no publica límites de uso, y la medida de salud de código es de un proveedor comercial.</li>
+</ul>
+    </div>
+  </div>
+</section>
+</div>
+<section class="lateral lateral-guia" aria-labelledby="gs5">
+  <h2 id="gs5" class="apartado"><span class="num">5</span>Las piezas, de la más reciente a la más antigua</h2>
+  <ul class="entradas">
+        <li class="entrada" data-id="34305cfd34df" data-buscar="que hace fiable a un agente de programacion con ia what makes an ai coding agent worth trusting dev.to coding y devtools arneses y orquestacion github copilot verificacion ejecutable" data-temas="coding-y-devtools agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas=""><span class="fecha">7-12-26</span><span><a href="../p/2026-12-07-que-hace-fiable-a-un-agente-de-programacion-con-ia.html">Qué hace fiable a un agente de programación con IA</a></span><span class="pie">dev.to, 8 min</span></li>
+        <li class="entrada" data-id="5e0b8e738453" data-buscar="mistral vibe: agente de programacion para bases de codigo enormes mistral vibe: the coding agent for chonky codebases mistral.ai coding y devtools arneses y orquestacion github copilot herramientas y flujos ia" data-temas="coding-y-devtools agentes-y-orquestadores" data-herramientas=""><span class="fecha">6-12-26</span><span><a href="../p/2026-12-06-mistral-vibe-agente-de-programacion-para-bases-de-co.html">Mistral Vibe: agente de programación para bases de código enormes</a></span><span class="pie">mistral.ai, 6 min</span></li>
+        <li class="entrada" data-id="9d249009f4cc" data-buscar="novedades de github copilot en vs code: versiones de noviembre de 2026 github copilot in vs code, november 2026 releases blog.github.com coding y devtools arneses y orquestacion github copilot herramientas y flujos ia github copilot" data-temas="coding-y-devtools agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas="copilot"><span class="fecha">5-12-26</span><span><a href="../p/2026-12-05-novedades-de-github-copilot-en-vs-code-versiones-de.html">Novedades de GitHub Copilot en VS Code: versiones de noviembre de 2026</a></span><span class="pie">blog.github.com, 6 min</span></li>
+        <li class="entrada" data-id="7dba96ba0ac7" data-buscar="los agentes de codigo escriben de mas, y un prompt corto lo reduce don&#x27;t over-engineer it: ai coding agents write too much code, and a short prompt reduces it arxiv.org coding y devtools evaluacion y benchmarks github copilot ingenieria de contexto tecnicas de prompting" data-temas="coding-y-devtools prompting-y-contexto eficiencia-y-costes" data-herramientas=""><span class="fecha">4-12-26</span><span><a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html">Los agentes de código escriben de más, y un prompt corto lo reduce</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="62ed2048ed0f" data-buscar="localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes locally correct, globally wrong: the defects humans had to catch in an agent-built system arxiv.org evaluacion, fiabilidad y seguridad evaluacion y benchmarks github copilot verificacion ejecutable" data-temas="evaluacion-y-seguridad coding-y-devtools agentes-y-orquestadores" data-herramientas=""><span class="fecha">3-12-26</span><span><a href="../p/2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec.html">Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes</a></span><span class="pie">arxiv.org, 10 min</span></li>
+        <li class="entrada" data-id="9ff82496752e" data-buscar="context clash: conflictos entre instrucciones de agentes de codigo en distintas herramientas context clash: prevalence and limits of lightweight detectors for cross-tool coding-agent instruction conflicts arxiv.org prompting y contexto deriva de contexto github copilot ingenieria de contexto claude code github copilot" data-temas="prompting-y-contexto coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude copilot"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen.html">Context Clash: conflictos entre instrucciones de agentes de código en distintas herramientas</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="7d2ca2b8649f" data-buscar="mas agentes, menos puntos ciegos: como funciona la revision de codigo de github copilot more agents, fewer blind spots: inside github copilot code review github.blog coding y devtools arneses y orquestacion github copilot verificacion ejecutable github copilot" data-temas="coding-y-devtools eficiencia-y-costes evaluacion-y-seguridad" data-herramientas="copilot"><span class="fecha">1-12-26</span><span><a href="../p/2026-12-01-mas-agentes-menos-puntos-ciegos-como-funciona-la-rev.html">Más agentes, menos puntos ciegos: cómo funciona la revisión de código de GitHub Copilot</a></span><span class="pie">github.blog, 8 min</span></li>
+        <li class="entrada" data-id="52bee24c1293" data-buscar="la opcion «no volver a preguntar» de claude code guarda secretos en texto plano claude code&#x27;s &quot;don&#x27;t ask again&quot; option saves secrets to a file that ends up on github daily.dev coding y devtools arneses y orquestacion github copilot herramientas y flujos ia claude code" data-temas="coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude"><span class="fecha">27-11-26</span><span><a href="../p/2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html">La opción «no volver a preguntar» de Claude Code guarda secretos en texto plano</a></span><span class="pie">daily.dev, 5 min</span></li>
+        <li class="entrada" data-id="b2da78e39db7" data-buscar="smartlens: atribuir los cambios de agentes de ia en el ide para revisar, aprender y medir riesgo smartlens: turning ai agent changes into learning, review, and risk signals in the ide arxiv.org coding y devtools github copilot herramientas y flujos ia verificacion ejecutable" data-temas="coding-y-devtools agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas=""><span class="fecha">25-11-26</span><span><a href="../p/2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e.html">SmartLens: atribuir los cambios de agentes de IA en el IDE para revisar, aprender y medir riesgo</a></span><span class="pie">arxiv.org, 11 min</span></li>
+        <li class="entrada" data-id="1edb70c33065" data-buscar="¿cuanto sobreeditan los agentes de codigo y por que? estudio empirico de ediciones innecesarias en parches de repositorio how much do coding agents over-edit, and why? an empirical study of unneeded edits in repository-level agent patches arxiv.org coding y devtools evaluacion y benchmarks github copilot verificacion ejecutable" data-temas="coding-y-devtools evaluacion-y-seguridad agentes-y-orquestadores" data-herramientas=""><span class="fecha">25-11-26</span><span><a href="../p/2026-11-25-cuanto-sobreeditan-los-agentes-de-codigo-y-por-que-e.html">¿Cuánto sobreeditan los agentes de código y por qué? Estudio empírico de ediciones innecesarias en parches de repositorio</a></span><span class="pie">arxiv.org, 7 min</span></li>
+        <li class="entrada" data-id="7c0fb66e7725" data-buscar="fragmentos del 20 de noviembre: el codigo sano sale mas barato para que los agentes lo revisen fragments: november 20 martinfowler.com coding y devtools evaluacion y benchmarks github copilot verificacion ejecutable" data-temas="coding-y-devtools eficiencia-y-costes" data-herramientas=""><span class="fecha">20-11-26</span><span><a href="../p/2026-11-20-fragmentos-del-20-de-noviembre-el-codigo-sano-sale-m.html">Fragmentos del 20 de noviembre: el código sano sale más barato para que los agentes lo revisen</a></span><span class="pie">martinfowler.com, 6 min</span></li>
+        <li class="entrada" data-id="5cd49ccf7451" data-buscar="yoars: gobernar equipos humano-agente mediante el protocolo de mensajes getting a grip: operating human-agent software teams through governed messages arxiv.org eficiencia y costes github copilot memoria de agentes scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores" data-herramientas=""><span class="fecha">31-10-26</span><span><a href="../p/2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html">yoars: gobernar equipos humano-agente mediante el protocolo de mensajes</a></span><span class="pie">arxiv.org, 10 min</span></li>
+      </ul>
+</section>
+</div>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Guía">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

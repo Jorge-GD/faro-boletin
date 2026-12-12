@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude Code. Faro de Alejandría</title>
+<meta name="description" content="Ficha de Claude Code: cómo se instala, qué la hace distinta, qué trae de nuevo y qué cambió.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html" aria-current="page">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<p class="rastro rastro-ficha no-imprimir"><a href="../herramientas.html">Herramientas</a></p>
+
+<article class="ficha" aria-labelledby="t-ficha">
+  <header class="ficha-cabeza">
+    <div>
+      <h1 id="t-ficha">Claude Code</h1>
+      <p class="rotulo">Comprobada el 11-12-2026 con su documentación oficial</p>
+    </div>
+    <div>
+      <ul class="fuentes-lista">
+        <li><a href="https://code.claude.com/docs/en/setup.md">Claude Code, instalación</a></li>
+        <li><a href="https://code.claude.com/docs/en/goal.md">Claude Code, objetivo largo (/goal)</a></li>
+        <li><a href="https://code.claude.com/docs/en/memory.md">Claude Code, memoria del proyecto (CLAUDE.md)</a></li>
+        <li><a href="https://code.claude.com/docs/en/hooks-guide.md">Claude Code, guía de ganchos</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog.md">Claude Code, registro de cambios</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="ficha-con-indice">
+    <nav class="ficha-indice no-imprimir" aria-label="Apartados de la ficha">
+      <ol>
+        <li><a href="#f1">Instalar</a></li>
+        <li><a href="#f2">Lo que la hace distinta</a></li>
+        <li><a href="#f3">Novedades</a></li>
+        <li><a href="#f4">Cambió</a></li>
+        <li><a href="#f-piezas">En la biblioteca</a></li>
+      </ol>
+    </nav>
+    <div class="ficha-cuerpo">
+    <section class="ficha-seccion entera" aria-labelledby="f1">
+      <h2 id="f1"><span class="globo" aria-hidden="true">1</span>Instalar</h2>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash
+</code></pre>
+<p>macOS, Linux y WSL. Con Homebrew, claude-code va el canal estable, una semana por detrás de claude-code@latest.</p>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://code.claude.com/docs/en/setup.md">Claude Code, instalación</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f2">
+      <h2 id="f2"><span class="globo" aria-hidden="true">2</span>Lo que la hace distinta</h2>
+<p>Un modelo evaluador comprueba el objetivo de /goal tras cada turno. Lee CLAUDE.md, y AGENTS.md solo si no hay ninguno. Los ganchos admiten un tipo agent.</p>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://code.claude.com/docs/en/goal.md">Claude Code, objetivo largo (/goal)</a>, <a href="https://code.claude.com/docs/en/memory.md">Claude Code, memoria del proyecto (CLAUDE.md)</a>, <a href="https://code.claude.com/docs/en/hooks-guide.md">Claude Code, guía de ganchos</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f3">
+      <h2 id="f3"><span class="globo" aria-hidden="true">3</span>Novedades</h2>
+<ul class="lista">
+<li>El modo plan decide por sí mismo si usa los agentes Explore y Plan (2.1.345, 10-12).</li>
+<li>Fable y el modo rápido se cobran con créditos de uso en muchos planes.</li>
+</ul>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://code.claude.com/docs/en/changelog.md">Claude Code, registro de cambios</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f4">
+      <h2 id="f4"><span class="globo" aria-hidden="true">4</span>Cambió</h2>
+<p class="cambio"><b>Cambió el 10-12-2026: </b>antes la orden se llamaba /release-notes. Ahora se llama /changelog, muestra lo nuevo desde tu última actualización y admite búsqueda. El nombre viejo sigue valiendo. <a href="https://code.claude.com/docs/en/changelog.md">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p><p class="cambio"><b>Cambió con la v2.1.277: </b>antes Claude Code solo leía CLAUDE.md y había que importar AGENTS.md con @AGENTS.md. Ahora lee AGENTS.md directamente si no hay ningún CLAUDE.md. Si hay los dos, manda CLAUDE.md. <a href="https://code.claude.com/docs/en/memory.md">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://code.claude.com/docs/en/changelog.md">Claude Code, registro de cambios</a>, <a href="https://code.claude.com/docs/en/memory.md">Claude Code, memoria del proyecto (CLAUDE.md)</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f-piezas">
+      <h2 id="f-piezas">En la biblioteca</h2>
+      <ul class="entradas">
+        <li class="entrada" data-id="e00c4c281521" data-buscar="minimax code: ingenieria del arnes para la eficiencia de agentes minimax code: harness engineering for agent efficiency arxiv.org agentes y orquestadores claude code" data-temas="agentes-y-orquestadores eficiencia-y-costes coding-y-devtools" data-herramientas="claude"><span class="fecha">11-12-26</span><span><a href="../p/2026-12-11-minimax-code-ingenieria-del-arnes-para-la-eficiencia.html">MiniMax Code: ingeniería del arnés para la eficiencia de agentes</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="d739acdcbe6a" data-buscar="unidades portables de conocimiento para sistemas cientificos de agentes sin framework portable units of knowledge for framework-free scientific agent systems arxiv.org agentes y orquestadores claude code codex" data-temas="agentes-y-orquestadores coding-y-devtools" data-herramientas="claude codex"><span class="fecha">11-12-26</span><span><a href="../p/2026-12-11-unidades-portables-de-conocimiento-para-sistemas-cie.html">Unidades portables de conocimiento para sistemas científicos de agentes sin framework</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="fae2b7666b01" data-buscar="quitar estructura a los arneses de agentes: anti-patrones que frenan a los modelos de frontera unhobbling agent harnesses (14 minute read) claude.dev agentes y orquestadores claude code" data-temas="agentes-y-orquestadores prompting-y-contexto" data-herramientas="claude"><span class="fecha">10-12-26</span><span><a href="../p/2026-12-10-quitar-estructura-a-los-arneses-de-agentes-anti-patr.html">Quitar estructura a los arneses de agentes: anti-patrones que frenan a los modelos de frontera</a></span><span class="pie">claude.dev, 8 min</span></li>
+        <li class="entrada" data-id="a4e36b23cff6" data-buscar="freehand: la amarga leccion llega a los arneses de agentes freehand: the bitter lesson comes to agent harnesses arxiv.org agentes y orquestadores claude code codex" data-temas="agentes-y-orquestadores prompting-y-contexto" data-herramientas="claude codex"><span class="fecha">10-12-26</span><span><a href="../p/2026-12-10-freehand-la-amarga-leccion-llega-a-los-arneses-de-ag.html">Freehand: la amarga lección llega a los arneses de agentes</a></span><span class="pie">arxiv.org, 10 min</span></li>
+        <li class="entrada" data-id="2f9ccdae5d65" data-buscar="copilot fusion: agentes de codigo a un tercio del coste copilot fusion blog.github.com agentes y orquestadores claude code github copilot" data-temas="agentes-y-orquestadores coding-y-devtools eficiencia-y-costes" data-herramientas="claude copilot"><span class="fecha">9-12-26</span><span><a href="../p/2026-12-09-copilot-fusion-agentes-de-codigo-a-un-tercio-del-cos.html">Copilot Fusion: agentes de código a un tercio del coste</a></span><span class="pie">blog.github.com, 8 min</span></li>
+        <li class="entrada" data-id="b800bcc8a02d" data-buscar="una base de conocimiento para claude, chatgpt y codex: cinco lecciones de un servidor mcp con permisos por persona one knowledge base under claude, chatgpt and codex: what building an mcp server with per-person permissions taught us dev.to agentes y orquestadores arneses y orquestacion ingenieria de contexto memoria de agentes claude code codex" data-temas="agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas="claude codex"><span class="fecha">7-12-26</span><span><a href="../p/2026-12-07-una-base-de-conocimiento-para-claude-chatgpt-y-codex.html">Una base de conocimiento para Claude, ChatGPT y Codex: cinco lecciones de un servidor MCP con permisos por persona</a></span><span class="pie">dev.to, 11 min</span></li>
+        <li class="entrada" data-id="124f5a14f5e6" data-buscar="¿que hacia realmente mi agente de codigo? (y por que un modelo mas barato solia bastar) what was my coding agent actually doing? (and why a cheaper model was often enough) dev.to eficiencia y costes arneses y orquestacion evaluacion y benchmarks herramientas y flujos ia verificacion ejecutable claude code" data-temas="eficiencia-y-costes coding-y-devtools" data-herramientas="claude"><span class="fecha">7-12-26</span><span><a href="../p/2026-12-07-que-hacia-realmente-mi-agente-de-codigo-y-por-que-un.html">¿Qué hacía realmente mi agente de código? (y por qué un modelo más barato solía bastar)</a></span><span class="pie">dev.to, 5 min</span></li>
+        <li class="entrada" data-id="9ff82496752e" data-buscar="context clash: conflictos entre instrucciones de agentes de codigo en distintas herramientas context clash: prevalence and limits of lightweight detectors for cross-tool coding-agent instruction conflicts arxiv.org prompting y contexto deriva de contexto github copilot ingenieria de contexto claude code github copilot" data-temas="prompting-y-contexto coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude copilot"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen.html">Context Clash: conflictos entre instrucciones de agentes de código en distintas herramientas</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="61444d911f5b" data-buscar="cache de prompts de claude (5 min) frente a la de gpt (30 min): el coste de las pausas claude 5-minute prompt cache vs gpt 30-minute cache: the cost of pauses requesty.ai eficiencia y costes arneses y orquestacion evaluacion y benchmarks ingenieria de contexto claude code codex" data-temas="eficiencia-y-costes prompting-y-contexto agentes-y-orquestadores" data-herramientas="claude codex"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-cache-de-prompts-de-claude-5-min-frente-a-la-de-gpt.html">Caché de prompts de Claude (5 min) frente a la de GPT (30 min): el coste de las pausas</a></span><span class="pie">requesty.ai, 12 min</span></li>
+        <li class="entrada" data-id="4f6cf3977322" data-buscar="de una sesion de claude code a un equipo de agentes from one claude code session to a team of agents rjcorwin.github.io agentes y orquestadores arneses y orquestacion herramientas y flujos ia memoria de agentes verificacion ejecutable claude code" data-temas="agentes-y-orquestadores coding-y-devtools" data-herramientas="claude"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-de-una-sesion-de-claude-code-a-un-equipo-de-agentes.html">De una sesión de Claude Code a un equipo de agentes</a></span><span class="pie">rjcorwin.github.io, 6 min</span></li>
+        <li class="entrada" data-id="3dd5a7c6e099" data-buscar="¿ha muerto rag? contexto largo, grep y el fin de la base de datos vectorial obligatoria is rag dead? long context, grep, and the end of the mandatory vector db akitaonrails.com prompting y contexto evaluacion y benchmarks ingenieria de contexto memoria de agentes claude code" data-temas="prompting-y-contexto eficiencia-y-costes" data-herramientas="claude"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-ha-muerto-rag-contexto-largo-grep-y-el-fin-de-la-bas.html">¿Ha muerto RAG? Contexto largo, grep y el fin de la base de datos vectorial obligatoria</a></span><span class="pie">akitaonrails.com, 10 min</span></li>
+        <li class="entrada" data-id="e21b7466a8f4" data-buscar="git-harness: un arnes de agente de codigo que usa git como almacen de sesiones everything is a commit: git-harness, a git-native coding agent harness arxiv.org agentes y orquestadores arneses y orquestacion deriva de contexto ingenieria de contexto memoria de agentes claude code" data-temas="agentes-y-orquestadores prompting-y-contexto eficiencia-y-costes" data-herramientas="claude"><span class="fecha">1-12-26</span><span><a href="../p/2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html">git-harness: un arnés de agente de código que usa Git como almacén de sesiones</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="2c36f104db50" data-buscar="athena v1.4.0: comprobar los llamadores, verificar ediciones de ia y deshacer fallos bit a bit your git diff says it is safe. why i built athena v1.4.0 to check the callers, verify ai edits, and roll back failures bit-for-bit dev.to coding y devtools herramientas y flujos ia ingenieria de contexto verificacion ejecutable claude code codex" data-temas="coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude codex"><span class="fecha">30-11-26</span><span><a href="../p/2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi.html">Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit</a></span><span class="pie">dev.to, 6 min</span></li>
+        <li class="entrada" data-id="00b58e4385b8" data-buscar="¿cambia el enfoque de la tarea el comportamiento de claude code? estudio preliminar does task framing change how claude code works? a preliminary study xinyadu.github.io prompting y contexto evaluacion y benchmarks ingenieria de contexto tecnicas de prompting claude code" data-temas="prompting-y-contexto coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude"><span class="fecha">29-11-26</span><span><a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html">¿Cambia el enfoque de la tarea el comportamiento de Claude Code? Estudio preliminar</a></span><span class="pie">xinyadu.github.io, 7 min</span></li>
+        <li class="entrada" data-id="52bee24c1293" data-buscar="la opcion «no volver a preguntar» de claude code guarda secretos en texto plano claude code&#x27;s &quot;don&#x27;t ask again&quot; option saves secrets to a file that ends up on github daily.dev coding y devtools arneses y orquestacion github copilot herramientas y flujos ia claude code" data-temas="coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude"><span class="fecha">27-11-26</span><span><a href="../p/2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html">La opción «no volver a preguntar» de Claude Code guarda secretos en texto plano</a></span><span class="pie">daily.dev, 5 min</span></li>
+        <li class="entrada" data-id="659bc4ae463f" data-buscar="¿cuando compensan los subagentes paralelos al programar? estudio sobre construccion de repositorios when are parallel subagents effective for coding? an empirical study on repository construction arxiv.org agentes y orquestadores arneses y orquestacion evaluacion y benchmarks ingenieria de contexto claude code codex" data-temas="agentes-y-orquestadores eficiencia-y-costes coding-y-devtools" data-herramientas="claude codex"><span class="fecha">25-11-26</span><span><a href="../p/2026-11-25-cuando-compensan-los-subagentes-paralelos-al-program.html">¿Cuándo compensan los subagentes paralelos al programar? Estudio sobre construcción de repositorios</a></span><span class="pie">arxiv.org, 7 min</span></li>
+        <li class="entrada" data-id="ce355ed725f8" data-buscar="dr. claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills dr. claw: an ai scientist workspace for vibe research arxiv.org agentes y orquestadores ingenieria de contexto memoria de agentes scaffolding modelos debiles verificacion ejecutable claude code codex" data-temas="agentes-y-orquestadores eficiencia-y-costes" data-herramientas="claude codex"><span class="fecha">31-8-26</span><span><a href="../p/2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar.html">Dr. Claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada es-caducada" data-id="13975f139e69" data-buscar="extractbench: extraccion enterprise guiada por esquema, con evidencia y coste medidos extractbench: a benchmark for schema-guided enterprise document extraction arxiv.org modelos y benchmarks deriva de contexto evaluacion y benchmarks modelos locales y open weights verificacion ejecutable claude code codex" data-temas="modelos-y-benchmarks agentes-y-orquestadores" data-herramientas="claude codex"><span class="fecha">31-7-26</span><span><a href="../p/2026-07-31-extractbench-extraccion-enterprise-guiada-por-esquem.html">ExtractBench: extracción enterprise guiada por esquema, con evidencia y coste medidos</a></span><span class="pie"><span class="estado-caducada">caducada</span>, arxiv.org, 8 min</span></li>
+        <li class="entrada es-caducada" data-id="39217bafd159" data-buscar="agentes de codificacion locales: modelos de pesos abiertos como alternativa a claude code y codex using local coding agents magazine.sebastianraschka.com eficiencia y costes deriva de contexto modelos locales y open weights scaffolding modelos debiles verificacion ejecutable claude code codex" data-temas="eficiencia-y-costes agentes-y-orquestadores open-source-y-local" data-herramientas="claude codex"><span class="fecha">27-6-26</span><span><a href="../p/2026-06-27-agentes-de-codificacion-locales-modelos-de-pesos-abi.html">Agentes de codificación locales: modelos de pesos abiertos como alternativa a Claude Code y Codex</a></span><span class="pie"><span class="estado-caducada">caducada</span>, magazine.sebastianraschka.com, 7 min</span></li>
+      </ul>
+    </section>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Claude Code">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

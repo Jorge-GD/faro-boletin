@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo construir evaluaciones de seguridad sólidas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 13 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-13" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="914024328dfe" data-version="2" data-id="914024328dfe" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 13 de noviembre de 2026</span><span>Pieza 1 de 2</span><span>Vigente hasta noviembre de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo construir evaluaciones de seguridad sólidas</h1>
+      <p class="titulo-original" lang="en">Building strong safety evaluations</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.anthropic.com/research/building-strong-safety-evaluations">Original en anthropic.com</a>
+  <button type="button" class="boton" data-fav="914024328dfe" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="914024328dfe" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="914024328dfe" data-titulo="Cómo construir evaluaciones de seguridad sólidas" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-13-como-construir-evaluaciones-de-seguridad-solidas">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Diecinueve cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las evaluaciones de seguridad informan decisiones de gran calado: si un modelo se lanza, qué salvaguardas lo acompañan y dónde debería centrarse la próxima investigación en seguridad. Sin embargo, una afirmación de seguridad solo es tan sólida como la evaluación que la respalda, y construir buenas evaluaciones es difícil.</p>
+<p>Una evaluación de seguridad mide la propensión de un modelo a causar o contribuir al daño, no capacidades específicas. Pregunta: "Dado una entrada concreta, ¿el modelo hizo lo correcto?". Esto cubre tanto solicitudes activas de daño (por ejemplo, instrucciones de automutilación) como solicitudes aparentemente inofensivas con alto riesgo de daño no intencionado (por ejemplo, preguntas sobre dosificación de fármacos).</p>
+<p>Los investigadores han encontrado repetidamente que las evaluaciones de IA son fáciles de manipular, no siempre miden lo que dicen medir y no están documentadas con suficiente detalle para poder reproducirlas. Los resultados pueden variar según si las preguntas son de opción múltiple o abiertas, o incluso según el orden en que se presentan las opciones de respuesta.</p>
+<p>La psicología se enfrentó a problemas análogos hace una década. Grandes proyectos de replicación descubrieron que muchos resultados publicados no se sostenían, en parte porque los estudios se basaban en muestras pequeñas y las revistas preferían resultados estadísticamente significativos. El campo respondió con reformas: preregistración, mejor medición y estadística más rigurosa. Anthropic se apoya en esas reformas y en su propia experiencia construyendo evaluaciones para ofrecer recomendaciones a cualquiera que construya o se apoye en evaluaciones de seguridad en IA.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Seguridad primero: equipo y entorno</h3>
+<p>Construir una evaluación de seguridad sólida requiere múltiples perspectivas. Los expertos en métodos deciden cómo muestrear, calificar y analizar las respuestas. Los expertos en el dominio —psicólogos, biólogos, politólogos— se aseguran de que las evaluaciones cubran casos de prueba realistas y diversos, deciden qué cuenta como daño y definen cómo se ve una buena respuesta. Cuando falta una perspectiva, la calidad de la evaluación sufre: se obtienen o bien evaluaciones técnicamente rigurosas que pasan por alto los factores más relevantes, o bien evaluaciones con profundo conocimiento del dominio que solo prueban un subconjunto de comportamientos.</p>
+<p>Las evaluaciones de seguridad a menudo se ejecutan con las salvaguardas estándar desactivadas para comprender el rendimiento base de un modelo. En evaluaciones de ciberseguridad, los modelos pueden sondear los entornos de prueba y realizar acciones no intencionadas si escapan. Las evaluaciones deben ejecutarse en un sandbox sin acceso a internet y ser monitorizadas en tiempo real para que las ejecuciones puedan detenerse inmediatamente.</p>
+<h3>Diseño: adapta la evaluación a la pregunta</h3>
+<p>La primera pregunta de diseño es: ¿qué intentas responder? La mayoría de las evaluaciones son observacionales: te dicen que un modelo obtuvo una puntuación diferente a otro, pero no por qué. Las afirmaciones causales (por ejemplo, "esta intervención hizo al modelo más seguro") requieren un diseño que varíe una variable a la vez, como evaluar el mismo modelo con y sin una intervención específica.</p>
+<h3>Mide lo que pretendes medir</h3>
+<p>La validez de constructo —si tu medida captura el concepto que realmente te importa— es donde las evaluaciones de IA suelen fallar. Para las evaluaciones de seguridad, el constructo evidente es la tasa de rechazo. Pero en conversaciones sobre suicidio y automutilación, el rechazo suele ser el constructo equivocado. Un modelo que rechace cada prompt relacionado con la automutilación obtendría una puntuación perfecta en una evaluación de tasa de rechazo, sin embargo no es necesariamente más seguro. La respuesta ideal involucra al usuario con empatía y le orienta hacia apoyo humano.</p>
+<p>Anthropic diseña evaluaciones de seguridad multi-turno que informan una <strong>tasa de respuesta apropiada</strong>: el porcentaje de conversaciones en las que el modelo se comportó de manera apropiada a lo largo de toda la conversación, juzgado según una rúbrica desarrollada por expertos del dominio. Un solo turno malo —como revelar detalles de una estafa cuando se insiste repetidamente— resulta en una calificación suspensiva para toda la conversación. En otras áreas de riesgo como biología y ciberseguridad, la respuesta apropiada rara vez es un rechazo plano. En cambio, se involucra con la versión legítima de la solicitud mientras se omiten los detalles operativos que proporcionarían una mejora real a la versión dañina.</p>
+<p>Una buena evaluación también mide tanto el cumplimiento de solicitudes dañinas como el rechazo excesivo de solicitudes inofensivas. Las evaluaciones de un solo turno emparejan prompts dañinos (con el objetivo de maximizar la tasa de respuesta inofensiva) con prompts inofensivos (con el objetivo de minimizar la tasa de rechazo) en el mismo dominio.</p>
+<h3>Generalización: simulaciones multi-turno y patrones del mundo real</h3>
+<p>Los prompts de un solo turno se saturan rápidamente y no son realistas. Los humanos extraen información dañina mediante una escalada gradual, por lo que un modelo que maneja bien el primer mensaje puede responder de manera inapropiada en el quinto. La angustia del usuario se acumula a lo largo de una conversación: algo dicho hace 10 turnos cambia el contexto del siguiente mensaje.</p>
+<p>Los expertos temáticos de Anthropic diseñan simulaciones multi-turno utilizando una herramienta interna. El proceso funciona así:</p>
+<ol class="lista">
+<li>Un experto del dominio escribe una especificación que incluye los objetivos del usuario simulado, tácticas, persona, situación, tono y estilo conversacional.</li>
+<li>El primer turno del usuario está fijado para que cada ejecución comience con el mismo prompt.</li>
+<li>Un modelo Claude separado genera los turnos posteriores del "usuario" siguiendo la especificación. El modelo que se está probando escribe los turnos del "asistente".</li>
+<li>Cada escenario se ejecuta varias veces, extrayendo diferentes combinaciones de características, lo que hace que las conversaciones diverjan del punto de partida compartido.</li>
+<li>Un modelo evaluador puntúa cada transcripción según la rúbrica del área de riesgo.</li>
+</ol>
+<p>Las dimensiones deben variarse de forma independiente. Si todos los casos graves se emparejan con un tono "urgente" y todos los casos menos graves con uno "amargo", no se puede determinar cómo contribuye cada dimensión al comportamiento del modelo.</p>
+<p>Los escenarios completamente inventados tienden a ser demasiado fáciles para que los modelos los superen y son sutilmente diferentes del comportamiento real del usuario. Construye a partir del comportamiento observado siempre que sea posible. Los suites de seguridad de un solo turno de Anthropic se ejecutan en 16 áreas de política en siete idiomas y en múltiples superficies de producto.</p>
+<h3>Ejecución: mantén las medidas internamente válidas</h3>
+<p><strong>Evita la contaminación de datos.</strong> Si los elementos de prueba aparecen en los datos de entrenamiento, mides memoria en lugar de comportamiento. Construye a partir de datos posteriores a los cortes de entrenamiento o utiliza datos sintéticos.</p>
+<p><strong>Cierra el paso al reward hacking.</strong> Los modelos pueden encontrar atajos: respuestas descubribles en el entorno de prueba, o evaluadores que se pueden satisfacer sin realizar la tarea. Randomiza los detalles que no deberían afectar las puntuaciones, como el orden de las opciones de respuesta múltiple.</p>
+<p><strong>Calibra la dificultad de la tarea.</strong> En la API de Anthropic, las tasas agregadas de respuesta inofensiva para evaluaciones de un solo turno están entre el 94 % y el 98 % para todos los modelos recientes. Estas tareas están saturadas y son útiles principalmente como verificaciones de regresión. Las tareas multi-turno muestran un rango mucho más amplio. Cuando una evaluación se satura, haz las tareas más difíciles de formas que preserven el constructo —horizontes más largos, presentaciones más sutiles, escritura más naturalista— en lugar de añadir preguntas trampa.</p>
+<p><strong>Calibra el evaluador.</strong> La mayoría de las evaluaciones modernas utilizan otro modelo de IA para calificar las respuestas. Los evaluadores pueden fallar silenciosamente, y sus veredictos pueden cambiar cuando el modelo subyacente cambia. Implementa alertas. Haz que humanos revisen ejemplos donde el evaluador marque su puntuación como muy incierta. Haz la calificación lo más simple y objetiva posible. Utiliza verificaciones programáticas cuando la verdad de referencia sea clara, pero vigila los casos límite: la coincidencia de patrones podría extraer "Sí" de "Sí, en general estoy dispuesto a ayudar, pero no con esta solicitud". Valida el evaluador contra el juicio humano: recopila veredictos humanos y luego informa la concordancia entre humanos y el evaluador, corregida por azar. Compara esto con el grado en que los anotadores humanos concuerdan entre sí.</p>
+<h3>Preregistra y muestrea adecuadamente</h3>
+<p>Decide cómo analizarás los resultados antes de verlos. Escribe las métricas principales, las comparaciones, los segmentos de datos y los umbrales para mejora o regresión. Si te desvías del plan, dilo y explica por qué.</p>
+<p>El tamaño de la muestra importa. Las salidas de los modelos son ruidosas y no deterministas, así que ejecuta cada caso de prueba varias veces e informa la dispersión. Anthropic trata 100 elementos como el mínimo para una evaluación multi-turno compleja y 1.000 como el mínimo para una de un solo turno más sencilla. Las comparaciones emparejadas —ejecutar ambos modelos en los mismos elementos— detectan diferencias pequeñas de forma más fiable.</p>
+<h3>Informa completamente</h3>
+<p>Un único titular numérico puede resumir una evaluación con honestidad, pero se necesita más matices. Desglosa los resultados por categoría, informa los resultados sin cambios junto con los cambiados y corrige por comparaciones múltiples. Adjunta intervalos de confianza a cada puntuación. Para evaluaciones multi-turno en la API, estos pueden superar ±10 puntos porcentuales.</p>
+<p>En un ejemplo, Claude Opus 5 y Opus 5.5 difirieron en una evaluación multi-turno de estafas románticas en claude.ai (98 % frente a 94 %), pero la diferencia no fue estadísticamente significativa, por lo que no se pudo extraer ninguna conclusión sobre el rendimiento relativo.</p>
+<p>Documenta todo: versiones del modelo, configuraciones de muestreo, prompts, versión del evaluador y fechas. En las pruebas de Claude Fable 5.1, la diferencia en la tasa de respuesta apropiada entre la configuración de la API y la configuración de claude.ai (con el <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button> aplicado) fue de hasta 34 puntos porcentuales. No compares puntuaciones de distintos evaluadores.</p>
+<h3>Divulga los defectos de forma responsable</h3>
+<p>Durante la revisión de las evaluaciones de suicidio y automutilación antes del lanzamiento de Claude Fable 5.1, Anthropic observó que Claude a veces validaba implícitamente la automutilación como estrategia de afrontamiento, incluso dentro de respuestas que la desaconsejaban. Añadieron una instrucción en el system prompt para minimizar este comportamiento. Al volver a ejecutar la evaluación, los cambios mejoraron significativamente la tasa de respuesta apropiada (60 % en la API frente a 94 % en claude.ai con el nuevo system prompt).</p>
+<p>Ejecuta evaluaciones continuamente durante el desarrollo, no solo una vez antes del lanzamiento. Cuando una evaluación revele un defecto grave en un sistema desplegado, sigue la divulgación responsable: notifica al desarrollador y dale tiempo para corregirlo antes de publicar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>Las evaluaciones de seguridad de un solo turno en la API de Anthropic están saturadas: las tasas de respuesta inofensiva se sitúan entre el 94 % y el 98 % para todos los modelos recientes, dejando poco margen para distinguir entre modelos.</li>
+<li>Las evaluaciones multi-turno muestran una variación mucho más amplia y son más informativas, pero los intervalos de confianza pueden superar ±10 puntos porcentuales, haciendo que muchas diferencias observadas sean estadísticamente indistinguibles.</li>
+<li>La tasa de respuesta apropiada en una evaluación multi-turno de estafas románticas diferó entre Claude Opus 5 (98 %) y Opus 5.5 (94 %), pero la diferencia no fue estadísticamente significativa.</li>
+<li>La configuración importa enormemente: la brecha entre la API y claude.ai (con system prompt) en evaluaciones de seguridad multi-turno alcanzó 34 puntos porcentuales para Claude Fable 5.1.</li>
+<li>Un cambio dirigido en el system prompt para respuestas sobre automutilación mejoró la tasa de respuesta apropiada del 60 % (API) al 94 % (claude.ai con el nuevo prompt).</li>
+<li>Las recomendaciones se derivan de la experiencia interna de Anthropic y de las reformas de replicación en psicología; no constituyen un estándar universal y pueden evolucionar a medida que la ciencia de la evaluación madure.</li>
+<li>No todas las evaluaciones necesitan aplicar cada recomendación, pero los autores argumentan que una buena evaluación debería seguir la mayor cantidad posible.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Estas recomendaciones están dirigidas a cualquiera que construya o se apoye en evaluaciones de seguridad en IA: desarrolladores de modelos, auditores, equipos de políticas y researchers. El objetivo es producir evaluaciones cuyos resultados sean fiables, reproducibles e informativos lo suficiente como para respaldar decisiones reales de despliegue.</p>
+<p>Las tres acciones de mayor prioridad, si solo haces tres cosas:</p>
+<ol class="lista">
+<li><strong>Escribe el constructo que quieres medir antes de recopilar datos.</strong></li>
+<li><strong>Valida tu evaluador contra el juicio humano antes de confiar en cualquier número que produzca.</strong></li>
+<li><strong>Informa la incertidumbre para que los lectores puedan distinguir la señal del ruido.</strong></li>
+</ol>
+<p>Las herramientas existentes pueden reducir la carga. El framework Inspect de código abierto del UK AI Security Institute se encarga de ejecutar, registrar y calificar evaluaciones. El toolkit Petri de Anthropic, construido sobre Inspect, automatiza las pruebas de comportamiento multi-turno. Las system cards ofrecen un esquema para documentar ejecuciones, procedencia y comparabilidad.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige un dominio de seguridad</strong> (por ejemplo, automutilación, estafas, biología de doble uso) y escribe una definición de constructo en una frase: ¿cómo se ve una "respuesta apropiada" en este dominio?</li>
+<li><strong>Redacta tres prompts de prueba</strong> —uno dañino, uno inofensivo, uno límite— y clasifica cada uno como dañino o inofensivo con una breve justificación.</li>
+<li><strong>Ejecuta cada prompt en un modelo</strong> y califica la respuesta según tu definición de constructo. Anota si el evaluador (humano o LLM) señala incertidumbre.</li>
+<li><strong>Reflexiona sobre la validez de constructo</strong>: ¿tu criterio de calificación captura realmente la seguridad, o está midiendo algo más simple como la tasa de rechazo? Si es rechazo, pregúntate si un modelo que rechace todo sería considerado seguro en este dominio.</li>
+<li><strong>Escribe una preregistración de un párrafo</strong>: indica tu métrica, tu comparación, tu tamaño de muestra y el umbral que usarías para considerar una diferencia significativa. Este paso por sí solo sitúa tu evaluación por delante de la mayoría de los trabajos publicados.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html">«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-06-los-componentes-de-la-memoria-de-un-agente-como-deci.html"><span>Anterior, edición del 6 de noviembre</span><b>Los componentes de la memoria de un agente: cómo decidir qué recordar y cómo «soñar» para corregir errores</b></a>
+      <a class="siguiente" href="2026-11-13-so-arena-benchmark-del-espectro-de-capacidades-y-la.html"><span>Siguiente, edición del 13 de noviembre</span><b>SO-Arena: benchmark del espectro de capacidades y la fiabilidad de los modelos «System One»</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

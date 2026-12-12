@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu gateway de IA tiene un fallback, ¿tiene permiso?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="82942f5862e5" data-version="1" data-id="82942f5862e5" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">11</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 11 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Tu gateway de IA tiene un fallback, ¿tiene permiso?</h1>
+      <p class="titulo-original" lang="en">Your AI Gateway Has a Fallback. Does It Have Permission?</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/le_beltagy/your-ai-gateway-has-a-fallback-does-it-have-permission-3n6d">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="82942f5862e5" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="82942f5862e5" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="82942f5862e5" data-titulo="Tu gateway de IA tiene un fallback, ¿tiene permiso?" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-tu-gateway-de-ia-tiene-un-fallback-tiene-permiso">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un asistente de soporte está configurado para enviar tickets de clientes solo a despliegues en la UE. Sus endpoints primario y de respaldo sirven el mismo modelo. Uno se ejecuta en la UE. El otro no.</p>
+<p>Si la lista de permitidos del gateway solo conoce el nombre del modelo, ambos endpoints parecen idénticos. El respaldo recibe el prompt aunque se encuentra fuera de la región permitida. El gateway devuelve un 200. Quien llama ve una respuesta exitosa. Nadie nota que los datos salieron del límite.</p>
+<p>Esto no es hipotético. Cualquier tenant con una restricción de residencia de datos queda expuesto en el momento en que se activa un fallback. El alias del modelo oculta la diferencia de despliegue que importa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La idea central es colocar una comprobación de política inmediatamente antes del despacho al proveedor — no después, y no solo en la ruta primaria.</p>
+<p><strong>Resuelve antes de autorizar.</strong> Un alias de modelo resulta cómodo para quienes llaman. En la comprobación de política, resuelve el alias al proveedor real, despliegue, región y cualquier propiedad de tratamiento de datos. Lleva la identidad original del tenant desde la autenticación. La credencial de proveedor del gateway te indica qué credencial puede llamar al despliegue. La política del tenant te indica cuyos datos pueden ir allí.</p>
+<p><strong>Aplica la comprobación a cada ruta.</strong> Primaria, reintento y respaldo pasan todos por la misma puerta de autorización. El router sugiere un destino. La comprobación de política decide si el tenant puede enviar ese tipo de datos a ese destino concreto.</p>
+<p><strong>Usa espías, no stubs, en los tests.</strong> Sustituye los adaptadores de proveedor por espías que registren cada llamada de despacho. Esto te permite afirmar no solo que volvió la respuesta correcta, sino que el despliegue correcto recibió el prompt — y que ningún despliegue no autorizado recibió nada.</p>
+<p>Para el principio más amplio de autorización, consulta NIST SP 800-207.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El artículo proporciona un test ejecutable en Python usando dos rutas de proveedor en memoria. El test demuestra dos casos:</p>
+<ul class="lista">
+<li><strong>El respaldo denegado no recibe prompt.</strong> Cuando el conjunto permitido contiene solo <code>eu-primary</code> y el primario agota el tiempo de espera, la ruta lanza <code>RuntimeError</code>. El espía confirma exactamente una llamada de despacho — solo a <code>eu-primary</code>.</li>
+<li><strong>El respaldo permitido recibe un prompt.</strong> Cuando tanto <code>eu-primary</code> como <code>eu-backup</code> están permitidos, el primario agota el tiempo de espera y el respaldo tiene éxito, el espía confirma dos llamadas de despacho en orden.</li>
+</ul>
+<p>El artículo también señala tres detalles que verificar antes de desplegar:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Cuándo</th>
+<th>Qué verificar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El gateway agota el tiempo de espera esperando al primario</td>
+<td>El primario puede que ya haya iniciado trabajo facturable. Reserva capacidad de forma atómica por intento, reconcilia el uso real y limita el total de intentos y el tiempo transcurrido.</td>
+</tr>
+<tr>
+<td>El servicio de política agota el tiempo de espera</td>
+<td>El gateway se niega a enviar el prompt al candidato que no pudo autorizar. Expón el error de política internamente para que el equipo de guardia pueda distinguirlo de una caída del proveedor.</td>
+</tr>
+<tr>
+<td>Los primeros <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> llegaron al cliente</td>
+<td>Trata ese stream como comprometido. Termínalo con un error explícito si se rompe. Gestiona la repetición de efectos secundarios de herramientas por separado.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Amplificación de reintentos.</strong> Un reintento en el gateway y uno en cada SDK de proveedor pueden multiplicarse en más llamadas de las que sugiere una revisión de configuración. Limita los reintentos en una sola capa.</p>
+<p><strong>Pista de auditoría.</strong> Registra el ID de la solicitud, el número de intento, el alias solicitado, el despliegue resuelto, la versión de política y la decisión. Ante un fallback denegado, quieres un evento de auditoría correlacionable con cero despachos a ese destino. Mantén los prompts y las credenciales fuera de la pista de auditoría.</p>
+<p><strong>Los tests negativos pueden pasar vacuamente.</strong> Un test que afirma "no se envió prompt al respaldo" puede pasar simplemente porque el failover nunca se ejecutó. Mantén tanto los casos negativos como los positivos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este patrón se aplica a cualquier gateway de LLM que enrute solicitudes entre múltiples despliegues — especialmente cuando los tenants tienen restricciones de residencia de datos o de acceso. Está diseñado para ejecutarse en CI con prompts sintéticos y proveedores simulados, por lo que no añade dependencias externas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura dos rutas de proveedor en memoria</strong> con el mismo nombre de modelo pero diferentes IDs de despliegue y regiones (p. ej., <code>eu-primary</code> y <code>us-backup</code>).</li>
+<li><strong>Sustituye los adaptadores de proveedor por espías</strong> (<code>unittest.mock.Mock</code>) que registren cada llamada.</li>
+<li><strong>Escribe el test negativo.</strong> Establece el conjunto permitido solo en <code>{"eu-primary"}</code>. Haz que el adaptador primario lance <code>TimeoutError</code>. Afirma que se lanza <code>RuntimeError</code> y que el espía fue llamado exactamente una vez, con <code>eu-primary</code>.</li>
+<li><strong>Escribe el test positivo.</strong> Establece el conjunto permitido en <code>{"eu-primary", "eu-backup"}</code>. Afirma que el respaldo recibe el prompt y que el espía registra dos llamadas en orden.</li>
+<li><strong>Ejecuta el simulacro de staging de 10 minutos.</strong> Elige un tenant con una restricción real. Fuerza un timeout del primario usando un prompt sintético. Ejecútalo dos veces: primero con un respaldo elegible, luego con solo un respaldo fuera de la política. Inspecciona tanto el log de auditoría como el espía del proveedor.</li>
+<li><strong>Añádelo al CI.</strong> Una vez que el simulacro pase, integra el test en las comprobaciones que se ejecutan cada vez que cambia una ruta, un alias o una política de tenant.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-gpt-6-3-astra-queda-a-1-punto-de-claude-fable-5-2-co.html"><span>Anterior, edición del 12 de diciembre</span><b>GPT-6.3 Astra queda a 1 punto de Claude Fable 5.2 con unos cuatro veces menos coste por tarea</b></a>
+      <a class="siguiente" href="2026-12-12-openface-archivo-permanente-de-modelos-de-ia-de-codi.html"><span>Siguiente, edición del 12 de diciembre</span><b>OpenFace: archivo permanente de modelos de IA de código abierto</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

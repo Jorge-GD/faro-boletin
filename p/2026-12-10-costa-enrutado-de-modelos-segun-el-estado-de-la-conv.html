@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CoSTA: enrutado de modelos según el estado de la conversación multi-turno. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9f109d0ad750" data-version="1" data-id="9f109d0ad750" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">18</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 18 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">CoSTA: enrutado de modelos según el estado de la conversación multi-turno</h1>
+      <p class="titulo-original" lang="en">CoSTA: Conversation State-Aware Routing for Multi-Turn Assistants</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.15189v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="9f109d0ad750" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9f109d0ad750" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9f109d0ad750" data-titulo="CoSTA: enrutado de modelos según el estado de la conversación multi-turno" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-costa-enrutado-de-modelos-segun-el-estado-de-la-conv">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>999 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los modelos de lenguaje disponibles para un asistente difieren en capacidad y coste de servicio. El enrutado debe emparejar cada solicitud con un modelo suficientemente capaz evitando un gasto innecesario. En conversaciones multi-turno, el último mensaje a menudo especifica insuficientemente la tarea. Un seguimiento como «haz lo mismo para el año anterior» no puede evaluarse de forma independiente del diálogo precedente y de los resultados de herramientas relevantes.</p>
+<p>Los enrutadores existentes como RouteLLM y Hybrid LLM aprenden las decisiones de enrutado a partir de comparaciones de calidad de las respuestas de los modelos o de preferencias. Cascadas como FrugalGPT y AutoMix evalúan las respuestas generadas antes de decidir si se necesitan llamadas adicionales a modelos. Estos enfoques ignoran el historial de la conversación o requieren una evaluación posterior a la generación.</p>
+<p>El desafío principal es predecir el nivel de modelo correcto a partir del estado de la conversación disponible antes de la generación de la respuesta. Un enrutado insuficiente conlleva riesgo de respuestas inadecuadas. Un enrutado excesivo genera un coste innecesario. La precisión de las etiquetas de nivel por sí sola no distingue estas consecuencias.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>CoSTA asigna cada turno a uno de cuatro niveles de modelo ordenados: simple, medio, complejo o razonamiento. Cada nivel se corresponde con un modelo aguas abajo. Los niveles se definen por el trabajo necesario para atender la solicitud en su contexto conversacional.</p>
+<p><strong>Entradas del enrutador:</strong></p>
+<ul class="lista">
+<li>El mensaje actual del usuario</li>
+<li>Resúmenes de turnos anteriores y actividad de herramientas</li>
+<li>Nombres de herramientas utilizados previamente</li>
+<li>Número de turnos de la conversación</li>
+</ul>
+<p>El enrutador excluye la respuesta del asistente al turno actual y las salidas de herramientas producidas durante él. Utiliza únicamente la información disponible en el punto de decisión de enrutado.</p>
+<p><strong>Pipeline de entrenamiento:</strong></p>
+<ol class="lista">
+<li>Recoger 8.047 turnos de un asistente empresarial a partir de interacciones reales con usuarios.</li>
+<li>Etiquetar cada turno mediante votación mayoritaria entre cinco jueces de lenguaje (GPT-5.4, Claude Opus 4.8, Gemini 3.6 Flash, Kimi K3, GLM 5.2).</li>
+<li>Ajustar mediante <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> 15 modelos de pesos abiertos con <button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button> por separado con entrada de solo último mensaje y con contexto de la conversación.</li>
+<li>Seleccionar el checkpoint con mayor macro-F1 de validación para cada condición de entrada.</li>
+</ol>
+<p><strong>Métrica de evaluación — CARS (Cost-Adjusted Routing Score):</strong>
+CARS combina penalizaciones asimétricas y normalizadas del índice de nivel con una penalización de coste de servicio. El enrutado insuficiente recibe la penalización más pesada (peso 0,5), seguido del enrutado excesivo (peso 0,4) y del coste adicional (peso 0,1). Las puntuaciones se sitúan en [0,5; 1], siendo las predicciones exactas puntuadas con 1. La puntuación está acotada y es invariante a la escala de precios.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Hallazgos principales:</strong></p>
+<ul class="lista">
+<li>El contexto de la conversación produce una mayor precisión de etiquetas de nivel que la entrada de solo último mensaje en 13 de 15 modelos en comparaciones de ejecución única.</li>
+<li>Las mejoras oscilan entre 1,9 y 4,2 puntos porcentuales para nueve modelos.</li>
+<li>Gemma 4 E4B alcanza un 88,0 % de precisión con contexto, frente al 72,0 % de la mejor precisión con prompting.</li>
+<li>En una reproducción offline frente a dos enrutadores desplegados, CoSTA utilizando la entrada cruda del turno anterior supera la precisión de etiquetas de nivel del enrutador de producción sin ajustar en 16,7 puntos porcentuales, con un CARS más alto y un coste estimado menor.</li>
+<li>La reproducción muestra un 12,2 % de coste aguas abajo estimado menor.</li>
+</ul>
+<p><strong>Letra pequeña y limitaciones:</strong></p>
+<ul class="lista">
+<li>Cada configuración utiliza una única semilla de entrenamiento. Las diferencias no se han contrastado estadísticamente.</li>
+<li>La comparación por reproducción cambia simultáneamente el modelo base, el fine-tuning y la entrada, por lo que no puede aislar la contribución del contexto.</li>
+<li>Todos los checkpoints obtienen puntuaciones más bajas en la prueba de turno anterior crudo, lo que destaca una posible discrepancia entre la entrada de entrenamiento y la de servicio.</li>
+<li>Las etiquetas de referencia son juicios de cinco modelos, no anotaciones humanas ni mediciones del éxito del modelo aguas abajo.</li>
+<li>La regla de desempate favorece los niveles menos frecuentes, lo que potencialmente sesga la evaluación entre enrutado insuficiente y excesivo.</li>
+<li>Las estimaciones de coste omiten los descuentos por entrada en caché y la computación del enrutador/resumidor.</li>
+<li>CARS utiliza pesos de penalización fijos y una longitud de salida asumida de 32.000 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>.</li>
+<li>Los resultados no establecen generalización entre productos, idiomas o pools de modelos aguas abajo.</li>
+<li>Las configuraciones de prompting se seleccionan en el split de test, lo que hace que su rendimiento reportado sea optimista.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>CoSTA está dirigido a asistentes empresariales que sirven múltiples niveles de modelo y necesitan enrutar solicitudes antes de la generación. Está diseñado para conversaciones multi-turno en las que el último mensaje por sí solo es insuficiente para juzgar la complejidad de la tarea. El sistema es aplicable cuando las definiciones de nivel permanecen fijas, incluso si cambian los modelos aguas abajo.</p>
+<p>Los autores publican como código abierto un benchmark sintético de 6.000 ejemplos generado por un LLM a partir de ejemplos empresariales reales. También publican tres checkpoints ajustados mediante fine-tuning sobre él: Qwen3-4B, Gemma 4 E4B y clef-flash. El benchmark sintético utiliza el mismo esquema y etiquetado por votación mayoritaria de cinco jueces que el dataset empresarial.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Descarga un checkpoint ajustado.</strong> Obtén uno de los modelos publicados como código abierto (p. ej., Qwen3-4B) desde Hugging Face.</li>
+<li><strong>Carga el benchmark sintético.</strong> Descarga el dataset de 6.000 ejemplos desde el repositorio de código abierto.</li>
+<li><strong>Ejecuta la inferencia sobre el split de test reservado.</strong> Suministra el contexto conversacional de cada ejemplo (mensaje actual, resúmenes, nombres de herramientas, número de turnos) al enrutador.</li>
+<li><strong>Calcula la precisión y la macro-F1.</strong> Compara los niveles predichos con las etiquetas de referencia.</li>
+<li><strong>Calcula CARS.</strong> Utiliza la fórmula CARS = 1 − 0,5·u − 0,4·o − 0,1·c, donde u y o son las distancias normalizadas de enrutado insuficiente y excesivo, y c es el coste adicional normalizado respecto al nivel de referencia.</li>
+<li><strong>Compara con las líneas base.</strong> Evalúa un predictor constante-medio (línea base de 52,9 % de precisión) y una variante de solo último mensaje para cuantificar la contribución del contexto.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-hermes-agent-agentes-autonomos-con-memoria-persisten.html"><span>Anterior, edición del 10 de diciembre</span><b>Hermes Agent: agentes autónomos con memoria persistente y skills reutilizables</b></a>
+      <a class="siguiente" href="2026-12-10-freehand-la-amarga-leccion-llega-a-los-arneses-de-ag.html"><span>Siguiente, edición del 10 de diciembre</span><b>Freehand: la amarga lección llega a los arneses de agentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

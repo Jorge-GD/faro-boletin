@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparar trazas para diagnosticar agentes que pierden rendimiento al pasar a un modelo más barato. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 3 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-03" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="13330f4cc8cd" data-version="2" data-id="13330f4cc8cd" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 3 de diciembre de 2026</span><span>Pieza 1 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Comparar trazas para diagnosticar agentes que pierden rendimiento al pasar a un modelo más barato</h1>
+      <p class="titulo-original" lang="en">Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.04118">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="13330f4cc8cd" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="13330f4cc8cd" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="13330f4cc8cd" data-titulo="Comparar trazas para diagnosticar agentes que pierden rendimiento al pasar a un modelo más barato" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-03-comparar-trazas-para-diagnosticar-agentes-que-pierde">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>97 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los sistemas agénticos descomponen tareas en componentes especializados —planificación, selección de herramientas, generación de código, recuperación—, cada uno impulsado por un backbone de modelo de lenguaje. Los desarrolladores suelen construir una primera versión funcional sobre un backbone de frontera y luego migrar a un modelo más pequeño y barato para producción. Este cambio rara vez preserva el comportamiento. Los prompts, los esquemas de salida y la lógica de control se escribieron contra el modelo original, y el nuevo backbone a menudo falla porque el sistema circundante asume convenciones que no sigue.</p>
+<p>La misma dificultad surge sin ningún cambio de backbone. Los sistemas agénticos son no deterministas: una tarea que tiene éxito en una ejecución puede fallar en la siguiente. En ambos casos el desarrollador hace la misma pregunta: ¿qué componente se rompió y qué debería cambiar?</p>
+<p>Las herramientas existentes se quedan cortas. Una puntuación de benchmark solo informa de que una ejecución falló. Las trazas de ejecución registran lo que ocurrió durante una ejecución, pero una única tarea fallida puede abarcar decenas de pasos, y el paso donde la ejecución se desvía rara vez es el paso donde el error se hace visible. Las plataformas de observabilidad estandarizan la recolección de trazas pero no diagnostican fallos. Los jueces LLM son costosos en trazas largas e inconsistentes entre benchmarks. Los métodos de atribución de fallos tienen baja precisión, y los métodos más potentes requieren reproducir pasos perturbados que no están disponibles en la telemetría ya recolectada. Las herramientas de reparación automática optimizan sin explicar los cambios que los desarrolladores empresariales deben aprobar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El analytics de comparación trata una ejecución exitosa como una demostración y encuentra dónde una ejecución fallida de la misma tarea se aparta por primera vez de ella. La hipótesis de trabajo es que las diferencias conductuales entre una ejecución exitosa y una fallida revelan requisitos que la ejecución fallida no satisfizo. Estos requisitos pueden extraerse de la telemetría existente mediante reglas de comparación derivadas de los prompts y los esquemas de salida de la aplicación —sin actualizaciones de pesos, sin reproducción de ejecución ni búsqueda sobre configuraciones alternativas.</p>
+<p><strong>Procedimiento.</strong> Para una tarea dada, el método empareja una ejecución exitosa con una fallida. Alinea ambas paso a paso a nivel de invocaciones individuales del agente y compara las salidas alineadas campo por campo. Las reglas de comparación son específicas de cada agente y se sintetizan una sola vez, offline, mediante un LLM que lee el prompt de ese agente. A partir de entonces, la comparación a nivel de traza se ejecuta de forma determinista sin llamadas al modelo. Solo se usa un LLM para interpretar el resultado agregado.</p>
+<p><strong>Primera divergencia.</strong> Cada par produce un informe de comparación de trazas que destaca su primera divergencia: la invocación más temprana cuya salida difiere conductualmente entre las dos ejecuciones. El informe también registra las divergencias posteriores y sus efectos aguas abajo.</p>
+<p><strong>Agregación y recomendación.</strong> Los informes se agrupan a través de muchas ejecuciones. Un LLM analiza el agregado para agrupar modos de fallo recurrentes, identificar causas probables y proponer cambios. El desarrollador elige qué cambios aplicar y vuelve a ejecutar el benchmark para confirmar que ayudan.</p>
+<p><strong>Dos escenarios, un mecanismo.</strong> En la migración de backbone, las dos ejecuciones provienen de backbones diferentes. En la autocomparación, ambas provienen de ejecuciones repetidas de una única configuración, y la pregunta es por qué una tarea a veces falla. El procedimiento de comparación es idéntico en ambos escenarios.</p>
+<p><strong>Contexto de despliegue.</strong> La capacidad está desplegada en AgMentor, un sistema desarrollado por IBM para evaluar y mejorar aplicaciones agénticas. Durante la incorporación, AgMentor inventaría los prompts y los esquemas de salida de la aplicación, asigna identidades estables a los componentes y genera reglas de comparación específicas de la aplicación. Una vez configurado, el analytics de comparación opera sobre la telemetría de ejecución en una representación estandarizada basada en las convenciones semánticas OpenTelemetry GenAI.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Migración de backbone en CUGA.</strong> Reemplazar Claude Opus 4.5 por GPT-OSS-120B en 128 tareas de AppWorld redujo la tasa de éxito de CUGA del 60,2 % al 35,9 %, una caída de 24,3 puntos. Tras una ronda de cambios guiados por trazas, GPT-OSS-120B alcanzó el 45,3 % (+9,4 pp), recuperando aproximadamente el 40 % del rendimiento perdido. Diecisiete tareas pasaron de fallo a éxito mientras cinco retrocedieron. La mejora global fue significativa según la prueba exacta de McNemar (p = 0,017).</p>
+<p><strong>Las ganancias varían según la dificultad.</strong> Las tareas medias mejoraron del 27,5 % al 45,0 % (+17,5 pp), dejando solo una brecha de 2,5 puntos respecto al modelo de referencia. Las fáciles mejoraron 9,3 puntos (62,8 % → 72,1 %). Las difíciles mejoraron solo 2,2 puntos (17,8 % → 20,0 %). Este patrón sugiere que el enfoque es más eficaz cuando el backbone objetivo puede realizar el comportamiento requerido pero lo hace de forma poco fiable, en lugar de cuando la brecha refleja una limitación fundamental de capacidad.</p>
+<p><strong>Informe único frente a informes divididos.</strong> Un único informe sobre las 128 tareas alcanzó el 46,1 % (+10,2 pp), frente al 45,3 % (+9,4 pp) del procedimiento dividido por dificultad. La diferencia fue de una tarea, lo que convierte el informe único en el flujo de trabajo más sencillo.</p>
+<p><strong>Agente ReAct en AppWorld.</strong> El mismo procedimiento aplicado a un agente ReAct (referencia: GPT-5.4, objetivo: GPT-OSS-120B) mostró ganancias en todos los niveles de dificultad. En Test-Easy (43 tareas), el éxito subió del 65,1 % al 72,1 % (+7,0 pp). En Test-Normal (168 tareas), subió del 45,0 % al 55,4 % (+10,4 pp). En Test-Challenge (417 tareas), subió del 26,0 % al 34,0 % (+8,0 pp). Las 43 tareas de diagnóstico formaban menos del 8 % del conjunto de evaluación.</p>
+<p><strong>Autocomparación.</strong> Para la autocomparación, se evaluaron un agente ReAct de LangGraph en los Niveles 1 y 3 de GAIA y MiroFlow en el Nivel 1 con Claude Sonnet 4.6 a lo largo de 10 ejecuciones por tarea. El enfoque mejoró sustancialmente la consistencia entre ejecuciones.</p>
+<p><strong>Contraste con problemas conocidos.</strong> Treinta hallazgos relacionados con CUGA se contrastaron con el repositorio de incidencias de CUGA. Tras la deduplicación, quedaron 19 hallazgos distintos: diez coincidían con incidencias abiertas, tres con incidencias resueltas, dos eran nuevos y cuatro se consideraron dudosos. Los dos hallazgos nuevos —fallo al verificar entidades ambiguas antes de la selección y fallo al enumerar el alcance de la aplicación antes de operaciones multiaplicación— dieron lugar a nuevas incidencias en CUGA. Ambos habían pasado desapercibidos a pesar de que los desarrolladores analizaban rutinariamente los registros de fallo con agentes de codificación.</p>
+<p><strong>Limitaciones.</strong> Los cuatro hallazgos dudosos propusieron mecanismos que no coincidían con la forma en que CUGA ejecuta realmente. Una recomendación plausible reprodujo un mecanismo que los desarrolladores habían evaluado previamente y encontraron que incrementaba el coste sin mejorar la precisión. El contraste no es una estimación formal de la precisión diagnóstica, ya que el repositorio de incidencias está incompleto y no se construyó como un conjunto de anotaciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El analytics de comparación está dirigido a desarrolladores que mantienen sistemas agénticos y necesitan diagnosticar fallos tras migraciones de backbone o entre ejecuciones repetidas. Convierte la telemetría que ya existe en diagnósticos a nivel de componente sin volver a ejecutar nada. El enfoque resulta más útil cuando los fallos reflejan comportamiento poco fiable y no una brecha fundamental de capacidad. Genera recomendaciones accionables y revisables que encajan en un ciclo de mejora empresarial donde los desarrolladores aprueban los cambios y los revalidan.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Recolecta trazas emparejadas.</strong> Ejecuta una tarea de benchmark dos veces con tu sistema agéntico. Conserva una ejecución exitosa y una fallida como trazas de ejecución en un formato estructurado (p. ej., convenciones OpenTelemetry GenAI).</p>
+</li>
+<li>
+<p><strong>Define tus componentes.</strong> Lista los componentes de tu sistema agéntico (p. ej., planificador, selector de herramientas, generador de código). Para cada uno, anota el prompt y el esquema de salida esperado.</p>
+</li>
+<li>
+<p><strong>Genera reglas de comparación.</strong> Usa un LLM para leer el prompt y el esquema de salida de cada componente. Pídele que produzca reglas que definan cómo extraer y comparar las salidas campo por campo.</p>
+</li>
+<li>
+<p><strong>Alinea y compara.</strong> Recorre ambas trazas paso a paso. En cada invocación alineada, aplica las reglas de comparación para identificar la primera divergencia a nivel de campo. Registra el nombre del componente, el campo divergente y la diferencia conductual.</p>
+</li>
+<li>
+<p><strong>Agrupa y clusteriza.</strong> Repite para múltiples pares de tareas. Agrupa las divergencias por componente y patrón de fallo. Busca modos recurrentes entre tareas.</p>
+</li>
+<li>
+<p><strong>Propón y valida.</strong> Para cada patrón recurrente, redacta un cambio dirigido (p. ej., ajustar un prompt, añadir un paso de verificación). Aplica el cambio, vuelve a ejecutar el benchmark y mide si el éxito de las tareas mejora.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-02-code-mode-dar-a-un-agente-una-api-entera-en-unos-1-0.html"><span>Anterior, edición del 2 de diciembre</span><b>Code Mode: dar a un agente una API entera en unos 1.000 tokens</b></a>
+      <a class="siguiente" href="2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec.html"><span>Siguiente, edición del 3 de diciembre</span><b>Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

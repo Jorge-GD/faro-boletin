@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Code Mode: dar a un agente una API entera en unos 1.000 tokens. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e76a035dd753" data-version="2" data-id="e76a035dd753" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">8</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 2 de diciembre de 2026</span><span>Pieza 8 de 8</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Code Mode: dar a un agente una API entera en unos 1.000 tokens</h1>
+      <p class="titulo-original" lang="en">Code Mode: give agents an entire API in 1,000 tokens</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.cloudflare.com/code-mode-mcp/">Original en blog.cloudflare.com</a>
+  <button type="button" class="boton" data-fav="e76a035dd753" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e76a035dd753" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e76a035dd753" data-titulo="Code Mode: dar a un agente una API entera en unos 1.000 tokens" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-02-code-mode-dar-a-un-agente-una-api-entera-en-unos-1-0">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Veinte cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p><button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> se ha convertido en el estándar para que los agentes de IA utilicen herramientas externas. Pero existe una tensión fundamental: los agentes necesitan muchas herramientas para realizar trabajo útil, sin embargo cada herramienta añadida llena la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> del modelo, dejando menos espacio para la tarea real.</p>
+<p>La API de Cloudflare por sí sola tiene más de 2.500 endpoints que abarcan DNS, Zero Trust, Workers, R2 y más. Un servidor MCP tradicional que mapee cada endpoint a una definición de herramienta separada consumiría 1,17 millones de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> — más que la ventana de contexto completa de los modelos fundacionales más avanzados.</p>
+<p>Cloudflare construyó inicialmente servidores MCP individuales para productos específicos, como un servidor MCP de DNS o un servidor MCP de Observabilidad de Workers. Cada servidor exportaba un conjunto fijo de herramientas mapeadas a operaciones de API. Este enfoque funcionaba para conjuntos de herramientas pequeños pero no podía escalar a la superficie completa de la API. Ninguna colección de servidores mantenidos manualmente podía seguir el ritmo de 2.500 endpoints.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Code Mode reemplaza miles de definiciones de herramientas individuales con dos herramientas genéricas: <code>search()</code> y <code>execute()</code>. Ambas aceptan una función async arrow de JavaScript como entrada. El modelo escribe código contra un SDK tipado en lugar de llamar a herramientas predefinidas una por una.</p>
+<p><strong>Descubrimiento con <code>search()</code>.</strong> El agente llama a <code>search()</code> para explorar la especificación OpenAPI de Cloudflare. El objeto de especificación tiene todas las <code>$refs</code> pre-resueltas inline. El agente escribe JavaScript para filtrar endpoints por producto, ruta, etiquetas o cualquier otro metadato. Puede reducir miles de endpoints al puñado que necesita. La especificación OpenAPI completa nunca entra en el contexto del modelo — el agente interactúa con ella solo a través de código.</p>
+<p><strong>Ejecución con <code>execute()</code>.</strong> Cuando el agente está listo para actuar, llama a <code>execute()</code>. El código generado puede realizar solicitudes autenticadas a la API de Cloudflare, manejar paginación, verificar respuestas y encadenar múltiples operaciones en una sola ejecución. El sandbox proporciona un cliente <code>cloudflare.request()</code> para realizar llamadas a la API.</p>
+<p><strong>Ejecución aislada (sandboxed).</strong> Ambas herramientas ejecutan el código generado dentro de un isolate Dynamic Worker — un sandbox ligero de V8 sin sistema de archivos, sin variables de entorno que puedan filtrarse mediante prompt injection, y con fetches externos desactivados por defecto. Las solicitudes salientes pueden controlarse explícitamente con outbound fetch handlers cuando sea necesario.</p>
+<p><strong>Ejemplo concreto.</strong> Un usuario le dice a su agente "protege mi origen de ataques DDoS." El agente primero llama a <code>search()</code> con código que filtra la especificación en busca de endpoints de WAF y ruleset en una zona. Reduce más de 2.500 endpoints a unos diez relevantes. A continuación, profundiza en el esquema de un endpoint específico para descubrir fases disponibles como <code>ddos_l7</code> y <code>http_request_firewall_managed</code>. Después, el agente cambia a <code>execute()</code> para listar rulesets existentes, inspeccionar configuraciones de DDoS y WAF, y actualizar niveles de sensibilidad — todo en llamadas encadenadas dentro de una sola ejecución. La operación completa, desde la búsqueda en la especificación hasta la actualización de configuración, requirió cuatro llamadas a herramientas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Reducción de tokens.</strong> Para la API de Cloudflare, Code Mode reduce los tokens de entrada en un 99,9 %. Un servidor MCP equivalente sin Code Mode consumiría 1,17 millones de tokens. El servidor Code Mode utiliza aproximadamente 1.000 tokens, y esta huella permanece fija sin importar cuántos endpoints de API existan.</p>
+<p><strong>Escalabilidad.</strong> Cuando Cloudflare añade nuevos productos, los mismos code paths de <code>search()</code> y <code>execute()</code> los descubren y llaman automáticamente. No se necesitan nuevas definiciones de herramientas ni nuevos servidores MCP. El servidor incluso soporta la API GraphQL Analytics.</p>
+<p><strong>Seguridad.</strong> El servidor es compatible con OAuth 2.1, utilizando Workers OAuth Provider para reducir el alcance de los tokens a los permisos seleccionados y aprobados por el usuario. El agente solo recibe las capacidades que el usuario otorgó explícitamente.</p>
+<p><strong>Comparación con alternativas.</strong> El Code Mode en el lado del cliente requiere que el agente se distribuya con acceso a un sandbox seguro. Los enfoques basados en CLI necesitan un shell, lo cual no todos los entornos proporcionan, e introducen una superficie de ataque más amplia. La búsqueda dinámica de herramientas, como la utilizada por Anthropic en Claude Code, aún requiere una función de búsqueda mantenida y cada herramienta coincidente sigue consumiendo tokens. El Code Mode en el lado del servidor combina las fortalezas de ambos: costo de tokens fijo independientemente del tamaño de la API, sin modificaciones en el lado del agente, descubrimiento progresivo integrado y ejecución segura en sandbox.</p>
+<p><strong>Limitaciones.</strong> Code Mode resuelve los costos de contexto para una sola API. Los agentes que necesitan múltiples servicios — Cloudflare junto con GitHub, una base de datos y un servidor de documentación interna — aún enfrentan presión sobre la ventana de contexto de cada servidor MCP adicional. Cloudflare está construyendo MCP Server Portals para componer múltiples servidores detrás de un único gateway con autenticación unificada y una integración de Code Mode que mantiene la misma huella de tokens fija.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El servidor MCP de Cloudflare está disponible ahora. Está diseñado para cualquier cliente MCP que necesite acceso programático a la API completa de Cloudflare. Los desarrolladores pueden usar un simple bucle de agente y aún así dar acceso a su agente a cada endpoint con descubrimiento progresivo de capacidades integrado.</p>
+<p>Para uso interactivo, apunta tu cliente MCP a la URL del servidor y serás redirigido a Cloudflare para autorizar y seleccionar permisos. Para CI/CD o automatización, crea un token de API de Cloudflare con los permisos que necesites. Tanto los tokens de usuario como los de cuenta están soportados y pueden pasarse como bearer tokens en la cabecera Authorization.</p>
+<p>Cloudflare también está publicando como open source un nuevo Code Mode SDK en el Cloudflare Agents SDK, para que puedas aplicar el mismo enfoque a tus propios servidores MCP y agentes de IA.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Añade el servidor a tu cliente MCP.</strong> Usa esta configuración:</li>
+</ol>
+<pre><code>{
+  "mcpServers": {
+    "cloudflare-api": {
+      "url": "https://mcp.cloudflare.com/mcp"
+    }
+  }
+}
+</code></pre>
+<ol start="2" class="lista">
+<li>
+<p><strong>Autoriza.</strong> Tu cliente te redirigirá a Cloudflare para otorgar permisos. Selecciona los scopes con los que quieras probar.</p>
+</li>
+<li>
+<p><strong>Busca endpoints.</strong> Pídele a tu agente que encuentre endpoints relacionados con un producto específico, como DNS o R2. El agente llamará a <code>search()</code> con código JavaScript que filtra la especificación OpenAPI. Observa cómo reduce miles de endpoints a un subconjunto relevante sin cargar la especificación completa en el contexto.</p>
+</li>
+<li>
+<p><strong>Ejecuta una llamada a la API.</strong> Pídele al agente que realice una operación de solo lectura, como listar zonas o recuperar registros DNS. El agente llamará a <code>execute()</code> con código que usa <code>cloudflare.request()</code> para realizar una llamada autenticada a la API.</p>
+</li>
+<li>
+<p><strong>Inspecciona el uso de tokens.</strong> Compara el conteo de tokens de las dos definiciones de herramientas (aproximadamente 1.000 tokens) con lo que requeriría un servidor MCP tradicional con definiciones de herramientas individuales para la misma superficie de API.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen.html"><span>Anterior, edición del 2 de diciembre</span><b>Context Clash: conflictos entre instrucciones de agentes de código en distintas herramientas</b></a>
+      <a class="siguiente" href="2026-12-03-comparar-trazas-para-diagnosticar-agentes-que-pierde.html"><span>Siguiente, edición del 3 de diciembre</span><b>Comparar trazas para diagnosticar agentes que pierden rendimiento al pasar a un modelo más barato</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

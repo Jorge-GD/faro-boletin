@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ASSAY: probar las ediciones del arnés del agente donde falla. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e075835c92a0" data-version="1" data-id="e075835c92a0" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">20</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 20 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">ASSAY: probar las ediciones del arnés del agente donde falla</h1>
+      <p class="titulo-original" lang="en">ASSAY: Testing Harness Edits Where the Agent Fails</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.17171v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="e075835c92a0" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e075835c92a0" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e075835c92a0" data-titulo="ASSAY: probar las ediciones del arnés del agente donde falla" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-assay-probar-las-ediciones-del-arnes-del-agente-dond">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>410 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La evolución automática de <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> mejora los agentes LLM editando los prompts, las herramientas, la memoria y la lógica de control alrededor de un modelo congelado. Cada ronda usa trayectorias fallidas para guiar las ediciones y comprueba si esas ediciones ayudan. Pero los resultados de trayectoria no sirven bien para ninguno de los dos pasos.</p>
+<p><strong>Los resultados no dicen dónde se fue mal la ejecución.</strong> La ejecución es estocástica. La mayoría de los métodos ejecuta cada tarea solo una vez y lee cada ejecución fallida por separado. En una tarea de WebShop, el harness sin cambios pasa en 9 de 12 ejecuciones. En ScienceWorld y AppWorld, el 44–47 % de las trayectorias fallidas corresponden a tareas que el mismo harness pasa en otra ejecución. El resultado también está retrasado: las ejecuciones fallidas se separan de las exitosas en el paso 3 pero se etiquetan como fallidas solo en el límite de pasos, 12 pasos después.</p>
+<p><strong>Los resultados no dicen si una edición ayudó donde actúa.</strong> Bajo ejecución estocástica, una nueva ejecución puede tomar un camino diferente, no llegar nunca al estado para el que se escribió el cambio, y aun así pasar. Ese paso se atribuye a la edición. Simplemente reejecutar el harness sin cambios convierte el 24–29 % de las tareas fallidas en pasos y el 18–21 % de las tareas exitosas en fallos. Seleccionar por puntuación puede, por tanto, seleccionar el candidato cuyo ruido fue más favorable.</p>
+<p>Los métodos existentes mejoran qué evidencia ve el proponente y cuán estricto es el umbral. Pero ambas decisiones siguen basándose en resultados de trayectoria, que son inadecuados para cualquiera de las dos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Assay trata cada edición candidata como una hipótesis: en un estado de ejecución específico, un cambio específico aumenta la probabilidad de que la trayectoria tenga éxito. Comprobarlo requiere una localización y una comparación controlada en ella. Assay lo materializa en tres etapas.</p>
+<p><strong>Localizar.</strong> Para cada tarea de descubrimiento, Assay ejecuta el harness actual varias veces y fusiona las trayectorias en un árbol de prefijos. Cada nodo representa un prefijo ejecutado. Si trayectorias exitosas y fallidas pasan por el mismo nodo, el nodo lleva una distribución posterior de éxito desde ese estado. Los nodos se ordenan por una puntuación de prioridad que combina cuánto fallo contienen con cuánto siguen siendo inciertos. El estado donde las ejecuciones exitosas y fallidas se separan se convierte en el caso para una edición candidata.</p>
+<p><strong>Probar.</strong> Cada edición candidata se filtra sin conexión en ejecuciones registradas y luego se prueba reproduciendo el prefijo registrado hasta el estado de divergencia. Desde ese mismo estado, Assay continúa una vez con la edición y una vez sin ella. Este contrafactual pareado asegura que un paso alcanzado por otro camino no se atribuya a la edición.</p>
+<p><strong>Admitir.</strong> Los candidatos que ganan localmente se heredan solo tras una prueba secuencial sobre estados que el proponente nunca vio. Las ediciones supervivientes se prueban del mismo modo en tareas no vistas por lotes y se heredan solo cuando la evidencia es clara.</p>
+<p>El proponente es el propio modelo ejecutor, así que ninguna ganancia proviene del conocimiento de un modelo más fuerte. La evolución usa tareas de descubrimiento (in-sample) para la generación de propuestas y tareas de validación (held-out) solo para la admisión.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Assay se evaluó en cuatro benchmarks de agentes interactivos: WebShop, ScienceWorld, AppWorld y GAIA2. Los ejecutores son Qwen3.8-27B y DeepSeek V4.1-Flash, ambos congelados. Todos los métodos parten del mismo harness, usan el modelo ejecutor como proponente y buscan bajo el mismo presupuesto de rollouts del ejecutor.</p>
+<p><strong>Resultados principales.</strong> Assay logra la puntuación de test más alta entre los métodos de evolución en las ocho combinaciones benchmark–ejecutor. Lidera a la mejor baseline en cada celda entre 3,1 y 10,4 puntos, con una media de 5,6 puntos por encima. Gasta menos rollouts que cualquier baseline en siete de las ocho combinaciones. Ninguna baseline es consistentemente la más fuerte entre combinaciones.</p>
+<p><strong>Comparación Best-of-N.</strong> Best-of-N extrae ediciones individuales del mismo proponente sobre los mismos casos pero no las prueba. Queda por detrás de Assay entre 6,1 y 22,3 puntos (10,7 de media). El proponente por sí solo no explica la ganancia.</p>
+<p><strong>Ganancias sobre el harness baseline.</strong> Las ganancias son mayores en WebShop y AppWorld (+19,6 a +64,6 puntos), donde el harness inicial es más débil. Son menores en ScienceWorld (+11,2 y +15,1), donde el harness inicial ya puntúa 74 y 81, y en GAIA2 (+8,6 y +9,5), donde ninguna baseline gana más de 4,7 puntos sobre el harness inicial.</p>
+<p><strong>Ablación.</strong> Eliminar el árbol de prefijos y usar fallos aleatorios reduce el éxito en WebShop un 21,7 %. Usar una sola ejecución en lugar de varias la reduce un 74,5 %. Reemplazar la reproducción pareada por comparación de trayectoria completa la reduce un 16,5 %. Usar puntuación antes vs. después la reduce un 11,0 %. Usar un test held-out de tamaño fijo en lugar de secuencial la reduce un 5,0 %.</p>
+<p><strong>Limitaciones.</strong> Assay prueba candidatos pero no los mejora. Cuando ninguna propuesta captura lo que escribiría un experto, una prueba fiable solo puede rechazar. También es menos adecuado para entornos que no pueden restaurarse desde un prefijo registrado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Assay está diseñado para cualquier entorno donde el harness de un agente LLM (prompts, herramientas, memoria, lógica de control) pueda editarse alrededor de un modelo congelado. Se aplica a benchmarks interactivos donde el agente realiza acciones multinivel y los resultados son estocásticos. El método resulta más valioso cuando el harness inicial es débil y el presupuesto de búsqueda es limitado, ya que gasta menos rollouts que las baselines mientras encuentra mejores ediciones.</p>
+<p>El requisito clave es que el entorno pueda restaurarse desde un prefijo registrado, de modo que se puedan ejecutar continuaciones pareadas desde el mismo estado. El método separa los roles del proponente (que genera las ediciones candidatas) y de la prueba (que decide si conservarlas), lo que lo hace compatible con cualquier proponente.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura un harness de agente simple.</strong> Elige un LLM congelado y dale un bucle básico observar–actuar sobre un entorno de tareas (p. ej., un juego basado en texto o una tarea de navegación web).</p>
+</li>
+<li>
+<p><strong>Ejecuta múltiples rollouts por tarea.</strong> Ejecuta la misma tarea 5–10 veces con distintas semillas. Registra las observaciones, acciones y resultado de cada trayectoria.</p>
+</li>
+<li>
+<p><strong>Construye un árbol de prefijos.</strong> Fusiona las trayectorias. Identifica los nodos donde las ejecuciones exitosas y fallidas divergen. Esos son tus puntos de intervención candidatos.</p>
+</li>
+<li>
+<p><strong>Escribe una edición candidata.</strong> En un estado de divergencia, propone un cambio pequeño (p. ej., añadir una nota, bloquear una acción, reescribir una observación).</p>
+</li>
+<li>
+<p><strong>Ejecuta continuaciones pareadas.</strong> Reproduce el prefijo registrado hasta el estado de divergencia. Continúa una vez con la edición y una vez sin ella. Compara los resultados.</p>
+</li>
+<li>
+<p><strong>Prueba sobre estados reservados.</strong> Repite la prueba pareada sobre estados no utilizados durante la generación de propuestas. Conserva la edición solo si sigue ayudando de media.</p>
+</li>
+</ol>
+<p>Esto refleja las tres etapas de Assay —Localizar, Probar, Admitir— en miniatura. El paso de continuación pareada es la diferencia crítica frente a simplemente reejecutar y comprobar la puntuación.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-minimax-code-ingenieria-del-arnes-para-la-eficiencia.html"><span>Anterior, edición del 11 de diciembre</span><b>MiniMax Code: ingeniería del arnés para la eficiencia de agentes</b></a>
+      <a class="siguiente" href="2026-12-11-reparacion-de-trayectorias-de-agentes-multi-turno-me.html"><span>Siguiente, edición del 11 de diciembre</span><b>Reparación de trayectorias de agentes multi-turno mediante replay parcial con intervención</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

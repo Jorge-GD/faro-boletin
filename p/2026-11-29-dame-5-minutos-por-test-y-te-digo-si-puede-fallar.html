@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dame 5 minutos por test y te digo si puede fallar. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 29 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-29" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="8b35e12d4490" data-version="2" data-id="8b35e12d4490" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 29 de noviembre de 2026</span><span>Pieza 2 de 3</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Dame 5 minutos por test y te digo si puede fallar</h1>
+      <p class="titulo-original" lang="en">Give me 5 minutes per test and I&#x27;ll show you if it can fail</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/heinrichneb/my-ai-wrote-a-safety-check-it-stayed-green-without-the-feature-1749">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="8b35e12d4490" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="8b35e12d4490" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="8b35e12d4490" data-titulo="Dame 5 minutos por test y te digo si puede fallar" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-29-dame-5-minutos-por-test-y-te-digo-si-puede-fallar">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>22 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de codificación con IA producen grandes volúmenes de pruebas que están en verde desde el momento en que se escriben. En un caso documentado, 13 pruebas devolvieron verde mientras la línea que se suponía que debían probar estaba comentada. Las pruebas pasaron porque nunca ejecutaron el código real.</p>
+<p>Una comprobación que nunca ha dicho que no es un adorno educado. Habría permanecido en verde incluso si la funcionalidad protegida hubiera sido eliminada por completo. La única forma de descubrirlo es hacer una sola pregunta: <em>¿qué haría que esto se pusiera en rojo?</em> Si la respuesta es "nada", la prueba no vale nada.</p>
+<p>El problema se agrava con los agentes porque nadie verifica manualmente que una prueba pueda fallar, y los agentes nunca lo hacen a menos que se les fuerce.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Un <strong>control negativo</strong> invierte la pregunta habitual. Una comprobación normal pregunta: <em>¿pasa con lo correcto?</em> Un control negativo pregunta: <em>¿falla con lo incorrecto?</em></p>
+<p>Ejecutas la misma prueba contra algo que se supone que está roto. Si la comprobación sigue pasando, no puede distinguir lo bueno de lo malo, y un resultado en verde no significa nada.</p>
+<h3>El procedimiento de cinco minutos</h3>
+<p><strong>Paso 1 — Encuentra una forma de desactivar la funcionalidad.</strong> Las opciones más baratas son una variable de entorno que la desactive (p. ej., <code>RATE_LIMIT_DISABLED=1</code>), un fixture antiguo, o un archivo conocido como roto. Si no existe ningún interruptor, añade uno — aproximadamente cinco líneas de código.</p>
+<p><strong>Paso 2 — Ejecuta la prueba con la funcionalidad desactivada.</strong> Debe fallar.</p>
+<pre><code>RATE_LIMIT_DISABLED=1 node --test test/rate-limit.test.mjs
+echo $?
+</code></pre>
+<p>El código de salida 0 significa que la prueba pasa sin la funcionalidad — está muerta. El código de salida 1 significa que la prueba puede decir que no.</p>
+<p><strong>Paso 3 — Integra ambas ejecuciones en un solo gate.</strong> El artículo usa una herramienta gratuita pequeña llamada <strong>proof-gate</strong> (un archivo, licencia MIT, sin dependencias, Node 18+). Defines una tarea con una comprobación normal y un control que ejecuta la misma prueba pero con la funcionalidad desactivada mediante una variable de entorno.</p>
+<pre><code>{
+  "tasks": {
+    "rate-limit": {
+      "checks": [
+        { "name": "acceptance", "run": "node --test test/rate-limit.test.mjs" }
+      ],
+      "controls": [
+        {
+          "name": "says no to the version without the limit",
+          "run": "node --test test/rate-limit.test.mjs",
+          "env": { "RATE_LIMIT_DISABLED": "1" }
+        }
+      ]
+    }
+  }
+}
+</code></pre>
+<p><strong>Paso 4 — Ejecuta el gate.</strong></p>
+<pre><code>node proof-gate.mjs rate-limit
+</code></pre>
+<p>Cuando la prueba está viva, el gate reporta <code>GATE: 0 (2/2)</code> — tanto la comprobación como el control pasaron (el control pasó al fallar, lo cual es correcto). Cuando la prueba está muerta, el gate reporta <code>GATE: 1 (1/2)</code> — la comprobación pasó pero el control no hizo su trabajo.</p>
+<p>El gate cuenta un control como verde solo cuando falla. Ese es todo el truco.</p>
+<h3>Tres formas de romper una funcionalidad a propósito</h3>
+<p>Si aún no existe un interruptor, estas funcionan sin cambiar el código del producto:</p>
+<ul class="lista">
+<li>Comenta la única línea que la prueba cubre, ejecuta la prueba, restaura la línea.</li>
+<li>Ejecuta la prueba contra un commit anterior usando <code>git stash</code> y <code>git checkout &lt;old-sha&gt; -- src/feature.ts</code>.</li>
+<li>Apunta la prueba a un archivo fixture con datos incorrectos.</li>
+</ul>
+<p>Las tres siguen la misma idea: haz que la cosa sea incorrecta y observa si se pone en rojo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El gate impone una regla estricta: se niega a ejecutar una tarea que no tenga ningún control. Reporta <code>GATE: 2 (refused)</code> con código de salida 2. Rechazado nunca es verde, así que un agente no puede saltarse el paso dejándolo fuera.</p>
+<p>El artículo recomienda añadir una regla a <code>CLAUDE.md</code> o <code>AGENTS.md</code>:</p>
+<ul class="lista">
+<li>Cada tarea necesita al menos un control: la misma comprobación apuntada a algo roto. Debe fallar.</li>
+<li>Si un control pasa, arregla la comprobación, no el control.</li>
+</ul>
+<p>La segunda línea cierra una laguna en la que un agente que ve un control que pasa simplemente podría eliminarlo.</p>
+<h3>Limitaciones</h3>
+<ul class="lista">
+<li>Un control demuestra que la comprobación <em>puede</em> fallar. No demuestra que la comprobación pruebe lo <em>correcto</em>. Una prueba de un comportamiento incorrecto puede tener un control perfecto.</li>
+<li>Algunas funcionalidades no tienen un interruptor barato (p. ej., un flujo de pago, un envío de correo electrónico). Ahí necesitas un fake que falle a propósito, lo cual lleva más de cinco minutos.</li>
+<li>No sustituye leer el diff. Te dice a qué pruebas merecen menos confianza.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La idea central es una sola pregunta para mantener: por cada prueba que un agente te entregue, pregunta <em>¿se ha puesto esto en rojo alguna vez?</em> Si nadie puede decir que sí, no sabes lo que hace la prueba.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Elige la prueba más reciente que haya escrito tu agente.</li>
+<li>Encuentra una forma de desactivar la funcionalidad que protege — una variable de entorno, una línea comentada, o un commit anterior.</li>
+<li>Ejecuta la prueba con la funcionalidad desactivada.</li>
+<li>Si sigue en verde, has encontrado una prueba muerta. Lo hiciste en menos de cinco minutos.</li>
+<li>Si no existe un interruptor, añade uno (aproximadamente cinco líneas), y luego repite.</li>
+<li>Para hacerlo repetible, integra tanto la ejecución normal como la ejecución desactivada en una configuración de gate para que la comprobación se ejecute automáticamente.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-02-ci-en-verde-errores-silenciados-los-agentes-quitan-e.html">CI en verde, errores silenciados: los agentes quitan el aviso y dejan el bug</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html">El estado de la evaluación de IA: modelos, agentes, productos e IA física</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi.html">Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec.html">Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-11-23-como-construir-y-mantener-una-evaluacion-agentica.html">Cómo construir y mantener una evaluación agéntica</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html"><span>Anterior, edición del 29 de noviembre</span><b>¿Cambia el enfoque de la tarea el comportamiento de Claude Code? Estudio preliminar</b></a>
+      <a class="siguiente" href="2026-11-29-medi-el-coste-de-contexto-de-13-658-servidores-mcp-l.html"><span>Siguiente, edición del 29 de noviembre</span><b>Medí el coste de contexto de 13.658 servidores MCP: la mayoría son baratos, unos pocos se comen toda la ventana</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Spring AI Agent: fundamentos de agentes tipados para Java y Kotlin. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 4 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-04" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="1cf085d0bfaa" data-version="2" data-id="1cf085d0bfaa" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 4 de diciembre de 2026</span><span>Pieza 2 de 6</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">Spring AI Agent: fundamentos de agentes tipados para Java y Kotlin</h1>
+      <p class="titulo-original" lang="en">Introducing Spring AI Agent: Type-Safe Agentic Foundations for Java and Kotlin</p>
+      <div class="acciones">
+  <a class="boton" href="https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/">Original en spring.io</a>
+  <button type="button" class="boton" data-fav="1cf085d0bfaa" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="1cf085d0bfaa" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="1cf085d0bfaa" data-titulo="Spring AI Agent: fundamentos de agentes tipados para Java y Kotlin" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-04-spring-ai-agent-fundamentos-de-agentes-tipados-para">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>22 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Construir aplicaciones agénticas en la JVM carecía de una base unificada y tipada de forma segura. Los desarrolladores necesitan una forma de definir agentes con contratos de entrada y salida claros, componerlos en flujos de trabajo y gestionar preocupaciones del mundo real como la durabilidad, las interrupciones human-in-the-loop y la orquestación multiagente. Los enfoques existentes a menudo obligan a elegir entre la complejidad reactiva y un soporte limitado de streaming, y las incompatibilidades de tipos solo se detectan en tiempo de ejecución.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Abstracción central: <code>Agent&lt;I, O&gt;</code></h3>
+<p>Cada agente implementa <code>Agent&lt;I, O&gt;</code>, donde <code>I</code> y <code>O</code> suelen ser registros de Java o clases de datos de Kotlin. La abstracción expone tanto la ejecución síncrona (<code>result</code>) como la asíncrona (<code>run</code>), además de métodos <code>resume</code> para escenarios human-in-the-loop.</p>
+<h3><code>ChatClientAgent</code></h3>
+<p>Envuelve un <code>ChatClient</code> existente como un <code>Agent&lt;String, O&gt;</code>. Cuando <code>O</code> no es <code>String</code>, utiliza salida estructurada. Por el contrario, cualquier <code>Agent&lt;I, O&gt;</code> puede registrarse como herramienta en un <code>ChatClient</code> mediante <code>AgentTools.asToolCallback()</code>.</p>
+<h3><code>ModelGraphAgent</code> y grafos tipados de forma segura</h3>
+<p><code>ModelGraphAgent</code> compone un agente como un grafo dirigido. Los nodos pueden ser llamadas a modelos, bucles de llamadas a herramientas, comprobaciones deterministas o interrupciones human-in-the-loop. Cada nodo y arista está tipado de forma segura: el compilador detecta las incompatibilidades antes de la ejecución. Kotlin recibe soporte DSL de primera clase.</p>
+<h3><code>GraphAgent</code> para orquestación multiagente</h3>
+<p><code>GraphAgent</code> utiliza el mismo modelo de grafo para orquestar varios agentes, cada uno como un nodo. Los <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> pueden tener su propio modelo, herramientas, instrucciones y permisos, lo que permite patrones de mínimo privilegio. El siguiente agente en ejecutarse se elige de forma determinista según el grafo.</p>
+<h3>Ejecución paralela y políticas de selección</h3>
+<p><code>AgentNodes.parallel(..)</code> ejecuta ramas de forma concurrente. Una <code>SelectionPolicy</code> elige el resultado: las opciones incluyen <code>first()</code>, <code>all()</code>, <code>firstMatching(..)</code> y <code>atLeast(n, timeout)</code>. Las ramas no seleccionadas se cancelan.</p>
+<h3>Streaming con <code>Source&lt;T&gt;</code> e hilos virtuales</h3>
+<p>Spring AI Agent es el primer proyecto de Spring construido sobre <code>stream-source</code>, una biblioteca que admite streaming imperativo mediante hilos virtuales. Se leen los eventos con un bucle simple <code>receiveNext()</code>. Cuando los hilos virtuales no están disponibles (Java 17), la ejecución recurre a hilos de plataforma. Se proporcionan adaptadores a <code>Publisher&lt;T&gt;</code> de Reactive Streams.</p>
+<h3>Funcionalidades: hooks, interceptores y listeners</h3>
+<ul class="lista">
+<li>Los <strong>hooks</strong> se ejecutan en los límites de la ejecución (inicio, finalización, fallo, interrupción).</li>
+<li>Los <strong>interceptores</strong> envuelven llamadas a modelos, llamadas a herramientas y nodos para modificarlos, reintentarlos u omitirlos.</li>
+<li>Los <strong>listeners</strong> observan eventos tipados o activan tareas de larga duración.</li>
+</ul>
+<p>Las funcionalidades instaladas en el agente de nivel superior también se aplican a cada subagente.</p>
+<h3>Durabilidad</h3>
+<p><code>SessionFeature</code> proporciona memoria de conversación con compactación. <code>CheckpointFeature</code> permite reanudar una ejecución tras un fallo o una espera humana, con almacenes de checkpoints en memoria y en fichero incluidos de serie. Los checkpoints se guardan tras cada nodo y cada ronda de herramientas, a cualquier nivel de profundidad.</p>
+<h3>Soporte del protocolo A2A</h3>
+<p>Cualquier <code>Agent&lt;I, O&gt;</code> puede exponerse como un servidor A2A. Los agentes remotos pueden invocarse mediante <code>A2ARemoteAgent</code> y componerse con agentes locales en grafos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>Spring AI Agent está construido sobre Spring AI 2.1, que ya añadió memoria de sesión con compactación, confirmación de llamadas a herramientas y razonamiento que sobrevive a los viajes de ida y vuelta.</li>
+<li>El proyecto se inspira en el framework Koog de JetBrains, con ambos equipos colaborando en el diseño.</li>
+<li>El modelo de streaming <code>Source&lt;T&gt;</code> elimina la dependencia obligatoria de Reactor para las APIs de streaming.</li>
+<li>Spring AI 3.0 planea adoptar el modelo compatible con hilos virtuales para todas las APIs, recomendando Spring MVC y RestClient con hilos virtuales en Java 25+, mientras sigue admitiendo Java 17 y Java 21.</li>
+<li><code>ModelGraphAgent</code> solo procesa salidas completas, por lo que las salvaguardas se aplican a la salida completa, no al texto transmitido parcialmente.</li>
+<li>La propagación de contexto controla lo que los subagentes ven: <code>DELEGATED</code> añade la petición/respuesta a la conversación del padre; <code>FORKED</code> da a cada rama paralela una copia.</li>
+<li>El proyecto está en incubación en <code>spring-projects-experimental/spring-ai-agent</code> durante los próximos meses antes de integrarse en Spring AI 3.0, previsto para mayo de 2027.</li>
+<li>La versión 0.8.0 se ha publicado para obtener comentarios tempranos.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Spring AI Agent está dirigido a desarrolladores de Java y Kotlin que construyen aplicaciones agénticas en la JVM, desde chatbots de un solo agente hasta flujos de trabajo multiagente complejos con durabilidad, pasos human-in-the-loop e interoperabilidad entre agentes de distintos servicios mediante A2A.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Añade la dependencia de Spring AI Agent 0.8.0 a un proyecto Spring Boot dirigido a Java 21+ (o Java 25 para hilos virtuales).</li>
+<li>Crea un <code>ChatClient</code> con tu modelo preferido y envuélvelo como agente:
+   <code>java
+   Agent&lt;String, String&gt; myAgent = ChatClientAgent.builder(chatClient)
+       .name("assistant").description("Answers questions").build();</code></li>
+<li>Ejecútalo de forma asíncrona y transmite eventos usando <code>Source&lt;T&gt;</code>:
+   <code>java
+   try (AgentRun&lt;String&gt; run = myAgent.run("Hello")) {
+       Source&lt;AgentEvent&gt; events = run.events();
+       while (events.receiveNext()) {
+           if (events.next() instanceof ModelFrameEvent(_, TextDelta(var text))) {
+               System.out.print(text);
+           }
+       }
+   }</code></li>
+<li>Compón un grafo simple con un bucle de llamadas a herramientas y un nodo de salvaguarda usando <code>ModelGraphAgent</code> para ver la orquestación tipada de forma segura en acción.</li>
+<li>Comparte comentarios mediante issues de GitHub en el repositorio <code>spring-projects-experimental/spring-ai-agent</code>.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-04-objeciones-a-la-ia-la-lista-personal-contra-los-llm.html"><span>Anterior, edición del 4 de diciembre</span><b>Objeciones a la «IA»: la lista personal contra los LLM</b></a>
+      <a class="siguiente" href="2026-12-04-rlvr-mejora-que-los-agentes-ganen-mas-pero-no-necesa.html"><span>Siguiente, edición del 4 de diciembre</span><b>RLVR mejora que los agentes ganen más, pero no necesariamente que razonen de forma más fiable</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

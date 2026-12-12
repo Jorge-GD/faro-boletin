@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pruebas de simulación determinista. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 17 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-17" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="890c57ba47bf" data-version="2" data-id="890c57ba47bf" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 17 de noviembre de 2026</span><span>Pieza 1 de 1</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">Pruebas de simulación determinista</h1>
+      <p class="titulo-original" lang="en">Deterministic Simulation Testing</p>
+      <div class="acciones">
+  <a class="boton" href="https://martinfowler.com/articles/deterministic-simulation-testing.html">Original en martinfowler.com</a>
+  <button type="button" class="boton" data-fav="890c57ba47bf" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="890c57ba47bf" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="890c57ba47bf" data-titulo="Pruebas de simulación determinista" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-17-pruebas-de-simulacion-determinista">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>30 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los sistemas distribuidos son célebres por lo difícil que resulta probarlos. Los errores sutiles aparecen en sistemas bien arquitectados y muy probados que llevan años funcionando de forma fiable en producción. La suite de pruebas Jepsen expone con regularidad violaciones críticas de consistencia y escenarios de split-brain en bases de datos consolidadas.</p>
+<p>Los mecanismos de prueba estándar se quedan cortos. Las pruebas unitarias validan la lógica local de forma aislada. Las pruebas de integración validan las interacciones entre componentes. Ninguna demuestra lo que observan los clientes cuando parte del sistema falla mientras hay peticiones en vuelo. Los escenarios end-to-end se centran sobre todo en verificar la funcionalidad y en ceñirse al camino feliz.</p>
+<p>Los errores más difíciles viven en las interacciones impredecibles entre componentes e infraestructura, donde se solapan los fallos parciales y el tráfico real. Estos errores se manifiestan como <strong>fallos grises</strong>: condiciones degradadas extremadamente difíciles de reproducir bajo demanda:</p>
+<ul class="lista">
+<li>Un nodo no se desconecta limpiamente. Funciona de forma errática e introduce anomalías sutiles.</li>
+<li>Una red no se particiona limpiamente. Sufre enrutamiento asimétrico, descarta selectivamente un pequeño porcentaje de paquetes o retrasa mensajes concretos el tiempo justo para provocar un timeout en un nodo pero no en otro.</li>
+<li>Un proceso no necesariamente se bloquea. Experimenta una pausa de Stop-The-World Garbage Collection en la JVM, o throttling de CPU. La pausa dura lo justo para provocar un entrelazado de mensajes nefasto y que el nodo se pierda un latido de consenso, para despertar segundos después sin saber nunca que estuvo pausado.</li>
+<li>Un disco no falla por completo. Experimenta un pico de latencia localizado—tarda 500ms en sincronizar un Write-Ahead Log (WAL) en lugar de 2ms—o corrompe silenciosamente unos pocos sectores sin provocar un fallo de hardware completo.</li>
+</ul>
+<p>La ingeniería del caos comprueba si un sistema se mantiene disponible bajo fallo. Introduce disrupciones como terminar pods o interrumpir el tráfico de red mientras supervisa la salud de la infraestructura. Pero la disponibilidad no es lo mismo que la corrección. Un sistema puede reiniciar pods, seguir sirviendo tráfico y permanecer dentro de los límites de latencia y aun así violar la semántica de la que depende el cliente. Devolver una respuesta exitosa con datos obsoletos o corruptos significa que el sistema está técnicamente disponible, pero es incorrecto desde la perspectiva del usuario.</p>
+<p>Jepsen detecta violaciones de corrección ejecutando un sistema real, inyectando fallos, registrando el historial de operaciones visible para el cliente y comprobando si ese historial es coherente con la semántica declarada del sistema. Pero encontrar un error es solo la mitad del trabajo. Para arreglar un error, primero hay que reproducirlo. Aquí es donde las pruebas en vivo chocan contra un muro.</p>
+<p>Reproducir un fallo en un clúster real falla en dos niveles distintos:</p>
+<ol class="lista">
+<li><strong>Calendarios de fallo sin semilla.</strong> Los fallos se introducen de forma aleatoria para imitar condiciones de producción impredecibles. Si esa aleatoriedad no está sembrada, cada ejecución de la prueba genera una secuencia completamente distinta de fallos en momentos distintos. Un error encontrado en una ejecución no se puede reproducir porque el banco de pruebas no puede regenerar ese calendario.</li>
+<li><strong>No determinismo de la ejecución.</strong> Incluso con la secuencia exacta de fallos, no se garantiza que el sistema produzca la misma ejecución. El software se ejecuta contra el tiempo real del reloj de pared, la planificación asíncrona de hilos del sistema operativo y los búferes reales de red y disco. Un desplazamiento microscópico de temporización cambia qué mensajes están en vuelo en el milisegundo exacto en que golpea el fallo.</li>
+</ol>
+<p>Considera una escritura por quórum en la que un réplica queda aislada por un fallo de red. En la Ejecución 1, el acuse de recibo de Byzantium llega pronto, Athens forma un quórum y Alice recibe un éxito. En la Ejecución 2, con el mismo fallo inyectado, el acuse de recibo de Byzantium se retrasa en tránsito. Athens agota el timeout y devuelve un fallo a Alice. Ninguno de los dos resultados es incorrecto, pero son ejecuciones distintas de la misma prueba. Si un error vivía solo en el camino de la Ejecución 2, volver a ejecutar la prueba podría caer siempre en la Ejecución 1 y perder el error.</p>
+<p>Hay cuatro grandes fuentes de no determinismo:</p>
+<ul class="lista">
+<li><strong>Reloj y tiempo.</strong> La misma operación puede tardar 40ms en una ejecución y 120ms en la siguiente. Los relojes de pared también pueden dar saltos cuando NTP los corrige.</li>
+<li><strong>Planificación de hilos.</strong> El sistema operativo decide qué hilo se ejecuta a continuación, y esa decisión cambia con la carga, el número de núcleos y lo que más se esté ejecutando.</li>
+<li><strong>Temporización de red.</strong> El tiempo de entrega de un mensaje depende del búfer, la congestión, la retransmisión y el enrutamiento. Dos mensajes enviados en un orden pueden llegar en el otro.</li>
+<li><strong>Temporización de disco.</strong> Una escritura se completa cuando los bytes están en la caché de páginas del SO, no en el disco. Cuánto tarda un fsync depende del dispositivo, de su cola y del resto de E/S.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Las pruebas de simulación determinista sustituyen la infraestructura real por componentes simulados. Todo el clúster se ejecuta en un único hilo contra un reloj simulado, una red simulada y un disco simulado. Nada progresa por sí solo. La prueba controla cuándo cada componente se ejecuta y entrega su trabajo.</p>
+<p>Cada fuente de no determinismo pasa a ser algo que la prueba controla:</p>
+<ul class="lista">
+<li><strong>Reloj:</strong> lee el valor hasta el que la prueba lo ha adelantado.</li>
+<li><strong>Planificación de hilos:</strong> todo el clúster se ejecuta en un único hilo, y la prueba ejecuta cada proceso en un orden fijo.</li>
+<li><strong>Red:</strong> un mensaje se entrega solo cuando la prueba marca el tick de la red.</li>
+<li><strong>Disco:</strong> una escritura se vuelve duradera solo cuando la prueba marca el tick del disco.</li>
+</ul>
+<p>La abstracción central es una interfaz <code>Tickable</code>. Cada componente cuyo progreso necesite ser controlado implementa esta interfaz. Llamar a <code>tick()</code> es la forma en que un componente progresa: entregar mensajes, completar E/S o ejecutar tareas pendientes. El bucle principal llama a <code>tick()</code> en cada componente en un orden fijo. Como los componentes solo avanzan cuando se les da un tick, su estado nunca cambia entre ticks.</p>
+<pre><code>public interface Tickable {
+    void tick();
+}
+</code></pre>
+<p>El hilo principal que ejecuta la llamada a tick no debe bloquearse nunca. Para garantizar la ejecución monohilo sin bloqueos:</p>
+<ul class="lista">
+<li>Las llamadas de red y de almacenamiento son asíncronas.</li>
+<li>Las API asíncronas se modelan con un future personalizado que permite la composición estándar pero no tiene un método <code>get</code> bloqueante y previene estrictamente el uso de hilos en segundo plano.</li>
+<li>Sin <code>Thread.sleep()</code> y sin llamadas bloqueantes.</li>
+<li>Las tareas de red de producción usan Java NIO no bloqueante. El trabajo de sistema de archivos bloqueante devuelve sus resultados al hilo principal del nodo como eventos, que solo se procesan durante un tick.</li>
+</ul>
+<p>La red está abstraída detrás de una interfaz <code>Network</code>. La lógica central del protocolo nunca toca los sockets directamente. Habla con la red solo a través de esta interfaz. Los mensajes llevan una fuente, un destino, un tipo, una carga codificada y un ID de correlación que mapea una respuesta a la petición. El método <code>send()</code> entrega un mensaje a la red y retorna al instante. Los mensajes que llegan a un proceso concreto se entregan al <code>Process</code> registrado llamando a su método <code>onMessage()</code>. Una respuesta es simplemente otro mensaje que llega unos ticks más tarde.</p>
+<p>El diseño se apoya enormemente en FoundationDB, que pionero las pruebas de simulación determinista para bases de datos distribuidas usando un lenguaje de corrutinas propio en C++ y un planificador determinista. TigerBeetle, una base de datos distribuida de transacciones financieras, usa una arquitectura limpia, monohilo y dirigida por ticks, junto con un simulador. La implementación de Tickloom se basa en callbacks y un future personalizado, aunque se planea un planificador determinista propio con continuaciones de Java para trabajo futuro.</p>
+<p>Para proteger el sistema de un no determinismo accidental, se usan funciones de aptitud arquitectónica automatizadas:</p>
+<ul class="lista">
+<li><strong>Funciones de aptitud estáticas con ArchUnit:</strong> una suite <code>DeterminismRulesTest</code> se ejecuta en cada build para verificar que los paquetes centrales de protocolo y almacenamiento se mantienen tras la costura arquitectónica y obedecen las reglas de determinismo.</li>
+<li><strong>Comprobaciones de confinamiento de hilos en tiempo de ejecución:</strong> <code>TickCompletableFuture</code> captura el hilo que lo creó y rechaza las llamadas <code>complete()</code>, <code>fail()</code> o <code>whenComplete()</code> desde cualquier otro hilo.</li>
+<li><strong>Una función de aptitud holística para la corrección distribuida:</strong> el <code>FaultInjectingSimulationRunner</code> sembrado y el <code>ConsistencyChecker</code> verifican invariantes globales del sistema como la linearizabilidad y la durabilidad ante bloqueos a lo largo de numerosas secuencias de fallo.</li>
+</ul>
+<p>El estado central usa <code>LinkedHashMap</code> y <code>LinkedHashSet</code>, que garantizan la iteración en orden de inserción, para evitar la iteración accidental sobre colecciones no ordenadas. Los hilos en segundo plano de los adaptadores de producción nunca deben invocar métodos directamente ni completar futures en el lado determinista. En su lugar, encolan las finalizaciones para que el hilo principal las vacíe durante <code>tick()</code>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Controlar el progreso de esta manera facilita simular fallos duros como bloqueos de nodos y particiones de red. Y, lo que es más importante, permite modelar ralentizaciones rutinarias: un pico de latencia de disco o de red simplemente retrasa la finalización unos pocos ticks. Esto hace que los fallos grises, que de otro modo son extremadamente difíciles de reproducir, sean sencillos de probar.</p>
+<p>Una pregunta natural es si diseñar para la simulación monohilo penaliza el rendimiento o el uso de recursos en producción. En la práctica, a menudo ocurre lo contrario. La mayoría de los sistemas distribuidos suelen estar limitados por E/S. El procesamiento monohilo con E/S asíncrona y por lotes funciona en realidad mejor, ya que elimina bloqueos y cambios de contexto entre hilos. Es la misma arquitectura usada en sistemas de alto rendimiento y baja latencia como Redis, FoundationDB y TigerBeetle.</p>
+<p>La contrapartida es que los handlers en el hilo de <code>tick()</code> nunca deben bloquearse ni realizar trabajo intensivo de CPU, lo que detendría el procesamiento de mensajes. Como un único bucle de eventos usa un núcleo de CPU para la lógica de protocolo, escalar en una máquina multinúcleo se hace ejecutando múltiples procesos independientes en lugar de compartir estado mutable en un gran pool de hilos.</p>
+<p>Aunque construir la base de simulación exige un esfuerzo inicial, hace que la lógica central del protocolo sea más fácil de escribir y evolucionar. Separar el núcleo de los sockets de red, los hilos y el tiempo del reloj lo hace más razonable. Los handlers son código monohilo simple. El mayor beneficio es la comodidad de explorar combinaciones aleatorias de fallos. Evolucionar el sistema se vuelve mucho más seguro y sencillo, ya que las pruebas de escenarios de fallo actúan como función de aptitud.</p>
+<p>Un excelente efecto secundario es usar esta técnica para aprender y enseñar sistemas distribuidos. Una vez que existe código fundacional como Tickloom, esas abstracciones proporcionan un banco de pruebas que permite usar LLMs como interfaz de lenguaje natural para construir y explorar sistemas. Con un banco de pruebas de simulación determinista en su lugar, los desarrolladores pueden pedir a un LLM que genere pruebas de escenario ejecutables y explorar código funcional directamente. Por ejemplo, un LLM puede traducir el diagrama de un libro en un escenario Tickloom ejecutable donde los retrasos de enlace y las particiones provocan que un cliente lea un valor nuevo y un cliente posterior lea uno obsoleto.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Las pruebas de simulación determinista van para equipos que construyen sistemas distribuidos y necesitan verificar la corrección—no solo la disponibilidad—bajo condiciones de fallo. Resultan especialmente valiosas cuando:</p>
+<ul class="lista">
+<li>
+<p>Necesitas reproducir y arreglar errores sutiles de consistencia que solo aparecen bajo entrelazados concretos de eventos.
+-Quieres probar fallos grises (picos de latencia, pausas de GC, pérdida parcial de paquetes) bajo demanda en lugar de esperar a que ocurran en producción.</p>
+</li>
+<li>
+<p>Necesitas que cada ejecución de prueba sea plenamente reproducible para que un error detectado pueda reejecutarse de forma determinista.
+-Quieres que las pruebas de escenarios de fallo sirvan como función de aptitud que haga más segura la evolución del sistema.</p>
+</li>
+</ul>
+<p>La técnica exige una inversión inicial en construir la infraestructura de simulación: reloj simulado, red, disco y un bucle de ejecución monohilo. Una vez en su lugar, el mismo código central de protocolo se ejecuta contra componentes simulados en las pruebas y contra la infraestructura real en producción.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Clona el repositorio de Tickloom</strong> y explora el ejemplo de almacén clave-valor por quórum. Identifica las implementaciones de <code>Process</code> que modelan las réplicas (Athens, Byzantium, Cyrene) y la interfaz <code>Network</code> que abstrae la entrega de mensajes.</p>
+</li>
+<li>
+<p><strong>Lee la interfaz <code>Tickable</code> y el bucle principal de simulación.</strong> Traza cómo se llama a <code>tick()</code> en cada componente en un orden fijo. Fíjate en cómo el reloj, la red y el disco simulados solo avanzan cuando se les da un tick explícito.</p>
+</li>
+<li>
+<p><strong>Ejecuta una prueba de escenario existente</strong> que inyecte una partición de red. Observa cómo la prueba controla exactamente cuándo se entregan o se descartan los mensajes. Verifica que volver a ejecutar la prueba con la misma semilla produce una traza de ejecución idéntica.</p>
+</li>
+<li>
+<p><strong>Modifica el escenario</strong> para introducir un fallo gris; por ejemplo, retrasa un único acuse de recibo unos pocos ticks en lugar de descartarlo por completo. Ejecuta la prueba y observa cómo cambia el comportamiento de timeout del coordinador.</p>
+</li>
+<li>
+<p><strong>Inspecciona las funciones de aptitud.</strong> Ejecuta la suite <code>DeterminismRulesTest</code> para ver cómo ArchUnit impone los límites arquitectónicos. Después examina <code>TickCompletableFuture</code> para ver cómo las comprobaciones de confinamiento de hilos en tiempo de ejecución previenen los callbacks entre hilos.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html">«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-15-como-las-llm-representan-la-posicion-de-los-tokens-e.html"><span>Anterior, edición del 15 de noviembre</span><b>Cómo las LLM representan la posición de los tokens: embeddings posicionales modernos</b></a>
+      <a class="siguiente" href="2026-11-18-gemini-4-neon-nuevo-modelo-de-google-para-agentes-y.html"><span>Siguiente, edición del 18 de noviembre</span><b>Gemini 4 Neon: nuevo modelo de Google para agentes y código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

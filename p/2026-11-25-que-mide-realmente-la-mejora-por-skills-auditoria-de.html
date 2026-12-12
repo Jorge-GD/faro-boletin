@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Qué mide realmente la mejora por skills: auditoría de SkillsBench a nivel de código fuente. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="f6df3ac7e36a" data-version="2" data-id="f6df3ac7e36a" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">5</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de noviembre de 2026</span><span>Pieza 5 de 5</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">Qué mide realmente la mejora por skills: auditoría de SkillsBench a nivel de código fuente</h1>
+      <p class="titulo-original" lang="en">What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.33943">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="f6df3ac7e36a" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="f6df3ac7e36a" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="f6df3ac7e36a" data-titulo="Qué mide realmente la mejora por skills: auditoría de SkillsBench a nivel de código fuente" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-25-que-mide-realmente-la-mejora-por-skills-auditoria-de">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>202 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Coding agents como Claude Code, Codex, Gemini CLI y OpenHands pueden ganar especialización montando "agent skills": directorios que contienen un archivo de instrucciones SKILL.md, documentos de referencia opcionales y scripts auxiliares. En el arranque solo se cargan los nombres cortos y las descripciones; el contenido completo de la skill se lee bajo demanda según la evaluación de relevancia del agente.</p>
+<p>SkillsBench es el primer benchmark a gran escala de este mecanismo. Evaluó 87 tareas containerizadas en 18 configuraciones modelo-framework bajo dos condiciones: con y sin skills curadas por humanos. El aumento medio de la pass rate reportado fue de 16.6 pp, pero 13 de las 87 tareas mostraron una disminución neta.</p>
+<p>Investigación reciente ha utilizado estas ganancias y pérdidas por tarea como señales de acción: propone eliminar skills que los modelos ya no necesitan, comprimir paquetes de skills, enrutar entre skills, probar la cobertura de skills u optimizar el contenido de las skills. Dos preguntas siguen sin resolverse: qué impulsa los mayores aumentos positivos, y si las aparentes pérdidas de rendimiento son reales o artefactos del ruido.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Los autores llevaron a cabo una auditoría a nivel de código fuente de SkillsBench y un reanálisis estadístico consciente del ruido. Analizaron 7,554 ensayos públicos para formar 1,421 celdas "(configuración, tarea)" emparejadas. Cada celda contiene como máximo tres ejecuciones por condición, y 219 celdas tienen una sola ejecución en al menos una condición.</p>
+<p><strong>Auditoría del código fuente.</strong> Cada tarea consta de cuatro componentes: el prompt de la tarea (<code>task.md</code>), la solución de referencia (<code>oracle/</code>), el script de puntuación (<code>verifier/test_outputs.py</code>) y el paquete de skills (<code>environment/skills/</code>). La auditoría comparó estos componentes en todas las tareas y encontró tres casos en los que el grader aplicaba reglas especificadas únicamente en el paquete de skills, ausentes del prompt de la tarea:</p>
+<ul class="lista">
+<li><strong>earthquake-plate-calculation</strong>: El grader acepta distancias dentro de 0.01 km de la respuesta de referencia. La skill especifica la proyección cartográfica (EPSG:4087), pero el prompt no menciona ninguna proyección. Lift: +72.2 pp.</li>
+<li><strong>protein-expression-analysis</strong>: El grader lee valores de fórmula en caché con <code>data_only=True</code>. La skill instruye al agente a recalcular los valores en caché antes de guardar. Lift: +75.9 pp.</li>
+<li><strong>flood-risk-analysis</strong>: El prompt carece de una definición operativa de "flood". La skill especifica el umbral de NWS minor flood stage. Lift: +75.9 pp (aproximado).</li>
+</ul>
+<p>El lift medio en estas tres tareas fue de 74.6 pp, frente al lift medio global de 18.7 pp. La auditoría también encontró cuatro tareas con directorios de skills placeholder residuales, y un <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de ejecución añadió 48 skills integradas en la mayoría de las ejecuciones.</p>
+<p><strong>Reanálisis consciente del ruido.</strong> Para cada una de las 83 tareas observables se ejecutó un test de permutación con 100,000 permutaciones, barajando las etiquetas de condición dentro de cada celda. La tasa de descubrimiento falso se controló al 10 % mediante el método de Benjamini–Hochberg.</p>
+<p><strong>Evaluación del gating.</strong> Se probaron tres estrategias de gating: un cutoff de baseline (cargar skills solo cuando r₀ &lt; 0.8), gates de random forest usando 17 features, y un selector oracle. Cada una se evaluó bajo tres protocolos: reproducción offline estándar, reproducción con etiquetas permutadas (que elimina cualquier efecto real de las skills) y evaluación en ensayos held-out.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Ninguna pérdida significativa.</strong> En el reanálisis agrupado, 26 tareas mostraron una mejora positiva estadísticamente significativa. Ninguna tarea mostró una pérdida estadísticamente significativa. Incluso antes de la corrección por comparaciones múltiples, el menor p-value bilateral entre las 17 tareas negativas fue de 0.15. La tarea más negativa en conjunto, exam-block-sequencing (media de −13.6 pp en 11 celdas), contenía solo 3 celdas de pérdida, 1 celda de ganancia y 7 empates (p = 0.30).</p>
+<p><strong>Las pérdidas están aritméticamente restringidas.</strong> De las 1,421 celdas, 823 tenían una puntuación sin skills de exactamente 0, lo que hace imposible una pérdida. En las 259 celdas donde todos los ensayos sin skills pasaron, un lift positivo era imposible. Las pérdidas solo podían ocurrir en las 598 celdas con un baseline positivo. Aritméticamente, el 58 % de todas las celdas no podrían haber mostrado una disminución. El conteo bruto de celdas negativas, por tanto, no puede demostrar que las skills causen daño.</p>
+<p><strong>La trampa del gating.</strong> Una estrategia de gating basada en la puntuación sin skills parecía mejorar en 2–3 pp en los logs offline. Sin embargo, incluso tras barajar las etiquetas de condición para eliminar cualquier efecto de las skills, la misma estrategia seguía logrando un aumento de 4–7 pp. Este artefacto surge porque la misma medición ruidosa informa tanto la decisión de carga como la puntuación del resultado. En ejecuciones held-out no utilizadas para el ajuste ni la toma de decisiones, no hubo ninguna mejora estadísticamente significativa.</p>
+<p><strong>Letra pequeña.</strong> La instantánea congelada difiere del subconjunto del artículo final del benchmark. Las dos exportaciones de datos tienen reglas de filtrado upstream diferentes. La permutación de etiquetas intra-celda asume intercambiabilidad, lo que podría violarse por interferencia correlacionada entre ensayos. La auditoría cubrió solo tres tareas de hueco retenidas; dos candidatos anteriores no fueron verificados. Las conclusiones se aplican únicamente a las políticas fijas y las instantáneas congeladas analizadas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La auditoría proporciona recomendaciones concretas para los mantenedores del benchmark y los desarrolladores de métodos. Los mantenedores del benchmark deberían listar todas las reglas de evaluación en el prompt de la tarea, extender las comprobaciones de CI para escanear directorios placeholder, guardar todos los directorios de skills realmente mostrados en cada test, e reportar intervalos de incertidumbre a nivel de tarea. Con tres ensayos por condición, un error estándar del task lift de aproximadamente 10 pp significa que se necesita una pérdida real superior a unos 24 pp para su detección con un 80 % de potencia; aumentar a diez ensayos reduce esto a unos 13 pp.</p>
+<p>Los desarrolladores de métodos no deberían retirar ni poner en gating skills basándose únicamente en diferencias a nivel de celda de tres experimentos. Cualquier política de carga selectiva debería puntuarse en ensayos reservados fuera del ajuste, validarse contra distribuciones nulas con etiquetas barajadas, y probarse con folds de validación cruzada a nivel de tarea.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Clona el repositorio</strong> en <code>https://github.com/rrrrr4788/skillsbench-lift-reanalysis</code>. Contiene tablas estandarizadas de ensayos y celdas, el registro de auditoría del código fuente, parches de prompt propuestos para las tres tareas de hueco, scripts de comprobación controlada del grader y el pipeline completo de reanálisis.</p>
+</li>
+<li>
+<p><strong>Inspecciona las tres tareas de hueco.</strong> Abre los archivos <code>task.md</code>, <code>verifier/test_outputs.py</code> y <code>environment/skills/</code> para <code>earthquake-plate-calculation</code>, <code>protein-expression-analysis</code> y <code>flood-risk-analysis</code>. Compara las constantes de evaluación del verifier con lo que el prompt le dice al agente. Confirma que el paquete de skills es el único lugar donde se declara la convención ausente.</p>
+</li>
+<li>
+<p><strong>Ejecuta el test de permutación en una sola tarea.</strong> Carga la tabla de celdas para una tarea (p. ej., <code>exam-block-sequencing</code>). Baraja las etiquetas de condición entre ensayos dentro de cada celda, recalcula el task lift y repite 10,000 veces. Grafica la distribución nula y comprueba si el lift observado cae en las colas. Esto reproduce el argumento estadístico central de que las celdas negativas son consistentes con el ruido.</p>
+</li>
+<li>
+<p><strong>Reproduce el artefacto del gating.</strong> Aplica la regla de cutoff de baseline (r₀ &lt; 0.8) sobre la reproducción estándar, y luego repite tras barajar las etiquetas de condición. Ambos deberían mostrar una ganancia aparente positiva, confirmando que la mejora es un artefacto de la evaluación y no un efecto real de las skills.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html">El estado de la evaluación de IA: modelos, agentes, productos e IA física</a> <span class="rotulo">La mejora otra pieza.</span></li>
+          <li><a href="2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html">¿Cuánto arnés necesita un agente fuerte para ingeniería de ML autónoma?</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e.html"><span>Anterior, edición del 25 de noviembre</span><b>SmartLens: atribuir los cambios de agentes de IA en el IDE para revisar, aprender y medir riesgo</b></a>
+      <a class="siguiente" href="2026-11-26-modelos-de-decision-en-spring-ai-2-1-si-no-y-con-que.html"><span>Siguiente, edición del 26 de noviembre</span><b>Modelos de decisión en Spring AI 2.1: sí, no y con qué grado de certeza</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

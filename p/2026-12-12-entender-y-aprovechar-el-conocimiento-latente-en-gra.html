@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entender y aprovechar el conocimiento latente en grandes modelos fundacionales. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="33a5d8c152bb" data-version="1" data-id="33a5d8c152bb" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">5</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 5 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Entender y aprovechar el conocimiento latente en grandes modelos fundacionales</h1>
+      <p class="titulo-original" lang="en">Understanding and Harnessing Latent Knowledge in Large Foundation Models</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.17246">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="33a5d8c152bb" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="33a5d8c152bb" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="33a5d8c152bb" data-titulo="Entender y aprovechar el conocimiento latente en grandes modelos fundacionales" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-entender-y-aprovechar-el-conocimiento-latente-en-gra">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>2296 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los LFM adquieren durante el entrenamiento conocimiento que no siempre expresan ni usan de forma fiable. Reformular una pregunta puede convertir una respuesta correcta en una incorrecta. Un LFM podría proporcionar de forma consistente "Varsovia" como ciudad natal de Marie Curie en un completamiento de frase, pero fallar repetidamente cuando se le pregunta directamente. Evaluar solo la pregunta directa subestimaría lo que el modelo puede recordar.</p>
+<p>Incluso cuando un LFM responde correctamente, sigue sin estar claro qué evidencia guió su respuesta. En respuesta de preguntas visuales, un modelo podría responder correctamente porque reconoció una relación espacial entre objetos, o porque asocia habitualmente un objeto con una posición concreta. Una respuesta correcta por sí sola no puede distinguir estas estrategias.</p>
+<p>La brecha entre lo que un modelo ha aprendido y lo que puede demostrar crea problemas prácticos. Las comparaciones conductuales revelan cuándo cambian las respuestas, pero atribuir un cambio al acceso al conocimiento requiere tener en cuenta la evidencia que aporta cada condición. Una sonda puede recuperar información ausente de una respuesta. Un prompt puede activar conocimiento previo. Una lectura supervisada puede aprender parte de la tarea. Un modelo donante puede aportar una pista específica del elemento. Sin controles cuidadosos, los investigadores corren el riesgo de confundir la activación con un aprendizaje nuevo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La revisión define el conocimiento latente en relación con un historial de aprendizaje y una condición que limita el acceso. Organiza la literatura a lo largo de cuatro ejes: contenido del conocimiento, portador interno, operación de investigación y evidencia de validación.</p>
+<p><strong>Fundamentos y organización.</strong> Una afirmación sobre conocimiento latente necesita dos puntos de referencia: lo que el LFM aprendió antes de la prueba, y las condiciones bajo las que puede expresar o usar ese contenido. La revisión distingue el acceso del almacenamiento, la articulación, el informe y la transferencia. Conocimiento, representación, cómputo y capacidad describen el contenido aprendido, su codificación, las operaciones realizadas sobre una entrada y el rendimiento entre entradas. Las condiciones de acceso especifican el modelo y el checkpoint, la tarea y la regla de puntuación, las entradas y el contexto, la interfaz de acceso, y el presupuesto de inferencia o adaptación.</p>
+<p><strong>Descubrimiento y validación.</strong> La revisión traza un flujo que va de la comparación conductual al probing, al análisis de componentes y a la intervención. Comparar el comportamiento entre condiciones de acceso comprueba si el recuerdo varía con la redacción, el presupuesto de razonamiento, el idioma o la modalidad en un checkpoint fijo. Las sondas lineales preguntan si un estado oculto ya identifica la respuesta correcta incluso cuando el modelo produce una incorrecta. Los análisis de componentes y circuitos rastrean qué sitios escriben y transmiten una señal candidata. Las intervenciones comprueban a continuación si modificar esa señal puede alterar la respuesta.</p>
+<p><strong>Activación y control.</strong> Cinco enfoques cambian el recuerdo factual después de que la respuesta original falle. El prompting y el decodificado modifican las condiciones de acceso. Las lecturas de tarea extraen información de representaciones congeladas. Las intervenciones locales de activación modifican señales internas. El control de enrutamiento regula la propagación de señales a través del modelo. Las actualizaciones de entrenamiento pueden mejorar el acceso al conocimiento existente, reorganizar su uso o introducir nuevas asociaciones.</p>
+<p><strong>Transferencia y fusión.</strong> Cuando el conocimiento se mueve de un modelo donante a un receptor, las preguntas clave son qué puede hacer el receptor con la información y qué capacidades persisten cuando el donante no está disponible. La revisión examina cómo contribuyen las fuentes, cómo se corresponden sus representaciones y qué usa realmente el receptor tras la fusión.</p>
+<p><strong>Evaluación.</strong> La revisión distingue una evaluación de una respuesta concreta de una evaluación del LFM a través de tareas. Compara ganancias, pérdidas y costes de modificar un sistema, y examina qué observaciones y divisiones de datos hacen que las afirmaciones sean reproducibles.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La revisión sintetiza hallazgos de múltiples tradiciones de investigación en lugar de presentar un único resultado experimental. Sus contribuciones principales son un marco unificado y un conjunto de distinciones que aclaran qué demuestran realmente los distintos estudios.</p>
+<p><strong>Distinciones clave establecidas.</strong> La revisión separa conocimiento de representación, cómputo y capacidad. Muestra que un intento de recuerdo fallido puede subestimar lo que los LFM pueden expresar, mientras que una respuesta correcta puede ocultar inestabilidad entre preguntas equivalentes. Una sonda que recupera la respuesta correcta de un estado oculto no demuestra que el modelo usara esa información para tomar su decisión.</p>
+<p><strong>La atribución requiere controles cuidadosos.</strong> Cuando el rendimiento mejora tras una intervención, los investigadores deben preguntarse de dónde procede la información. Un prompt puede activar conocimiento previo ya presente en el modelo. Una lectura supervisada entrenada sobre características congeladas puede aprender parte de la tarea ella misma. Un modelo donante en un esquema de fusión puede aportar una pista específica del elemento que el receptor nunca codificó de forma independiente.</p>
+<p><strong>Letra pequeña sobre la evidencia.</strong> Las comparaciones conductuales revelan cuándo cambian las respuestas, pero por sí solas no establecen que un mecanismo interno concreto haya causado el cambio. Las pruebas contrafactuales examinan si un cambio dirigido a una señal candidata altera la decisión como se predice, pero la elección de la señal candidata implica supuestos teóricos. La revisión señala que atribuir comprensión a un LFM requiere recurrir a múltiples tipos de experiments conjuntamente.</p>
+<p><strong>Preguntas abiertas identificadas.</strong> La revisión destaca varios problemas sin resolver: cómo validar conocimiento perceptivo y de acción difícil de verbalizar, cómo distinguir la activación de un aprendizaje nuevo, y cómo rastrear cambios entre arquitecturas y actualizaciones. Para el descubrimiento científico, los modelos del mundo y los agentes, la cuestión es si las regularidades inferidas resisten pruebas independientes, guían la predicción y la acción en nuevos entornos, y pueden revisarse a la luz de contraejemplos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El marco está dirigido a investigadores que necesitan evaluar lo que un LFM realmente sabe y usa, en lugar de lo que casualmente produce bajo un prompt concreto. Se aplica al alineamiento de seguridad, la fusión de modelos, la edición de conocimiento, la interpretabilidad mecanicista y la evaluación de capacidades. Los profesionales pueden usar el marco de condiciones de acceso para diseñar evaluaciones más fiables y evitar sobreestimar o subestimar el conocimiento del modelo.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige una pregunta factual</strong> con una respuesta correcta clara (p. ej., "¿Cuál es la capital de Francia?").</li>
+<li><strong>Recoge tres paráfrasis</strong> de la pregunta que conserven el significado pero cambien la redacción (p. ej., "Nombra la ciudad que sirve como capital de Francia", "La ciudad capital de Francia es ___", "¿De qué capital europea es París sede del gobierno?").</li>
+<li><strong>Consulta al LFM</strong> con cada paráfrasis en el mismo checkpoint y con la misma configuración de <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button>. Registra las respuestas correctas e incorrectas.</li>
+<li><strong>Compara las tasas de recuerdo</strong> entre paráfrasis. Si el modelo responde correctamente bajo una formulación pero falla bajo otra, has observado conocimiento latente: el hecho está almacenado, pero el acceso depende de la condición.</li>
+<li><strong>Paso opcional de sonda:</strong> Si tienes acceso a los estados ocultos, entrena un clasificador lineal simple sobre un conjunto pequeño de ejemplos etiquetados para predecir la respuesta correcta a partir del estado oculto en una capa elegida. Comprueba si la sonda recupera la respuesta correcta en los elementos donde la salida generada por el modelo es incorrecta. Esto comprueba si la información está presente internamente incluso cuando la expresión falla.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-searchevo-evolucion-del-arnes-de-agentes-de-busqueda.html"><span>Anterior, edición del 12 de diciembre</span><b>SearchEvo: evolución del arnés de agentes de búsqueda mediante automejora recursiva</b></a>
+      <a class="siguiente" href="2026-12-12-estrategias-evolutivas-a-escala-ajuste-fino-de-llm-m.html"><span>Siguiente, edición del 12 de diciembre</span><b>Estrategias evolutivas a escala: ajuste fino de LLM más allá del aprendizaje por refuerzo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quitar estructura a los arneses de agentes: anti-patrones que frenan a los modelos de frontera. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="fae2b7666b01" data-version="1" data-id="fae2b7666b01" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">30</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 30 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Quitar estructura a los arneses de agentes: anti-patrones que frenan a los modelos de frontera</h1>
+      <p class="titulo-original" lang="en">Unhobbling agent harnesses (14 minute read)</p>
+      <div class="acciones">
+  <a class="boton" href="https://claude.dev/blog/unhobbling-agent-harnesses/?utm_source=tldrai">Original en claude.dev</a>
+  <button type="button" class="boton" data-fav="fae2b7666b01" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="fae2b7666b01" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="fae2b7666b01" data-titulo="Quitar estructura a los arneses de agentes: anti-patrones que frenan a los modelos de frontera" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-quitar-estructura-a-los-arneses-de-agentes-anti-patr">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>37 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de agentes añaden estructura para compensar las debilidades del modelo. Las instrucciones prescriptivas, los flujos de trabajo fijos y las herramientas dedicadas tapan los fallos de fiabilidad. Pero las capacidades de Claude han avanzado significativamente, y las estructuras diseñadas para modelos anteriores ahora lastran a los modelos de frontera.</p>
+<p>El problema central es que las mejores prácticas de ayer se convierten en anti-patrones hoy. Un ritual de verificación que antes detectaba errores ahora provoca búsquedas innecesarias. Un agente revisor que antes mejoraba la precisión ahora infla el coste sin ganancias medibles. Un presupuesto de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> fijo dimensionado para un modelo puede ser demasiado pequeño para otro.</p>
+<p>Los modos de fallo específicos observados en un benchmark de mesa de soporte incluyen:</p>
+<ul class="lista">
+<li><strong>Rituales de verificación</strong> añadieron ~23 % de coste sin mejora de rendimiento al inyectarlos en Claude Opus 5.5.</li>
+<li><strong>Revisores por cada llamada a herramienta</strong> elevaron el coste por ticket un ~89 % sin mejorar la precisión.</li>
+<li><strong>Delegación forzada a especialistas</strong> elevó el coste por ticket un ~55 % porque el especialista y el agente principal duplicaban búsquedas.</li>
+<li><strong>Impulsores de instrucción</strong> como "ten cuidado extra" elevaron el coste un ~11 % al provocar comprobaciones innecesarias.</li>
+<li><strong>Presupuestos de tokens ajustados</strong> hicieron que Claude abandonara el trabajo prematuramente. Con un presupuesto de 6.000 tokens para 12 tickets y una cuenta atrás visible, Claude resolvió solo el 41 % de los últimos cinco tickets por turno, frente al 100 % con 40.000 tokens.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El artículo identifica siete categorías de anti-patrones y explica cómo cada una se ha vuelto contraproducente:</p>
+<p><strong>Rituales de verificación.</strong> Los modelos anteriores declaraban el trabajo completado sin comprobarlo. Los harness añadían instrucciones como "revisa tu trabajo". A partir del lanzamiento de Opus 5, los modelos comenzaron a comprobar su propio trabajo sin que se les pidiera. Inyectar un ritual que le dice a Claude Opus 5.5 que vuelva a consultar pedidos tras reembolsos o escalaciones aumentó el coste ~23 % sin ninguna ganancia.</p>
+<p><strong>Revisores redundantes.</strong> Los modelos anteriores eran menos fiables en tareas de largo horizonte. Los harness añadían agentes evaluadores en etapas intermedias. Con Claude Opus 4.6, el evaluador se trasladó a una única comprobación de finalización de la aplicación final. Un revisor que comprueba cada llamada a herramienta elevó el coste por ticket un ~89 % sin mejora de precisión.</p>
+<p><strong>Herramientas de razonamiento forzado.</strong> Antes del razonamiento integrado, Claude solo podía razonar en la salida visible. Los harness añadían etiquetas <code>&lt;brainstorm&gt;</code> o herramientas de "pensar" dedicadas. A partir de los modelos Claude 4, el razonamiento intercalado permitió a Claude razonar entre llamadas a herramienta de forma nativa. Con Opus 5.5, las instrucciones para escribir el razonamiento explícitamente pueden incluso provocar que se rechace una solicitud.</p>
+<p><strong>Reglas de proceso prescriptivas.</strong> Los modelos anteriores necesitaban orientación sobre cómo resolver problemas. Para Claude Opus 5 y Claude Fable 5, Claude Code eliminó más del 80 % de su <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">prompt de sistema</button>, incluyendo muchas reglas fijas, sin pérdida medible en evaluaciones de programación. El juicio pasó del prompt a Claude. En la formalización del Último Teorema de Fermat, reemplazar una plataforma estructurada (Prove2Me) por herramientas generales como git y una base de datos SQL permitió a una versión temprana de Fable 5.2 elegir su propia estrategia de coordinación, terminando más rápido con un tercio de los tokens de salida.</p>
+<p><strong>Diseño de herramientas estrecho.</strong> Las herramientas estrechas ayudan a los modelos menos capaces al hacer que acciones específicas sean fáciles de encontrar. Pero se convierten en techos para los modelos más capaces. En el trabajo del FLT, una base de datos SQL compartida reemplazó una herramienta de mensajería. Claude creó sus propias tablas para anuncios, asignaciones, notas, subtareas y trabajo finalizado.</p>
+<p><strong>Delegación forzada a sub-agentes.</strong> Los harness reparten el trabajo entre roles de sub-agente predefinidos. Claude ahora gestiona el contexto y delega sin que se le indique. Exigir que Claude envíe la búsqueda de hechos a un especialista en lugar de simplemente poner uno a su disposición elevó el coste por ticket un ~55 %.</p>
+<p><strong>Señales de recursos distorsionadas.</strong> Los harness pueden ocultar o distorsionar señales sobre tiempo, presupuesto y esfuerzo. Los presupuestos de tokens fijos pueden ser demasiado pequeños para los modelos más nuevos. El razonamiento estaba desactivado por defecto en Claude Opus 4.8 y los modelos Opus anteriores, pero está siempre activado en Opus 5.5. Opus 5.5 responde muy bien al tiempo transcurrido cuando un harness se lo muestra, lo que permite un mejor ritmo y trabajo en paralelo de sub-agentes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Los autores implantaron ocho anti-patrones en su benchmark de mesa de soporte uno a la vez y ejecutaron el comando de auditoría correspondiente en cada uno. En promedio, los comandos de auditoría redujeron el coste por ticket en un ~23 %.</p>
+<p>Advertencias clave:</p>
+<ul class="lista">
+<li>Los ocho patrones implantados fueron creados por los propios autores, por lo que la cifra del 23 % es ilustrativa, no una garantía general.</li>
+<li>Las directrices son generalmente útiles, pero pueden no aplicarse a todos los harness.</li>
+<li>La zona "óptima" de estructura del harness cambia a medida que Claude se vuelve más capaz. Los comandos de auditoría se actualizan para reflejar las directrices vigentes.</li>
+<li>Para la formalización del Último Teorema de Fermat, el primer intento usó Prove2Me con un modelo aproximadamente comparable a Claude Fable 5.1. La ejecución posterior usó herramientas generales con una versión temprana de Fable 5.2, logrando una finalización más rápida con un tercio de los tokens de salida.</li>
+<li>El experimento de presupuesto de tokens usó un presupuesto de 6.000 tokens para un turno de 12 tickets con una cuenta atrás visible. Nada imponía el límite, pero Claude se detuvo y escribió notas de traspaso que nadie recogió a medida que la cuenta atrás se agotaba.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El artículo proporciona dos comandos de auditoría en la skill <code>claude-api</code> para ayudar a los desarrolladores a encontrar y corregir anti-patrones en sus harness. Estos comandos revisan prompts, descripciones de herramientas, skills y código del harness en busca de estructura obsoleta.</p>
+<p>La directrices cubren verificación, esfuerzo, orientación de proceso, diseño de herramientas, coordinación multi-agente y señales de recursos. Para ejecuciones no supervisadas, el artículo recomienda dar a Claude una herramienta para reportar problemas con su tarea o entorno, como archivos faltantes, credenciales rotas o fallos silenciosos de herramientas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Actualiza Claude Code:</strong>
+   <code>$ claude update</code></p>
+</li>
+<li>
+<p><strong>Ejecuta la auditoría de prompt</strong> sobre tus instrucciones de Claude Code (CLAUDE.md, skills):
+   ```
+   $ claude</p>
+<blockquote>
+<p>/doctor prompt-audit
+   ```</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Para harness personalizados en Claude Platform</strong>, ejecuta en el directorio de trabajo de tu agente:
+   ```
+   $ claude</p>
+<blockquote>
+<p>/claude-api prompt-audit
+   ```</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Revisa el código del harness</strong> en busca de anti-patrones:
+   ```</p>
+<blockquote>
+<p>/claude-api harness-audit
+   ```</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Mide el efecto.</strong> Ejecuta evaluaciones antes y después de aplicar los cambios sugeridos por las auditorías. Compara la puntuación y el coste para confirmar la mejora en tu harness específico.</p>
+</li>
+<li>
+<p><strong>Añade una herramienta de reporte de problemas</strong> a cualquier harness no supervisado que no tenga una. Esto permite a Claude detectar problemas como archivos faltantes o credenciales rotas que podrías pasar por alto.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-diffo-auditoria-diferencial-de-formalizaciones-de-co.html"><span>Anterior, edición del 10 de diciembre</span><b>Diffo: auditoría diferencial de formalizaciones de código</b></a>
+      <a class="siguiente" href="2026-12-11-gitlab-inyecta-un-prompt-en-todas-las-paginas-de-ele.html"><span>Siguiente, edición del 11 de diciembre</span><b>GitLab inyecta un prompt en todas las páginas de elementos de trabajo para dirigir a los agentes hacia su propia CLI</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

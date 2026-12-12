@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aislar peticiones de IA concurrentes en NestJS con AsyncLocalStorage. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 6 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-06" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="ac451e83741b" data-version="2" data-id="ac451e83741b" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 6 de diciembre de 2026</span><span>Pieza 3 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Aislar peticiones de IA concurrentes en NestJS con AsyncLocalStorage</h1>
+      <p class="titulo-original" lang="en">Keep Concurrent AI Requests Separate in NestJS with AsyncLocalStorage</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/gde/keep-concurrent-ai-requests-separate-in-nestjs-with-asynclocalstorage-39lj">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="ac451e83741b" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="ac451e83741b" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="ac451e83741b" data-titulo="Aislar peticiones de IA concurrentes en NestJS con AsyncLocalStorage" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-06-aislar-peticiones-de-ia-concurrentes-en-nestjs-con-a">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Dos cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Dos usuarios inician trabajo de agente al mismo tiempo. Uno cierra la conexión. La solicitud del otro continúa. En los logs, ¿qué operación posee cada llamada a herramienta y qué señal de cancelación debe observar cada tarea?</p>
+<p>Un servicio singleton con un <code>currentOperationId</code> mutable no puede responder de forma fiable bajo concurrencia. La segunda solicitud puede sobrescribir la identidad de la primera mientras ambas esperan trabajo. Esto provoca contaminación cruzada: las trazas se fusionan, la cancelación apunta a la tarea equivocada y los resultados tardíos se confirman en una operación no relacionada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Almacenar la propiedad de la solicitud en la cadena asíncrona</h3>
+<p>Nest documenta <code>AsyncLocalStorage</code> como una forma de retener contexto a través del trabajo asíncrono. La API subyacente de Node proporciona un almacén asociado a la cadena de ejecución iniciada por <code>run()</code>. El almacén del ejemplo es deliberadamente pequeño:</p>
+<pre><code>type RequestScope = {
+  operationId: string;
+  fixture: string;
+  signal: AbortSignal;
+};
+const scopes = new AsyncLocalStorage&lt;RequestScope&gt;();
+</code></pre>
+<p>El servidor genera el <code>operationId</code>. La etiqueta de fixture existe solo para coordinar el test local; no es una identidad de inquilino ni una reclamación de autorización. Un helper lee el almacén y lanza un error si no existe ningún ámbito. Fallar de forma clara es más seguro que devolver una identidad compartida de respaldo.</p>
+<h3>Establecer el contexto antes de entrar en el trabajo de la aplicación</h3>
+<p>El middleware crea el controlador de la solicitud, asigna su identificador de operación e invoca el procesamiento posterior dentro de <code>scopes.run()</code>:</p>
+<pre><code>const controller = new AbortController();
+const operationId = randomUUID();
+scopes.run(
+  { operationId, fixture, signal: controller.signal },
+  next,
+);
+</code></pre>
+<p>El servicio puede entonces acceder a la misma operación sin recibir el identificador a través de cada método intermedio. Esto resulta conveniente para logging, tracing y helpers conscientes de la cancelación. No es una excusa para ocultar todas las entradas de la aplicación en un estado ambiental. Los argumentos de negocio deben permanecer explícitos.</p>
+<h3>Traducir el cierre de conexión en una solicitud de cancelación</h3>
+<p>El fixture escucha el cierre de la respuesta y aborta solo si la respuesta aún no ha terminado:</p>
+<pre><code>const close = () =&gt; {
+  if (!res.writableEnded) {
+    controller.abort(new Error("client disconnected"));
+  }
+};
+res.once("close", close);
+res.once("finish", () =&gt; res.off("close", close));
+</code></pre>
+<p>Esta señal solicita la cancelación. No detiene automáticamente código asíncrono arbitrario. El helper de espera del servicio debe observar la señal, rechazar cuando se aborta y eliminar su listener cuando el trabajo se resuelve.</p>
+<h3>Usar una barrera para crear solapamiento real</h3>
+<p>Un test de concurrencia no debe depender de esperar a que dos solicitudes rápidas se solapen. El fixture retiene ambas solicitudes detrás de barreras explícitas. El test espera hasta que ambos servicios han registrado el inicio antes de cancelar la solicitud A y liberar la solicitud B. Esa secuencia crea la condición bajo prueba: ambas cadenas asíncronas existen al mismo tiempo, una se cancela y la otra se reanuda después.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El paquete complementario fija NestJS 12.5.1 y se ejecuta sobre Node 24. Sus dos tests pasaron localmente: el trabajo fuera de un contexto falla, y las solicitudes HTTP superpuestas conservan la propiedad mientras una es cancelada.</p>
+<p>El test verifica que cada solicitud tiene un identificador de operación estable, que A registra un abort sin completarse, y que B se completa sin un abort. También comprueba que los dos identificadores son diferentes. Estas aserciones son más fuertes que simplemente comprobar que ambas llamadas HTTP devolvieron algo.</p>
+<p><strong>Alcance de la evidencia:</strong> Esta es evidencia sobre un límite HTTP real de Nest y un servicio determinista. No es un test de un proveedor de modelo externo, un proxy de entrada en producción ni tracing entre procesos.</p>
+<p><strong>La propagación automática termina en los límites de proceso.</strong> <code>AsyncLocalStorage</code> sigue la ejecución asíncrona dentro del proceso de Node relevante. No adjunta automáticamente contexto a un trabajo en cola, un proceso worker ni un mensaje consumido por otro servicio. En esos límites, serializa un identificador de correlación explícito y establece un nuevo ámbito local en el proceso receptor.</p>
+<p><strong>Advertencia de seguridad:</strong> No aceptes un identificador de operación proporcionado por el cliente como permiso para leer la traza de otro usuario. La autenticación y la autorización aún necesitan sus propias entradas validadas y comprobaciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Un asistente de eventos en NestJS puede establecer el contexto en el límite HTTP, ejecutar su orquestación de herramientas dentro de ese ámbito y pasar la señal a operaciones que soportan cancelación. Cada log o span puede leer el identificador de operación estable sin que el servicio almacene estado mutable de solicitud sobre sí mismo.</p>
+<p>Mantén el vocabulario de trazas concreto: started, completed, aborted y failed. Distingue una cancelación esperada del cliente de un fallo de la aplicación, reteniendo evidencia suficiente para ver qué trabajo posterior observó realmente el abort.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Crea el esqueleto del proyecto.</strong> Crea una aplicación NestJS fijada a la versión 12.5.1 que se ejecute sobre Node 24.</p>
+</li>
+<li>
+<p><strong>Define el almacén de ámbitos.</strong> Crea un <code>AsyncLocalStorage&lt;RequestScope&gt;</code> con los campos <code>operationId</code>, <code>fixture</code> y <code>signal</code>.</p>
+</li>
+<li>
+<p><strong>Añade el middleware.</strong> En el middleware, crea un <code>AbortController</code>, genera un <code>randomUUID()</code> para <code>operationId</code> y envuelve <code>next()</code> dentro de <code>scopes.run()</code>.</p>
+</li>
+<li>
+<p><strong>Construye un servicio determinista.</strong> Añade un método que lea el ámbito, espere en una barrera controlable y luego vuelva a comprobar el ámbito después de la espera.</p>
+</li>
+<li>
+<p><strong>Escribe el test de concurrencia.</strong> Usa dos solicitudes HTTP locales reales. Retén ambas detrás de barreras explícitas. Espera hasta que ambos servicios registren "started". Cancela la solicitud A mediante su <code>AbortSignal</code>. Libera la solicitud B. Verifica que A registra un abort sin completarse, B se completa sin un abort y los dos valores de <code>operationId</code> son diferentes.</p>
+</li>
+<li>
+<p><strong>Añade el test negativo.</strong> Llama al método del servicio fuera de cualquier contexto <code>scopes.run()</code>. Verifica que lanza un error en lugar de devolver una identidad de respaldo.</p>
+</li>
+<li>
+<p><strong>Ejecuta y verifica.</strong> Ejecuta la suite de tests. Confirma que ambos tests pasan. Una vez estable, puedes extender la misma identidad de operación a un proveedor de modelo real y añadir comprobaciones de propagación de la señal.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-06-mistral-vibe-agente-de-programacion-para-bases-de-co.html"><span>Anterior, edición del 6 de diciembre</span><b>Mistral Vibe: agente de programación para bases de código enormes</b></a>
+      <a class="siguiente" href="2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu.html"><span>Siguiente, edición del 6 de diciembre</span><b>Por qué tu AGENTS.md se pudre: el techo del 9,87 % y cuándo convertir una regla en código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Cuánto arnés necesita un agente fuerte para ingeniería de ML autónoma?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de septiembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-09-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="cffce8d944db" data-version="2" data-id="cffce8d944db" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de septiembre de 2026</span><span>Pieza 1 de 2</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">¿Cuánto arnés necesita un agente fuerte para ingeniería de ML autónoma?</h1>
+      <p class="titulo-original" lang="en">How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2609.40303">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="cffce8d944db" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="cffce8d944db" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="cffce8d944db" data-titulo="¿Cuánto arnés necesita un agente fuerte para ingeniería de ML autónoma?" data-version="2" data-receta="en-es-3923a684" data-slug="2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>89 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El MLE autónomo es un banco de pruebas exigente para agentes basados en LLM. Las soluciones son pipelines de ML de resultado abierto, una única evaluación puede tardar horas en hardware costoso, y la señal de retroalimentación — una puntuación de validación — es ruidosa.</p>
+<p>Desde que Jiang et al. (2025) plantearon el problema como búsqueda en árbol sobre código, el diseño dominante ha sido el <strong><button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button></strong>: un programa externo que consulta a un LLM para obtener código, lo ejecuta y orquesta la exploración y la combinación de soluciones candidatas. Los harnesses se han vuelto sistemáticamente más elaborados, añadiendo árboles de búsqueda, poblaciones de programas, jerarquías de memoria y equipos de agentes especializados.</p>
+<p>Este crecimiento se basa en dos premisas que merecen reconsideración. Primera, una única finalización de chat no puede ejecutar el código que escribe, inspeccionar los datos ni reaccionar ante un error, así que el harness debe hacerlo en su nombre. Sin embargo, los LLM modernos se entrenan cada vez más específicamente para el uso de herramientas y pueden operar dentro de entornos de agente de código donde leen y escriben archivos, ejecutan código y depuran en una única sesión autocontenida.</p>
+<p>Segunda, el MLE se trata como un problema de horizonte largo que requiere memoria y gestión de contexto dedicadas. Medido en tiempo real, hasta y más allá de 24h, lo es. Medido en <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, ya no está claro ahora que las ventanas de contexto de un millón de tokens son asequibles.</p>
+<p>La literatura actual está mal posicionada para responder qué partes del harness siguen mereciendo la pena. Los resultados publicados se reportan casi invariablemente bajo backbones y hardware diferentes. Los recuentos de semillas rara vez superan tres. Los márgenes destacados pueden ser menores que la dispersión entre ejecuciones. Una única evaluación de 24h con tres semillas sobre las 75 tareas ya consume miles de horas GPU, lo que hace que las repeticiones fieles de los baselines existentes sean raras.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Los autores construyen <strong>Malena</strong>, un baseline de agente ingeniero de aprendizaje automático: una única sesión de agente de código bien prompteada con un conjunto mínimo de herramientas, construida sobre el framework de agente de código OpenCode v1.15.6. El modelo obtiene acceso directo al entorno de ejecución mediante primitivas de lectura, escritura y bash.</p>
+<p>Para aislar qué componentes del harness importan realmente, los autores realizan ablaciones sistemáticas a lo largo de cuatro familias amplias de intervenciones. Cada intervención se reimplementa dentro de un único codebase para que solo varíe la intervención. La escalera va desde la iteración basada en chat hasta la orquestación multiagente de agentes de código.</p>
+<p>La comparación clave es entre dos interfaces. En la primitiva <strong>chat</strong>, el LLM se invoca mediante una API de chat con un único prompt de problema y debe producir un script de solución completo como texto. En la primitiva <strong>agente de código</strong>, el LLM opera dentro de un entorno de agente de código con primitivas de manipulación de archivos y ejecución expuestas directamente.</p>
+<p>A continuación, los autores comprueban si las conclusiones se generalizan a harnesses de producción. Comparan Malena frente a MLEvolve, AiScientist, Arbor y ScienceFlow — cuatro harnesses open-source del estado del arte que abarcan una amplia gama de opciones de diseño. Todos los métodos se evalúan bajo los mismos recursos de cómputo, presupuesto de tiempo y modelos backbone.</p>
+<p>Los recursos se mantienen fijos en 1× A100 80GB, 12 núcleos de CPU y 144GB de RAM. Los backbones se sirven localmente con vLLM. El benchmark principal es MLE-bench, con evaluación adicional en NatureBench, un benchmark de tareas de investigación científica abierta más nuevo y menos saturado por baselines publicados.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>El entorno de agente de código es la intervención con mayor palanca.</strong> Dar al modelo un shell y un sistema de archivos en lugar de una interfaz de chat es el efecto individual más grande medido. Más allá de eso, ninguna intervención mejora significativamente el rendimiento.</p>
+<p><strong>Malena iguala o supera a cada harness externo en cada par probado.</strong> A lo largo de 17 pares harness–backbone en las 30 tareas de MLE-bench y 6 pares en las 40 tareas de NatureBench, Malena iguala o supera a los cuatro harnesses externos. Solo con el backbone más pequeño Gemma 4 31B cambia el panorama, con MLEvolve por delante según la estimación de media, aunque los intervalos de confianza siguen solapándose con los de Malena.</p>
+<p><strong>Cifras concretas.</strong> Con GLM 5.2, Malena consigue una medalla en el 62,5 % de las competiciones, frente al 47,1 % del mejor harness externo probado. En NatureBench con GLM-5.2, Malena alcanza un 21,7 % de tasa de superar el SOTA frente al 17,5 % de AiScientist y el 10,8 % de MLEvolve. Con Kimi-K3, Malena alcanza un 26,7 % frente al 27,1 % de AiScientist y el 11,7 % de MLEvolve.</p>
+<p><strong>El análisis de trazas explica por qué.</strong> El agente lleva a cabo por sí mismo la búsqueda que estos harnesses codifican rígidamente, equilibrando técnicas poco frecuentes frente al refinamiento orientado a rendimiento y reutilizando artefactos que ya ha producido.</p>
+<p><strong>Letra pequeña y limitaciones.</strong> MLE-bench tiene problemas conocidos de preparación de tareas y es un blanco plausible de contaminación, mitigado corrigiendo tareas rotas y evaluando en NatureBench. Algunos resultados todavía tienen intervalos de confianza lo bastante anchos como para impedir afirmaciones fuertes sobre el tamaño del efecto, aunque afirmaciones más débiles de no-inferioridad están bien respaldadas. La mayoría de las intervenciones de harness probadas operan dentro de un único worker; los protocolos de coordinación entre agentes se dejan para trabajo futuro. La posible asimetría en el esfuerzo de ajuste entre Malena y los harnesses externos está documentada en el Apéndice D.3.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La lectura práctica es que el esfuerzo dedicado a elaborar harnesses alrededor de un modelo que ya es fuerte trabajando de forma autónoma tiene pocos retornos. La palanca está en el modelo y en el runtime que se le da, no en el andamiaje construido alrededor. Para profesionales que construyen sistemas MLE, esto sugiere invertir en capacidad del backbone y en el runtime de agente de código en lugar de en capas complejas de orquestación. Para investigadores, establece un baseline simple y sólido que cualquier nuevo harness debe superar bajo condiciones idénticas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura un entorno de agente de código.</strong> Instala OpenCode (v1.15.6 o posterior) y configúralo con acceso a herramientas de lectura, escritura y bash. Apúntalo a un LLM local servido mediante vLLM.</p>
+</li>
+<li>
+<p><strong>Define una tarea MLE sencilla.</strong> Usa una pequeña competición de Kaggle o un problema de ML autocontenido con una métrica de validación clara. Prepara el directorio de datos y un script de puntuación.</p>
+</li>
+<li>
+<p><strong>Ejecuta el harness mínimo.</strong> Dale al agente de código un único prompt que contenga la descripción de la tarea, la descripción general de los datos y las instrucciones de puntuación. Déjalo trabajar en una única sesión larga con un presupuesto de tiempo de 24h (o menos).</p>
+</li>
+<li>
+<p><strong>Compara contra un baseline solo-chat.</strong> Ejecuta la misma tarea mediante una API de chat donde el LLM debe producir scripts de solución completos como texto, sin acceso directo a archivos ni ejecución.</p>
+</li>
+<li>
+<p><strong>Mide la brecha.</strong> Compara puntuaciones de validación, tasas de medalla o clasificaciones percentiles entre las dos configuraciones. Deberías observar que el entorno de agente de código por sí solo explica la mayor parte de la diferencia de rendimiento, consistente con el hallazgo del artículo de que el andamiaje adicional aporta poco por encima.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-08-31-que-sobrevive-al-siguiente-modelo-35-tecnicas-llm-de.html">¿Qué sobrevive al siguiente modelo? 35 técnicas LLM de ICSE 2026 frente a un único prompt automático</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-11-25-cuando-compensan-los-subagentes-paralelos-al-program.html">¿Cuándo compensan los subagentes paralelos al programar? Estudio sobre construcción de repositorios</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-11-25-que-mide-realmente-la-mejora-por-skills-auditoria-de.html">Qué mide realmente la mejora por skills: auditoría de SkillsBench a nivel de código fuente</a> <span class="rotulo">La confirma otra pieza.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar.html"><span>Anterior, edición del 31 de agosto</span><b>Dr. Claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills</b></a>
+      <a class="siguiente" href="2026-09-30-ruleevolve-reglas-de-codigo-que-evolucionan-solas-pa.html"><span>Siguiente, edición del 30 de septiembre</span><b>RuleEvolve: reglas de código que evolucionan solas para agentes de programación</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

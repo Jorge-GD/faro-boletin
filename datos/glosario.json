@@ -1,0 +1,765 @@
+{
+  "esquema": 1,
+  "terminos": [
+    {
+      "slug": "moe",
+      "term": "MoE",
+      "subtitle": "Mixture of Experts (Mezcla de expertos)",
+      "category": "Arquitectura",
+      "short": "Modelo grande que en cada token usa solo una pequeña parte de sus parámetros.",
+      "explanation": "Un modelo MoE reparte su conocimiento en bloques especializados, los expertos. Una pequeña red elige unos pocos expertos para cada token y el resto no trabaja. Así se acerca a la calidad de un modelo grande con el gasto de cómputo de uno mucho menor. La memoria sí tiene que alojar todos los parámetros.",
+      "example": "Qwen4-35B-A3B tiene 35.000 millones de parámetros y activa unos 3.000 millones por token. Es el modelo local que Faro tiene configurado para redactar las hojas.",
+      "related": [
+        "tokens-s",
+        "quantized",
+        "kv-cache"
+      ],
+      "aliases": [
+        {
+          "text": "Mixture of Experts",
+          "cs": false
+        },
+        {
+          "text": "MoE",
+          "cs": true
+        }
+      ]
+    },
+    {
+      "slug": "harness",
+      "term": "Harness",
+      "subtitle": "Arnés o entorno de ejecución del agente",
+      "category": "Agentes y herramientas",
+      "short": "El programa que rodea al modelo y le da acceso a archivos, comandos y permisos, y repite el ciclo hasta acabar la tarea.",
+      "explanation": "Un modelo por sí solo recibe texto y devuelve texto. El harness (Claude Code, Codex CLI u OpenCode, por ejemplo) añade el acceso al repositorio, los permisos, la memoria de la sesión y el ciclo de intentar, leer el resultado y corregir.",
+      "example": "El mismo modelo rinde distinto según el harness. Si este le devuelve los errores del compilador y busca archivos con precisión, el fallo se resuelve antes.",
+      "related": [
+        "agentic-loop",
+        "tool-calling",
+        "mcp"
+      ],
+      "aliases": [
+        {
+          "text": "harness",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "rag",
+      "term": "RAG",
+      "subtitle": "Retrieval-Augmented Generation",
+      "category": "Memoria y búsqueda",
+      "short": "Buscar primero los fragmentos relevantes en los documentos y pasárselos al modelo junto con la pregunta.",
+      "explanation": "El modelo no memoriza los manuales internos ni cabe pasarle todos en cada pregunta. Un sistema RAG busca los párrafos relacionados con la consulta y los entrega con ella, para que la respuesta se apoye en datos reales y no en la memoria del modelo.",
+      "example": "Ante una pregunta sobre la política de vacaciones, el sistema recupera tres cláusulas del PDF de recursos humanos y el modelo redacta la respuesta con ellas.",
+      "related": [
+        "embeddings",
+        "reranker",
+        "hallucination"
+      ],
+      "aliases": [
+        {
+          "text": "Retrieval-Augmented Generation",
+          "cs": false
+        },
+        {
+          "text": "RAG",
+          "cs": true
+        }
+      ]
+    },
+    {
+      "slug": "mcp",
+      "term": "MCP",
+      "subtitle": "Model Context Protocol",
+      "category": "Agentes y herramientas",
+      "short": "Protocolo común para conectar un asistente de IA con bases de datos, GitHub, el navegador u otros servicios.",
+      "explanation": "Antes, cada herramienta necesitaba una integración hecha a medida. MCP fija un formato común: cualquier cliente compatible puede descubrir y usar servidores externos de datos o de acciones, como leer incidencias, consultar PostgreSQL o inspeccionar una web, sin código específico para cada proveedor.",
+      "example": "Un servidor MCP conectado a la base de datos de pruebas permite que el asistente consulte el esquema real de las tablas sin copiarlo a mano.",
+      "related": [
+        "tool-calling",
+        "harness",
+        "system-prompt"
+      ],
+      "aliases": [
+        {
+          "text": "Model Context Protocol",
+          "cs": false
+        },
+        {
+          "text": "MCP",
+          "cs": true
+        }
+      ]
+    },
+    {
+      "slug": "context-window",
+      "term": "Context window",
+      "subtitle": "Ventana de contexto",
+      "category": "Arquitectura",
+      "short": "Cantidad máxima de texto, medida en tokens, que el modelo puede leer y generar en una sola petición.",
+      "explanation": "Es el tamaño de la mesa de trabajo del modelo. Incluye las instrucciones del sistema, el historial, el código adjunto y la respuesta que se está generando. Si la petición supera el límite, se pierde lo más antiguo o el proveedor devuelve un error.",
+      "example": "Una ventana de 1 millón de tokens admite cientos de archivos de código a la vez, aunque llenarla suele encarecer y ralentizar la respuesta. Faro recorta cada artículo a 26.000 caracteres antes de dárselo al modelo local.",
+      "related": [
+        "token",
+        "kv-cache",
+        "prompt-caching"
+      ],
+      "aliases": [
+        {
+          "text": "ventana de contexto",
+          "cs": false
+        },
+        {
+          "text": "context window",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "tool-calling",
+      "term": "Tool calling",
+      "subtitle": "Llamada a herramientas (function calling)",
+      "category": "Agentes y herramientas",
+      "short": "Capacidad del modelo para pedir que se ejecute una función concreta en lugar de contestar solo con texto.",
+      "explanation": "El modelo no inventa el resultado: emite una petición estructurada con la herramienta que quiere usar y sus argumentos, por ejemplo leer un archivo o lanzar un test. El harness ejecuta la acción y devuelve el resultado para que el modelo siga.",
+      "example": "Ante un fallo, el modelo llama primero a una herramienta de búsqueda de texto y después a otra que ejecuta los tests, antes de proponer un parche.",
+      "related": [
+        "harness",
+        "mcp",
+        "structured-outputs"
+      ],
+      "aliases": [
+        {
+          "text": "function calling",
+          "cs": false
+        },
+        {
+          "text": "tool calling",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "prompt-caching",
+      "term": "Prompt caching",
+      "subtitle": "Caché de prompt",
+      "category": "Coste y rendimiento",
+      "short": "Reutilizar el comienzo repetido de una conversación para pagar por leerlo una fracción del precio normal.",
+      "explanation": "En sesiones largas de programación, la mayor parte del texto que se envía en cada turno es la misma: instrucciones, reglas del proyecto y archivos ya abiertos. El proveedor guarda ese prefijo ya procesado y cobra una fracción del precio por releerlo. Solo funciona si el prefijo no cambia.",
+      "example": "En una petición con 80.000 tokens repetidos en caché y 20.000 nuevos, solo estos últimos se procesan y se cobran a precio completo.",
+      "related": [
+        "kv-cache",
+        "ttft",
+        "context-window"
+      ],
+      "aliases": [
+        {
+          "text": "caché de prompt",
+          "cs": false
+        },
+        {
+          "text": "prompt caching",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "reasoning-tokens",
+      "term": "Reasoning tokens",
+      "subtitle": "Tokens de razonamiento interno",
+      "category": "Arquitectura",
+      "short": "Pasos intermedios que el modelo genera antes de la respuesta final y que también cuentan como salida.",
+      "explanation": "Los modelos de razonamiento dedican tokens a comprobar hipótesis, detectar contradicciones o trazar un plan antes de contestar. Muchos de esos pasos quedan ocultos o resumidos, pero se generan como tokens de salida: consumen cuota y tiempo.",
+      "example": "Una pregunta de sí o no sobre un fallo lógico complejo puede generar 2.000 tokens de razonamiento antes de la respuesta de una palabra.",
+      "related": [
+        "token",
+        "ttft",
+        "agentic-loop"
+      ],
+      "aliases": [
+        {
+          "text": "tokens de razonamiento",
+          "cs": false
+        },
+        {
+          "text": "reasoning tokens",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "gguf",
+      "term": "GGUF",
+      "subtitle": "Formato de archivo para modelos locales",
+      "category": "Ejecución local",
+      "short": "Formato de archivo único que guarda los pesos y los metadatos de un modelo para ejecutarlo en local.",
+      "explanation": "GGUF es el formato de llama.cpp, que también usan Ollama y LM Studio, para distribuir modelos listos para arrancar. Admite repartir el trabajo entre CPU y tarjeta gráfica y no depende de ningún servicio en la nube.",
+      "example": "Un archivo GGUF de 8 GB se puede importar en Ollama y permite programar sin conexión.",
+      "related": [
+        "quantized",
+        "tokens-s",
+        "lora"
+      ],
+      "aliases": [
+        {
+          "text": "GGUF",
+          "cs": true
+        }
+      ]
+    },
+    {
+      "slug": "quantized",
+      "term": "Quantized",
+      "subtitle": "Cuantización (Q4, Q8, FP8…)",
+      "category": "Ejecución local",
+      "short": "Guardar los pesos de un modelo con menos bits para que ocupe menos memoria, a cambio de perder algo de precisión.",
+      "explanation": "Un modelo suele guardar cada peso en 16 bits. Al cuantizarlo a 8 o a 4 bits, como en Q4_K_M, ocupa entre dos y cuatro veces menos RAM o VRAM y suele ir más rápido. La pérdida de matices se nota sobre todo en tareas muy exigentes.",
+      "example": "El modelo local de Faro usa una cuantización de 3 bits (IQ3_XXS). La versión Q4_K_XL no cabía en 30 GB de RAM.",
+      "related": [
+        "gguf",
+        "tokens-s",
+        "distillation"
+      ],
+      "aliases": [
+        {
+          "text": "cuantización",
+          "cs": false
+        },
+        {
+          "text": "cuantizados",
+          "cs": false
+        },
+        {
+          "text": "cuantizado",
+          "cs": false
+        },
+        {
+          "text": "quantized",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "kv-cache",
+      "term": "KV cache",
+      "subtitle": "Key-Value Cache (memoria de atención)",
+      "category": "Coste y rendimiento",
+      "short": "Memoria temporal donde el modelo guarda los cálculos ya hechos del texto anterior para no repetirlos.",
+      "explanation": "Para añadir cada token nuevo, el modelo tiene que atender a todo lo ya leído. El KV cache guarda las claves y los valores intermedios de los tokens previos, y así no se recalcula el texto entero en cada paso. A cambio, ocupa más VRAM cuanto más larga es la conversación.",
+      "example": "El KV cache es la pieza técnica sobre la que se apoya el prompt caching: reutilizar un prefijo es reutilizar las claves y valores que ya se calcularon para él.",
+      "related": [
+        "prompt-caching",
+        "context-window",
+        "ttft"
+      ],
+      "aliases": [
+        {
+          "text": "KV-cache",
+          "cs": true
+        },
+        {
+          "text": "KV cache",
+          "cs": true
+        }
+      ]
+    },
+    {
+      "slug": "subagent",
+      "term": "Subagent",
+      "subtitle": "Subagente delegado",
+      "category": "Agentes y herramientas",
+      "short": "Asistente secundario al que el agente principal encarga una tarea concreta y aislada.",
+      "explanation": "En lugar de llenar la ventana principal con el ruido de explorar veinte carpetas, el agente principal lanza un subagente con un encargo acotado, como buscar un símbolo, escribir tests o resumir logs. Solo recibe el resumen del resultado. Suele usar un modelo más rápido y barato.",
+      "example": "Opus 5.5 diseña el cambio principal y delega en tres subagentes con Haiku 5.5 la actualización mecánica de los tests.",
+      "related": [
+        "agentic-loop",
+        "worktree",
+        "harness"
+      ],
+      "aliases": [
+        {
+          "text": "subagentes",
+          "cs": false
+        },
+        {
+          "text": "subagente",
+          "cs": false
+        },
+        {
+          "text": "subagent",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "worktree",
+      "term": "Worktree",
+      "subtitle": "Árbol de trabajo paralelo en Git",
+      "category": "Agentes y herramientas",
+      "short": "Carpeta adicional ligada al mismo repositorio Git, para trabajar en varias ramas a la vez sin pisarse.",
+      "explanation": "Con git worktree se tienen dos o tres ramas abiertas en directorios distintos sin clonar el proyecto entero. Cada agente edita, ejecuta pruebas y hace commits en su propia carpeta, sin tocar el código de la carpeta principal.",
+      "example": "Mientras se revisa una corrección en la carpeta principal, otro agente prototipa en un worktree el diseño de una página nueva.",
+      "related": [
+        "subagent",
+        "harness",
+        "agentic-loop"
+      ],
+      "aliases": [
+        {
+          "text": "git worktree",
+          "cs": false
+        },
+        {
+          "text": "worktrees",
+          "cs": false
+        },
+        {
+          "text": "worktree",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "embeddings",
+      "term": "Embeddings",
+      "subtitle": "Vectores de significado",
+      "category": "Memoria y búsqueda",
+      "short": "Lista de números que representa el significado de un texto, para buscar por concepto y no solo por palabras.",
+      "explanation": "Un buscador clásico falla si la consulta dice «factura atrasada» y el documento dice «recibo vencido». Los embeddings sitúan los textos de significado parecido cerca unos de otros en un espacio numérico, y eso permite buscar por concepto aunque cambien las palabras.",
+      "example": "Un índice de mil notas técnicas con embeddings devuelve la guía sobre caducidad de sesiones ante la consulta «me echa cada 5 minutos».",
+      "related": [
+        "rag",
+        "reranker",
+        "token"
+      ],
+      "aliases": [
+        {
+          "text": "embeddings",
+          "cs": false
+        },
+        {
+          "text": "embedding",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "reranker",
+      "term": "Reranker",
+      "subtitle": "Reordenador semántico",
+      "category": "Memoria y búsqueda",
+      "short": "Segundo filtro que reordena los mejores resultados de una búsqueda con una comparación más cuidadosa.",
+      "explanation": "La búsqueda rápida por embeddings recupera, por ejemplo, 40 fragmentos candidatos en milisegundos. Un reranker compara la pregunta con cada uno de esos 40 y los reordena por relevancia real, antes de pasar los 5 mejores al modelo.",
+      "example": "Evita que un texto que repite mucho una palabra suelta salga el primero cuando otro párrafo, más corto, contenía la respuesta exacta.",
+      "related": [
+        "rag",
+        "embeddings",
+        "context-window"
+      ],
+      "aliases": [
+        {
+          "text": "reranking",
+          "cs": false
+        },
+        {
+          "text": "reranker",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "lora",
+      "term": "LoRA",
+      "subtitle": "Low-Rank Adaptation",
+      "category": "Entrenamiento y ajuste",
+      "short": "Adaptación ligera de un modelo: se entrenan matrices pequeñas añadidas, sin reentrenar los pesos originales.",
+      "explanation": "Reentrenar todos los pesos de un modelo cuesta mucha memoria y mucho dinero. LoRA congela el modelo base y entrena solo unas matrices muy pequeñas que se suman por encima. El resultado ocupa pocos megabytes y se puede activar o quitar según el proyecto.",
+      "example": "Un LoRA entrenado con 500 ejemplos del lenguaje de consultas de una empresa ayuda a un modelo abierto a acertar la sintaxis propia.",
+      "related": [
+        "fine-tuning",
+        "distillation",
+        "gguf"
+      ],
+      "aliases": [
+        {
+          "text": "LoRA",
+          "cs": true
+        }
+      ]
+    },
+    {
+      "slug": "structured-outputs",
+      "term": "Structured outputs",
+      "subtitle": "Salidas estructuradas (esquema garantizado)",
+      "category": "Agentes y herramientas",
+      "short": "Obligar al modelo a responder con el formato JSON y los campos que el programa espera.",
+      "explanation": "Cuando un modelo alimenta una aplicación, no se puede permitir que añada un saludo delante del JSON ni que cambie el nombre de un campo. Con salidas estructuradas, el motor restringe los tokens que puede elegir en cada paso para que la salida cumpla el esquema.",
+      "example": "La extracción de nombre, fecha e importe de cien albaranes escaneados llega como JSON válido, listo para guardar en la base de datos.",
+      "related": [
+        "tool-calling",
+        "guardrails",
+        "evals"
+      ],
+      "aliases": [
+        {
+          "text": "salidas estructuradas",
+          "cs": false
+        },
+        {
+          "text": "structured outputs",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "ttft",
+      "term": "TTFT",
+      "subtitle": "Time To First Token",
+      "category": "Coste y rendimiento",
+      "short": "Tiempo que pasa desde que se envía la petición hasta que aparece el primer token de la respuesta.",
+      "explanation": "Mide la sensación de inmediatez. Un modelo puede escribir muy rápido una vez que arranca y tardar varios segundos antes, porque lee un contexto enorme o razona primero. En chats y en autocompletado importa mucho que sea bajo.",
+      "example": "Un prompt de 200.000 tokens enviado sin caché tarda en procesarse antes del primer token. Con prompt caching, el prefijo repetido ya está procesado y el primer token llega antes.",
+      "related": [
+        "tokens-s",
+        "prompt-caching",
+        "kv-cache"
+      ],
+      "aliases": [
+        {
+          "text": "Time To First Token",
+          "cs": false
+        },
+        {
+          "text": "TTFT",
+          "cs": true
+        }
+      ]
+    },
+    {
+      "slug": "tokens-s",
+      "term": "tokens/s",
+      "subtitle": "Velocidad de generación (tokens por segundo)",
+      "category": "Coste y rendimiento",
+      "short": "Cuántos tokens genera el modelo por segundo una vez que empieza a responder.",
+      "explanation": "Un token en español equivale a algo menos de una palabra. Con 30 tokens por segundo, el texto aparece más deprisa de lo que se lee. Por encima de 100, las ediciones largas y los subagentes terminan en pocos segundos.",
+      "example": "Un fichero de 400 líneas son unos 5.000 tokens. A 160 tokens por segundo se escribe en unos 30 segundos. A 40 tokens por segundo, en más de dos minutos.",
+      "related": [
+        "ttft",
+        "speculative-decoding",
+        "moe"
+      ],
+      "aliases": [
+        {
+          "text": "tokens/s",
+          "cs": false
+        },
+        {
+          "text": "tok/s",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "speculative-decoding",
+      "term": "Speculative decoding",
+      "subtitle": "Decodificación especulativa",
+      "category": "Coste y rendimiento",
+      "short": "Aceleración en la que un modelo pequeño propone varios tokens y el modelo grande los valida de una vez.",
+      "explanation": "Generar texto token a token desaprovecha el paralelismo del hardware. Con decodificación especulativa, un modelo borrador rápido propone cuatro o cinco tokens y el modelo principal los verifica todos en una sola pasada. El resultado es el mismo que sin borrador, pero llega antes.",
+      "example": "Al completar código repetitivo o etiquetas HTML, el borrador acierta casi siempre y la velocidad sube mucho. Con texto impredecible acierta poco y la ganancia es pequeña.",
+      "related": [
+        "tokens-s",
+        "ttft",
+        "distillation"
+      ],
+      "aliases": [
+        {
+          "text": "decodificación especulativa",
+          "cs": false
+        },
+        {
+          "text": "speculative decoding",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "distillation",
+      "term": "Distillation",
+      "subtitle": "Destilación de modelos",
+      "category": "Entrenamiento y ajuste",
+      "short": "Entrenar un modelo pequeño con las respuestas de un modelo mayor, para heredar parte de su criterio.",
+      "explanation": "En lugar de aprender solo de texto sin más, el modelo alumno estudia miles de soluciones producidas por un modelo grande, el maestro. Así hereda una parte del criterio del maestro en un tamaño más rápido y más barato.",
+      "example": "Un modelo de 8.000 millones de parámetros entrenado con miles de soluciones de un modelo mucho mayor suele rendir mejor que otro del mismo tamaño entrenado solo con texto.",
+      "related": [
+        "fine-tuning",
+        "lora",
+        "quantized"
+      ],
+      "aliases": [
+        {
+          "text": "destilación",
+          "cs": false
+        },
+        {
+          "text": "distillation",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "evals",
+      "term": "Evals",
+      "subtitle": "Evaluaciones automatizadas",
+      "category": "Calidad y seguridad",
+      "short": "Batería de pruebas con casos reales para medir si un cambio de modelo o de prompt mejora o empeora el resultado.",
+      "explanation": "Probar un prompt a ojo con dos ejemplos engaña cuando los cambios son frecuentes. Un conjunto de evals guarda decenas o cientos de casos reales con criterios de acierto claros, para comparar modelos con números antes de pasar a producción.",
+      "example": "Para elegir su modelo local, Faro midió cada cambio de redacción con un banco de 42 fichas con los hechos anotados y con una auditoría a ciegas, en la que quien revisa no sabe qué versión lee.",
+      "related": [
+        "guardrails",
+        "structured-outputs",
+        "temperature"
+      ],
+      "aliases": [
+        {
+          "text": "evaluaciones automatizadas",
+          "cs": false
+        },
+        {
+          "text": "evals",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "guardrails",
+      "term": "Guardrails",
+      "subtitle": "Barandillas de seguridad y validación",
+      "category": "Calidad y seguridad",
+      "short": "Controles automáticos sobre lo que entra o sale del modelo para frenar errores, fugas de datos o acciones indebidas.",
+      "explanation": "Actúan como un cinturón de seguridad alrededor del asistente. Pueden ocultar contraseñas antes de enviarlas a una API, bloquear comandos destructivos en el terminal o comprobar que un texto no cita cifras inventadas.",
+      "example": "Faro busca cada cifra con unidad de una hoja en el artículo original y marca la frase si no la encuentra. Un guardrail de agente puede exigir confirmación humana antes de un borrado masivo.",
+      "related": [
+        "evals",
+        "structured-outputs",
+        "system-prompt"
+      ],
+      "aliases": [
+        {
+          "text": "guardrails",
+          "cs": false
+        },
+        {
+          "text": "guardrail",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "system-prompt",
+      "term": "System prompt",
+      "subtitle": "Instrucción de sistema",
+      "category": "Agentes y herramientas",
+      "short": "Instrucciones fijas de comportamiento y contexto que van al inicio de cada sesión, antes del primer mensaje.",
+      "explanation": "Define el rol del asistente, las convenciones que debe respetar, las herramientas disponibles y el formato de las respuestas. No se ve en el chat normal. Ficheros de proyecto como AGENTS.md o CLAUDE.md se añaden a ese bloque y marcan el tono de toda la conversación.",
+      "example": "Un system prompt puede fijar que el asistente responda siempre en español claro y que ejecute los tests antes de dar una tarea por cerrada.",
+      "related": [
+        "harness",
+        "prompt-caching",
+        "guardrails"
+      ],
+      "aliases": [
+        {
+          "text": "prompt de sistema",
+          "cs": false
+        },
+        {
+          "text": "system prompt",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "agentic-loop",
+      "term": "Agentic loop",
+      "subtitle": "Bucle agéntico",
+      "category": "Agentes y herramientas",
+      "short": "Ciclo en el que el asistente decide una acción, la ejecuta con una herramienta, lee el resultado y ajusta el plan.",
+      "explanation": "A diferencia de un chat de pregunta y respuesta en un turno, el bucle agéntico deja que el modelo avance por pasos: edita un archivo, lanza el compilador, ve un error de tipos, lo corrige y vuelve a probar hasta que pasa.",
+      "example": "Un agente que refactoriza un módulo detecta y corrige en cuatro vueltas del bucle dos importaciones rotas, sin intervención humana.",
+      "related": [
+        "harness",
+        "tool-calling",
+        "subagent"
+      ],
+      "aliases": [
+        {
+          "text": "bucle agéntico",
+          "cs": false
+        },
+        {
+          "text": "agentic loop",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "temperature",
+      "term": "Temperature",
+      "subtitle": "Temperatura de muestreo",
+      "category": "Calidad y seguridad",
+      "short": "Parámetro numérico que controla si el modelo elige las palabras más probables o se permite más variedad.",
+      "explanation": "Con temperatura 0 o cercana, el modelo elige casi siempre la opción más probable: sirve para código, extracción de datos y tareas repetibles. Al subirla aparecen sinónimos y ideas más variadas, pero también más desvíos. El rango depende del proveedor.",
+      "example": "En las pruebas de Faro con un modelo local, temperatura 0,15 y sin penalizar la repetición bajaron los errores graves de 17 a 11 en 10 resúmenes auditados.",
+      "related": [
+        "evals",
+        "hallucination",
+        "structured-outputs"
+      ],
+      "aliases": [
+        {
+          "text": "temperatura",
+          "cs": false
+        },
+        {
+          "text": "temperature",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "token",
+      "term": "Token",
+      "subtitle": "Unidad de medida de texto en modelos",
+      "category": "Arquitectura",
+      "short": "Trozo de texto, una palabra corta o una sílaba, con el que el modelo lee, genera y factura.",
+      "explanation": "Los modelos no leen letra a letra ni palabra a palabra, sino por piezas frecuentes llamadas tokens. En español, 1.000 tokens equivalen a unas 600 palabras; la cifra cambia con el idioma y con el modelo.",
+      "example": "Una tarifa de «1M de tokens» indica lo que cuesta leer o generar un millón de esas piezas, el equivalente a varios libros cortos.",
+      "related": [
+        "context-window",
+        "reasoning-tokens",
+        "tokens-s"
+      ],
+      "aliases": [
+        {
+          "text": "tokens",
+          "cs": false
+        },
+        {
+          "text": "token",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "fine-tuning",
+      "term": "Fine-tuning",
+      "subtitle": "Ajuste fino sobre un modelo base",
+      "category": "Entrenamiento y ajuste",
+      "short": "Entrenar un modelo existente con ejemplos propios para especializarlo en un formato, un tono o un dominio.",
+      "explanation": "Sirve para fijar hábitos de estilo o vocabulario muy específico cuando las instrucciones del prompt se quedan cortas o resultan caras de repetir. No sustituye a una base de datos actualizada, para lo que va mejor RAG, pero mejora la consistencia y el formato.",
+      "example": "Un modelo compacto ajustado con 2.000 informes médicos anonimizados redacta resúmenes con la estructura exacta de una clínica.",
+      "related": [
+        "lora",
+        "distillation",
+        "rag"
+      ],
+      "aliases": [
+        {
+          "text": "fine-tuning",
+          "cs": false
+        },
+        {
+          "text": "fine tuning",
+          "cs": false
+        },
+        {
+          "text": "ajuste fino",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "hallucination",
+      "term": "Hallucination",
+      "subtitle": "Alucinación del modelo",
+      "category": "Calidad y seguridad",
+      "short": "Dato, cita o función inventados que el modelo presenta con total seguridad.",
+      "explanation": "Los modelos predicen texto plausible. Si el dato exacto no está en su contexto, pueden rellenar el hueco con algo verosímil y falso. Se reduce aportando documentos reales (RAG) y verificando con herramientas.",
+      "example": "En un examen de 15 artículos nuevos, un modelo local pequeño produjo 14 errores graves, como cifras cambiadas o autorías falsas, repartidos en 9 resúmenes.",
+      "related": [
+        "rag",
+        "guardrails",
+        "temperature"
+      ],
+      "aliases": [
+        {
+          "text": "alucinaciones",
+          "cs": false
+        },
+        {
+          "text": "alucinación",
+          "cs": false
+        },
+        {
+          "text": "hallucinations",
+          "cs": false
+        },
+        {
+          "text": "hallucination",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "zero-shot",
+      "term": "Zero-shot",
+      "subtitle": "Petición directa sin ejemplos previos",
+      "category": "Calidad y seguridad",
+      "short": "Pedir una tarea explicando solo lo que se quiere, sin ejemplos resueltos.",
+      "explanation": "Los modelos actuales suelen acertar a la primera con instrucciones claras. Si dudan en casos límite o en formatos raros, se pasa a few-shot: dos o tres ejemplos de entrada y salida dentro del mismo mensaje.",
+      "example": "«Clasifica este correo en Factura, Soporte o Comercial» sin más es zero-shot. Con tres correos ya etiquetados añadidos al mensaje pasa a ser few-shot.",
+      "related": [
+        "system-prompt",
+        "evals",
+        "fine-tuning"
+      ],
+      "aliases": [
+        {
+          "text": "zero-shot",
+          "cs": false
+        },
+        {
+          "text": "few-shot",
+          "cs": false
+        }
+      ]
+    },
+    {
+      "slug": "rate-limit",
+      "term": "Rate limit",
+      "subtitle": "Límite de peticiones o error 429",
+      "category": "Coste y rendimiento",
+      "short": "Tope de peticiones o de tokens por minuto que un proveedor aplica a un plan o a una capa gratuita.",
+      "explanation": "Los proveedores protegen sus servidores con topes por minuto, por hora o por ventana móvil. Al superarlos devuelven un código 429. Las opciones son esperar, pasar a un modelo más ligero o tener un modelo de reserva.",
+      "example": "Una prueba de carga lanza 200 peticiones en un minuto con un tope de 60: las 140 restantes reciben un 429.",
+      "related": [
+        "tokens-s",
+        "subagent",
+        "prompt-caching"
+      ],
+      "aliases": [
+        {
+          "text": "rate limit",
+          "cs": false
+        },
+        {
+          "text": "error 429",
+          "cs": false
+        }
+      ]
+    }
+  ]
+}

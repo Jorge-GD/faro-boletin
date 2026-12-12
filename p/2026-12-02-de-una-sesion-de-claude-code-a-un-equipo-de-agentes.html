@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>De una sesión de Claude Code a un equipo de agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="4f6cf3977322" data-version="2" data-id="4f6cf3977322" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 2 de diciembre de 2026</span><span>Pieza 3 de 8</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">De una sesión de Claude Code a un equipo de agentes</h1>
+      <p class="titulo-original" lang="en">From one Claude Code session to a team of agents</p>
+      <div class="acciones">
+  <a class="boton" href="https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html">Original en rjcorwin.github.io</a>
+  <button type="button" class="boton" data-fav="4f6cf3977322" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="4f6cf3977322" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="4f6cf3977322" data-titulo="De una sesión de Claude Code a un equipo de agentes" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-02-de-una-sesion-de-claude-code-a-un-equipo-de-agentes">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Trece cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Construir un juego completo en solitario con asistencia de IA chocó con varios muros en secuencia:</p>
+<ul class="lista">
+<li><strong>Los chatbots no terminan el trabajo.</strong> Los modelos tempranos (Claude, era GPT-5) declaraban una característica "hecha" mientras dejaban TODOs. Estaban entrenados para cerrar un turno conversacional, no para completar una tarea.</li>
+<li><strong>Límites de una sola máquina.</strong> Ejecutar múltiples agentes en contenedores sobre un Mac mini se estancaba en unas 4 workers antes de que Claude Code colapsara por agotamiento de memoria.</li>
+<li><strong>Límites de uso.</strong> Los modelos de nivel Fable eran generosos pero se agotaban hacia finales de cada mes con 2–3 cambios por día.</li>
+<li><strong>Desbloquear desde cualquier lugar.</strong> Los agentes se quedaban parados 12 horas esperando respuesta a una pregunta mientras el desarrollador estaba lejos de la máquina.</li>
+<li><strong>La diversión no es automatizable.</strong> Los modelos pueden estimar valores de ajuste (velocidad de giro del jet ski, timing de combos), pero la jugabilidad genuina requiere juicio humano y gusto.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La arquitectura evolucionó a través de fases distintas:</p>
+<p><strong>Fase 1 — Cook (<button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de bucle).</strong> Una herramienta CLI que ponía a Claude en un bucle de auto-revisión: construir una característica, revisar tu propio trabajo, seguir hasta terminar, y luego tener una segunda sesión de Claude que verificara la finalización. Esto eliminó la mentira del "ya terminé".</p>
+<p><strong>Fase 2 — Orquestación con tmux en un Mac mini dedicado.</strong> Una VM Lima funcionaba 24/7. Las sesiones de tmux contenían un orquestador y múltiples agentes Fable trabajando características en paralelo. Un túnel SSH de ngrok permitía conectarse desde un teléfono para desbloquear agentes.</p>
+<p><strong>Fase 3 — Buzz como interfaz móvil tipo Slack.</strong> Los agentes se conectaban a un servidor Buzz en Google Cloud. El desarrollador podía comprobar desde una app móvil y recibir notificaciones cuando los agentes necesitaban input.</p>
+<p><strong>Fase 4 — Opus 5.5 y el Pod distribuido.</strong> Opus 5.5 ofrecía rendimiento de nivel Fable a aproximadamente la mitad del coste, estirando los límites de suscripción. El servidor Buzz se convirtió en un bus de coordinación: los agentes en el Mac mini, portátiles antiguos y NVIDIA Nanos se conectaban todos a él. El Pod escaló a 10–11 workers, produciendo 7–8 cambios por noche.</p>
+<p><strong>Fase 5 — Catbox e interacción por voz.</strong> Catbox reemplazó a Buzz, conectando los agentes (que hablan ACP para operación headless) directamente a Slack. Una capa de decisiones usando JEV filtraba el ruido, decidiendo si despertar a un agente o aplazar un mensaje. El modo de voz de ChatGPT se conectó a Slack, permitiendo planificación de sprints por voz mientras se caminaba o se conducía.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li><strong>Fable 5 fue el primer modelo lo suficientemente inteligente para auto-organizarse.</strong> Podía enviar agentes a construir características en paralelo, integrar resultados y seguir sin <button type="button" class="glosario-termino" data-termino="guardrails" aria-expanded="false">guardrails</button> de flujo de trabajo construidos a mano.</li>
+<li><strong>La revisión entre modelos funcionó de forma desigual.</strong> Al darle el mismo prompt de campaña, Fable 5 construyó un suburbio jugable (calles, peatones, coches, cutscenes, jefes) mientras que Opus 4.5 leyó la documentación y dio una nota aprobatoria sin jugar al juego. Fable 5 le dio a Opus una nota suspensiva pero reconoció que el timing de las cutscenes de Opus era mejor.</li>
+<li><strong>El Pod escala horizontalmente.</strong> Añadir máquinas baratas (portátiles antiguos, NVIDIA Nanos) al bus de coordinación Buzz/Catbox multiplicó el throughput sin requerir una máquina individual más potente.</li>
+<li><strong>Los coches conducían de lado.</strong> El suburbio de Fable 5 no era perfecto — los coches conducían de lado por el vecindario — pero al menos había un vecindario por el que conducir.</li>
+<li><strong>El juego sigue sin ser divertido por defecto.</strong> Los modelos adivinan las constantes de ajuste. El enfoque actual del desarrollador es exponer sliders dentro del juego para poder calibrar la sensación durante el playtesting, y luego exportar los valores como una captura QR de vuelta al Pod.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El flujo de trabajo está dirigido a desarrolladores individuales o equipos pequeños que quieren lanzar un juego (o cualquier proyecto de software) con un tiempo mínimo de codificación nocturno. El desarrollador ahora dedica una hora concentrada por noche al playtesting en lugar de la implementación. El objetivo es publicar SeaCat en Steam a aproximadamente un dólar.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un servidor de coordinación.</strong> Levanta un Buzz o un workspace de Slack al que tus agentes de codificación puedan publicar.</li>
+<li><strong>Ejecuta un agente en bucle.</strong> Usa una herramienta como Cook (o cualquier bucle de auto-revisión) con un modelo capaz de completar de forma autónoma (Fable 5 o posterior). Dale una única característica bien acotada.</li>
+<li><strong>Conecta una segunda máquina.</strong> Instala Claude Code en cualquier ordenador sobrante (portátil antiguo, dispositivo tipo Raspberry Pi). Conéctalo al mismo servidor de coordinación.</li>
+<li><strong>Añade un orquestador.</strong> Pide al orquestador que divida una tarea más grande en 2–3 subtareas paralelas y las asigne a los workers disponibles.</li>
+<li><strong>Desbloquea desde tu teléfono.</strong> Únete al canal de coordinación desde el móvil. Cuando un agente publique una pregunta, respóndela. Mide cuántas características se completan durante la noche frente a una línea base de sesión única.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html">Feedback externo para que agentes de código baratos reparen violaciones de reglas</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-02-ha-muerto-rag-contexto-largo-grep-y-el-fin-de-la-bas.html"><span>Anterior, edición del 2 de diciembre</span><b>¿Ha muerto RAG? Contexto largo, grep y el fin de la base de datos vectorial obligatoria</b></a>
+      <a class="siguiente" href="2026-12-02-esta-muerto-mcp-en-2026-por-que-las-empresas-siguen.html"><span>Siguiente, edición del 2 de diciembre</span><b>¿Está muerto MCP en 2026? Por qué las empresas siguen necesitándolo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

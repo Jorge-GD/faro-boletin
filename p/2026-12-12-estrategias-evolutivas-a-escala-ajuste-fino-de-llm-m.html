@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estrategias evolutivas a escala: ajuste fino de LLM más allá del aprendizaje por refuerzo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="33cb3a08de18" data-version="1" data-id="33cb3a08de18" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">6</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 6 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Estrategias evolutivas a escala: ajuste fino de LLM más allá del aprendizaje por refuerzo</h1>
+      <p class="titulo-original" lang="en">Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2509.24372">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="33cb3a08de18" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="33cb3a08de18" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="33cb3a08de18" data-titulo="Estrategias evolutivas a escala: ajuste fino de LLM más allá del aprendizaje por refuerzo" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-estrategias-evolutivas-a-escala-ajuste-fino-de-llm-m">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>414 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> es un paso estándar para adaptar LLMs pre-entrenados a tareas posteriores. RL se ha convertido en el paradigma dominante de fine-tuning, pero conlleva varios problemas prácticos.</p>
+<p><strong>Baja eficiencia de muestreo con recompensas de largo horizonte.</strong> Los métodos de RL sufren alta varianza en los estimadores de gradiente cuando se manejan recompensas de solo resultado que abarcan horizontes largos. La asignación de crédito a nivel de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> es difícil y posiblemente poco útil.</p>
+<p><strong>Sensibilidad a los modelos base.</strong> El rendimiento del fine-tuning con RL es inconsistente entre distintos LLMs base, lo que dificulta generalizar los resultados.</p>
+<p><strong>Reward hacking.</strong> Las técnicas de RL tienden a incentivar la explotación de la función de recompensa, produciendo comportamientos no deseados como símbolos sin sentido que engañan a una métrica de concisión.</p>
+<p><strong>Inestabilidad en el entrenamiento.</strong> RL es sensible a los hiperparámetros y a menudo es inestable entre ejecuciones incluso con configuraciones idénticas, lo que incrementa significativamente el coste del fine-tuning.</p>
+<p>Mientras tanto, ES ha sido ignorado para el fine-tuning de LLMs porque los trabajos anteriores solo lo escalaban a modelos de hasta unos 2,5 millones de parámetros. Las soluciones alternativas existentes —restringir ES a la capa final, aplicarlo a adaptadores de baja dimensión o buscar en el espacio de acciones— evitan el reto central de la optimización directa de parámetros completos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El algoritmo central de ES es un optimizador de orden cero basado en población. En cada iteración, muestrea N perturbaciones extraídas de una distribución gaussiana estándar, evalúa cada modelo perturbado con una función de recompensa, normaliza las recompensas y actualiza los parámetros moviéndose en la dirección de la media ponderada de los vectores de ruido.</p>
+<p>La implementación clave para el fine-tuning de LLMs (Algoritmo 2) introduce paralelismo mediante P procesos. Cada proceso mantiene una copia del modelo con los mismos parámetros iniciales. Por iteración, se asignan N semillas aleatorias a los P procesos. Cada proceso perturba su modelo in situ añadiendo ruido gaussiano escalado a cada capa, calcula la recompensa y luego restaura los parámetros originales. El proceso principal recopila todas las recompensas con z-score y aplica la actualización de parámetros:</p>
+<p>$$\theta_{t,l} \leftarrow \theta_{t-1,l} + \alpha \cdot \frac{1}{N} Z_n \varepsilon_{n,l}$$</p>
+<p>donde $Z_n$ es el z-score de la recompensa $R_n$, $\alpha$ es la tasa de aprendizaje y $\varepsilon_{n,l}$ es el vector de ruido para la capa $l$.</p>
+<p>Este diseño evita completamente la backpropagation. Cada proceso evalúa de forma independiente un modelo perturbado, y el proceso principal agrega los resultados. El enfoque se paraleliza de forma natural entre GPUs sin requerir arquitecturas asíncronas actor-learner.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Resultados en la tarea Countdown.</strong> En el benchmark de razonamiento simbólico Countdown, ES obtuvo una recompensa de 0,889 ± 0,004 (con α = 0,0005, σ = 0,001) y 0,919 ± 0,008 (con α = 0,00075, σ = 0,0015) en Qwen-2.5-7B. La mejor configuración de GRPO alcanzó una recompensa de 0,911 ± 0,038 pero requirió una búsqueda de hiperparámetros por modelo sobre β y α. ES utilizó un único conjunto fijo de hiperparámetros (N = 30, σ = 0,001, α = 5 × 10⁻⁴) en todos los experimentos.</p>
+<p><strong>Tamaño de población.</strong> ES solo necesitó N = 30, muy por debajo del N ≥ 10.000 utilizado en trabajos previos de ES sobre modelos con millones de parámetros. Los autores sugieren que esto puede estar relacionado con la baja dimensionalidad intrínseca de los LLMs.</p>
+<p><strong>Divergencia KL.</strong> ES obtuvo valores KL más bajos (0,274 ± 0,096 y 0,813 ± 0,212) en comparación con las configuraciones de GRPO (que oscilan entre 0,861 ± 0,614 y 1,591 ± 0,811), lo que indica menor desviación respecto al modelo base.</p>
+<p><strong>Reward hacking.</strong> En el fine-tuning de concisión, ES mostró menor susceptibilidad al reward hacking. Los autores atribuyen esto a que ES optimiza una distribución de soluciones en lugar de una única solución, lo que dificulta que una única solución hackeada domine.</p>
+<p><strong>Robustez.</strong> ES ofreció mejoras estables y reproducibles en múltiples LLMs base y tareas, incluyendo benchmarks de razonamiento matemático del estado del arte y dos problemas de puzzles complejos.</p>
+<p><strong>Letra pequeña.</strong> El artículo demuestra ES en modelos a escala de miles de millones de parámetros pero no explora los límites superiores de este enfoque. El mecanismo detrás del tamaño de población sorprendentemente pequeño sigue siendo una pregunta abierta. Los autores señalan que los frameworks de RL siguen creciendo en complejidad, mientras que ES sigue siendo sencillo de implementar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El fine-tuning con ES está pensado como una alternativa práctica a RL para el post-entrenamiento de LLMs. Es especialmente adecuado para tareas con recompensas dispersas, de largo horizonte y basadas solo en el resultado, donde RL tiene dificultades. El método reduce la barrera de ingeniería: los experimentadores solo necesitan asignar una puntuación a un modelo después de que intente una tarea, sin diseñar dinámicas de entrenamiento basadas en gradientes.</p>
+<p>Las posibles aplicaciones incluyen tareas de razonamiento, optimización de concisión y cualquier dominio donde el reward hacking sea una preocupación. Los autores sugieren que ES podría permitir un fine-tuning no supervisado basado en comportamientos internos del modelo, algo que RL no puede lograr porque la exploración en el espacio de acciones no altera las representaciones internas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno.</strong> Clona el código fuente del repositorio proporcionado. Carga un LLM pre-entrenado (p. ej., Qwen-2.5-7B) y define una función de recompensa para tu tarea objetivo.</p>
+</li>
+<li>
+<p><strong>Configura los parámetros de ES.</strong> Establece el tamaño de población N = 30, la escala de ruido σ = 0,001, la tasa de aprendizaje α = 5 × 10⁻⁴ y el número de procesos paralelos P para que coincida con las GPUs disponibles.</p>
+</li>
+<li>
+<p><strong>Ejecuta una iteración de ES.</strong> Para cada uno de los N miembros de la población, perturba todas las capas del modelo con ruido gaussiano, evalúa la recompensa, calcula los z-scores y actualiza los parámetros usando la media ponderada del ruido.</p>
+</li>
+<li>
+<p><strong>Supervisa la convergencia.</strong> Rastrea las puntuaciones de recompensa a lo largo de las iteraciones. Con la tarea Countdown, espera una mejora estable en un número reducido de iteraciones utilizando el conjunto fijo de hiperparámetros.</p>
+</li>
+<li>
+<p><strong>Compara con una línea base.</strong> Ejecuta una línea base con GRPO y una búsqueda de hiperparámetros por modelo. Compara la recompensa final, la divergencia KL y la varianza entre ejecuciones para observar la ventaja de estabilidad de ES.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-entender-y-aprovechar-el-conocimiento-latente-en-gra.html"><span>Anterior, edición del 12 de diciembre</span><b>Entender y aprovechar el conocimiento latente en grandes modelos fundacionales</b></a>
+      <a class="siguiente" href="2026-12-12-enjambres-agentes-solitarios-y-tableros-de-mensajes.html"><span>Siguiente, edición del 12 de diciembre</span><b>Enjambres, agentes solitarios y tableros de mensajes: ¿cuándo ayuda que un enjambre hable?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

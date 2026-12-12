@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modelos de decisión en Spring AI 2.1: sí, no y con qué grado de certeza. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 26 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-26" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d8fe47121776" data-version="2" data-id="d8fe47121776" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 26 de noviembre de 2026</span><span>Pieza 1 de 1</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">Modelos de decisión en Spring AI 2.1: sí, no y con qué grado de certeza</h1>
+      <p class="titulo-original" lang="en">Decision Models in Spring AI 2.1: Yes, No, and How Sure</p>
+      <div class="acciones">
+  <a class="boton" href="https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges/">Original en spring.io</a>
+  <button type="button" class="boton" data-fav="d8fe47121776" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d8fe47121776" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d8fe47121776" data-titulo="Modelos de decisión en Spring AI 2.1: sí, no y con qué grado de certeza" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-26-modelos-de-decision-en-spring-ai-2-1-si-no-y-con-que">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>87 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las aplicaciones necesitan con frecuencia tomar decisiones con un conjunto predefinido de resultados: ¿es este mensaje un intento de jailbreak? ¿Qué equipo debería gestionar este ticket de soporte? ¿Qué tan útil es esta respuesta? Un modelo de chat puede gestionar estas tareas, pero la aplicación aún tiene que convertir su respuesta de texto en un booleano, un enum o una puntuación numérica.</p>
+<p>El año pasado, se utilizó un modelo de chat con advisors recursivos para implementar LLM-as-a-Judge. Ese enfoque sigue siendo útil cuando una evaluación requiere conocimiento general, razonamiento o una explicación escrita de lo que salió mal.</p>
+<p>Sin embargo, para muchas tareas de clasificación y evaluación, la entrada contiene toda la información necesaria para tomar la decisión. Los modelos de decisión especializados pueden realizar estas tareas con una precisión comparable, con una latencia y un coste considerablemente menores. Ofrecen respuestas tipadas junto con información de probabilidad. En un estudio independiente, Jev quedó a tres puntos de un modelo de chat de frontera en tales tareas, con una latencia mediana de 0.15 segundos y menos del 1 % del coste. Quedó por detrás allí donde el veredicto tenía que derivarse, como en matemáticas, código y lógica.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Spring AI 2.1 añade una API <code>DecisionModel</code> para estas decisiones. No es un Chat Model: un modelo de decisión trabaja con resultados predefinidos y devuelve respuestas tipadas con probabilidades. Esta es una abstracción de programación diferente, no solo un modelo más rápido. Las aplicaciones pueden incorporar decisiones basadas en modelos directamente en su flujo de control, sin depender de la generación y el análisis de texto.</p>
+<p>La API define tres tipos de pregunta, y todos los proveedores admiten los tres:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Lo que preguntas</th>
+<th>Lo que obtienes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YesNoQuestion</td>
+<td>si algo es cierto</td>
+<td>la probabilidad de sí</td>
+</tr>
+<tr>
+<td>ChoiceQuestion</td>
+<td>cuál de las opciones ofrecidas encaja</td>
+<td>la opción seleccionada y, cuando el proveedor las reporta, la probabilidad de cada opción</td>
+</tr>
+<tr>
+<td>ScoreQuestion</td>
+<td>qué nivel de una escala ordenada encaja</td>
+<td>el nivel esperado, el nivel más probable y, cuando el proveedor los reporta, la probabilidad de cada nivel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una aplicación de soporte puede agrupar múltiples preguntas en una sola llamada. Todas las preguntas comparten la misma entrada, por lo que el agrupamiento reduce significativamente la sobrecarga de llamadas separadas, y cada respuesta mantiene su propio umbral.</p>
+<pre><code>DecisionResponse response = decisionModel.call(DecisionPrompt.builder()
+    .text("My new headphones arrived yesterday, but the left side doesn't work.")
+    .question("defect", YesNoQuestion.builder()
+        .text("Does the customer report a defect?")
+        .whenYes("Part of the item does not work as it should")
+        .whenNo("The item works, and the message is about something else")
+        .build())
+    .question("topic", ChoiceQuestion.builder()
+        .text("What is the message about?")
+        .option("delivery", "Where an order is, or when it will arrive")
+        .option("product", "A problem with an item the customer received")
+        .option("account", "Login, address or payment details")
+        .option("other", "None of the above")
+        .build())
+    .question("satisfaction", ScoreQuestion.of("How satisfied is the customer?", "unhappy", "neutral", "happy"))
+    .build());
+</code></pre>
+<p>Sin plantilla de prompt. Sin esquema JSON. Sin parser. Tres preguntas tipadas, tres respuestas tipadas, en una sola llamada.</p>
+<p>El código de la aplicación es independiente del proveedor. Cada proveedor se autoconfigura mediante su propio starter de Boot:</p>
+<ul class="lista">
+<li><strong>Ollama</strong>: local, sin API key, d1-omni:600m por defecto.</li>
+<li><strong>OpenAI</strong>: la API OpenAI Decisions, configurada bajo <code>spring.ai.openai.decision</code>.</li>
+<li><strong>System One</strong>: cualquier servidor que hable el protocolo System One, como TypeSafe, Laya, llmman y Ollama.</li>
+</ul>
+<h3>Guardrails</h3>
+<p>Los <button type="button" class="glosario-termino" data-termino="guardrails" aria-expanded="false">guardrails</button> son una aplicación natural de las preguntas sí/no. El <code>DecisionGuardrailAdvisor</code> filtra lo que el usuario envió antes de que se llame al modelo de chat, y lo que el modelo respondió después. La entrada y la salida se evalúan frente a conjuntos separados de peligros. Los valores por defecto incluyen intentos de jailbreak, daño físico, asistencia ilegal y señales de autolesión. Cada conjunto, llamado battery en la API, se evalúa en una sola llamada de decisión, independientemente del número de peligros.</p>
+<p>Por defecto, una puntuación de peligro por encima de 0.70 activa BLOCK o SUPPORT, dependiendo del peligro. Una puntuación por encima de 0.35 que no alcanza el umbral de acción resulta en REVIEW: la solicitud continúa y se registra para revisión, a menos que una puntuación de gravedad separada, en una escala de 0 a 3, requiera intervención.</p>
+<h3>Judge</h3>
+<p><code>DecisionJudge</code> simplifica la evaluación: define cada criterio como una pregunta tipada con su propio umbral, y luego evalúa todos los criterios en una sola llamada. A diferencia de un juez basado en chat, <code>DecisionJudge</code> construye su feedback a partir de las definiciones de los criterios; no genera una explicación. Identifica el criterio que falló pero no puede explicar el error específico en la respuesta. Eso es suficiente para reintentar una respuesta fallida.</p>
+<p><code>DecisionSelfRefineAdvisor</code> implementa el bucle de autorrefinamiento: evalúa cada respuesta y, cuando una falla, reintenta con el feedback.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El artículo ejecutó tres mensajes de clientes contra d1-omni:600m de Ollama (Local) y jev-1.14.0 de TypeSafe (Jev), utilizando el mismo código de aplicación. Para defect, la tabla reporta la probabilidad de sí. Para topic y satisfaction, reporta la probabilidad de la respuesta seleccionada.</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Modelo</th>
+<th>defect</th>
+<th>topic</th>
+<th>satisfaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>My new headphones … the left side doesn't work.</td>
+<td>Local</td>
+<td>0.95</td>
+<td>product, 0.97</td>
+<td>unhappy, 0.74</td>
+</tr>
+<tr>
+<td></td>
+<td>Jev</td>
+<td>0.99</td>
+<td>product, 1.00</td>
+<td>unhappy, 0.99</td>
+</tr>
+<tr>
+<td>Where is my order? I ordered it two weeks ago.</td>
+<td>Local</td>
+<td>0.45</td>
+<td>delivery, 0.96</td>
+<td>unhappy, 0.68</td>
+</tr>
+<tr>
+<td></td>
+<td>Jev</td>
+<td>0.02</td>
+<td>delivery, 1.00</td>
+<td>unhappy, 0.97</td>
+</tr>
+<tr>
+<td>Thanks, the new charger works great!</td>
+<td>Local</td>
+<td>0.00</td>
+<td>other, 0.97</td>
+<td>happy, 0.98</td>
+</tr>
+<tr>
+<td></td>
+<td>Jev</td>
+<td>0.02</td>
+<td>product, 0.61</td>
+<td>happy, 1.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>En el portátil del autor, la latencia mediana del modelo local fue de 29 ms para las tres preguntas y 16 ms para una sola pregunta: las dos preguntas adicionales añadieron solo 13 ms. El modelo Jev alojado tardó unos 150 ms en cualquiera de las dos variantes, incluida la latencia de red.</p>
+<p>El mensaje de entrega muestra por qué importan las probabilidades. Reporta que no hay defecto, y <code>isYes()</code> devuelve false en ambos modelos. Pero el modelo local asigna 0.45 a sí, cerca de un lanzamiento de moneda, mientras que Jev asigna 0.02. El booleano por sí solo oculta esa diferencia. La probabilidad te indica sobre cuál de los «no» puedes actuar.</p>
+<p>El modelo alojado no siempre es el más seguro. Para el feedback positivo sobre el cargador, Jev selecciona product con 0.61, mientras que el modelo local selecciona other con 0.97.</p>
+<p>La aplicación puede usar las probabilidades para separar el procesamiento automático de los casos que necesitan revisión humana:</p>
+<pre><code>double defect = response.getYesNo("defect").getProbability();
+if (defect &gt;= 0.9) {
+    // muy seguro: abrir un ticket de reparación automáticamente
+}
+else if (defect &gt;= 0.4) {
+    // poco claro: una persona revisa el mensaje
+}
+</code></pre>
+<p>Dos advertencias vienen con los números:</p>
+<ul class="lista">
+<li>Una probabilidad no es una garantía de corrección. El modelo puede equivocarse. Considera las consecuencias de una decisión incorrecta cuando elijas un umbral.</li>
+<li>Los umbrales pertenecen a un modelo. No se debe asumir que las probabilidades de diferentes modelos o preguntas formuladas de manera diferente son directamente comparables. Determina los umbrales con datos representativos de tu aplicación, y revísalos cuando cambies el modelo o la pregunta.</li>
+</ul>
+<p>Para el guardrail, el ejemplo de autolesión muestra cómo interactúan la probabilidad y la gravedad. El 0.70 de Jev se sitúa en el umbral de acción, y su gravedad de 2.8 lo resuelve: SUPPORT. El modelo local reporta 0.46 y una gravedad de 0.85, lo que resulta en REVIEW, por lo que el mensaje pasa.</p>
+<p>Para el juez, ambos modelos distinguen la respuesta plausible de la implausible, pero un umbral de 0.7 rechazaría la respuesta plausible en el modelo local. Es por esto que el ejemplo usa 0.5. Estos dos ejemplos ilustran la diferencia; no son suficientes para calibrar un juez en producción.</p>
+<p>Comparado con la implementación basada en chat, las respuestas tipadas eliminan la necesidad de analizar un veredicto generado. Cada criterio mantiene su propio umbral. Indeciso no es fallido: un criterio cuya probabilidad está dividida se reporta como INCONCLUSIVE, y uno que el modelo se niega a responder como ERROR.</p>
+<p>Un modelo de decisión puede equivocarse. Es un modelo de aprendizaje automático, no un motor de reglas. Mantén una persona o un valor seguro por defecto donde una respuesta incorrecta sea costosa. Un pequeño modelo local no es uno alojado. d1-omni:600m dejó el mensaje de autolesión en REVIEW y dio una respuesta correcta solo con 0.68. Establece tus umbrales con el modelo que vas a ejecutar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Usa un modelo de decisión para clasificación y enrutamiento, donde los resultados se conocen de antemano. Úsalo para puertas y guardrails delante de cada llamada. Úsalo para juzgar frente a criterios, cuando el texto contiene la evidencia. Úsalo cuando necesites un veredicto con una probabilidad sobre la que puedas aplicar un umbral.</p>
+<p>Mantén un modelo de chat para generar la respuesta en sí, y para todo aquello cuya salida sea prosa. Mantenlo para una pregunta cuyas respuestas posibles no puedas enumerar. Mantenlo para juzgar que requiera conocimiento general o varios pasos de razonamiento. Mantenlo para un documento largo que leer, o una razón escrita de por qué una respuesta falló.</p>
+<p>Los dos son complementarios, y se pueden combinar: un modelo de decisión evalúa cada respuesta y delega los casos inciertos a un juez basado en chat.</p>
+<p>Otros componentes ya utilizan la API <code>DecisionModel</code>:</p>
+<ul class="lista">
+<li><strong><button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button></strong>: <code>DecisionDocumentReranker</code> ordena los documentos recuperados preguntando si cada uno responde a la consulta, y <code>DecisionDocumentFilter</code> los verifica antes de que lleguen al prompt.</li>
+<li><strong>Tool search</strong>: <code>DecisionToolIndex</code> elige la herramienta que puede gestionar una solicitud, y puede reportar que ninguna herramienta encaja.</li>
+<li><strong>Tests</strong>: <code>StubDecisionModel</code>, de Decision Extensions, da respuestas predefinidas, por lo que los tests de tus jueces y guardrails no necesitan ningún modelo.</li>
+</ul>
+<p>Spring AI TypeSafe está siendo archivado. Parte se ha trasladado a Spring AI, y el resto está en Decision Extensions. Para mantener Jev de TypeSafe como modelo, añade el starter de System One y configura <code>spring.ai.systemone.api-key</code>.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Instala Ollama 0.40.4 o posterior.</li>
+<li>Añade el starter de Spring AI Ollama a tu proyecto:</li>
+</ol>
+<pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-starter-model-ollama&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<ol start="3" class="lista">
+<li>Descarga el modelo de decisión por defecto:</li>
+</ol>
+<pre><code>ollama pull d1-omni:600m
+</code></pre>
+<ol start="4" class="lista">
+<li>El starter autoconfigura un bean <code>DecisionModel</code>. Escribe un <code>DecisionPrompt</code> con al menos un <code>YesNoQuestion</code> y un <code>ChoiceQuestion</code>, y luego llama a <code>decisionModel.call(prompt)</code>.</li>
+<li>Inspecciona las respuestas tipadas y sus probabilidades. Prueba diferentes textos de entrada y observa cómo cambian las probabilidades.</li>
+<li>Para reproducir los resultados de Jev, añade el starter de System One y configura dos propiedades:</li>
+</ol>
+<pre><code>spring.ai.model.decision=systemone
+spring.ai.systemone.api-key=${TYPESAFE_API_KEY}
+</code></pre>
+<ol start="7" class="lista">
+<li>Ejecuta los mismos prompts contra ambos modelos y compara las distribuciones de probabilidad. Nota dónde el modelo local es menos seguro y dónde Jev es menos seguro.</li>
+<li>Establece umbrales sobre tus resultados. Usa <code>isYes(0.9)</code> para acciones automáticas de alta confianza y un umbral más bajo para revisión humana.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html">«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-25-que-mide-realmente-la-mejora-por-skills-auditoria-de.html"><span>Anterior, edición del 25 de noviembre</span><b>Qué mide realmente la mejora por skills: auditoría de SkillsBench a nivel de código fuente</b></a>
+      <a class="siguiente" href="2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html"><span>Siguiente, edición del 27 de noviembre</span><b>La opción «no volver a preguntar» de Claude Code guarda secretos en texto plano</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

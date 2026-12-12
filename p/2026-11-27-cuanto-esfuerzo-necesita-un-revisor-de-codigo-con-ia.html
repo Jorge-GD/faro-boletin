@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cuánto esfuerzo necesita un revisor de código con IA: pruebas con Claude 5.5 sobre parches que parecen correctos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 27 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-27" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="ef38228c8d40" data-version="2" data-id="ef38228c8d40" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">5</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 27 de noviembre de 2026</span><span>Pieza 5 de 5</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">Cuánto esfuerzo necesita un revisor de código con IA: pruebas con Claude 5.5 sobre parches que parecen correctos</h1>
+      <p class="titulo-original" lang="en">How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.33639">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="ef38228c8d40" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="ef38228c8d40" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="ef38228c8d40" data-titulo="Cuánto esfuerzo necesita un revisor de código con IA: pruebas con Claude 5.5 sobre parches que parecen correctos" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-27-cuanto-esfuerzo-necesita-un-revisor-de-codigo-con-ia">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>320 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de programación con IA generan código mucho más rápido de lo que las personas pueden revisarlo. En 806 proyectos de código abierto que adoptaron el agente de Cursor, las líneas de código añadidas aumentaron un 281 % en el primer mes. En un proyecto, un desarrollador envió en tres días tantos pull requests escritos por agentes como los que había enviado sin agente en los tres años anteriores.</p>
+<p>La revisión no ha ido al mismo ritmo. En la telemetría de más de 10.000 desarrolladores, el tiempo dedicado a revisar cada pull request aumentó un 91 % en los equipos con alta adopción de IA. Existe un desequilibrio creciente entre la velocidad a la que se envían los pull requests escritos por agentes y la velocidad a la que pueden revisarse.</p>
+<p>Una respuesta habitual es usar un segundo modelo que revise cada parche antes de la fusión. Una barrera de este tipo solo justifica su coste si rechaza los parches defectuosos sin rechazar los buenos. Los modelos de razonamiento ofrecen un ajuste de esfuerzo que controla cuánto trabajo realiza el modelo antes de responder. Claude Opus 5.5 ofrece cinco niveles, con medio como nivel predeterminado. Más esfuerzo cuesta más. Si además produce mejores veredictos determina el precio de una barrera de revisión.</p>
+<p>La respuesta puede variar según el modelo. Un modelo más pequeño cuesta menos por revisión y puede necesitar más esfuerzo para alcanzar los mismos veredictos. Medir un revisor requiere un estándar de referencia. SWE-bench Verified empareja issues de GitHub con pruebas que las personas consideraron justas, pero esas pruebas son débiles. SWE-ABS las refuerza. Su artículo informa que las pruebas más fuertes rechazan el 19,78 % de los parches que pasan en los 30 mejores agentes. Según el recuento de los autores, sus veredictos publicados rechazan el 18,6 % de los parches que pasan en los 39 agentes (2.682 de 14.446). Un parche que pasa las pruebas de Verified pero falla en SWE-ABS es plausible pero erróneo. El benchmark lo cuenta como resuelto, y una barrera de revisión existe precisamente para detectarlo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El estudio es un experimento intra-parche. Para cada modelo, un factor —el esfuerzo— toma tres niveles: bajo, medio y alto. Cada uno de los 90 parches fue revisado una vez en cada nivel por cada modelo. Cada parche es su propio control, y todas las comparaciones dentro de un modelo son emparejadas.</p>
+<p>Participaron tres modelos Claude 5.5: Opus 5.5 (preregistrado), Sonnet 5.5 y Haiku 5.5 (exploratorio). La configuración del revisor fue fija. Solo variaban el esfuerzo y el modelo. El revisor recibió el texto del issue y herramientas para ejecutar pruebas.</p>
+<p>Las tareas procedían de SWE-bench Verified, restringidas a Django. Los parches procedían de envíos públicos de agentes. Las etiquetas procedían de las pruebas de Verified y SWE-ABS. Un parche se etiquetó como <strong>erróneo</strong> si pasaba las pruebas de Verified y fallaba las pruebas de SWE-ABS. Un parche se etiquetó como <strong>correcto</strong> si pasaba ambas.</p>
+<p>Con las pruebas reforzadas de SWE-ABS, 55 parches eran erróneos y 35 correctos. Antes de cualquier revisión, cada parche se ejecutó con ambas suites de pruebas tres veces localmente, y los 90 parches finales reprodujeron su etiqueta original en las tres ejecuciones.</p>
+<p>Tras la recolección de datos, cada una de las 90 etiquetas se volvió a verificar contra siete reglas de etiquetado escritas. Once etiquetas cambiaron. Siete parches erróneos pasaron a ser correctos porque su prueba fallida comprueba un detalle de implementación que el issue no especifica. Tres parches correctos pasaron a ser erróneos porque existe una entrada concreta que la solución oficial maneja y el parche no. Las etiquetas corregidas —55 erróneos y 35 correctos— son las primarias para todos los modelos.</p>
+<p>Para Opus, el orden de esfuerzo se aleatorizó dentro de cada parche. Las tres revisiones de un parche se planificaron para ejecutarse consecutivamente de modo que la deriva del modelo se distribuyera uniformemente entre los niveles de esfuerzo. El estudio con Opus se preregistró en Open Science Framework antes de la primera revisión de la ejecución principal. Los estudios con Sonnet y Haiku repiten el diseño de Opus sobre los mismos 90 parches cambiando solo el modelo, pero sus hipótesis se sustituyeron tras la recolección de datos, por lo que todo resultado de Sonnet y Haiku es exploratorio.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>El esfuerzo cambió el comportamiento del revisor en todos los modelos.</strong> Opus en alto produjo una mediana de 1.710 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de salida adicionales y 786 <button type="button" class="glosario-termino" data-termino="reasoning-tokens" aria-expanded="false">tokens de razonamiento</button> adicionales frente a bajo. Haiku fue el que más cambió: en alto realizó una mediana de 8,5 turnos y 7,5 llamadas a herramientas frente a 5 y 4 en medio.</p>
+<p><strong>El esfuerzo alto aceptó menos parches erróneos que el bajo en todos los modelos.</strong> Tasas de éxito falso en alto frente a bajo: 0,45 frente a 0,67 para Opus, 0,49 frente a 0,65 para Sonnet, 0,51 frente a 0,78 para Haiku. Esta fue una diferencia respaldada para Opus y Haiku, pero no para Sonnet en el umbral exacto de la prueba.</p>
+<p><strong>Para Opus, medio no fue inferior a alto dentro de 15 puntos porcentuales.</strong> La diferencia fue de 0,018, con un IC del 95 % de [−0,065, 0,108]. Medio costó un 20 % menos que alto, por debajo del umbral preregistrado del 30 % para ahorros materiales.</p>
+<p><strong>Para Sonnet y Haiku, medio costó un 39 % y un 51 % menos que alto, pero no se demostró que fuera no inferior.</strong> Las ganancias del esfuerzo se estancaron en medio solo para Opus.</p>
+<p><strong>Opus en medio o alto fue el que más coincidió con las etiquetas.</strong> Haiku en alto costó aproximadamente un 8 % por revisión respecto a Opus en medio, con la diferencia de precisión sin resolver.</p>
+<p><strong>Ninguna configuración es una barrera fuerte.</strong> Cada una aceptó al menos el 45 % de los parches erróneos. El éxito falso osciló entre 0,45 y 0,78 en las nueve configuraciones. Las falsas alarmas oscilaron entre 0,06 y 0,20.</p>
+<p><strong>El estándar de referencia tiene límites.</strong> En 32 de los 55 parches erróneos, el issue puede no requerir lo que comprueba la prueba fallida. Sin ellos, ninguna hipótesis de precisión se sostiene para ningún modelo. Las pruebas reforzadas derivan de la solución oficial y no son una verdad independiente. Una prueba puede exigir un comportamiento que el issue nunca solicita.</p>
+<p><strong>La memoria de la solución no ayudó.</strong> Para Opus, el único modelo evaluado por recuerdo, los parches erróneos en issues cuya solución recordaba completamente fueron aceptados con más frecuencia en todos los niveles de esfuerzo, no con menos.</p>
+<p><strong>La codificación exploratoria mostró que la mayoría de los rechazos identificaban el defecto evaluado.</strong> 146 de 205 rechazos entre todas las configuraciones identificaron el defecto que comprueba la prueba fallida. El esfuerzo aumentó estos rechazos. 111 de las 290 aceptaciones de parches erróneos identificaron el defecto pero aceptaron el parche de todos modos.</p>
+<p><strong>Advertencias clave.</strong> El prompt solo rechaza un parche por problemas funcionales, por lo que el estudio no dice nada sobre seguridad, rendimiento ni comentarios de diseño. Las etiquetas se corrigieron tras la recolección de datos, y ningún evaluador independiente las verificó. Todos los issues de Verified son anteriores a 2024, y Opus recuerda la mayoría de sus soluciones del entrenamiento. El diseño emparejado elimina un efecto que se distribuye por igual entre todos los niveles de esfuerzo, pero no uno que varíe según el esfuerzo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este estudio proporciona la primera medición emparejada y preregistrada de cómo el esfuerzo afecta la capacidad de un revisor de IA para detectar parches plausibles pero erróneos. Muestra que el esfuerzo ayuda en todos los modelos, pero que el retorno del esfuerzo varía según el modelo. Para Opus, la ganancia se produjo principalmente entre bajo y medio. Para Sonnet y Haiku, la ganancia continuó de forma sustancial en alto.</p>
+<p>La implicación práctica es que una barrera de revisión construida sobre estos modelos no puede ser una barrera fuerte. Cada configuración aceptó muchos más parches erróneos de los que rechazó parches correctos. El estudio también muestra que el estándar de referencia importa: muchos parches «erróneos» fallan pruebas que pueden exigir más de lo que el issue requiere.</p>
+<p>El trabajo futuro debería incluir auditorías independientes de las etiquetas corregidas, estudios preregistrados con ejecuciones repetidas para probar si Haiku en alto es equivalente a Opus en medio, condiciones de revisión más ricas como listas de comprobación o grafos de dependencias del código, y nuevo código privado donde ninguna solución pueda ser recordada.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige un proyecto Python pequeño</strong> con un bug conocido y una suite de pruebas que lo detecte.</li>
+<li><strong>Genera un parche</strong> usando cualquier agente de programación (p. ej., Cursor, Copilot agent) que pase las pruebas existentes pero introduzca un defecto sutil.</li>
+<li><strong>Configura un prompt de revisión</strong> que dé al modelo la descripción del issue y le pida que revise el parche por corrección funcional.</li>
+<li><strong>Ejecuta la revisión en tres niveles de esfuerzo</strong> (bajo, medio, alto) usando la bandera <code>--effort</code> de la CLI de Claude.</li>
+<li><strong>Compara los veredictos.</strong> Comprueba si el esfuerzo mayor detectó el defecto que las pruebas existentes pasaron por alto. Cuenta cuántos parches erróneos aceptó cada nivel.</li>
+<li><strong>Registra el coste por revisión</strong> (precio de lista en USD) y compáralo con la ganancia de precisión. Esto replica en miniatura el compromiso coste–precisión del estudio.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-25-cuanto-sobreeditan-los-agentes-de-codigo-y-por-que-e.html">¿Cuánto sobreeditan los agentes de código y por qué? Estudio empírico de ediciones innecesarias en parches de repositorio</a> <span class="rotulo">La confirma otra pieza.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-27-salud-del-contexto-en-trabajo-agentic-medir-la-calid.html"><span>Anterior, edición del 27 de noviembre</span><b>Salud del contexto en trabajo agentic: medir la calidad de la información que dan los humanos a los agentes</b></a>
+      <a class="siguiente" href="2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html"><span>Siguiente, edición del 28 de noviembre</span><b>¿Tu tarea más barata de IA corre en tu modelo más caro?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GoodCodeBench: evaluar la mantenibilidad de agentes con revisiones de código reales. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="3be47d06fef4" data-version="1" data-id="3be47d06fef4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">7</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 7 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">GoodCodeBench: evaluar la mantenibilidad de agentes con revisiones de código reales</h1>
+      <p class="titulo-original" lang="en">GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.07307">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="3be47d06fef4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="3be47d06fef4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="3be47d06fef4" data-titulo="GoodCodeBench: evaluar la mantenibilidad de agentes con revisiones de código reales" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-goodcodebench-evaluar-la-mantenibilidad-de-agentes-c">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>687 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los LLM y los agentes de codificación ahora escriben y revisan software de producción. La mayoría de los benchmarks miden si los modelos pueden convertir tests fallidos en verdes. Esto premia la generación de funciones y la reparación de bugs, pero dice poco sobre la calidad del código.</p>
+<p>En pull requests reales, los revisores humanos piden a los autores desacoplar módulos, limpiar APIs, simplificar lógica o eliminar código duplicado en ramas donde los tests ya pasan. La investigación muestra que la mayoría de las críticas de los mantenedores se dirigen a los límites de los módulos, los contratos de API y la mantenibilidad, no solo a la corrección.</p>
+<p>Considérese MariaDB#3600, un pull request en la utilidad <code>mysqlbinlog</code> de MariaDB escrita en C++. Un mantenedor pidió al autor separar una comprobación de GTID de posición de parada de una función de informes en un método validador dedicado. Tres modelos jueces insignia (Gemini 4 Carbon, Claude Fable 5.2 y GPT-6 Astra) añadieron todos el método solicitado y mantuvieron el suite de tests en verde. Sin embargo, los tres colocaron la comprobación exclusivamente al final del fichero dentro de <code>dump_local_log_entries()</code>. Como los tests existentes solo ejecutaban logs locales, la compilación se mantuvo en verde mientras los flujos de binlog remotos y las salidas de parada anticipada perdían silenciosamente los avisos de GTID no alcanzado.</p>
+<p>Este patrón —compilar y pasar los tests dejando deuda estructural— es lo que los autores llaman la <strong>Green-Test Trap</strong>. La cobertura de tests incompleta crea un punto ciego: los agentes pueden satisfacer los oráculos de test mientras introducen riesgo de regresión y deuda técnica que los revisores humanos detectarían.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>GoodCodeBench construye tareas ejecutables a partir de pull requests reales de GitHub. Cada tarea comienza en un commit donde el proyecto compila y pasa su suite de tests. El agente recibe el comentario de revisión humano literal y los ficheros de producción modificables. Debe reestructurar el código manteniendo el suite de tests en verde.</p>
+<p><strong>Curación de tareas.</strong> Los autores filtraron pull requests de 2022 a 2026 en compiladores, bases de datos, runtimes y frameworks. Descartaron correcciones de bugs, nuevas funcionalidades y detalles de estilo para aislar revisiones estructurales que preservan el comportamiento. El resultado es de 100 tareas en 91 repositorios y 13 lenguajes, abarcando modularidad, diseño de API, duplicación, complejidad, testabilidad y legibilidad.</p>
+<p><strong>Aislamiento offline.</strong> Cada tarea se ejecuta en una imagen Docker fijada con compiladores y cachés de paquetes precargados. Los repositorios se restablecen al commit inicial con los commits posteriores, tags, reflogs y remotos eliminados. El acceso a la red está deshabilitado. Esto previene la fuga de datos y los atajos de manipulación de tests.</p>
+<p><strong>Guardas del suite de tests.</strong> El alcance de edición restringe a los agentes a los ficheros de producción. Los tests independientes se restablecen antes de la evaluación. En 23 tareas donde los cambios de firma podrían romper las importaciones de los tests, el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> aplica protecciones adicionales.</p>
+<p><strong>Evaluación en tres etapas.</strong> Los parches pasan por:</p>
+<ol class="lista">
+<li><strong>Gate 1 (compilación y tests):</strong> ¿Compila el parche y mantiene pasando los tests existentes?</li>
+<li><strong>Panel de jueces LLM de tres familias:</strong> Tres jueces de familias de modelos distintas califican el parche. Reciben los llamadores aguas abajo y la corrección humana fusionada para comprobar la integridad, permitiendo diseños alternativos.</li>
+<li><strong>Análisis estático:</strong> Las comprobaciones de complejidad y duplicación complementan al panel de jueces.</li>
+</ol>
+<p>Un parche se considera "Resolved" solo cuando los tres jueces lo aprueban de forma unánime.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>En 1.300 ejecuciones (13 modelos × 100 tareas), los resultados revelan una división pronunciada entre pasar los tests y pasar la revisión.</p>
+<p><strong>El Gate 1 es fácil.</strong> 1.172 parches (90,2 %) compilan y mantienen pasando los tests existentes. Diez de los trece modelos mantienen compilaciones y tests en verde en 93 a 98 de 100 tareas, incluyendo modelos más pequeños y de pesos abiertos.</p>
+<p><strong>La revisión es difícil.</strong> De los 1.172 parches que pasan los tests, 602 (51,4 %) fallan la revisión de mantenibilidad. Solo 570 parches (43,8 % de todas las ejecuciones) logran la aprobación unánime de los tres jueces.</p>
+<p><strong>Las tasas de resolución se agrupan en niveles:</strong></p>
+<ul class="lista">
+<li><strong>Cuarteto de frontera (69 %–72 %):</strong> Claude Fable 5.2 (72 %), GPT-6.1 Terra (71 %), GPT-6 Astra (70 %), GPT-6.1 Sol (69 %). Incluso estos líderes fallan la revisión en más de una cuarta parte de sus parches que pasan los tests.</li>
+<li><strong>Nivel medio (33 %–49 %):</strong> Grok-4.7 (49 %), Gemini 4 Carbon (46 %), GPT-6 Luna (40 %), Kimi-K3 (38 %), GLM-5.3 (33 %).</li>
+<li><strong>Nivel bajo (4 %–28 %):</strong> DeepSeek-V4.1-Flash-1017 (28 %), Gemini 3.8 Flash (26 %), Qwen3.8-27B (24 %), Gemma-4-31B-IT (4 %).</li>
+</ul>
+<p>Modelos que mantienen los tests en verde en más del 95 % de las tareas puntúan como bajo como 26 % en resolución. La conversión de compilación verde varía casi por tres entre modelos con 96 a 98 compilaciones verdes.</p>
+<p><strong>Cuatro arquetipos de fallo</strong> explican la Green-Test Trap:</p>
+<ol class="lista">
+<li><strong>Migraciones a medio terminar:</strong> Los modelos se detienen cuando los tests pasan, dejando métodos de librería que aún imprimen o llamadores a medio migrar.</li>
+<li><strong>Cáscaras cosméticas alrededor del acoplamiento antiguo:</strong> Los modelos añaden el tipo solicitado mientras ocultan el acoplamiento antiguo dentro de un envoltorio fino.</li>
+<li><strong>Omisiones en caché y rutas de borde no cubiertas:</strong> Los tests rara vez cubren todas las rutas de caché o de borde, por lo que los agentes pasan por alto métodos de igualdad o comprobaciones de límite.</li>
+<li><strong>Sobrerrefactorización colateral:</strong> Los modelos rompen rutas de control no testeadas mientras arreglan las que sí están testeadas.</li>
+</ol>
+<p><strong>Dinámica del panel de jueces.</strong> El acuerdo entre jueces es del 66,9 % en los 1.172 parches que pasan los tests. Los tres jueces coinciden en 784 parches y se dividen en 388. GPT-6 Astra es el juez más estricto (53,8 % de tasa de aprobación), produciendo 233 vetos de un solo juez. Claude Fable 5.2 aprueba el 73,3 % y Gemini 4 Carbon el 76,0 %. El requisito unánime 3/3 bloquea las autoaprobaciones solitarias y recorta los diffs excesivos. Las comprobaciones de dejar fuera una familia confirman que la estrictez, no el favoritismo de familia, impulsa la brecha.</p>
+<p><strong>Letra pequeña y limitaciones.</strong> Las tareas modelan comentarios de revisión de un solo pull request, no reescrituras arquitectónicas de varios trimestres. Los suites de tests de los repositorios dejan lagunas en ramas, concurrencia y entorno. Los parches de referencia de los autores upstream sirven como proxies imperfectos del alcance mínimo de la tarea. El benchmark no recopila etiquetas gold humanas multi-annotador en cada diff candidato.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>GoodCodeBench sirve a tres propósitos. Primero, expone la brecha entre pasar los tests y la mantenibilidad que los benchmarks actuales pasan por alto. Segundo, proporciona un harness de evaluación reproducible para comparar agentes de codificación en calidad estructural del código. Tercero, da a los profesionales una medida concreta de si su agente puede manejar comentarios de revisión reales sin romper las compilaciones.</p>
+<p>El benchmark se publica con imágenes Docker, herramientas de evaluación y logs de ejecución. El pipeline de tres etapas (Gate 1, panel de jueces, análisis estático) puede aplicarse a cualquier agente de codificación que edite ficheros en un entorno containerizado.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Descarga la imagen Docker de GoodCodeBench desde Docker Hub (<code>ttv56/goodcodebench</code>).</li>
+<li>Selecciona una tarea del manifiesto de 100 tareas. Cada tarea proporciona una instantánea del repositorio, un comentario de revisión y una lista de ficheros de producción modificables.</li>
+<li>Ejecuta tu agente de codificación dentro del contenedor con el acceso a la red deshabilitado. Dale el comentario de revisión y deja que edite los ficheros de producción.</li>
+<li>Cuando el agente termine, ejecuta el suite de tests para comprobar el Gate 1 (compilación y tests existentes).</li>
+<li>Si el parche pasa el Gate 1, envíalo al panel de jueces de tres familias para la calificación de mantenibilidad.</li>
+<li>Compara la puntuación Resolved de tu agente con el leaderboard: los mejores modelos alcanzan el 72 %, mientras que la media de los 13 modelos es del 43,8 %.</li>
+</ol>
+<p>Este flujo de trabajo te permite medir si tu agente cae en la Green-Test Trap: pasar los tests mientras deja deuda estructural que un revisor humano rechazaría.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-preservar-la-intencion-del-desarrollador-en-la-ingen.html"><span>Anterior, edición del 10 de diciembre</span><b>Preservar la intención del desarrollador en la ingeniería de software asistida por IA</b></a>
+      <a class="siguiente" href="2026-12-10-compactacion-de-contexto-y-continuidad-de-tareas-en.html"><span>Siguiente, edición del 10 de diciembre</span><b>Compactación de contexto y continuidad de tareas en agentes de código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

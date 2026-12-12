@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Los componentes de la memoria de un agente: cómo decidir qué recordar y cómo «soñar» para corregir errores. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 6 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-06" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d8887a09bc5e" data-version="2" data-id="d8887a09bc5e" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 6 de noviembre de 2026</span><span>Pieza 1 de 1</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">Los componentes de la memoria de un agente: cómo decidir qué recordar y cómo «soñar» para corregir errores</h1>
+      <p class="titulo-original" lang="en">The components of agent memory</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.anthropic.com/research/components-of-agent-memory">Original en anthropic.com</a>
+  <button type="button" class="boton" data-fav="d8887a09bc5e" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d8887a09bc5e" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d8887a09bc5e" data-titulo="Los componentes de la memoria de un agente: cómo decidir qué recordar y cómo «soñar» para corregir errores" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-06-los-componentes-de-la-memoria-de-un-agente-como-deci">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>82 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de IA acumulan grandes volúmenes de logs de sesión, transcripciones y notas durante la ejecución de tareas. Sin un mecanismo para organizar este material, el conocimiento queda inactivo y resulta más difícil de recuperar a medida que crece.</p>
+<p>El cerebro humano resuelve un problema similar mediante una división del trabajo. El hipocampo captura las experiencias en el momento. Durante el sueño y el reposo tranquilo, reproduce esas experiencias y gradualmente las destila hacia el neocórtex, que almacena el conocimiento a largo plazo. Solo algunas experiencias se consolidan. Las señales químicas liberadas antes, durante o después de una experiencia marcan los recuerdos como importantes, y los recuerdos marcados se reproducen con más frecuencia durante los períodos sin conexión.</p>
+<p>La memoria del agente enfrenta el mismo desafío. Un agente puede escribir una nota que es incorrecta desde el inicio, o una nota que se desvía a medida que el entorno cambia. Esa nota incorrecta puede luego ser leída y confiada en una sesión posterior. Sin una forma de revisar y corregir la memoria, los errores se acumulan.</p>
+<p>El artículo define "memoria del agente" de forma estrecha: el conocimiento que Claude obtiene de la experiencia—including interacciones con usuarios y tareas asignadas—y que retiene entre sesiones, guardado como contexto que puede leer más tarde. Esto excluye los cambios de pesos del entrenamiento, el aprendizaje en contexto dentro de una sola conversación, y la compactación (resúmenes que reemplazan turnos antiguos para caber en una nueva <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button>).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Soñar como consolidación de memoria sin conexión</h3>
+<p>Investigadores de Letta y UC Berkeley propusieron el <strong>sleep-time compute</strong> como una forma de que los modelos usen el tiempo inactivo entre interacciones para reorganizar su contexto existente. La misma idea se aplica a la memoria del agente: durante el sueño, un agente reflexiona sobre los logs para corregir errores, producir nuevas notas y construir representaciones. Este proceso se llama soñar.</p>
+<h3>La memoria como predicción</h3>
+<p>Escribir una nota de memoria es una predicción de que el patrón que describe volverá a ser relevante. Registrar un hecho verificado predice que una sesión futura querrá confiar en él sin volver a comprobarlo. Con el tiempo, Claude ha mejorado en hacer estas predicciones.</p>
+<h3>Cerrar el ciclo de aprendizaje</h3>
+<p>En el benchmark CL-Bench 1.0, Claude empieza cada pregunta en una sesión nueva, pero puede recuperar archivos de un directorio de memoria persistente. Un ciclo de aprendizaje funciona así: Claude falla una pregunta, registra el fallo, genera teorías sobre qué salió mal, pone a prueba esas teorías y convierte los hallazgos en reglas para respuestas futuras.</p>
+<p>Diferentes modelos alcanzaron distintos niveles de cierre del ciclo:</p>
+<ul class="lista">
+<li><strong>Claude Sonnet 4.6</strong> generó teorías sobre por qué las respuestas eran incorrectas, pero dejó conjeturas sin probar dispersas entre archivos.</li>
+<li><strong>Claude Opus 4.7</strong> consolidó las notas en un único documento de referencia y marcó qué hechos estaban comprobados y cuáles sin confirmar.</li>
+<li><strong>Claude Sonnet 5</strong> marcó cada respuesta como confirmada después de que el evaluador la revisara, y escribió correcciones cuando respondía mal.</li>
+<li><strong>Claude Opus 5</strong> fue el primero en cerrar el ciclo, escribiendo entradas que incluían una regla, evidencia de la regla, respuestas a preguntas anteriores y advertencias sobre trampas descubiertas.</li>
+<li><strong>Claude Opus 5.5</strong> y <strong>Claude Sonnet 5.5</strong> también cerraron el ciclo. Con memoria, ambos puntuaron aproximadamente lo mismo que Opus 5, aunque su rendimiento base sin memoria fue ligeramente superior.</li>
+</ul>
+<h3>Juzgar la relevancia: la prueba de Pokémon Red</h3>
+<p>Para evaluar la capacidad de Claude para decidir qué merece la pena recordar, el equipo probó modelos jugando a Pokémon Red. Cada modelo recibió una carpeta de archivos de memoria que podía leer y escribir durante el juego.</p>
+<p>Aproximadamente a 10.000 pasos dentro del juego:</p>
+<ul class="lista">
+<li><strong>Claude Sonnet 3.7</strong> escribió 413 archivos de memoria en 225 carpetas y obtuvo una insignia. Almacenó todo indiscriminadamente—cada batalla, cada objeto, cada personaje no jugable. Como el estado del juego cambia constantemente, sus registros detallados quedaban desactualizados. Alrededor del paso 10.000, Sonnet 3.7 dedicó 17 pasos a crear seis archivos, eliminar otros nueve y no realizar ninguna acción dentro del juego.</li>
+<li><strong>Claude Fable 5</strong> escribió nueve archivos en dos carpetas más un único archivo de nivel superior llamado <code>global.md</code>, y obtuvo cuatro insignias. Usó la memoria para cosas que el juego no le decía explícitamente—estrategia, planes y reglas probadas. Su <code>global.md</code> funcionaba como un panel de control que contenía el objetivo actual, un plan preescrito para abordar los gimnasios y reglas para usar la memoria. Por ejemplo, después de que siete Poké Balls no lograran capturar un Magikarp, Claude escribió: "If 3+ balls fail in a row, VARY the timing (insert extra 'wait' presses between menu steps) - the catch landed right after doing this."</li>
+</ul>
+<p><strong>Claude Opus 5.5</strong> adoptó un enfoque similar: mantuvo una pequeña carpeta de notas de memoria siguiendo su objetivo actual y los siguientes pasos, las reescribió a medida que jugaba y completó el juego.</p>
+<h3>Dirigir la creación de memoria</h3>
+<p>Una guía simple—indicar a Claude que hay una carpeta de memoria disponible—fue suficiente para que Opus 4.7 y Opus 5 usaran la memoria eficazmente, proporcionando a ambos un impulso notable de rendimiento. Establecer una regla fija como "registra solo fallos" hizo que tanto Opus 5 como Opus 4.7 perdieran gran parte de ese impulso. Para modelos más potentes, darles libertad para juzgar la relevancia fue más eficaz que las reglas fijas.</p>
+<p>La dirección ayudó más a los modelos más antiguos. Sonnet 4.6 a menudo no leía archivos de su directorio de memoria y no ponía a prueba sus teorías. Pedirle que leyera la memoria antes de responder y luego probara explícitamente sus teorías casi duplicó su puntuación en el benchmark. Sonnet 5 lo hace por sí solo, leyendo la memoria antes de responder 9 de cada 10 veces sin necesidad de indicación. Sonnet 4.6 lo hizo menos de la mitad de las veces.</p>
+<h3>Soñar corrige la memoria</h3>
+<p>Soñar le da a Claude una forma de contrastar sus notas con las transcripciones originales. En una partida de Pokémon, Claude escribió incorrectamente que el PokéCenter estaba en el lado este de Mt. Moon. Esto le hizo saltar por un borde de un solo sentido y volver en bucle repetidamente. Tras tres fallos, Claude se rindió, escribiendo "I'm going to stop rather than keep looping." La partida terminó sin que Claude llegara nunca a Cerulean City.</p>
+<p>Cuando se ejecutó el sueño sobre la carpeta de memoria que contenía la nota errónea, Claude contrastó la nota con la transcripción de la sesión, detectó su error y la reescribió. Con la nota corregida, Claude volvió directamente a Mt. Moon y eventualmente llegó a Cerulean City.</p>
+<h3>Soñar construye nuevas representaciones: wikis</h3>
+<p>Una <strong>wiki</strong> es una colección de páginas escritas y mantenidas por Claude que reúne lo que sabe sobre un tema y enlaza las páginas entre sí. Estos enlaces proporcionan un mapa que Claude puede usar para filtrar la memoria y localizar notas relevantes de forma eficiente.</p>
+<p>El equipo probó wikis usando un corpus de unos 350.000 archivos (aproximadamente 420M <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>) de Stainless, una empresa de software que Anthropic adquirió en mayo. Crearon 25 preguntas sobre este corpus y dieron a Claude una herramienta de búsqueda. A lo largo de 128 sesiones, los agentes Opus 5 exploraron archivos, escribieron o corrigieron páginas wiki enlazadas, fusionaron duplicados y comprobaron afirmaciones contra las fuentes. Cada sesión construía sobre el progreso anterior usando un log compartido.</p>
+<p>El rendimiento en las 25 preguntas creció del 13 % al 48 % de los criterios evaluados a medida que el sueño escalaba de dos sesiones a 128. Cuando Claude usaba tanto la búsqueda como la wiki, su puntuación agregada subió del 54 % al 61 % a medida que la wiki crecía, frente al 53 % cuando tenía acceso solo a la herramienta de búsqueda. La mejor puntuación de Claude usando solo la wiki fue del 48 %. Usar búsqueda y wiki también ahorró unos 20.000 tokens por pregunta.</p>
+<p>En el benchmark Harvey LAB con una colección de documentos de fusión, Claude puntuó un 87 % en preguntas entre documentos al consultar la wiki, frente al 73 % usando solo búsqueda. Sin embargo, en tareas donde los criterios podían recuperarse con una búsqueda de texto desde un único documento, la wiki no mostró una ganancia clara. En otra tarea LAB, la wiki creció más que los propios documentos—como los cartógrafos de "On Exactitude in Science" de Borges, que trazaron un mapa tan grande como el imperio que representaba.</p>
+<h3>Soñar promueve notas en la jerarquía de memoria</h3>
+<p>Soñar puede elevar notas a la cima de la jerarquía de memoria para que el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> del agente pueda cargarlas preventivamente en el contexto de Claude al inicio de cada sesión. Claude no necesita buscarlas ni siquiera saber que existen.</p>
+<p>Esto debe hacerse con cuidado. Las memorias inyectadas consumen tokens valiosos, y una nota incorrecta se arrastra a cada sesión. La memoria automática de Claude Code mantiene su capa inyectada pequeña cargando solo las primeras 200 líneas o 25 KB de <code>MEMORY.md</code>. Este encabezado sirve como índice que muestra a Claude lo que sabe y dónde encontrarlo.</p>
+<h3>Soñar enfoca la memoria en un objetivo específico</h3>
+<p>Las instrucciones que guían cómo crece la memoria difieren según la tarea. En una tarea del benchmark LAB que simulaba la adquisición de una empresa, los agentes escribieron inicialmente en una tabla compartida de términos contractuales. Los agentes sobrescribían el trabajo de otros, y la wiki resultante tenía hechos clave ausentes. Un informe generado a partir de esta wiki incluía solo 41 de 57 hechos (72 %).</p>
+<p>El equipo ejecutó un ciclo en el que Claude reflexionaba sobre los fallos, proponía cambios en las instrucciones y reconstruía la wiki. Cada contrato obtuvo su propia página escrita por un único agente, citando los términos palabra por palabra en lugar de resumirlos. La wiki mejorada permitió cumplir el 100 % de los criterios, frente al 72 %.</p>
+<h3>Soñar rellena vacíos entre sesiones</h3>
+<p>Cuando Claude escribe notas de memoria, solo ve el contexto de esa sesión en particular. Soñar puede buscar a través de muchas sesiones para encontrar patrones comunes o corregir errores comunes. En una tarea LAB, soñar encontró nueve enlaces a una página wiki ausente y los redirigió a una página existente para el mismo documento. También añadió tres páginas nuevas, incluyendo un índice.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Lo que se demostró:</strong></p>
+<ul class="lista">
+<li>Soñar puede corregir notas de memoria incorrectas contrastándolas con las transcripciones de sesión, convirtiendo una partida fallida en una exitosa.</li>
+<li>Las wikis construidas mediante sueño mejoran el rendimiento de respuesta a preguntas entre documentos del 13 % al 48 % a lo largo de 128 sesiones en un corpus de 350.000 archivos.</li>
+<li>Combinar búsqueda con una wiki supera a la búsqueda sola (61 % frente a 53 % de puntuación agregada) y ahorra unos 20.000 tokens por pregunta.</li>
+<li>La memoria selectiva (Fable 5: nueve archivos, cuatro insignias) supera drásticamente a la memoria indiscriminada (Sonnet 3.7: 413 archivos, una insignia) en un juego de largo horizonte.</li>
+<li>Dar a modelos más potentes libertad para juzgar la relevancia supera a las reglas de memoria fijas.</li>
+<li>Las instrucciones de sueño específicas por objetivo pueden elevar la calidad del informe del 72 % al 100 % en una tarea de términos contractuales.</li>
+</ul>
+<p><strong>Letra pequeña y limitaciones:</strong></p>
+<ul class="lista">
+<li>Las wikis no son universalmente útiles. En tareas donde los criterios pueden recuperarse de un único documento mediante búsqueda de texto, las wikis no mostraron una ganancia clara.</li>
+<li>Las wikis pueden crecer más que sus documentos fuente, sin abstraer nada.</li>
+<li>Las memorias inyectadas consumen tokens y pueden propagar errores a través de cada sesión.</li>
+<li>Los archivos de instrucciones más largos reducen el cumplimiento, por lo que la capa superior de memoria debe mantenerse pequeña.</li>
+<li>Ningún modelo puede saber verdaderamente qué ocurrirá en los turnos futuros; el juicio de relevancia sigue siendo imperfecto.</li>
+<li>La comprobación continua de todas las memorias puede no ser práctica; soñar requiere cómputo y puede necesitar ajustarse por cadencia o frecuencia de acceso.</li>
+<li>Los resultados de la wiki provienen de un corpus específico (documentos internos de Stainless) y benchmarks específicos (CL-Bench 1.0, Harvey LAB); la generalización a otros dominios no está establecida.</li>
+<li>La comparación entre Sonnet 3.7 y Fable 5 se basa en una partida de cada uno a aproximadamente 10.000 pasos.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este trabajo es relevante para cualquiera que construya agentes de IA que necesiten memoria persistente entre sesiones. La idea central es que la organización de la memoria no debería ocurrir solo durante la ejecución de tareas en vivo. El procesamiento sin conexión—soñar—puede corregir errores, construir estructuras navegables y promover conocimiento importante sin consumir atención durante la tarea principal.</p>
+<p>Implicaciones prácticas:</p>
+<ul class="lista">
+<li><strong>Para desarrolladores de agentes:</strong> Proporciona una carpeta de memoria y una guía simple sobre su propósito. Deja que el modelo juzgue qué es relevante en lugar de imponer reglas fijas de registro.</li>
+<li><strong>Para el diseño de memoria:</strong> Usa el sueño para validar notas contra transcripciones, construye wikis para corpus grandes y mantén la capa de memoria inyectada pequeña (p. ej., 200 líneas o 25 KB).</li>
+<li><strong>Para agentes con objetivos específicos:</strong> Ajusta las instrucciones de sueño a la tarea. Si ciertos hechos son críticos (p. ej., términos contractuales), hazlo explícito y asigna páginas dedicadas a agentes individuales.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura una carpeta de memoria.</strong> Crea un directorio que persista entre sesiones para tu agente. Dale al agente un prompt simple: "Hay una carpeta de memoria disponible. Escribe notas allí cuando algo merezca recordarse para sesiones futuras."</p>
+</li>
+<li>
+<p><strong>Ejecuta una tarea de múltiples pasos.</strong> Usa una tarea que abarque varias interacciones—responder preguntas donde tú proporciones retroalimentación, o navegar por un entorno complejo. Deja que el agente escriba libremente en su carpeta de memoria.</p>
+</li>
+<li>
+<p><strong>Inspecciona la carpeta de memoria.</strong> Después de la tarea, revisa lo que el agente eligió guardar. Comprueba si almacenó información redundante (legible desde el contexto en cada turno) o reglas y estrategias genuinamente útiles.</p>
+</li>
+<li>
+<p><strong>Ejecuta una pasada de sueño.</strong> Dale al agente la transcripción de su sesión y pídele que revise sus notas de memoria. Prompt: "Contrasta cada nota de memoria con la transcripción. Corrige cualquier error y elimina las notas que ya no sean precisas."</p>
+</li>
+<li>
+<p><strong>Compara resultados.</strong> Ejecuta la misma tarea de nuevo con la memoria corregida. Busca menos errores repetidos y un uso más eficiente del conocimiento almacenado.</p>
+</li>
+<li>
+<p><strong>Opcional: construye una mini-wiki.</strong> Dale al agente un corpus pequeño de documentos (10–20 archivos) y pídele que construya una wiki con páginas enlazadas. Luego hazle preguntas usando solo la wiki frente a solo búsqueda, y compara la precisión y el uso de tokens.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html"><span>Anterior, edición del 31 de octubre</span><b>yoars: gobernar equipos humano-agente mediante el protocolo de mensajes</b></a>
+      <a class="siguiente" href="2026-11-13-como-construir-evaluaciones-de-seguridad-solidas.html"><span>Siguiente, edición del 13 de noviembre</span><b>Cómo construir evaluaciones de seguridad sólidas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

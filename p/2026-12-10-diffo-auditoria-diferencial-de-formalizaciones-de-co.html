@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diffo: auditoría diferencial de formalizaciones de código. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="f4a23be1941d" data-version="1" data-id="f4a23be1941d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">29</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 29 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Diffo: auditoría diferencial de formalizaciones de código</h1>
+      <p class="titulo-original" lang="en">Diffo: Differential Auditing of Formalizations of Code</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.15219v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="f4a23be1941d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="f4a23be1941d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="f4a23be1941d" data-titulo="Diffo: auditoría diferencial de formalizaciones de código" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-diffo-auditoria-diferencial-de-formalizaciones-de-co">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1027 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los equipos de verificación de software llevan tiempo usando asistentes de prueba para verificar programas existentes escribiendo un modelo y demostrando teoremas sobre él. Proyectos como seL4 conectaron el código C de un kernel de sistema operativo con Isabelle/HOL. Otros convirtieron la biblioteca de contenedores de Haskell a Coq, tradujeron Rust a modelos funcionales con Aeneas o construyeron modelos Lean junto a implementaciones en Rust. Los agentes de programación ahora llevan este flujo de trabajo a los desarrolladores habituales, escribiendo modelos Lean, demostrando teoremas e informando de los programas como verificados. Los repositorios públicos modelan grandes partes de CPython y de la biblioteca estándar de Julia, con un total de 12.396 definiciones.</p>
+<p>Un programa etiquetado como "verificado en Lean" mediante un modelo no garantiza que el programa en sí sea correcto. El asistente de prueba comprueba únicamente que los teoremas se cumplen para una definición del modelo, no que se cumplan para el original. Los proyectos rara vez demuestran que el modelo concuerda con el original. En su lugar, se apoyan en afirmaciones en prosa o en comprobaciones operativas como citas de líneas de código, vectores de prueba o pruebas diferenciales.</p>
+<p>En 279 formalizaciones de software públicas en Lean, solo 20 (7.2 %) ejecutan el original y un modelo ejecutable con entradas compartidas. Incluso las migraciones agénticas dejan lagunas. Un sistema informa que sus ports a Lean superan el 87,68 % de las pruebas ocultas del original.</p>
+<p>Un ejemplo concreto de una formalización pública de la biblioteca estándar de Julia ilustra cómo esta laguna sobrevive incluso cuando existen pruebas y pruebas diferenciales. El repositorio demuestra que log₂(2ᵏ) = k para todo entero k desde −1.074 hasta 1.023, cubriendo todas las potencias de dos de coma flotante de 64 bits. La prueba es válida. Sin embargo, el repositorio contiene dos copias de la función. El teorema rige una copia, mientras que la segunda devuelve −1.023 en lugar de −1.074 para el float positivo más pequeño. La prueba diferencial de los autores incluye 2⁻¹⁰⁷⁴, pero invoca la copia demostrada. Tanto la prueba como el test son correctos, y sin embargo ambos pasan por alto la otra copia.</p>
+<p>El problema de fondo es lo que los autores denominan el <strong>problema de la transferencia</strong>: una prueba sobre un modelo es evidencia sobre un programa solo si el enunciado demostrado también se cumple para el programa. Sin auditoría externa, las pruebas válidas coexisten con modelos defectuosos y código con fallos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Diffo audita una formalización terminada y su original en commits fijados sin modificar ninguna de las dos partes. Prueba una propiedad diferencial uniforme para cada función original emparejada y definición Lean: para todas las entradas de un dominio, el original y el modelo deben concordar bajo una política de comparación. Como esta propiedad tiene la misma forma en todas partes, la auditoría no necesita una especificación por función y cubre definiciones carentes de teoremas.</p>
+<p>Diffo ejecuta cuatro pasos:</p>
+<p><strong>Paso 1 — Emparejamiento.</strong> Un par enlaza una función original, una definición Lean, un mapeo argumento–resultado y evidencia registrada de la intención. El emparejamiento parte de las definiciones Lean ejecutables en lugar de los teoremas, porque la selección guiada por teoremas pasa por alto copias defectuosas. Cada definición compilada recibe un estado explícito. Cada par registra evidencia verificable. Un par nunca se descarta solo porque ambos lados discrepen. Aceptar un par desencadena la búsqueda de otras copias de la misma función. El emparejamiento tiene un perfil de errores asimétrico: los pares mal emparejados producen discrepancias inmediatas y visibles, mientras que los pares faltantes fallan en silencio y ocultan errores.</p>
+<p><strong>Paso 2 — Construcción del <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>.</strong> El harness convierte las entradas y los resultados entre el original y el modelo Lean. Los floats viajan como patrones de bits. La búsqueda no lee los teoremas; solo el paso 4 los consulta.</p>
+<p><strong>Paso 3 — Prueba diferencial basada en propiedades.</strong> El motor de pruebas es independiente del lenguaje porque solo ve valores codificados. Genera entradas, ejecuta ambos lados e informa de las discrepancias.</p>
+<p><strong>Paso 4 — Explicación.</strong> Las discrepancias se vinculan a teoremas y definiciones para explicar por qué las pruebas no impidieron los errores.</p>
+<p>Los problemas operativos difíciles están en los dos primeros pasos, donde un par faltante o un harness que enmascara la concordancia fallan en silencio. Ambos pasos están diseñados contra los fallos silenciosos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Los autores formularon el problema de la transferencia de forma formal, definiendo cuándo un teorema se transfiere de un modelo a un original. Derivaron cinco razones exhaustivas y mínimas por las que los teoremas demostrados y una discrepancia pueden coexistir. Cada definición y proposición fue mecanizada en Lean.</p>
+<p>La evaluación utilizó dos conjuntos de datos. Primero, 14 modelos seleccionados a mano en ocho idiomas fueron auditados en profundidad. Segundo, 20 repositorios se extrajeron mediante una regla fijada antes de listar ningún repositorio, a partir de un marco de 28.781 repositorios públicos de GitHub no fork con Lean como lenguaje principal. El cribado se ejecutó hasta la posición 312, lo que arrojó 30 repositorios elegibles en los primeros 300, de los cuales se tomaron los 20 primeros en orden de sorteo.</p>
+<p>Diffo encontró 148 errores en 19 repositorios: 138 en modelos, 10 en originales y 37 corregidos. Los harnesses validados con entradas aleatorias expusieron 58 de 66 unidades defectuosas, frente a 5 de 66 para un agente sin más. En la muestra, 55 de 66 unidades defectuosas carecen de teoremas, y las copias duplicadas siguen burlando las especificaciones demostradas.</p>
+<p>La taxonomía de la evidencia de transferencia muestra que las afirmaciones en prosa lo cubren todo pero no implican ninguna comprobación. Las citas de código fuente y los vectores fijos dejan sin cubrir otras entradas y definiciones. Las pruebas diferenciales de los proyectos pasan por alto entradas y definiciones no anticipadas. Los traductores de código fuente dejan el puente traducción–especificación sin demostrar. Diffo cubre definiciones no ejecutables y no emparejadas mediante la auditoría externa.</p>
+<p><strong>Limitaciones.</strong> Los 14 modelos seleccionados a mano abarcan ocho idiomas sin estimar la prevalencia. La muestra de 20 modelos cubre proyectos Lean-primary no fork con intervalos amplios (n = 16 conectados). Diffo se dirige a funciones de datos planos secuenciales o de secuencias de estado, y excluye definiciones relacionales, no computables, de orden superior o de nivel de tipos, la concurrencia, el I/O de red y las bibliotecas C no vinculadas. La evaluación cubre solo modelos Lean 4, aunque la portabilidad a Rocq o Isabelle/HOL reutiliza el protocolo JSON y el motor en Rust, sustituyendo únicamente el enumerador de pruebas, el controlador de códecs, el mutador y el instanciador de teoremas. La automatización en una sola llamada dejó 23 de 115 discrepancias con teoremas y 15 de 66 unidades de la muestra pendientes de revisión manual.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>A medida que los agentes de programación hacen rutinario escribir modelos de verificación formal y demostrar teoremas, el cuello de botella pasa de comprobar pruebas dentro de un asistente de prueba a establecer que esas pruebas se transfieren al programa en ejecución. Las herramientas de verificación, los benchmarks y los revisores deberían exigir evidencia explícita de transferencia —correspondencia mecanizada o prueba diferencial completa de copias y verificada por mutación— junto a las pruebas comprobadas por el kernel antes de calificar de verificado un software existente.</p>
+<p>Los autores recomiendan probar diferencialmente cada definición compilada y mantener una única definición ejecutable por función o demostrar que las copias son iguales.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige una formalización pública en Lean</strong> que modele una función de otro lenguaje. El repositorio julia-in-lean es un ejemplo preparado con problemas conocidos.</li>
+<li><strong>Identifica todas las copias de una misma función</strong> en el código Lean. Busca el nombre de la función en todos los archivos <code>.lean</code>. Ten en cuenta que pueden existir varias definiciones: una usada en los teoremas y otras usadas en tests o exportaciones.</li>
+<li><strong>Selecciona una entrada de caso extremo</strong> que ejecute una condición de frontera. Para el ejemplo de log₂, usa el float positivo de 64 bits más pequeño (2⁻¹⁰⁷⁴).</li>
+<li><strong>Ejecuta cada copia con esa entrada</strong> y compara el resultado con la salida del lenguaje original. En el caso de julia-in-lean, la copia demostrada devuelve −1.074 mientras que la otra copia devuelve −1.023, aunque log₂ de Julia devuelve −1.074.</li>
+<li><strong>Comprueba si los tests del propio proyecto cubren esa copia.</strong> Si el test invoca solo la copia demostrada, la discrepancia pasa desapercibida. Este es el modo de fallo silencioso que Diffo está diseñado para detectar.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-filtros-de-severidad-para-la-revision-de-codigo-de-g.html"><span>Anterior, edición del 10 de diciembre</span><b>Filtros de severidad para la revisión de código de GitHub Copilot ya disponibles (GA)</b></a>
+      <a class="siguiente" href="2026-12-10-quitar-estructura-a-los-arneses-de-agentes-anti-patr.html"><span>Siguiente, edición del 10 de diciembre</span><b>Quitar estructura a los arneses de agentes: anti-patrones que frenan a los modelos de frontera</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

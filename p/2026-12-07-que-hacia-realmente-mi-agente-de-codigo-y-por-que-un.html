@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Qué hacía realmente mi agente de código? (y por qué un modelo más barato solía bastar). Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 7 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-07" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="124f5a14f5e6" data-version="2" data-id="124f5a14f5e6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 7 de diciembre de 2026</span><span>Pieza 1 de 4</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">¿Qué hacía realmente mi agente de código? (y por qué un modelo más barato solía bastar)</h1>
+      <p class="titulo-original" lang="en">What was my coding agent actually doing? (And why a cheaper model was often enough)</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/jiwoomap/what-was-my-coding-agent-actually-doing-and-why-a-cheaper-model-was-often-enough-249o">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="124f5a14f5e6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="124f5a14f5e6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="124f5a14f5e6" data-titulo="¿Qué hacía realmente mi agente de código? (y por qué un modelo más barato solía bastar)" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-07-que-hacia-realmente-mi-agente-de-codigo-y-por-que-un">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Quince cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las sesiones largas de agentes de codificación son opacas. Tras veinte minutos, una tarea puede estar hecha o no, pero el desarrollador no tiene visibilidad sobre qué archivos leyó el agente, qué comandos ejecutó, ni por qué la sesión costó tres veces más que el día anterior.</p>
+<p>El problema se agudiza al cambiar entre modelos. El mismo tipo de tarea cuesta cantidades muy diferentes dependiendo del modelo elegido. Sin instrumentación, es imposible saber si el modelo caro está haciendo un trabajo mejor o simplemente más trabajo.</p>
+<p>Esta falta de observabilidad dificulta optimizar las configuraciones de agentes. Los desarrolladores no pueden identificar patrones de desperdicio, comparar la eficiencia de los modelos ni justificar diferencias de coste.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>TreeRing se conecta a los hooks que agentes de codificación como Claude Code, opencode y Grok Build ya exponen alrededor de las llamadas a herramientas. No se sitúa delante del modelo como un proxy. No se produce ninguna interceptación de red y nada sale de la máquina local. La herramienta ve las llamadas a herramientas reales, no solo los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> sin procesar.</p>
+<p>Cada entrada del registro se encadena mediante hash a la entrada anterior. Se pueden añadir sellos de seguridad progresiva opcionales y anclas externas. Si se edita cualquier entrada o se trunca el historial, el comando <code>treering verify</code> lo detecta. El sellado lo realiza el usuario, nunca el agente en sí.</p>
+<p>Las acciones riesgosas —como leer archivos <code>.env</code>, credenciales, claves SSH, ejecutar <code>curl | bash</code> o hacer force-push— se marcan mediante reglas deterministas. Ningún LLM interviene en la decisión. El razonamiento es que una inyección de prompt capaz de desviar al agente también podría argumentar con un juez LLM. Las reglas no se pueden convencer de nada. La herramienta es solo de registro por defecto; el flag <code>--enforce</code> convierte las marcas en bloqueos.</p>
+<p>El diseño toma prestado de la dendrocronología. Los anillos de los árboles registran las condiciones de cada año sin que se le pregunte nunca al árbol. De forma similar, el funcionamiento normal del agente se convierte en el registro de auditoría.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Cuando el autor examinó los registros, la mayoría de los tokens desperdiciados provenían de unos pocos patrones recurrentes. Heurísticas simples los detectan:</p>
+<ul class="lista">
+<li><strong>Bucles de fallo:</strong> 3+ llamadas fallidas seguidas.</li>
+<li><strong>Lecturas repetidas</strong> del mismo archivo.</li>
+<li><strong>Salidas grandes:</strong> 50KB+ volcados al contexto.</li>
+<li><strong>Llamadas lentas</strong> (1 min+) y peticiones con 40+ llamadas a herramientas.</li>
+</ul>
+<p>La mayor sorpresa fue cuánto variaba el rendimiento según el modelo, y con qué frecuencia un modelo más barato era suficiente. En muchas tareas, el modelo caro no produjo mejores resultados. Simplemente hizo más llamadas, leyó más archivos y volcó más salida al contexto. Una vez que el consumo de tokens fue visible, la solución normalmente no era «usar un modelo más grande», sino ajustar la configuración: dar al agente las habilidades adecuadas, eliminar lecturas innecesarias y adaptar el nivel de esfuerzo al trabajo.</p>
+<p>Las cifras de coste son exactas para opencode, pero son estimaciones para Claude Code y Grok Build. La herramienta se ejecuta con la cuenta del usuario y es una herramienta de auditoría, no un sandbox. Actualmente solo es compatible con macOS y Linux. El proyecto está en fase de prototipo inicial (v0.0.12).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>TreeRing está dirigido a desarrolladores que quieren entender, auditar y optimizar sus sesiones de agentes de codificación. Responde preguntas como: qué archivos se leyeron, qué comandos se ejecutaron, a dónde fueron los tokens y si un modelo más barato podría manejar el mismo trabajo. Está licenciado bajo Apache-2.0.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p>Instala TreeRing:
+   <code>bash
+   uv tool install treering &amp;&amp; treering init</code>
+   O añádelo como plugin de Claude Code:
+   <code>/plugin marketplace add jiwoomap/treering</code></p>
+</li>
+<li>
+<p>Ejecuta una sesión normal de agente de codificación con tu modelo y tarea preferidos.</p>
+</li>
+<li>
+<p>Después de la sesión, inspecciona los resultados:
+   <code>bash
+   treering insights
+   treering summary
+   treering ui</code></p>
+</li>
+<li>
+<p>Busca los patrones de desperdicio listados arriba: bucles de fallo, lecturas repetidas de archivos, volcados grandes al contexto y llamadas lentas o excesivas a herramientas.</p>
+</li>
+<li>
+<p>Prueba la misma tarea con un modelo más barato. Compara los registros para ver si la diferencia de coste proviene de hacer más trabajo o de hacerlo mejor.</p>
+</li>
+<li>
+<p>Para desvincular TreeRing del agente:
+   <code>bash
+   treering init --remove</code></p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html">Los agentes de código escriben de más, y un prompt corto lo reduce</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu.html"><span>Anterior, edición del 6 de diciembre</span><b>Por qué tu AGENTS.md se pudre: el techo del 9,87 % y cuándo convertir una regla en código</b></a>
+      <a class="siguiente" href="2026-12-07-que-hace-fiable-a-un-agente-de-programacion-con-ia.html"><span>Siguiente, edición del 7 de diciembre</span><b>Qué hace fiable a un agente de programación con IA</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

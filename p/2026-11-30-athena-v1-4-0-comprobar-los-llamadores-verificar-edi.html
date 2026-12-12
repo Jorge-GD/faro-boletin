@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2c36f104db50" data-version="2" data-id="2c36f104db50" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de noviembre de 2026</span><span>Pieza 2 de 5</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit</h1>
+      <p class="titulo-original" lang="en">Your git diff says it is safe. Why I built Athena v1.4.0 to check the callers, verify AI edits, and roll back failures bit-for-bit</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/aaryanrwt/your-git-diff-says-it-is-safe-why-i-built-athena-v140-to-check-the-callers-verify-ai-edits-and-50o0">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="2c36f104db50" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2c36f104db50" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2c36f104db50" data-titulo="Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>49 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un desarrollador renombra una función o añade un parámetro requerido en el Módulo A. Los tests del Módulo A pasan. Tres llamadores en los Módulos B y C se rompen silenciosamente en tiempo de ejecución.</p>
+<p>Las herramientas de programación con IA amplifican este modo de fallo. Parchean un archivo y declaran éxito sin verificar compiladores reales ni tests impactados.</p>
+<p>Los enfoques existentes se basan en conjeturas o en búsquedas simples con grep. Ninguno de estos enfoques entiende el grafo de llamadas ni distingue cambios seguros de cambios incompatibles a través de límites de módulo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Athena ejecuta un pipeline de 4 etapas íntegramente en la máquina del desarrollador, sin subidas a la nube y sin bases de datos vectoriales.</p>
+<p><strong>Etapa 1 — Mapear llamadores en 14 lenguajes.</strong> Athena indexa exportaciones y puntos de llamada en un grafo local usando <code>ast</code> de Python y Tree-sitter. Los lenguajes soportados incluyen Python, TypeScript, JavaScript, Go, Rust, C#, Java, Kotlin, Swift, PHP, C, C++, Ruby y Scala.</p>
+<p><strong>Etapa 2 — Detectar cambios de API incompatibles.</strong> Athena detecta símbolos eliminados, nuevos parámetros requeridos, valores por defecto <code>None</code> sin protección, desplazamientos de argumentos nombrados y docstrings desactualizados en los llamadores aguas abajo. También selecciona los tests impactados, alcanzando un 60.75 % de recall en top-20 y un 79.56 % en recall ilimitado.</p>
+<p><strong>Etapa 3 — Reparar con seguridad o entregar contexto acotado a la IA.</strong> Dos modos están disponibles:</p>
+<ul class="lista">
+<li><strong>Reparaciones deterministas</strong> (<code>athena fix</code>): Maneja refactorizaciones mecánicas inequívocas como renombrados 1-a-1, renombrados de keywords, intercambios de 2 argumentos, guardas de <code>None</code> y sincronización de docstrings. Las correcciones usan rangos de bytes exactos preservando CRLF y BOM.</li>
+<li><strong>Reparación acotada con IA</strong> (<code>athena repair</code>): Funciona con un cliente <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> activo (18 herramientas MCP para Claude Code, Cursor, Codex), modelos locales de Ollama o APIs alojadas. Envía únicamente los fragmentos de los llamadores afectados, diffs completos de definiciones y ubicaciones de errores del compilador/test, con lista de permitidos de archivos y guardas de sintaxis/anti-trampa.</li>
+</ul>
+<p><strong>Etapa 4 — Verificación fail-closed</strong> (<code>athena verify-fix</code>). Athena ejecuta compiladores locales reales, verificadores de tipos y runners de tests incluyendo pytest, mypy, go test, cargo test, tsc, dotnet test y mvn. Las cadenas de herramientas ausentes devuelven <code>unverified_missing_toolchain</code> en lugar de un falso pase. Cualquier reparación fallida restaura cada archivo byte a byte.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Benchmarks del núcleo determinista:</strong></p>
+<ul class="lista">
+<li>0 ediciones erróneas en 94 commits históricos reales incompatibles.</li>
+<li>0 falsos verdes en todas las ejecuciones.</li>
+<li>13 de 14 cadenas de herramientas de lenguajes en vivo verificadas. Swift falló de forma cerrada limpiamente donde el SDK local estaba ausente.</li>
+<li>100 % de rollbacks bit-exactos (18/18 + 34/34 + 92/92).</li>
+</ul>
+<p><strong>Reparación con IA curada (12 commits incompatibles multi-lenguaje):</strong></p>
+<ul class="lista">
+<li>Hasta un 50.0 % Pass@1 usando un modelo alojado de 550B (nemotron-3-ultra-550b).</li>
+<li>33.3 % Pass@3 en laguna-xs-2.1.</li>
+<li>16.7 % en qwen2.5-coder:7b local.</li>
+</ul>
+<p><strong>Reparación con IA sin filtrar (50 commits Python crudos incompatibles en 11 repos OSS):</strong></p>
+<ul class="lista">
+<li>Probado tanto con nemotron-3-ultra-550b alojado como con qwen3:8b local.</li>
+<li>Cada modelo resolvió un 8.0 % Pass@3 individualmente (10.0 % combinado).</li>
+</ul>
+<p><strong>Por qué falló el 90 % en commits sin filtrar:</strong> Aproximadamente el 85 % de los commits incompatibles upstream crudos dividen módulos o cambian comportamiento y aserciones de tests juntos a través de múltiples archivos. Parchear solo los llamadores no puede hacer que esos suites de tests pasen. Cada intento parcial o roto de la IA (92/92) fue detectado y revertido limpiamente, con cero falsos pases.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Athena está dirigido a desarrolladores que refactorizan código o revisan pull requests generados por IA y necesitan confianza en que los llamadores aguas abajo permanecen intactos. Es útil como red de seguridad pre-commit y como proveedor de contexto para agentes de programación con IA.</p>
+<p>El proyecto busca activamente colaboradores para llevar más lejos la reparación multi-archivo y el soporte de agentes. Los adaptadores CLI de agentes para codex, cursor, hermes y pi siguen estando principalmente verificados como stub/preflight y necesitan validación end-to-end en vivo.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<pre><code>git clone https://github.com/aaryanrwt/athena.git
+cd athena
+pip install -e ".[ast]"
+
+# Verificar cambios en staging antes de hacer commit
+athena check --staged
+
+# Previsualizar correcciones deterministas y ejecutar verificación local
+athena fix . --base main --target HEAD --format diff
+athena verify-fix . --base main --target WORKING_TREE
+
+# O entregar contexto compacto del llamador a tu agente MCP (Claude Code, Cursor, Codex)
+athena init-mcp cursor
+athena repair . --base main --target WORKING_TREE --provider handoff
+</code></pre>
+<p>Ejecuta <code>athena check --staged</code> en cualquier repositorio con cambios en staging. Observa si Athena identifica los llamadores aguas abajo afectados por tus ediciones. Luego ejecuta <code>athena verify-fix</code> para confirmar que compiladores reales y runners de tests validan el resultado. Si falta una cadena de herramientas, Athena reportará <code>unverified_missing_toolchain</code> en lugar de devolver un falso pase.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-29-dame-5-minutos-por-test-y-te-digo-si-puede-fallar.html">Dame 5 minutos por test y te digo si puede fallar</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-30-demo-minima-de-webmcp-en-chrome-herramientas-tipadas.html"><span>Anterior, edición del 30 de noviembre</span><b>Demo mínima de WebMCP en Chrome: herramientas tipadas, probadas en headless y usadas por un agente</b></a>
+      <a class="siguiente" href="2026-11-30-google-antigravity-el-agente-personalizado-consume-4.html"><span>Siguiente, edición del 30 de noviembre</span><b>Google Antigravity: el agente personalizado consume 4 veces más cuota por token</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

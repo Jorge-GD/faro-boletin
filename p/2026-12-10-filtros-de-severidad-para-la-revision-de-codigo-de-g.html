@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Filtros de severidad para la revisión de código de GitHub Copilot ya disponibles (GA). Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e378f0f157bf" data-version="1" data-id="e378f0f157bf" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">28</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 28 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Filtros de severidad para la revisión de código de GitHub Copilot ya disponibles (GA)</h1>
+      <p class="titulo-original" lang="en">Severity filters for GitHub Copilot code review</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="e378f0f157bf" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e378f0f157bf" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e378f0f157bf" data-titulo="Filtros de severidad para la revisión de código de GitHub Copilot ya disponibles (GA)" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-filtros-de-severidad-para-la-revision-de-codigo-de-g">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cero cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cuando Copilot code review publica comentarios en pull requests, genera feedback en múltiples niveles de severidad. Las sugerencias menores pueden saturar el hilo de revisión, dificultando que los equipos identifiquen el feedback de mayor prioridad. Anteriormente, la única forma de reducir el ruido era desactivar Copilot code review por completo, lo que implicaba perder toda la cobertura de revisión automatizada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Un nuevo ajuste a nivel de repositorio permite seleccionar qué severidades de comentario publica Copilot. Hay tres opciones disponibles:</p>
+<ul class="lista">
+<li><strong>Mostrar todos los comentarios (predeterminado):</strong> Copilot publica comentarios en todos los niveles de severidad. No se necesita ningún cambio para mantener este comportamiento.</li>
+<li><strong>Mostrar severidad media y alta:</strong> Copilot omite los comentarios de severidad baja y publica solo los comentarios de severidad media y alta.</li>
+<li><strong>Mostrar solo severidad alta:</strong> Copilot publica únicamente comentarios de severidad alta.</li>
+</ul>
+<p>Para configurar el filtro, abre la configuración de tu repositorio, selecciona <strong>Copilot</strong> y luego selecciona <strong>Code review</strong>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>La configuración requiere <strong>acceso de administrador</strong> al repositorio.</li>
+<li>La función está <strong>disponible de forma general</strong> en github.com para repositorios donde Copilot code review está disponible.</li>
+<li>Funciona con Copilot Pro, Copilot Pro+, Copilot Max, Copilot Business y Copilot Enterprise.</li>
+<li>El comportamiento predeterminado permanece sin cambios: se muestran todos los comentarios salvo que elijas explícitamente un filtro.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta función ayuda a los equipos a reducir el ruido en las revisiones sin sacrificar la revisión automatizada de código. Los equipos que reciben demasiadas sugerencias de baja prioridad pueden filtrarlas, manteniendo los hilos de pull request centrados en feedback accionable.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Abre un repositorio en github.com donde tengas acceso de administrador y Copilot code review esté habilitado.</li>
+<li>Ve a <strong>Settings → Copilot → Code review</strong>.</li>
+<li>Cambia el filtro de severidad de "Show all comments" a "Show high only."</li>
+<li>Crea o actualiza un pull request y observa que solo aparezcan comentarios de severidad alta de Copilot.</li>
+<li>Opcionalmente, vuelve a "Show medium and high" para comparar el volumen de comentarios.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-seis-trampas-al-medir-el-coste-de-agentes-de-codigo.html"><span>Anterior, edición del 10 de diciembre</span><b>Seis trampas al medir el coste de agentes de código (code mode frente a llamadas nativas)</b></a>
+      <a class="siguiente" href="2026-12-10-diffo-auditoria-diferencial-de-formalizaciones-de-co.html"><span>Siguiente, edición del 10 de diciembre</span><b>Diffo: auditoría diferencial de formalizaciones de código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

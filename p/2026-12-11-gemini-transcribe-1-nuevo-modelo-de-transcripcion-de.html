@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gemini Transcribe 1: nuevo modelo de transcripción de Google. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="943cb21e642c" data-version="1" data-id="943cb21e642c" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">14</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 14 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Gemini Transcribe 1: nuevo modelo de transcripción de Google</h1>
+      <p class="titulo-original" lang="en">Gemini Transcribe 1</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">Original en blog.google</a>
+  <button type="button" class="boton" data-fav="943cb21e642c" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="943cb21e642c" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="943cb21e642c" data-titulo="Gemini Transcribe 1: nuevo modelo de transcripción de Google" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-gemini-transcribe-1-nuevo-modelo-de-transcripcion-de">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>60 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La precisión de la transcripción importa sobre todo en los detalles. El nombre de un fármaco debe escribirse correctamente. Un número de cuenta debe capturarse en el orden correcto. Una respuesta hablada breve debe entenderse a través del ruido de fondo.</p>
+<p>El audio del mundo real introduce retos que se acumulan. El audio telefónico está comprimido a 8kHz. Los interlocutores responden con un rápido "sí" o unas pocas palabras. El parloteo de fondo interfiere con el reconocimiento. Términos específicos de dominio como nombres de medicamentos, símbolos bursátiles y citas legales son escritos incorrectamente con regularidad por los modelos genéricos.</p>
+<p>Dos flujos de trabajo principales demandan soluciones diferentes. Los agentes de voz en streaming en tiempo real necesitan transcripción de baja latencia sobre líneas telefónicas con ruido. Los pipelines de transcripción por lotes necesitan procesar grabaciones de varias horas con atribución de hablantes y marcas de tiempo precisas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Google ha lanzado dos modelos bajo un nuevo sistema de denominación para los modelos de audio Gemini.</p>
+<p><strong>Gemini Transcribe Live 1</strong> está diseñado para streaming en tiempo real. Está orientado a agentes de voz en cascada y llamadas telefónicas en vivo con calidad telefónica de 8kHz. Está diseñado para un reconocimiento más sólido de respuestas habladas cortas y con ruido, así como de cadenas alfanuméricas.</p>
+<p><strong>Gemini Transcribe 1</strong> está diseñado para la transcripción por lotes. Gestiona audio continuo de hasta 8 horas de duración. Proporciona marcas de tiempo a nivel de palabra. Reconoce hasta 8 hablantes en grabaciones de menos de 15 minutos. Procesa audio pregrabado aproximadamente un 30 % más rápido que Gemini 3.5 Transcribe.</p>
+<p>Ambos modelos admiten <strong>sesgado de vocabulario personalizado</strong>. Los equipos pueden pasar hasta 1.000 términos específicos de dominio en una sola solicitud. Los modelos escriben estos términos correctamente cuando se pronuncian y los omiten cuando no se pronuncian.</p>
+<p>Ambos modelos identifican y devuelven automáticamente etiquetas de idioma del audio hablado. Esto permite que las aplicaciones posteriores omitan la selección manual de idioma, enruten llamadas automáticamente, elijan el formato regional y activen flujos de trabajo de cumplimiento normativo regional.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Resultados de benchmarks en Voice Arena:</strong></p>
+<ul class="lista">
+<li>Gemini Transcribe Live 1 se clasifica en el puesto #1 en streaming tanto en tasa de error de palabras (WER) como en precisión de entidades.</li>
+<li>Gemini Transcribe Live 1 se clasifica en el puesto #3 en audio pregrabado.</li>
+<li>Gemini Transcribe Live 1 alcanza el mejor rendimiento en WER y precisión de entidades en los siete acentos evaluados.</li>
+</ul>
+<p><strong>Resultados de benchmarks en Artificial Analysis:</strong></p>
+<ul class="lista">
+<li>Gemini Transcribe Live 1 alcanza un 2,6 % de WER en streaming (#3 en general).</li>
+<li>Gemini Transcribe 1 logra un 2,2 % en WER no streaming, frente al 2,6 % anterior.</li>
+</ul>
+<p><strong>Robustez al ruido:</strong></p>
+<ul class="lista">
+<li>En el benchmark de streaming Simple Voice Queries (SVQ) a través de 12 locales, Gemini Transcribe Live 1 lidera frente a los competidores.</li>
+<li>Supera a Gemini 3.5 Transcribe Live en condiciones de audio del mundo real, manteniéndose cerca de su precisión con voz limpia.</li>
+</ul>
+<p><strong>Cobertura multilingüe:</strong></p>
+<ul class="lista">
+<li>Gemini Transcribe Live 1 admite 88 idiomas.</li>
+<li>Gemini Transcribe 1 admite 93 idiomas.</li>
+<li>En FLEURS, ambos modelos ofrecen tasas de error de palabras consistentemente bajas en 25 idiomas principales, con 19 por debajo del 5 % de WER/CER.</li>
+</ul>
+<p><strong>Letra pequeña:</strong></p>
+<ul class="lista">
+<li>El reconocimiento multi-hablante (hasta 8 hablantes) se aplica únicamente a grabaciones de menos de 15 minutos.</li>
+<li>El límite de audio de 8 horas se aplica a la transcripción por lotes de Gemini Transcribe 1.</li>
+<li>El vocabulario personalizado está limitado a 1.000 términos por solicitud.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Estos modelos están orientados a casos de uso en producción en centros de contacto, pipelines de medios y plataformas de agentes de voz.</p>
+<p><strong>Agentes de voz en tiempo real:</strong> Gemini Transcribe Live 1 se integra con plataformas como Pipecat, Agora, LiveKit y Stream. Gestiona audio telefónico de 8kHz con ruido, parloteo de fondo y turnos rápidos de un agente de voz sin cortar a los hablantes prematuramente.</p>
+<p><strong>Transcripción por lotes:</strong> Gemini Transcribe 1 gestiona reuniones, llamadas de resultados financieros y podcasts de hasta 8 horas. Las marcas de tiempo a nivel de palabra permiten subtítulos sincronizados, alineación de subtítulos y herramientas de revisión de cumplimiento.</p>
+<p><strong>Disponibilidad:</strong></p>
+<ul class="lista">
+<li>Desarrolladores: disponible a través de la API de Gemini y Google AI Studio.</li>
+<li>Empresas: disponible de forma general en Gemini for business mediante API y la consola.</li>
+<li>Consumidores: disponible en la app de Gemini y en YouTube para subtítulos automáticos en todos los vídeos, incluidos Shorts.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Abre Google AI Studio y selecciona la API de Gemini.</li>
+<li>Elige Gemini Transcribe 1 para una prueba de transcripción por lotes.</li>
+<li>Sube una grabación de audio corta que contenga términos específicos de dominio (p. ej., nombres de productos o jerga técnica).</li>
+<li>Pasa una lista de vocabulario personalizado de hasta 1.000 términos relevantes para tu dominio.</li>
+<li>Solicita marcas de tiempo a nivel de palabra en la respuesta.</li>
+<li>Verifica que los términos personalizados se escriban correctamente y que las marcas de tiempo se alineen con las palabras habladas.</li>
+<li>Para una prueba de streaming, conecta Gemini Transcribe Live 1 a una fuente de audio en tiempo real y observa la precisión de reconocimiento en respuestas habladas cortas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-mcp-ya-gano-y-ahora-que-disenar-servidores-mcp-en-20.html"><span>Anterior, edición del 11 de diciembre</span><b>MCP ya ganó: ¿y ahora qué? Diseñar servidores MCP en 2026 (parte 2)</b></a>
+      <a class="siguiente" href="2026-12-11-de-vibe-coding-a-verified-coding-verificacion-asisti.html"><span>Siguiente, edición del 11 de diciembre</span><b>De vibe-coding a verified-coding: verificación asistida por IA de un fork de vLLM</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

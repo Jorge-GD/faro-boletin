@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Más allá de RAG para la memoria de agentes: recuperación por desacoplamiento y agregación. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="8f30e0c977dd" data-version="2" data-id="8f30e0c977dd" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">6</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 2 de diciembre de 2026</span><span>Pieza 6 de 8</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Más allá de RAG para la memoria de agentes: recuperación por desacoplamiento y agregación</h1>
+      <p class="titulo-original" lang="en">Beyond RAG for Agent Memory: Retrieval by Decoupling and Aggregation</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2602.02007">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="8f30e0c977dd" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="8f30e0c977dd" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="8f30e0c977dd" data-titulo="Más allá de RAG para la memoria de agentes: recuperación por desacoplamiento y agregación" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-02-mas-alla-de-rag-para-la-memoria-de-agentes-recuperac">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>363 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes LLM dependen cada vez más de una memoria externa para gestionar historiales de interacción extendidos en diálogos multisesión, asistencia personalizada y ejecución de tareas a largo plazo. Los sistemas actuales tratan la recuperación de memoria como un problema <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> estándar, recurriendo a una búsqueda top-k por similitud fija.</p>
+<p>La memoria de agentes difiere fundamentalmente de grandes colecciones heterogéneas de documentos. Se forma como un flujo de interacción coherente con una superposición sustancial de eventos y redacción. Muchos fragmentos son casi duplicados entre sí. Como resultado, la recuperación top-k por similitud a menudo devuelve múltiples memorias que son generalmente relevantes pero en gran medida repetitivas. Esto desperdicia <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de contexto y entierra la evidencia decisiva.</p>
+<p>El problema es especialmente agudo cuando la respuesta depende de una pequeña actualización, restricción o diferencia fáctica entre interacciones de otro modo similares. La recuperación plana no puede distinguir estas diferencias sutiles.</p>
+<p>Los sistemas de memoria jerárquica existentes utilizan resúmenes, estructuras de notas y abstracciones jerárquicas para mejorar la escalabilidad. Sin embargo, la compresión repetida conserva la información de contexto compartido mientras difumina los detalles sutiles que distinguen un candidato de otro. Estos diseños no abordan directamente la necesidad de identificar la evidencia crítica para la respuesta a partir de historiales muy similares.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>xMemory sigue un principio de diseño central: <strong>desacoplamiento antes de agregación</strong>. En lugar de tratar los registros de interacción largos y muy similares como unidades de recuperación completas, el sistema primero los descompone en unidades de evidencia más pequeñas que aíslan hechos reutilizables, actualizaciones de estado y detalles distintivos. La agregación organiza entonces estas unidades en una estructura de memoria de nivel superior.</p>
+<p><strong>Construcción de la jerarquía.</strong> xMemory construye una estructura de memoria jerárquica revisable en tres etapas:</p>
+<ol class="lista">
+<li>
+<p><strong>Segmentación.</strong> Los mensajes sin procesar se particionan en segmentos contiguos, cada uno captura un evento local coherente. Los segmentos preservan el contexto local intacto porque la evidencia crítica para la respuesta a menudo se expresa a lo largo de turnos vecinos.</p>
+</li>
+<li>
+<p><strong>Desacoplamiento en componentes de memoria.</strong> Cada segmento se descompone en uno o más componentes de memoria. Cada componente representa un hecho reutilizable, restricción, atributo, relación o actualización de estado. Este paso separa la evidencia decisiva del contexto circundante mientras retiene enlaces al segmento de origen.</p>
+</li>
+<li>
+<p><strong>Agregación en grupos.</strong> Los componentes relacionados se organizan en grupos de nivel superior utilizando un objetivo que equilibra la dispersión y la fidelidad semántica. El término de dispersión favorece grupos equilibrados. El término semántico fomenta la coherencia intragrupo y penaliza los centroides casi duplicados que reintroducirían redundancia.</p>
+</li>
+</ol>
+<p><strong>Estructura revisable.</strong> A medida que llega nueva memoria, los componentes se adjuntan a grupos compatibles cuando es posible. La estructura se revisa dividiendo grupos excesivamente grandes o internamente heterogéneos y fusionando los excesivamente pequeños o aislados. Esta reorganización retroactiva distingue a xMemory de los sistemas que solo admiten inserción incremental.</p>
+<p><strong>Recuperación de arriba hacia abajo.</strong> En el momento de la inferencia, xMemory recupera de lo grueso a lo fino. La Etapa I selecciona un esqueleto compacto de grupos y componentes complementarios. La Etapa II amplía a segmentos y mensajes sin procesar solo cuando la evidencia adicional reduce la incertidumbre del lector. Esto produce un contexto más corto y más suficiente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Benchmarks.</strong> La evaluación utiliza LoCoMo (50 diálogos multisesión, ~18K tokens de media, ~300 turnos) y PerLTQA (memoria a largo plazo personalizada, ~25K tokens de media). Las métricas incluyen BLEU-1, F1 a nivel de token y ROUGE-L en PerLTQA.</p>
+<p><strong>Backbones.</strong> Se probaron tres LLM lectores: Qwen3-8B, Llama-3.1-8B-Instruct y GPT-5 nano. Todos los métodos utilizan el mismo backbone para la construcción de memoria y la generación de respuestas. La decodificación greedy (<button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> = 0.0) garantiza una evaluación determinista.</p>
+<p><strong>Resultados principales en LoCoMo (Qwen3-8B).</strong> xMemory alcanza 34.48 BLEU y 43.98 F1 de media, frente a 27.95/36.48 para Naive RAG y 31.44/40.88 para Nemori (mejor baseline estructurado). El uso de tokens es de 4711.29 por consulta frente a 8633.28 para Naive RAG y 18535.90 para Full Memory.</p>
+<p><strong>Resultados principales en LoCoMo (GPT-5 nano).</strong> xMemory alcanza 27.56 BLEU y 39.97 F1 en preguntas multi-salto. Los resultados medios completos muestran ganancias consistentes en todas las categorías de preguntas.</p>
+<p><strong>Hallazgos de ablación.</strong> La recuperación solo de memoria sobre unidades desacopladas mejora el BLEU/F1 medio de 27.95/36.48 (Naive RAG) a 31.81/40.77. Añadir tanto la recuperación de la Etapa I como de la Etapa II ofrece el mejor equilibrio con el mayor BLEU/F1 y el menor uso de tokens.</p>
+<p><strong>Tamaño de grupo.</strong> Un límite superior de 12 componentes por grupo rinde mejor, alcanzando 34.48 BLEU y 43.98 F1 con 4.48 componentes por grupo de media. Los grupos más grandes debilitan la discriminación; los grupos más pequeños fragmentan la jerarquía.</p>
+<p><strong>Reestructuración retroactiva.</strong> Congelar la reestructuración de alto nivel produce un 0 % de reasignación y un menor rendimiento en QA. El sistema completo con operaciones de división y fusión supera a la variante congelada.</p>
+<p><strong>Letra pequeña.</strong> El subconjunto adversarial de LoCoMo se omite porque carece de respuestas doradas para las métricas utilizadas. Para GPT-5 nano, la incertidumbre se estima utilizando GPT-4.1-mini dado que los logits a nivel de token no están expuestos. Todos los hiperparámetros de xMemory se mantienen fijos entre conjuntos de datos y modelos backbone.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>xMemory está dirigido a agentes LLM de largo horizonte que necesitan responder consultas sobre historiales de interacción extendidos. Está diseñado para entornos donde la memoria contiene muchos fragmentos semánticamente similares y donde las respuestas dependen de distinguir actualizaciones o restricciones sutiles. El framework mejora tanto la calidad de la respuesta como la eficiencia de tokens de inferencia en comparación con la recuperación plana y los baselines de memoria estructurada.</p>
+<p>El enfoque es aplicable allí donde la memoria del agente evoluciona con el tiempo y las interacciones posteriores pueden cambiar la forma en que debería agruparse la evidencia anterior. Resulta adecuado para sistemas de diálogo multisesión, asistentes personalizados y cualquier agente que deba recuperar contexto denso en evidencia a partir de historiales correlacionados.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno.</strong> Instala el repositorio de código de xMemory y configura un modelo de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> (el artículo utiliza text-embedding-3-small). Selecciona un LLM lector como Qwen3-8B o cualquier modelo disponible.</p>
+</li>
+<li>
+<p><strong>Prepara un historial de diálogo.</strong> Utiliza un conjunto de datos de conversación multisesión o construye un registro de interacción sintético con al menos varios cientos de turnos que contenga intercambios casi duplicados y actualizaciones fácticas ocasionales.</p>
+</li>
+<li>
+<p><strong>Construye la estructura de memoria.</strong> Ejecuta el pipeline de construcción de xMemory. Observa cómo los mensajes sin procesar se segmentan en eventos locales, se desacoplan en componentes de memoria y se agregan en grupos. Inspecciona las asignaciones de grupo y verifica que el objetivo de dispersión–fidelidad semántica produzca grupos equilibrados y coherentes.</p>
+</li>
+<li>
+<p><strong>Compara estrategias de recuperación.</strong> Ejecuta tres configuraciones sobre el mismo conjunto de consultas: (a) Naive RAG con recuperación de fragmentos top-20, (b) xMemory con recuperación solo de memoria (sin Etapa I ni Etapa II), y (c) xMemory completo con ambas etapas de recuperación. Registra BLEU, F1 y tokens medios por consulta.</p>
+</li>
+<li>
+<p><strong>Analiza la redundancia.</strong> Para una consulta cuya respuesta depende de una pequeña actualización entre interacciones similares, compara el contexto recuperado de Naive RAG frente a xMemory. Comprueba si xMemory presenta la evidencia decisiva con menos texto redundante.</p>
+</li>
+<li>
+<p><strong>Prueba la reestructuración retroactiva.</strong> Añade nuevas interacciones que cambien la relevancia de componentes anteriores. Observa si las operaciones de división o fusión activan la reasignación de componentes existentes a diferentes grupos, y mide la proporción de reasignación dinámica.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-02-cache-de-prompts-de-claude-5-min-frente-a-la-de-gpt.html"><span>Anterior, edición del 2 de diciembre</span><b>Caché de prompts de Claude (5 min) frente a la de GPT (30 min): el coste de las pausas</b></a>
+      <a class="siguiente" href="2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen.html"><span>Siguiente, edición del 2 de diciembre</span><b>Context Clash: conflictos entre instrucciones de agentes de código en distintas herramientas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

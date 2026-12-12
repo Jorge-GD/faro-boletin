@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inkling 2 Mini: rendimiento puntero para montarlo en local. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="80d31a6dee29" data-version="2" data-id="80d31a6dee29" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de noviembre de 2026</span><span>Pieza 2 de 2</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">Inkling 2 Mini: rendimiento puntero para montarlo en local</h1>
+      <p class="titulo-original" lang="en">Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/inkling2mini">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="80d31a6dee29" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="80d31a6dee29" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="80d31a6dee29" data-titulo="Inkling 2 Mini: rendimiento puntero para montarlo en local" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-20-inkling-2-mini-rendimiento-puntero-para-montarlo-en">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>202 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las configuraciones locales de IA necesitan modelos que ofrezcan una calidad sólida sin requerir hardware de escala de datacenter. Los modelos medianos existentes imponen un compromiso: o son lo bastante grandes para ser capaces pero demasiado pesados para ejecutarse localmente, o son lo bastante pequeños para caber pero carecen de la profundidad para tareas complejas como programación, uso de herramientas agénticas y razonamiento multimodal.</p>
+<p>Inkling 2 Mini apunta a cubrir ese hueco. Está diseñado como un modelo local-first que es mucho más pequeño que Inkling 2 Small pero aun así competitivo. En las pruebas de vibe de los autores, rinde al menos de forma comparable con Qwen 3.8 27B. El desafío es empaquetar suficiente capacidad computacional en un checkpoint compacto que quepa en GPUs de grado consumidor o memoria unificada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Inkling 2 Mini es un modelo mixture-of-experts con 24 capas de decodificador. La idea arquitectónica clave es el bucle de capas. Las capas 0–5 se ejecutan una vez, las capas 6–17 se ejecutan tres veces, y las capas 18–23 se ejecutan una vez. Los tres pases por las capas 6–17 reutilizan los mismos pesos. El modelo actúa por tanto como si tuviera 48 capas lógicas (6 + 3×12 + 6) con solo 24 físicas.</p>
+<p>Cada pase por el núcleo en bucle parte de las mismas entradas: la salida de las primeras seis capas. La información se mueve entre pases mediante mensajes entre pases. Cada capa en bucle lee un mensaje de las salidas del pase anterior usando su propia consulta aprendida. Un pequeño controlador de gating decide entonces cuánto olvidar de la entrada actual y cuánto añadir del mensaje. Cada pase refina lo que calculó el anterior.</p>
+<p>Durante los pases 2 y 3, cada capa del núcleo atiende sobre dos bloques residuales del pase anterior. Cuatro puertas de rango 64 mezclan mensajes separados en las entradas de consulta, clave, valor y <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button>.</p>
+<p>La dimensión oculta es 2.304, y la anchura intermedia de cada experto es 1.152. En cada visita a una capa, el router selecciona 8 expertos de entre 128 expertos SwiGLU por capa. Normaliza las puntuaciones seleccionadas y escala los pesos por 8. La atención usa 24 cabezas de consulta y ocho cabezas KV. Cada bloque de seis capas contiene cinco capas de ventana deslizante (ventana local de hasta 1.024 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>) y una capa de atención completa. Las capas de atención completa usan convoluciones dinámicas de clave y valor.</p>
+<p>El modelo se distribuye en un formato de precisión mixta con pesos de expertos NVFP4 y MXFP8. También se incluye un drafter DSpark para acelerar la <button type="button" class="glosario-termino" data-termino="speculative-decoding" aria-expanded="false">decodificación especulativa</button> a un pequeño coste de memoria.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Inkling 2 Mini se describe como estado del arte en su clase en el Artificial Analysis Intelligence Index v5 (AAv5). Frente a Gemma 4 31B, Muse Glimmer, Qwen3.8-27B y Nemotron 3.5 Super VL, lidera en 32 benchmarks de 48. Estos cubren programación, búsqueda y uso de herramientas agénticas, interpretación visual, razonamiento, conocimiento y seguridad.</p>
+<p>En programación específicamente, lidera en FrontierCode v2.0, empata con Qwen3.8-27B en Terminal-Bench 4.0, y queda por detrás de Qwen en AutomationBench-AA v1.0.6.</p>
+<p>Una variante de investigación (TML-d24-varloop-research) comparte la misma arquitectura pero fue entrenada para aceptar un número variable de pases en bucle. Configurar 1 o 2 pases en lugar de 3 hace que la inferencia se ejecute más rápido, aunque las generaciones pueden ser de calidad ligeramente inferior. Los autores probaron esta variante y confirmaron que funciona, pero señalan que no se ha evaluado en profundidad.</p>
+<p>El modelo soporta un tamaño de contexto de 1M tokens. El soporte de inferencia está disponible a través de transformers, llama.cpp, MLX y SGLang. SGLang proporciona soporte day-zero para despliegues en producción sobre hardware de datacenter. La <button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">cuantización</button> <button type="button" class="glosario-termino" data-termino="gguf" aria-expanded="false">GGUF</button> IQ4_NL cabe en 32 GB de RAM de GPU o memoria unificada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Inkling 2 Mini está diseñado para configuraciones locales de IA donde los usuarios quieren un modelo multimodal capaz para programación, flujos de trabajo agénticos, comprensión de imágenes y razonamiento general sin dependencias de la nube. Funciona como compañero de programación, como backbone de agente de navegador y como asistente multimodal.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p><strong>Opción A — Llama App (la más fácil, macOS/Windows):</strong></p>
+<ol class="lista">
+<li>Instala la Llama App desde llama.app.</li>
+<li>Busca <code>Inkling-2-Mini-GGUF</code> en el Hub.</li>
+<li>Selecciona la cuantización IQ4_NL (cabe en 32 GB) y haz clic en "Use this model" → "Llama".</li>
+<li>Empieza a chatear o envía un prompt con imagen.</li>
+</ol>
+<p><strong>Opción B — Línea de comandos con llama.cpp:</strong></p>
+<pre><code>curl -LsSf https://llama.app/install.sh | sh
+llama serve -hf ggml-org/Inkling-2-Mini-GGUF:IQ4_NL
+</code></pre>
+<p>Esto lanza un servidor de API compatible con OpenAI. Envía peticiones al endpoint <code>/v1/chat/completions</code>.</p>
+<p><strong>Opción C — Python con transformers:</strong></p>
+<pre><code>from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+model_id = "thinkingmachines/Inkling-2-Mini"
+processor = AutoProcessor.from_pretrained(model_id)
+model = AutoModelForMultimodalLM.from_pretrained(model_id, dtype="auto", device_map="auto")
+
+messages = [{"role": "user", "content": [{"type": "text", "text": "Why is the sky blue?"}]}]
+inputs = processor.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt").to(model.device)
+outputs = model.generate(**inputs, max_new_tokens=1024)
+print(processor.decode(outputs[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=False))
+</code></pre>
+<p><strong>Opción D — SGLang (datacenter, SM103 requerido):</strong></p>
+<pre><code>python -m sglang.launch_server \
+  --model-path thinkingmachines/Inkling-2-Mini \
+  --served-model-name inkling \
+  --attention-backend fa4 --bf16-gemm-backend torch --dtype bfloat16 \
+  --tp 1 --page-size 128 --grammar-backend xgrammar \
+  --host 0.0.0.0 --port 30000
+</code></pre>
+<p>Luego consulta con:</p>
+<pre><code>curl -s localhost:30000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "inkling", "messages": [{"role": "user", "content": "What is 17 times 24?"}], "max_tokens": 512}'
+</code></pre>
+<p>Para habilitar la decodificación especulativa con el drafter DSpark, añade <code>--speculative-algorithm DSPARK --context-length 131072</code> al comando del servidor.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-20-fragmentos-del-20-de-noviembre-el-codigo-sano-sale-m.html"><span>Anterior, edición del 20 de noviembre</span><b>Fragmentos del 20 de noviembre: el código sano sale más barato para que los agentes lo revisen</b></a>
+      <a class="siguiente" href="2026-11-23-como-construir-y-mantener-una-evaluacion-agentica.html"><span>Siguiente, edición del 23 de noviembre</span><b>Cómo construir y mantener una evaluación agéntica</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

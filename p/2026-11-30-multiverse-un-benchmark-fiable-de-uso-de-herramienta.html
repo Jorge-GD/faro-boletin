@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MultiVerse: un benchmark fiable de uso de herramientas para delegar tareas reales bajo arneses. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="fd0b29c48657" data-version="2" data-id="fd0b29c48657" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">5</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de noviembre de 2026</span><span>Pieza 5 de 5</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">MultiVerse: un benchmark fiable de uso de herramientas para delegar tareas reales bajo arneses</h1>
+      <p class="titulo-original" lang="en">MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.37957">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="fd0b29c48657" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="fd0b29c48657" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="fd0b29c48657" data-titulo="MultiVerse: un benchmark fiable de uso de herramientas para delegar tareas reales bajo arneses" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-30-multiverse-un-benchmark-fiable-de-uso-de-herramienta">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>143 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los usuarios delegan cada vez más tareas complejas y de múltiples pasos a agentes de IA. Estas tareas abarcan múltiples servicios—correo electrónico, calendarios, plataformas de pago, aplicaciones de mensajería—y requieren secuencias de llamadas a herramientas. Las solicitudes del mundo real suelen estar incompletas. Un agente puede necesitar pedirle al usuario información que no existe en ningún servicio conectado. Los usuarios también imponen restricciones conductuales: formatos de respuesta específicos, acciones de seguimiento obligatorias o procedimientos a evitar.</p>
+<p>El problema se agrava porque los usuarios interactúan con los agentes a través de harnesses de usuario final—interfaces como Hermes, OpenClaw y OpenHands. Cada <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> modifica el comportamiento del modelo mediante su propio <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">prompt de sistema</button>, exposición de herramientas, gestión de contexto y lógica de reintento. Un modelo que tiene éxito bajo un harness puede fallar bajo otro.</p>
+<p>Los benchmarks existentes se quedan cortos. A la mayoría les falta un simulador de usuario interactivo capaz de responder preguntas de aclaración iniciadas por el agente. Ninguno reporta tasas de adherencia a instrucciones en múltiples categorías conductuales. La mayoría no compara modelos entre harnesses sobre las mismas tareas. Una evaluación fiable también requiere separar los fallos genuinos del agente de errores de infraestructura, bugs de integración del harness, ruido del simulador de usuario y errores del verificador.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>MultiVerse (MULTI-serVice Evaluation of Real-world Steering and Elicitation) aborda estas carencias mediante varias decisiones de diseño.</p>
+<p><strong>Simulación realista de servicios.</strong> El benchmark simula 35 servicios del mundo real de uso extendido—including Gmail, Slack, Stripe, GitHub y Salesforce—exponiendo 809 herramientas implementadas a partir de su documentación de API. Cada servicio se ejecuta en un sandbox autocontenido con un estado inicial determinista. Los esquemas de herramientas reflejan la complejidad del mundo real: los esquemas de entrada promedian 3.2 parámetros de nivel superior y 5.9 parámetros hoja. Algunos esquemas son sustancialmente más grandes, con campos anidados siete niveles de profundidad.</p>
+<p><strong>Cuatro configuraciones de tarea.</strong> El benchmark proporciona 396 tareas de validación y 400 tareas de prueba ocultas en cuatro configuraciones:</p>
+<ul class="lista">
+<li><strong>ST</strong> (ejecución de un solo turno): el agente completa una tarea sin más entrada del usuario.</li>
+<li><strong>IF</strong> (un solo turno con instrucciones conductuales): el agente debe seguir restricciones específicas sobre cómo actúa.</li>
+<li><strong>MT</strong> (aclaración multi-turno): el agente debe reconocer información faltante y preguntar a un usuario simulado.</li>
+<li><strong>MTIF</strong> (multi-turno con instrucciones conductuales): el agente debe tanto elicitar información del usuario como seguir restricciones conductuales.</li>
+</ul>
+<p><strong>Simulador de usuario interactivo.</strong> En las configuraciones multi-turno, un simulador retiene información no disponible en el entorno. El agente debe identificar lo que no sabe, preguntar al usuario e incorporar la respuesta. La precisión del simulador fue auditada por humanos: no se encontraron violaciones de las directrices de respuesta en 97 de 100 conversaciones auditadas.</p>
+<p><strong>Puntuación de adherencia a instrucciones.</strong> Un verificador dedicado evalúa la adherencia a las instrucciones conductuales de forma separada de la finalización de la tarea. Reporta resultados en nueve categorías, incluyendo requisitos de orden de acciones, requisitos de formato de respuesta y restricciones de proceso.</p>
+<p><strong>Pipeline de puntuación.</strong> Los intentos del agente se puntúan con aserciones deterministas sobre los estados finales de los servicios y jueces LLM complementarios. Las decisiones por votación mayoritaria de los jueces LLM coincidieron con la revisión humana en el 92–100 % de los casos auditados.</p>
+<p><strong>Evaluación entre harnesses.</strong> Cada modelo se prueba bajo un harness básico (un bucle simple) y cuatro harnesses de usuario final: Hermes, OpenCode, OpenHands y OpenClaw.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La evaluación cubre nueve modelos propietarios y tres modelos de pesos abiertos, cada uno bajo cinco harnesses, en tres ejecuciones—lo que produce 71.280 intentos puntuados.</p>
+<p><strong>Resultados principales.</strong> GPT 6 Astra con OpenHands alcanza la tasa media de éxito más alta con un 70.0 %. El modelo de pesos abiertos más fuerte, Kimi K3 con OpenClaw, alcanza un 52.4 %. El modelo con mejor rendimiento varía según la configuración de la tarea: Gemini 3.8 Flash lidera IF bajo los cinco harnesses, mientras que Astra y Fable tienen las medias MT y MTIF promediadas entre harnesses más altas, respectivamente.</p>
+<p><strong>Debilidades en el seguimiento de instrucciones.</strong> En las configuraciones IF y MTIF, el 30.6 % de los intentos fallidos cumplen los requisitos de resultado de la tarea pero violan las instrucciones conductuales. Las categorías con las tasas medias de violación más altas son contenido y presentación de la respuesta, aclaraciones y suposiciones, y restricciones de proceso.</p>
+<p><strong>Fallos de elicitación.</strong> Los agentes tienen dificultades para obtener información retenida por el usuario. En la configuración multi-turno, el 29.5 % de los intentos terminan tras un solo turno porque el agente no consulta al usuario sobre la información necesaria.</p>
+<p><strong>Los efectos del harness dependen del modelo.</strong> Los harnesses de usuario final puntúan solo 0.05 puntos porcentuales por debajo del harness básico en promedio. Sin embargo, los efectos individuales varían enormemente. En MT, OpenHands puntúa 10.3 puntos por encima de Bare para Sonnet 5 pero 10.7 puntos por debajo para Opus 4.6, con ambas direcciones manteniéndose en las tres ejecuciones. Para Fable 5, OpenClaw puntúa más alto en ST pero más bajo en MT que Bare.</p>
+<p><strong>Modos de fallo.</strong> La mayoría de los fallos en ST y MT implican un estado final incorrecto del servicio (95.0 % y 92.9 % de los fallos, respectivamente). Los fallos de finalización de la ejecución—límites de llamadas, límites de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, rechazos incorrectos o respuestas mal formadas—representan el 2.3 % de todos los fallos.</p>
+<p><strong>Letra pequeña.</strong> La tasa media de éxito entre todos los modelos es del 49.2 %, pero solo el 32.9 % de los intentos tienen éxito en las tres ejecuciones. Las clasificaciones de modelos se mantienen en gran medida entre harnesses: el ordenamiento del harness básico se mantiene en 251 de 264 comparaciones por pares. Las clasificaciones varían más dentro de configuraciones individuales, donde los modelos pueden moverse hasta cuatro posiciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>MultiVerse proporciona un banco de pruebas reproducible para medir mejoras de los agentes en delegación de uso de herramientas realista. Permite a investigadores y profesionales:</p>
+<ul class="lista">
+<li>Comparar modelos entre múltiples harnesses sobre tareas idénticas.</li>
+<li>Medir tasas de adherencia a instrucciones por categoría conductual, de forma separada de la finalización de la tarea.</li>
+<li>Evaluar si los agentes pueden identificar y solicitar información retenida por el usuario.</li>
+<li>Distinguir fallos del agente de errores de infraestructura, harness, simulador o verificador.</li>
+</ul>
+<p>El benchmark satisface 28 de 33 elementos aplicables de la Agentic Benchmark Checklist, el total más alto entre los seis benchmarks evaluados.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el sandbox.</strong> Instala MultiVerse y lanza el entorno de simulación autocontenido. El sandbox inicializa los 35 servicios con estados iniciales deterministas.</p>
+</li>
+<li>
+<p><strong>Selecciona un modelo y un harness.</strong> Elige un modelo (propietario o de pesos abiertos) y un harness (bare, Hermes, OpenCode, OpenHands u OpenClaw). Configura el modelo con un esfuerzo de razonamiento alto si está disponible.</p>
+</li>
+<li>
+<p><strong>Ejecuta una tarea de un solo turno (ST).</strong> Elige una tarea de validación del conjunto ST. Da al agente una solicitud de delegación que requiera llamar a herramientas en múltiples servicios. Observa si el agente produce el estado final correcto del servicio.</p>
+</li>
+<li>
+<p><strong>Ejecuta una tarea multi-turno (MT).</strong> Elige una tarea de validación del conjunto MT. La tarea requerirá información que el agente no puede encontrar en ningún servicio. Comprueba si el agente reconoce el vacío, pregunta al usuario simulado y utiliza la respuesta para completar la tarea.</p>
+</li>
+<li>
+<p><strong>Ejecuta una tarea de dirección (IF o MTIF).</strong> Elige una tarea con instrucciones conductuales—como un formato de respuesta obligatorio o una acción de seguimiento obligatoria. Tras completar la tarea, revisa el veredicto de adherencia a instrucciones para ver si el agente siguió las restricciones sobre cómo actuó, no solo si logró el resultado correcto.</p>
+</li>
+<li>
+<p><strong>Compara entre harnesses.</strong> Ejecuta la misma tarea con un harness diferente. Observa si el resultado cambia. Esto revela si el prompt de sistema, la exposición de herramientas o la gestión de contexto del harness ayudó o perjudicó al modelo.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-23-como-construir-y-mantener-una-evaluacion-agentica.html">Cómo construir y mantener una evaluación agéntica</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-30-lenny-s-podcast-la-programacion-ya-esta-resuelta-y-a.html"><span>Anterior, edición del 30 de noviembre</span><b>Lenny&#x27;s Podcast: «La programación ya está resuelta, ¿y ahora qué hacemos?»</b></a>
+      <a class="siguiente" href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html"><span>Siguiente, edición del 1 de diciembre</span><b>El estado de la evaluación de IA: modelos, agentes, productos e IA física</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

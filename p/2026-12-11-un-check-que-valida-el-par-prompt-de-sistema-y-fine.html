@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Un check que valida el par prompt de sistema y fine-tune antes de entrenar, con gate en GitHub Actions. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="475b815e1a4e" data-version="1" data-id="475b815e1a4e" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 4 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Un check que valida el par prompt de sistema y fine-tune antes de entrenar, con gate en GitHub Actions</h1>
+      <p class="titulo-original" lang="en">Your Fine-Tune Has a Partner. Ship Them Together or Not at All.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/aws-builders/your-fine-tune-has-a-partner-ship-them-together-or-not-at-all-34po">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="475b815e1a4e" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="475b815e1a4e" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="475b815e1a4e" data-titulo="Un check que valida el par prompt de sistema y fine-tune antes de entrenar, con gate en GitHub Actions" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-un-check-que-valida-el-par-prompt-de-sistema-y-fine">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>139 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un modelo con <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> tiene un compañero: el <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button> con el que fue entrenado. Cada fila de un archivo de entrenamiento lleva el mismo system prompt en su campo system, y el servicio envía ese texto exacto en cada llamada de inferencia. Los pesos aprendieron a responder a ese prompt. Cambia el texto en uno de los dos lados y estás ejecutando una combinación que nunca fue entrenada.</p>
+<p>El autor escribió la regla en julio: los pesos y el prompt se envían como un par. En agosto, el constructor de datasets incrustó el prompt equivocado en un build de 2.956 filas, y nada lanzó un error.</p>
+<p>La causa raíz era una cadena de fallback en el loader de stubs. El loader buscaba en una lista de nombres de archivo candidatos: <code>stub_v6.txt</code> y después <code>stub_v5.txt</code>. Para agosto ya existían stubs más nuevos (v6.1, v6.2, v6.3), pero el loader nunca había oído hablar de ellos. El build se ejecutó sin la variable de entorno definida, así que tomó <code>stub_v6.txt</code> y dejó de buscar. Producción servía v6.2. Las 2.956 filas llevaban un prompt que producción no enviaba. El informe de auditoría imprimía el nombre del archivo del stub, pero nada comparaba ese nombre con la configuración del servicio.</p>
+<p>Bedrock sí comprueba el formato de los datos cuando arranca un job. No tiene forma de saber lo que tu servicio envía en tiempo de inferencia. El emparejamiento queda completamente en manos del desarrollador.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El script de verificación (<code>pair_check.py</code>) se ejecuta sin conexión y sin cuenta de AWS. Usa solo la biblioteca estándar de Python. Realiza seis comprobaciones en secuencia, cada una detectando una clase distinta de desajuste.</p>
+<p><strong>Paso 1 — Un loader que se niega a adivinar.</strong> La comprobación lee el único archivo stub que indicas por ruta. Un archivo ausente lanza un error y sale con código 2 ("no se pudo ejecutar"). No hay fallback a otro stub. El código de salida 1 significa que una comprobación falló, así que un paso de CI puede distinguir una ruta rota de un par roto.</p>
+<p><strong>Paso 2 — Cuenta cada fila, luego cuenta los prompts.</strong> La comprobación lee cada línea y la cuenta. Una línea que no se puede analizar es una fila en la que el job nunca entrena. Una fila sin system prompt quedaría fuera de cualquier recuento. Ambas hacen fallar la comprobación. A continuación la comprobación agrupa las filas por su texto de system prompt, comparando los prompts como tuplas de bloques de texto sin unirlos.</p>
+<p><strong>Paso 3 — Compara después del mismo strip.</strong> El constructor y el servicio llaman ambos a <code>.strip()</code> sobre el stub, así que el modelo nunca ve el salto de línea final del archivo. La comprobación hace strip del stub exactamente igual que los loaders e imprime ambos tamaños. Una diferencia de un carácter (el salto de línea final) es esperada y se reporta.</p>
+<p><strong>Paso 4 — Lee la configuración por nombre.</strong> La comprobación lee un par nombre-valor de un archivo de configuración YAML, anclándose en el nombre de la variable. Un regex que tomara la primera coincidencia del archivo podría leer la variable equivocada. El regex del kit salta las líneas comentadas y otras variables. Una variable definida dos veces hace fallar la comprobación.</p>
+<p><strong>Paso 5 — Ordena las versiones como números.</strong> La bandera <code>--expect-newest</code> falla cuando hay un stub más nuevo en la carpeta que el build no usa. Las cadenas de versión como <code>v6.1</code> se analizan en tuplas numéricas para que <code>(6, 4)</code> se clasifique por encima de <code>(6,)</code> y <code>(2, 10)</code> por encima de <code>(2, 9)</code>. Un orden alfabético de texto situaría <code>v6.txt</code> después de <code>v6.4.txt</code> porque <code>t</code> se ordena después de <code>4</code>.</p>
+<p><strong>Paso 6 — Conviértelo en un portón.</strong> El workflow de GitHub Actions se ejecuta en cada push y pull request. La muestra coincidente debe pasar todas las comprobaciones. La muestra mixta debe salir con exactamente el código 1. Un error tipográfico en una ruta sale con 2, y un paso que aceptara cualquier fallo lo dejaría pasar como "falló como se esperaba".</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La comprobación se ejecutó correctamente sobre el par en vivo del autor: un fine-tune de Llama 3.3 70B entrenado con 3.422 filas en el formato de conversación. Las seis comprobaciones pasaron. La salida mostró 3.422 filas a partir de 3.422 líneas, un system prompt distinto, y el prompt igual a <code>system_stub_v6.4.txt</code> tras el strip (10.306 caracteres, archivo sin procesar 10.307). La comprobación de configuración confirmó que el servicio carga el mismo stub. La comprobación de versión más reciente confirmó que no había un stub más nuevo sin usar en la carpeta.</p>
+<p>La comprobación cubre solo el formato de conversación usado por modelos con fine-tuning a través de la Converse API, como Meta Llama 3.3 70B. El formato prompt-and-completion, usado por Meta Llama 3.1, no tiene un campo system separado. El prompt va dentro de cada cadena de prompt, así que no hay un texto separado que comparar. La comprobación no cubre ese formato.</p>
+<p>El autor no ha medido cuánto cambia la salida ante un desajuste. No existe una puntuación de calidad antes y después. Los desajustes encontrados no lanzaron ningún error. La comprobación completa tardó 0,3 segundos sobre el archivo de entrenamiento en vivo.</p>
+<p>El lado de serving toma la decisión opuesta a la del entrenamiento. Si el archivo stub no se puede leer en tiempo de inferencia, el servicio recurre a un prompt integrado que no coincide con los pesos y escribe una línea CRITICAL en el log. Una API que se niega a arrancar es peor que una que funciona degradada. Un job de entrenamiento con el prompt equivocado es peor que ningún job. El entrenamiento se detiene; el serving se degrada en voz alta.</p>
+<p>Para los rollbacks, el despliegue anterior debe seguir existiendo y su archivo stub no debe haber sido editado nunca. Cada versión de modelo tiene su propio archivo stub. La regla del autor es un único commit que cambia tanto el ARN del modelo como el nombre del archivo stub, para que ningún estado desplegado lleve una mitad nueva y una mitad antigua.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El kit está pensado para cualquiera que haga fine-tuning de un modelo en Amazon Bedrock usando el formato de conversación. Detecta desajustes de prompt antes de que arranque un job de entrenamiento, evitando el coste de una ejecución pagada con datos equivocados. También bloquea los pipelines de CI para que un desajuste impida el despliegue.</p>
+<p>El script es público en <code>github.com/chido10/pair-check-kit</code> con 29 tests y un pequeño dataset de ejemplo. Es un único archivo Python que usa solo la biblioteca estándar.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Clona el repositorio y ejecuta la comprobación sobre los datos de ejemplo:</li>
+</ol>
+<pre><code>git clone https://github.com/chido10/pair-check-kit
+cd pair-check-kit
+python pair_check.py --train sample/train_mixed.jsonl --stub sample/prompts/stub_v2.1.txt
+</code></pre>
+<ol start="2" class="lista">
+<li>
+<p>Observa la salida. La muestra mixta tiene 3 filas construidas contra dos stubs distintos. La comprobación reporta 2 system prompts distintos en 3 filas y sale con código 1.</p>
+</li>
+<li>
+<p>Ejecuta la comprobación sobre la muestra coincidente:</p>
+</li>
+</ol>
+<pre><code>python pair_check.py --train sample/train.jsonl --stub sample/prompts/stub_v2.1.txt
+</code></pre>
+<ol start="4" class="lista">
+<li>
+<p>Todas las comprobaciones deberían pasar con código de salida 0.</p>
+</li>
+<li>
+<p>Añade <code>--config service.yaml --var STUB_FILE</code> para verificar además que la configuración del servicio apunta al mismo stub. Añade <code>--expect-newest</code> cuando construyas datos para un modelo nuevo, para detectar stubs más nuevos sin usar en la carpeta.</p>
+</li>
+<li>
+<p>El código de salida 1 indica qué comprobación falló y qué encontró. El código de salida 2 significa que la comprobación no pudo ejecutarse, y el mensaje dice por qué.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-modelos-de-decision-de-acciones-para-uso-de-ordenado.html"><span>Anterior, edición del 11 de diciembre</span><b>Modelos de decisión de acciones para uso de ordenador</b></a>
+      <a class="siguiente" href="2026-12-11-dsh-superagent-un-harness-de-super-agente-que-delega.html"><span>Siguiente, edición del 11 de diciembre</span><b>dsh-superagent: un harness de super-agente que delega en subagentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EvoHint: pistas entrenables que evolucionan con el arnés del agente. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="25571f3ec81d" data-version="1" data-id="25571f3ec81d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 4 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">EvoHint: pistas entrenables que evolucionan con el arnés del agente</h1>
+      <p class="titulo-original" lang="en">EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.15347v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="25571f3ec81d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="25571f3ec81d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="25571f3ec81d" data-titulo="EvoHint: pistas entrenables que evolucionan con el arnés del agente" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-evohint-pistas-entrenables-que-evolucionan-con-el-ar">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>787 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las pistas en lenguaje natural pueden guiar el entrenamiento de agentes basados en modelos de lenguaje. Su utilidad depende de la política actual del agente y cambia a medida que el aprendizaje progresa. Un desafío central es adaptar las pistas al agente en evolución utilizando la retroalimentación de los resultados de las tareas.</p>
+<p>Las pistas a nivel de tarea, como habilidades recuperadas por similitud de tarea, describen lo que una tarea requiere generalmente. No abordan la dificultad revelada por un intento concreto. Por ejemplo, un agente que compra zapatos impermeables con un presupuesto puede encontrar productos relevantes pero no comprobar sus atributos antes de seleccionar uno. Una estrategia de búsqueda general no necesariamente aborda ese error. El mismo agente puede fallar de manera diferente en su siguiente intento, y sus necesidades pueden cambiar a medida que el entrenamiento progresa.</p>
+<p>Una pista plausible no es necesariamente útil. Puede cambiar las acciones del agente o las puntuaciones de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de su auto-profesor sin mejorar el éxito en la tarea. Por lo tanto, adaptar las pistas requiere tanto evidencia del comportamiento actual del agente como retroalimentación sobre lo que ocurre cuando sigue la orientación.</p>
+<p>Los métodos existentes utilizan bibliotecas de habilidades fijas o construyen contexto privilegiado a partir de despliegues exitosos. Ninguno entrena conjuntamente un generador de pistas separado y una política de agente manteniendo una memoria en evolución. La brecha es un marco donde la generación de pistas se aprenda a sí misma y se adapte a la política en evolución del agente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>EvoHint evoluciona conjuntamente tres componentes de su entorno de agente: una política de agente π_θ, un generador de pistas G_ϕ y una memoria persistente M.</p>
+<p><strong>Política de agente.</strong> El agente genera intentos sin pista y condicionados por pista en cada tarea. El entrenamiento utiliza GRPO con recompensas sobre despliegues sin pista y condicionados por pista. Cuando se utiliza auto-<button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">destilación</button>, una copia separada del agente puntúa los tokens de la respuesta original sin pista bajo el contexto condicionado por pista. Este auto-profesor comparte los parámetros de muestreo del agente y no recibe gradientes.</p>
+<p><strong>Generador de pistas.</strong> El generador está parametrizado de forma separada al agente. Recibe como entrada una tarea, un intento sin pista y memoria recuperada. Produce una pista reflexiva condicionada a los problemas específicos revelados por el intento. El generador se entrena utilizando recompensas de intentos nuevos sobre la misma tarea que siguen pistas candidatas.</p>
+<p><strong>Memoria persistente.</strong> La memoria almacena pistas que resultaron útiles en tareas anteriores. Las pistas recuperadas proporcionan ejemplos de estrategias eficaces. El generador las adapta a la tarea y al intento actuales. La memoria se actualiza a partir de nuevos resultados a medida que se acumulan pistas eficaces a lo largo del entrenamiento.</p>
+<p><strong>Bucle de entrenamiento.</strong> Cada iteración comienza con intentos del agente sin pista. El generador utiliza estos intentos y la memoria recuperada para proponer pistas candidatas. Intentos nuevos del agente sobre la misma tarea, condicionados por las pistas candidatas, proporcionan retroalimentación de resultados. Esta retroalimentación entrena el generador y actualiza la memoria. Los intentos condicionados por pista también pueden reutilizarse para el aprendizaje del agente basado en recompensas. Las actualizaciones del agente y del generador se alternan, manteniendo fija la otra política.</p>
+<p><strong>Inferencia.</strong> El agente entrenado opera sin el generador ni la memoria. Las pistas se utilizan solo durante el entrenamiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Tareas agénticas.</strong> EvoHint mejora sobre la línea base RLSD en los tres tamaños de modelo en Search-QA y WebShop. Para Qwen3-1.7B, la precisión media en Search-QA aumenta de 40,6 % a 43,7 %. La puntuación WebShop aumenta de 75,2 a 83,2. La precisión WebShop aumenta de 57,0 % a 62,6 %. Las ganancias sobre RLSD alcanzan hasta 5,6 puntos porcentuales en la precisión de tareas agénticas entre las escalas de modelo.</p>
+<p><strong>Razonamiento matemático.</strong> EvoHint alcanza la media más alta en seis benchmarks en ambos tamaños. Para Qwen3-1.7B, la media es 46,3 %. Para Qwen3-8B, la media es 61,6 %. Estas superan a RLSD en 3,1 y 1,8 puntos porcentuales, respectivamente. EvoHint mejora sobre RLSD en los seis benchmarks y lidera los métodos listados en cuatro en cada tamaño.</p>
+<p><strong>Ablación: generador aprendido vs. GPT-5.5.</strong> Reemplazar el generador aprendido con GPT-5.5 reduce la puntuación WebShop en 5,4 puntos y la precisión en 2,8 puntos porcentuales. La precisión media en Search-QA cae de 43,6 % a 42,5 %. El generador aprendido produce una mayor precisión del agente en cinco de siete conjuntos de datos de Search-QA.</p>
+<p><strong>Ablación: memoria persistente.</strong> Desactivar la recuperación y el almacenamiento de memoria mientras se mantiene el generador aprendido hace que la precisión media en Search-QA caiga de 43,6 % a 40,7 %. La puntuación WebShop cae de 85,6 a 77,2. La precisión WebShop cae de 63,2 % a 58,6 %.</p>
+<p><strong>Ablación: construcción de la memoria.</strong> Utilizar GPT-5.5 para crear entradas de memoria en lugar de almacenar la salida del generador produce un aumento de 0,2 puntos en la puntuación WebShop y un aumento de 1,4 puntos porcentuales en la precisión. La precisión media en Search-QA sube de 43,6 % a 43,8 %.</p>
+<p><strong>Letra pequeña.</strong> Los resultados de la tabla principal utilizan el objetivo de agente RLSD. Las tablas de ablación informan resultados de una sola ejecución. Los resultados principales informan medias y desviaciones estándar sobre tres ejecuciones. El generador de pistas utiliza la misma variante y tamaño de modelo que el agente, con parámetros entrenados de forma independiente. Para tareas agénticas, la memoria se inicializa con el SkillBank de SkillRL. Para razonamiento matemático, la memoria se inicializa vacía. Todos los resultados principales utilizan inferencia autónoma sin pistas ni memoria.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>EvoHint está diseñado para entrenar agentes basados en modelos de lenguaje en tareas interactivas y de razonamiento. Se aplica cuando la orientación basada en pistas puede ayudar pero debe adaptarse a medida que el agente mejora. El marco es compatible con GRPO y con los objetivos de auto-destilación tanto RLSD como SDAR. Apunta a entornos donde una biblioteca de habilidades fija es insuficiente porque los modos de fallo del agente cambian durante el entrenamiento.</p>
+<p>El enfoque es más relevante cuando:</p>
+<ul class="lista">
+<li>El agente opera en entornos interactivos de múltiples turnos.</li>
+<li>La dificultad de la tarea varía y una única pista estática no puede abordar todos los modos de fallo.</li>
+<li>La retroalimentación de resultados está disponible para evaluar si una pista realmente ayuda.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura el entorno de agente.</strong> Inicializa una política de agente, un generador de pistas con el mismo tamaño de modelo pero parámetros separados, y un almacén de memoria persistente vacío.</li>
+<li><strong>Genera intentos sin pista.</strong> Ejecuta el agente sobre un lote de tareas. Registra cada intento y su recompensa de resultado.</li>
+<li><strong>Produce pistas candidatas.</strong> Suministra cada tarea, su intento sin pista y las entradas de memoria recuperadas al generador de pistas. Recoge las pistas reflexivas.</li>
+<li><strong>Evalúa las pistas.</strong> Ejecuta intentos nuevos del agente sobre las mismas tareas, condicionados por cada pista candidata. Registra las recompensas de resultado.</li>
+<li><strong>Entrena el generador.</strong> Utiliza la señal de recompensa de los intentos condicionados por pista para actualizar los parámetros del generador.</li>
+<li><strong>Actualiza la memoria.</strong> Selecciona las pistas que condujeron a resultados mejorados y almacénelas en la memoria persistente.</li>
+<li><strong>Alterna las actualizaciones.</strong> Mantén el generador fijo mientras actualizas la política de agente utilizando las recompensas condicionadas por pista. Luego mantén el agente fijo y repite los pasos 3–6.</li>
+<li><strong>Evalúa de forma autónoma.</strong> Tras el entrenamiento, ejecuta el agente sin pistas ni memoria. Compara la precisión con una línea base entrenada con el mismo objetivo pero sin el entorno de pistas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-dos-modelos-de-3b-como-becarios-del-foro-sentry-eval.html"><span>Anterior, edición del 10 de diciembre</span><b>Dos modelos de 3B como becarios del foro: Sentry evaluó su rendimiento</b></a>
+      <a class="siguiente" href="2026-12-10-dejar-de-dar-permisos-empezar-a-dar-asignaciones-pre.html"><span>Siguiente, edición del 10 de diciembre</span><b>Dejar de dar permisos, empezar a dar asignaciones: presupuestos para agentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

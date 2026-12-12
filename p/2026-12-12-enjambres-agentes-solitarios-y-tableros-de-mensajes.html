@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Enjambres, agentes solitarios y tableros de mensajes: ¿cuándo ayuda que un enjambre hable?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="51f2b3cffcab" data-version="1" data-id="51f2b3cffcab" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">7</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 7 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Enjambres, agentes solitarios y tableros de mensajes: ¿cuándo ayuda que un enjambre hable?</h1>
+      <p class="titulo-original" lang="en">Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/training-swarms-part-2">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="51f2b3cffcab" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="51f2b3cffcab" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="51f2b3cffcab" data-titulo="Enjambres, agentes solitarios y tableros de mensajes: ¿cuándo ayuda que un enjambre hable?" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-enjambres-agentes-solitarios-y-tableros-de-mensajes">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>110 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>En la Parte 1 de esta serie, cuatro agentes pequeños recibieron cada uno un número y aprendieron a compartirlos para producir una lista ordenada. Eso demostró que la comunicación era posible, pero la tarea era artificiosa. Ningún agente individual podía ver los cuatro números, así que no había una línea base individual para medir al equipo.</p>
+<p>La pregunta abierta es si la comunicación mejora genuinamente las respuestas o simplemente gasta más cómputo. Con el mismo presupuesto de generación, ¿conduce compartir a mejores respuestas? Con la misma calidad de respuesta, ¿nos lleva allí antes?</p>
+<p>Un blackboard ingenuo donde los agentes intercambian mensajes libremente puede empeorar las cosas. En un problema de HiddenBench sobre un sitio de evacuación, tres agentes eligieron de forma independiente una respuesta plausible pero incorrecta. El cuarto agente, a pesar de tener todos los hechos, siguió el consenso del grupo. Los cuatro respondieron incorrectamente. El problema es que múltiples agentes votando por el mismo señuelo es un modo de fallo sorprendentemente fácil.</p>
+<p>Cuando todos los agentes ven la misma información, añadir comunicación a menudo perjudica. En las pruebas de He et al. a través de seis benchmarks donde todos los agentes veían la misma información, el debate, un blackboard compartido y un agente coordinador puntuaron todos por debajo o igual que el voto equivalente en <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> para Qwen3.5-9B. La comunicación cuesta tokens e introduce presión social sin añadir hechos nuevos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>La escalera de evaluación</h3>
+<p>El framework compara tres formas de gastar el mismo presupuesto de tokens en las mismas preguntas. Solo serial da a un agente todo el presupuesto. Un voto independiente lo divide entre cuatro agentes y toma la respuesta más común. Un equipo comunicante añade un tablero de mensajes antes de la votación.</p>
+<p>Con 4,096 tokens generados por pregunta, solo serial da a un solver toda la asignación. El voto independiente da cuatro copias de hasta 1,024 tokens cada una, manteniendo su trabajo privado. El equipo comunicante da las mismas cuatro copias la misma asignación total pero les permite gastar algunos tokens escribiendo mensajes, leer lo que otros enviaron, y luego presentar respuestas bajo la misma regla de votación.</p>
+<p>La escalera de evaluación eleva el listón en cada nivel. En el nivel 1, el enjambre supera a un intento independiente ordinario. En el nivel 2, supera al voto de tantos intentos independientes como sus tokens permitirían. En el nivel 3, supera a pass@n a ese mismo coste. Pass@n otorga crédito al grupo independiente siempre que cualquiera de sus respuestas sea correcta, calculado a posteriori usando la clave de respuestas.</p>
+<h3>Protocolos de comunicación</h3>
+<p>Dos categorías amplias de protocolos fueron evaluadas en HiddenBench.</p>
+<p><strong>Protocolos de debate</strong> permiten a los miembros intercambiar respuestas y razones. Un simple blackboard puntuó 0.369 de precisión con un margen de −0.331, alcanzando solo el nivel 2. Debate con 2 rondas puntuó 0.688 con un margen de −0.015. Debate con 3 rondas más una pista puntuó 0.841 con un margen de +0.109, alcanzando el nivel 3.</p>
+<p><strong>Protocolos de evidencia</strong> restringen a los agentes a transmitir sus hechos. Contexto compartido puntuó 0.881 con un margen de +0.190. Reenvío de hechos puntuó 0.959 con un margen de +0.310, gastando el equivalente a solo 6.2 intentos independientes. Contexto compartido más reenvío puntuó 0.972 con un margen de +0.328. Un único agente con todos los hechos a igual presupuesto puntuó 0.942.</p>
+<p>El blackboard de solo hechos aplica la regla por software. Un agente puede copiar una línea de evidencia al tablero compartido. Si añade su recomendación, el host rechaza la publicación. Esto mantiene los argumentos fuera de los contextos de los demás agentes, donde cada uno podría gastar más tokens siguiendo la misma pista falsa.</p>
+<h3>Cuando dividir la información ayuda</h3>
+<p>En DocSweep, cada agente podía abrir los mismos documentos, pero los hechos necesarios para una respuesta estaban repartidos entre más documentos de los que un agente podía leer dentro de su límite. El equipo asignó diferentes documentos a diferentes lectores, luego combinó sus hallazgos. Superó a pass@n con un presupuesto de generación equivalente.</p>
+<p>He et al. también entrenaron un modelo 9B con turnos de sus propias conversaciones grupales. Tras una generación, un agente individual puntuó igual. Sin embargo, en preguntas que ambas generaciones podían resolver por separado, el equipo entrenado ganó 17.7 puntos porcentuales cuando los hechos estaban divididos. Mejoró en usar a los demás agentes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados de HiddenBench</h3>
+<p>El blackboard ordinario puntuó 36.9 %, suficiente para superar al voto independiente pero con un margen negativo de −0.331. El protocolo de reenvío de hechos puntuó 95.9 %, unos 31 puntos porcentuales por encima de pass@n independiente, mientras gastaba el equivalente a 6.2 intentos independientes. El tablero ordinario gastó 8.6. Un único agente con todos los hechos a igual presupuesto puntuó 94.2 %.</p>
+<p>El tablero de solo hechos ayudó a cuatro agentes a superar la votación independiente con el mismo límite de generación, incluso cuando todos empezaban con las mismas pistas. Compartir puede aportar un hecho faltante o traer de vuelta al foco una pista pasada por alto.</p>
+<h3>Resultados del experimento en portátil</h3>
+<p>La ejecución en portátil usó un modelo Qwen3-4B-Instruct-2507 de cuatro bits. Cada agente tenía su propio contexto. Las preguntas 1–5 de HiddenBench quedaron reservadas para desarrollo y las 60 restantes se usaron como pruebas emparejadas. Se probaron tanto límites de 64 tokens como de 128 tokens.</p>
+<p>Con evidencia dividida, el tablero visible superó al voto en 10 preguntas con el límite mayor. Recuperó 15 que el voto perdió y perdió cinco que el voto acertó. Eso es una ganancia de 16.7 puntos porcentuales, con un intervalo emparejado del 95 % de +3.3 a +30.0.</p>
+<p>Con evidencia compartida, cada tablero entregó cero hechos nuevos. Sin embargo, el equipo resolvió 29 preguntas con cualquiera de los dos límites, 11 más que el voto independiente. Con el límite de 128 tokens, solo serial vio todas las pistas y resolvió 24 preguntas. La ganancia del tablero sobre el voto independiente fue de 18.3 puntos (intervalo emparejado del 95 % +6.7 a +30.0). Ocultar el tablero redujo la puntuación de 29 a 17.</p>
+<p>El tablero visible empató con pass@4 independiente en hechos divididos con el límite mayor (22 cada uno) y lo superó en hechos compartidos (29 frente a 21). Con pistas divididas, el reenvío podía suministrar información nueva a un agente. Con pistas compartidas, podía redirigir la atención del agente hacia un hecho que ya tenía.</p>
+<h3>Letra pequeña y limitaciones</h3>
+<p>Las 7,200 llamadas al modelo se completaron y las 3,120 respuestas finales fueron opciones válidas. El experimento usó un único modelo pequeño. Los resultados pueden diferir con modelos más grandes o tipos de tarea diferentes.</p>
+<p>El experimento no probó si entrenar con la experiencia del equipo mejora la coordinación. Para probar eso, se ejecutaría Team@4 antes y después de <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> con trazas exitosas de sus propias conversaciones, y luego se compararía con un checkpoint entrenado con trazas individuales de las mismas tareas.</p>
+<p>Las comparaciones de latencia siguen siendo preliminares. En un caso reportado, un agente individual en AIME 2026 terminó en unos cinco minutos con una puntuación más baja. Solo serial tardó unos 32 minutos con el presupuesto de tokens de la organización. La organización alcanzó la misma puntuación en unos diez minutos. Una comparación adecuada incluiría también agentes independientes ejecutándose en paralelo y el tiempo necesario para elegir un resultado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este trabajo proporciona un framework práctico para decidir cuándo la comunicación multi-agente merece su coste. El hallazgo clave es que restringir lo que los agentes pueden compartir —forzarlos a reenviar evidencia cruda en lugar de opiniones— supera dramáticamente al debate abierto. La escalera de evaluación da un listón claro: un equipo comunicante debe superar a pass@n con un presupuesto equivalente para justificar su sobrecoste de coordinación.</p>
+<p>El enfoque se aplica a cualquier tarea donde la información esté dividida entre agentes o donde los agentes puedan fijarse en una respuesta incorrecta. Es especialmente relevante para tareas con muchos documentos donde ningún agente individual puede leer todo el material relevante dentro de su <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button>.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p><strong>Paso 1: Configura y ejecuta una pregunta.</strong> Instala uv y llama.cpp. En macOS, usa <code>brew install uv llama.cpp</code>. En Windows, usa <code>winget install llama.cpp</code>. Instala la CLI de Hugging Face con <code>uv tool install --upgrade huggingface_hub</code>. Descarga los scripts y resultados grabados con <code>hf buckets sync hf://buckets/burtenshaw/training-swarms/part-02 ./swarm-evaluation</code>. Ejecuta la verificación rápida con <code>uv run exercise.py --quick</code>. Esto descarga un modelo y benchmark fijados de 2.50 GB, arranca un servidor de modelo local, y ejecuta una pregunta de desarrollo dos veces con un límite de 64 tokens —una vez con pistas divididas y otra con pistas compartidas.</p>
+<p><strong>Paso 2: Inspecciona lo que los agentes compartieron.</strong> Ejecuta <code>uv run messageboard.py</code> para imprimir las pistas compartidas, las respuestas individuales y las votaciones finales para ambos casos. Empieza con el voto independiente. Si eligió la respuesta incorrecta pero uno de sus cuatro agentes la acertó, pass@4 es True. Luego compara swarm con hidden_board. Ambos gastan tokens eligiendo pistas para publicar, pero solo swarm puede leer el tablero antes de votar. Comprueba si leer el tablero cambió la respuesta.</p>
+<p><strong>Paso 3: Ejecuta las 60 preguntas completas.</strong> Elimina la bandera <code>--quick</code> con <code>uv run exercise.py</code>. Esto tardó unos 40 minutos en un M3 Max de 64 GB, excluyendo la descarga inicial. Para explorar respuestas guardadas sin cargar un modelo, recalifica con <code>python3 summarize.py results/heldout --output replay.json</code>.</p>
+<p><strong>Paso 4: Recrea las figuras.</strong> Ejecuta <code>uv run generate_figures.py</code> para dibujar el mapa de calor de puntuaciones y el gráfico de intervalos emparejados a partir de resultados guardados. Ambos PNGs se escriben en <code>figures/</code>. Para graficar tu propia ejecución, usa <code>uv run generate_figures.py --summary swarm-results/heldout/summary.json</code>.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-estrategias-evolutivas-a-escala-ajuste-fino-de-llm-m.html"><span>Anterior, edición del 12 de diciembre</span><b>Estrategias evolutivas a escala: ajuste fino de LLM más allá del aprendizaje por refuerzo</b></a>
+      <a class="siguiente" href="2026-12-12-inyeccion-de-prompt-o-contexto-el-bloque-de-ia-ocult.html"><span>Siguiente, edición del 12 de diciembre</span><b>¿Inyección de prompt o contexto? El bloque de IA oculto en las páginas de issues de GitLab</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Tu tarea más barata de IA corre en tu modelo más caro?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 28 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-28" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2edd112e3eb3" data-version="2" data-id="2edd112e3eb3" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 28 de noviembre de 2026</span><span>Pieza 1 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">¿Tu tarea más barata de IA corre en tu modelo más caro?</h1>
+      <p class="titulo-original" lang="en">Is your cheapest AI task running on your most expensive model?</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/heinrichneb/five-ai-agents-one-simple-job-400000-tokens-i-had-forgotten-one-line-47of">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="2edd112e3eb3" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2edd112e3eb3" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2edd112e3eb3" data-titulo="¿Tu tarea más barata de IA corre en tu modelo más caro?" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Doce cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un informe de costes mostraba que solo el 9 por ciento del trabajo se ejecutaba en el modelo caro. Esa cifra era engañosa. Solo contaba los auxiliares delegados, no la sesión principal, que planificaba, leía logs de CI, fusionaba código y mantenía un contexto cada vez mayor a lo largo de más de cien turnos. El 9 por ciento era una estadística de delegación, no una factura.</p>
+<p>Tras corregir el conteo y mover la sesión principal a un modelo a medio precio, apareció un nuevo problema. Cinco agentes auxiliares — tareas de "scout" de solo lectura para inventarios y preguntas sobre el código — no tenían ningún modelo fijado en su configuración. Heredaron silenciosamente lo que la sesión principal estuviera ejecutando. Ese día, la sesión principal ejecutaba el modelo más caro.</p>
+<p>El resultado: cinco lectores funcionaron a precios de arquitecto, haciendo trabajo que no tiene nada que ver con arquitectura. Entre todos usaron unos 400.000 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, todos al precio de nivel máximo. Un modelo a un tercio del precio hace la lectura igual de bien. Nadie había elegido la opción cara. Era simplemente lo que quedaba cuando no se seleccionaba nada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La solución fue un único archivo de definición de agente con una línea que importaba:</p>
+<pre><code>---
+name: scout
+description: "Read-only research agent. Inventories, codebase questions."
+model: sonnet
+---
+</code></pre>
+<p>Ahora cada tarea de lectura se enruta a través de ese tipo de agente. La regla es simple: ningún auxiliar hereda silenciosamente el modelo de la sesión. Quien lance uno nombra el modelo explícitamente.</p>
+<p>Dado que una línea que la gente tiene que recordar es una línea que se olvida de nuevo, se añadió una comprobación de deriva. Una herramienta pequeña compara la tabla de enrutamiento (qué rol recibe qué modelo) con los archivos de agente y notifica cualquier discrepancia. El valor <code>model: inherit</code> también cuenta como deriva. El modelo caro está permitido en exactamente tres roles: la ejecución de arquitectura, auditorías y el último paso de escalada. En cualquier otro lugar necesita una razón escrita en el log.</p>
+<p>En el siguiente lote de tareas, cuatro se ejecutaron en el modelo de nivel medio, uno en el más pequeño, y el modelo caro solo hizo planificación y coordinación.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El hallazgo central no trata sobre modelos de IA. Trata sobre los valores por defecto. Un rol sin un ajuste fijado recurre a lo más caro que esté en ejecución en ese momento. La misma forma aparece en un job de CI que nunca nombra el tamaño de su runner, un contenedor sin límites de recursos junto a un vecino hambriento, o un job en segundo plano que hereda las credenciales de quien lo lanzó.</p>
+<p>El problema permanece invisible por la misma razón que la cifra engañosa del 9 por ciento: los informes cuentan lo que es fácil de contar, y los ajustes heredados son exactamente lo que nadie cuenta.</p>
+<p>La letra pequeña: la solución requiere disciplina, no solo configuración. Una línea por rol es necesaria pero no suficiente. Sin una comprobación de deriva que señale asignaciones de modelo faltantes o heredadas, el mismo error reaparecerá la próxima vez que alguien añada un nuevo tipo de agente y olvide fijarlo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este patrón se aplica a cualquier sistema donde roles, jobs o agentes puedan heredar ajustes de un contexto padre. La comprobación de dos minutos es un script de shell que lista qué modelo usa cada definición de agente:</p>
+<pre><code>for f in .claude/agents/*.md; do
+  m=$(grep -m1 '^model:' "$f" | awk '{print $2}')
+  echo "${m:-MISSING}  $f"
+done | sort
+</code></pre>
+<p>Cada <code>MISSING</code> o <code>inherit</code> es un auxiliar cuyo precio depende de lo que la sesión principal esté haciendo en ese momento. Luego responde dos preguntas más:</p>
+<ul class="lista">
+<li>¿Dónde lanzas auxiliares sin un tipo de agente en absoluto? Los auxiliares improvisados de "ve y investiga esto" son los sospechosos habituales.</li>
+<li>¿Tu cifra de costes incluye la sesión principal? Si solo cuenta auxiliares, es una estadística de delegación, no una factura.</li>
+</ul>
+<p>Nada de esto necesita una herramienta nueva. Necesita una línea por rol, y una comprobación que te avise cuando un rol pierde su línea.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Audita tus definiciones de agente.</strong> Ejecuta el script de shell anterior (o su equivalente para tu framework de agentes) contra cada archivo de definición de agente o rol. Lista los que carezcan de un modelo, runner o ajuste de recursos explícito.</p>
+</li>
+<li>
+<p><strong>Revisa tus informes de costes.</strong> Abre tu último informe de costes o uso. Identifica si incluye la sesión principal o solo los auxiliares delegados. Si solo cuenta auxiliares, recalcula incluyendo la sesión principal.</p>
+</li>
+<li>
+<p><strong>Fija los roles faltantes.</strong> Para cada rol sin fijar, añade un ajuste explícito. Para tareas de solo lectura o baja complejidad, elige el modelo más barato que produzca una salida aceptable. Para el modelo caro, restríngelo a roles que genuinamente lo necesiten y documenta por qué.</p>
+</li>
+<li>
+<p><strong>Añade una comprobación de deriva.</strong> Escribe un script pequeño o un paso de CI que compare tu tabla de enrutamiento con tus archivos de agente. Señala cualquier discrepancia, cualquier valor <code>inherit</code> y cualquier uso del modelo caro fuera de roles aprobados. Ejecútalo en cada commit.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-02-cache-de-prompts-de-claude-5-min-frente-a-la-de-gpt.html">Caché de prompts de Claude (5 min) frente a la de GPT (30 min): el coste de las pausas</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-12-04-elegir-modelo-por-turno-segun-el-residuo-de-ejecucio.html">Elegir modelo por turno según el residuo de ejecución en agentes de terminal</a> <span class="rotulo">La confirma otra pieza.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-27-cuanto-esfuerzo-necesita-un-revisor-de-codigo-con-ia.html"><span>Anterior, edición del 27 de noviembre</span><b>Cuánto esfuerzo necesita un revisor de código con IA: pruebas con Claude 5.5 sobre parches que parecen correctos</b></a>
+      <a class="siguiente" href="2026-11-28-que-los-modelos-gestionen-su-propio-contexto-estado.html"><span>Siguiente, edición del 28 de noviembre</span><b>Que los modelos gestionen su propio contexto: estado de la cuestión</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

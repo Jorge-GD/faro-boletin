@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EvoLink-Bench: evaluar agentes que evolucionan en secuencias de tareas largas y dependientes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7e489d2c9489" data-version="2" data-id="7e489d2c9489" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de noviembre de 2026</span><span>Pieza 3 de 5</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">EvoLink-Bench: evaluar agentes que evolucionan en secuencias de tareas largas y dependientes</h1>
+      <p class="titulo-original" lang="en">EvoLink-Bench: A Benchmark for Evaluating Self-Evolving Agents in Long-Horizon Interdependent Task Streams</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.34400">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="7e489d2c9489" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7e489d2c9489" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7e489d2c9489" data-titulo="EvoLink-Bench: evaluar agentes que evolucionan en secuencias de tareas largas y dependientes" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-25-evolink-bench-evaluar-agentes-que-evolucionan-en-sec">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>108 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes LLM están pasando de ser chatbots sin estado a sistemas autónomos que operan de forma continua durante períodos prolongados. En despliegues del mundo real, los agentes deben asistir a usuarios a lo largo de horizontes extensos donde las interacciones generan experiencia valiosa: preferencias del usuario, correcciones en el uso de herramientas o artefactos recién creados. Las tareas posteriores a menudo dependen de salidas anteriores: un análisis de datos puede producir una tabla que alimenta una decisión estratégica, o un flujo de trabajo de investigación puede generar código y checkpoints que informan una hipótesis posterior.</p>
+<p>Los benchmarks existentes no capturan esta realidad. Los benchmarks cortos de streaming usan tareas repetidas o en su mayor parte independientes, lo que aporta evidencia limitada sobre si los agentes pueden reutilizar experiencia cuando las tareas posteriores dependen de resultados anteriores. Los flujos de tareas más largos suelen construirse concatenando tareas especificadas de forma independiente sin exigir que las tareas posteriores dependan de salidas o decisiones anteriores. Los benchmarks interactivos con estado preservan herramientas y estados del mundo, pero se centran en escenarios más estrechos con protocolos específicos de tarea.</p>
+<p>El vacío central: ningún benchmark existente prueba simultáneamente dependencias entre tareas, planificación controlada del flujo, revisión de conocimiento y reutilización de experiencia procedimental. Los agentes no solo deben retener y reutilizar experiencia relevante, sino también revisar conocimiento desactualizado y gestionar la interferencia a lo largo del tiempo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>EvoLink-Bench organiza las tareas en flujos persistentes donde el contexto del usuario y los artefactos del espacio de trabajo se transmiten entre interacciones. Cubre trabajo de oficina diario, diálogo multirrodada, tareas de software y datos, y flujos de trabajo de investigación automatizados. Las tareas se conectan mediante dependencias explícitas: las tareas posteriores pueden requerir que los agentes recuerden hechos, decisiones anteriores o reutilicen código, datos y resultados experimentales generados previamente.</p>
+<p><strong>Dos niveles de evaluación complementarios:</strong></p>
+<ul class="lista">
+<li>
+<p><strong>L1 (evolución factual expresable en lenguaje):</strong> Evalúa si los agentes pueden adquirir, retener, aplicar y revisar información expresable en lenguaje: hechos, preferencias, restricciones y convenciones de herramientas. Las tareas de escenario L1 se toman de la versión con fuentes reales de ClawArena, conservando las instrucciones originales de la tarea, la evidencia del espacio de trabajo, los historiales de conversación y los criterios de éxito ejecutables.</p>
+</li>
+<li>
+<p><strong>L2 (evolución de capacidad a nivel de tarea):</strong> Evalúa si los agentes pueden mejorar un comportamiento reutilizable de resolución de problemas mediante ejecución y feedback, incluyendo escribir código, procesar datos, usar herramientas y trabajar con artefactos existentes.</p>
+</li>
+</ul>
+<p><strong>Proceso de servicio continuo.</strong> El benchmark formula la autoevolución como una cuádruple: un agente LLM paramétrico (π_θ), un <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> (ℋ) que media la ejecución de herramientas, un contexto de modelo persistente (C) y un estado externo persistente (W). Cada turno del flujo produce una trayectoria de interacción y una recompensa. Los reintentos intra-turno comparten estado en lugar de reproducir la condición inicial.</p>
+<p><strong>Tres condiciones de persistencia:</strong></p>
+<ul class="lista">
+<li><strong>Reset:</strong> Reinicializa el espacio de trabajo y el estado del agente antes de cada turno; desactiva las actualizaciones post-turno.</li>
+<li><strong>Frozen:</strong> Conserva el espacio de trabajo y el estado del agente pero desactiva las actualizaciones post-turno.</li>
+<li><strong>Evolving:</strong> Conserva el estado y habilita el procedimiento de actualización post-turno cuando el framework lo implementa.</li>
+</ul>
+<p><strong>Planificación controlada.</strong> El benchmark varía el espaciado entre tareas relacionadas e introduce tareas intermedias para examinar si los agentes pueden reutilizar y transferir experiencia, revisar conocimiento desactualizado y gestionar la interferencia a lo largo del tiempo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La evaluación cubre cinco frameworks de agentes en tres configuraciones backbone (DeepSeek V4 Flash, GLM-5.3, GPT-6.1 Terra) bajo tres condiciones de persistencia, con un total de 19.635 ranuras de tarea puntuadas procedentes de cohortes de evaluación seleccionadas.</p>
+<p><strong>Hallazgos clave:</strong></p>
+<ul class="lista">
+<li>
+<p><strong>Ningún framework rinde de forma consistente mejor en ambos niveles.</strong> Bajo DeepSeek V4 Flash Evolving, Adaptive Auto-Harness alcanza la puntuación L1 más alta (92,15), mientras que DeepSeek Harness lidera L2 (80,63). Bajo GPT-6.1 Terra, Prime Agent alcanza 85,91 en L1 pero solo 37,15 en L2.</p>
+</li>
+<li>
+<p><strong>Los reintentos recuperan solo una proporción limitada de tareas fallidas.</strong> En DeepSeek V4 Flash y GLM-5.3, el 24,75 % y el 27,63 % de las ejecuciones que entraron en un reintento finalmente pasaron. La mayoría de las ejecuciones que requirieron reintentos siguieron fallando.</p>
+</li>
+<li>
+<p><strong>Las actualizaciones de estado persistente no necesariamente mejoran el rendimiento posterior.</strong> Las diferencias Evolving–Frozen pueden cambiar de dirección entre los dos niveles. Prime Agent muestra una diferencia negativa en L1 (−6,74 puntos) pero una diferencia positiva en L2 (+14,77 puntos) bajo DeepSeek V4 Flash.</p>
+</li>
+<li>
+<p><strong>La evolución del conocimiento y la evolución de capacidad requieren mecanismos de aprendizaje diferentes.</strong> La información que se necesita retener y la forma en que debe reutilizarse difieren entre L1 y L2.</p>
+</li>
+<li>
+<p><strong>Las ganancias de rendimiento varían entre dominios y flujos de tareas,</strong> y las mejoras en algunas tareas no se extienden necesariamente a otras.</p>
+</li>
+</ul>
+<p><strong>Letra pequeña:</strong> Las cohortes seleccionadas de DeepSeek V4 Flash y GLM-5.3 no incluyen streams L2 dedicados de dependencia de artefactos, GPU y cross-benchmark. Las cohortes evaluadas difieren entre configuraciones backbone. Los resultados deben interpretarse dentro del alcance de las cohortes evaluadas, y las diferencias no constituyen comparaciones controladas entre backbones. "Evolving" describe una condición de ejecución; no garantiza que se haya intentado, registrado o que una actualización fuera útil.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>EvoLink-Bench está diseñado para investigadores y profesionales que necesitan evaluar si los agentes autoevolutivos pueden aplicar eficazmente la experiencia acumulada a tareas futuras. Proporciona un protocolo estandarizado para diagnosticar qué mejora realmente un agente durante el servicio continuo: si refuerza la memoria y la recuperación, la competencia de resolución de tareas, o ambas.</p>
+<p>La cobertura de diseño del benchmark es única entre los benchmarks existentes: es el único que instancia explícitamente los cuatro criterios —dependencias entre tareas, planificación controlada del flujo, revisión de conocimiento y reutilización de experiencia procedimental.</p>
+<p>Los hallazgos sugieren que los futuros agentes autoevolutivos deberían diseñarse en torno a un proceso de aprendizaje completo: recopilar experiencia, identificar lecciones útiles, actualizar el conocimiento persistente y verificar su uso en tareas posteriores. Cada paso debería tener sus propios criterios de evaluación.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno del benchmark.</strong> Instala EvoLink-Bench y configura uno de los modelos backbone compatibles (p. ej., DeepSeek V4 Flash desplegado localmente).</p>
+</li>
+<li>
+<p><strong>Selecciona una condición de persistencia.</strong> Elige entre Reset, Frozen o Evolving para controlar si el estado del espacio de trabajo y las actualizaciones post-turno están activos.</p>
+</li>
+<li>
+<p><strong>Ejecuta un flujo de tareas corto.</strong> Ejecuta una secuencia de tareas interdependientes donde las tareas posteriores requieran artefactos o decisiones de las anteriores. Observa si el agente retiene y reutiliza las salidas previas.</p>
+</li>
+<li>
+<p><strong>Compara el rendimiento en L1 y L2.</strong> Comprueba si el conocimiento factual del agente (L1) y la capacidad a nivel de tarea (L2) mejoran de forma independiente o simultánea. Un framework puede destacar en un nivel mientras rinde por debajo en el otro.</p>
+</li>
+<li>
+<p><strong>Inspecciona las trazas de reintento y actualización.</strong> Examina si los reintentos intra-tarea corrigen realmente el defecto subyacente o simplemente repiten el mismo error. Comprueba si las actualizaciones post-turno de memoria o habilidades son relevantes y conducen a mejor rendimiento en tareas de sondeo posteriores.</p>
+</li>
+<li>
+<p><strong>Interpreta los resultados.</strong> Si el agente acumula estado pero no mejora en tareas posteriores, la experiencia no se está aplicando eficazmente. Usa la separación diagnóstica del benchmark para identificar si el cuello de botella reside en la retención de conocimiento, el desarrollo de capacidad o la transferencia de experiencia.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-25-cuando-compensan-los-subagentes-paralelos-al-program.html"><span>Anterior, edición del 25 de noviembre</span><b>¿Cuándo compensan los subagentes paralelos al programar? Estudio sobre construcción de repositorios</b></a>
+      <a class="siguiente" href="2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e.html"><span>Siguiente, edición del 25 de noviembre</span><b>SmartLens: atribuir los cambios de agentes de IA en el IDE para revisar, aprender y medir riesgo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

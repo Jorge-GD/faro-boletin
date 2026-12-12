@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lanzamientos de Modelos. Faro de Alejandría</title>
+<meta name="description" content="Guía de Lanzamientos de Modelos: lo demostrado y las piezas que la sostienen.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html" aria-current="page">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina rejilla" aria-labelledby="g-nombre">
+  <div>
+    <p class="rastro"><a href="../biblioteca.html?entrada=concepto">Biblioteca, por concepto</a><span>Modelos y Benchmarks</span></p>
+    <h1 id="g-nombre">Lanzamientos de Modelos</h1>
+    <p class="rotulo">10 piezas</p>
+  </div>
+</section>
+
+<div class="con-lateral">
+<div>
+<section class="rejilla" aria-labelledby="gs1">
+  <div>
+    <h2 id="gs1" class="apartado"><span class="num">1</span>Lo demostrado hoy</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Un modelo puede puntuar bien en general y fallar al decidir:</strong> en SO-Arena, KnowLine-31B y GLiDE empatan en capacidad con 70,2, pero el mejor «System One» en capacidad queda séptimo en fiabilidad. El ranking agregado no lo muestra. (<a href="../p/2026-11-13-so-arena-benchmark-del-espectro-de-capacidades-y-la.html" rel="noopener noreferrer">SO-Arena: benchmark del espectro de capacidades</a>)</li>
+<li><strong>Revisar parches con IA cuesta, y subir el esfuerzo no siempre compensa:</strong> en Opus 5.5, pasar de medium a high baja los falsos éxitos de .47 a .45, pero el coste medio sube de $0.0946 a $0.1202. Haiku 5.5 en high acepta .51 de los parches malos con $0.0078 por revisión. (<a href="../p/2026-11-27-cuanto-esfuerzo-necesita-un-revisor-de-codigo-con-ia.html" rel="noopener noreferrer">Cuánto esfuerzo necesita un revisor de código con IA</a>)</li>
+<li><strong>Ningún ajuste sirve como puerta única:</strong> todos los modelos probados aceptaron al menos el 45 % de los parches malos. Un modelo barato puede ser un primer filtro, pero no el último control. (<a href="../p/2026-11-27-cuanto-esfuerzo-necesita-un-revisor-de-codigo-con-ia.html" rel="noopener noreferrer">Cuánto esfuerzo necesita un revisor de código con IA</a>)</li>
+<li><strong>Sin información de posición, el modelo ve bolsas de palabras:</strong> «el zorro rojo persigue al gris» y «el zorro gris persigue al rojo» llegan igual si no hay posiciones. La hoja recorre el camino de los <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> posicionales de GPT-2, que aprende 1.024 posiciones, hasta RoPE. Es un tutorial con ejemplos de juguete, así que no hay benchmark. ⚪ (<a href="../p/2026-11-15-como-las-llm-representan-la-posicion-de-los-tokens-e.html" rel="noopener noreferrer">Cómo las LLM representan la posición de los tokens</a>)</li>
+<li><strong>Gemini 4 Neon queda cerca de la cima, según Google:</strong> 61 en Artificial Analysis Intelligence Index (xhigh), #3 global, y 58,6 en Coding Agent Index, #1. El precio es $3 por millón de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de entrada y $15 de salida. Buena parte de las cifras son del propio Google. (<a href="../p/2026-11-18-gemini-4-neon-nuevo-modelo-de-google-para-agentes-y.html" rel="noopener noreferrer">Gemini 4 Neon: nuevo modelo de Google para agentes y código</a>)</li>
+<li><strong>El ahorro de Gemini 4 Neon es frente a Carbon, no frente a modelos baratos:</strong> el 32 % menos de coste por tarea se refiere al hermano mayor en nivel high. El artículo no da cifras de Hydrogen, así que no hay comparación directa con el modelo que se usa a diario. (<a href="../p/2026-11-18-gemini-4-neon-nuevo-modelo-de-google-para-agentes-y.html" rel="noopener noreferrer">Presentación de Gemini 4 Neon</a>)</li>
+<li><strong>Inkling 2 Mini es un modelo abierto pensado para correr en local:</strong> tiene unos 26B parámetros totales y 3B activos por token, 8 expertos de 128 por capa y un contexto de 1M de tokens. Thinking Machines Lab dice que lidera 32 de 48 benchmarks frente a Gemma 4 31B y Qwen3.8-27B, y que IQ4_NL cabe en 32 GB de GPU o memoria unificada. (<a href="../p/2026-11-20-inkling-2-mini-rendimiento-puntero-para-montarlo-en.html" rel="noopener noreferrer">Inkling 2 Mini: rendimiento puntero para montarlo en local</a>)</li>
+<li><strong>DeepCrossAttention reduce los pasos de entrenamiento:</strong> hasta 5× menos pasos para igualar un transformer estándar en C4 y LM1B. Para perplejidad inferior a 14 en LM1B necesita 30 capas frente a 42, y añade menos del 0,2 % de parámetros. Menos pasos no equivale a menos tiempo de reloj. (<a href="../p/2026-11-28-deepcrossattention-de-google-misma-calidad-hasta-3-v.html" rel="noopener noreferrer">DeepCrossAttention de Google</a>)</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs2">
+  <div>
+    <h2 id="gs2" class="apartado"><span class="num">2</span>Cómo ha evolucionado</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>2026-11:</strong> el 13 de noviembre, SO-Arena separó la capacidad de la fiabilidad en modelos que deciden sin razonamiento largo. <a href="../p/2026-11-13-so-arena-benchmark-del-espectro-de-capacidades-y-la.html" rel="noopener noreferrer">SO-Arena</a></li>
+<li><strong>2026-11:</strong> el 15 de noviembre, la explicación de posiciones dejó claro por qué el orden de los tokens importa, desde GPT-2 hasta RoPE. <a href="../p/2026-11-15-como-las-llm-representan-la-posicion-de-los-tokens-e.html" rel="noopener noreferrer">Posiciones de los tokens</a></li>
+<li><strong>2026-11:</strong> el 18 de noviembre, Gemini 4 Neon entró como modelo intermedio para agentes y código, con cifras de Google y de rankings externos. <a href="../p/2026-11-18-gemini-4-neon-nuevo-modelo-de-google-para-agentes-y.html" rel="noopener noreferrer">Gemini 4 Neon</a> La presentación repite las cifras y añade el desglose de costes. <a href="../p/2026-11-18-gemini-4-neon-nuevo-modelo-de-google-para-agentes-y.html" rel="noopener noreferrer">Presentación</a></li>
+<li><strong>2026-11:</strong> el 20 de noviembre, Inkling 2 Mini aportó un modelo abierto multimodal que se puede montar en local. <a href="../p/2026-11-20-inkling-2-mini-rendimiento-puntero-para-montarlo-en.html" rel="noopener noreferrer">Inkling 2 Mini</a></li>
+<li><strong>2026-11:</strong> el 27 de noviembre, el experimento de revisión midió el esfuerzo de razonamiento necesario para rechazar parches que pasan los tests pero siguen mal. <a href="../p/2026-11-27-cuanto-esfuerzo-necesita-un-revisor-de-codigo-con-ia.html" rel="noopener noreferrer">Revisor de código con IA</a></li>
+<li><strong>2026-11:</strong> el 28 de noviembre, DeepCrossAttention mostró que cada capa puede elegir qué salidas anteriores reutilizar, con menos pasos de entrenamiento. <a href="../p/2026-11-28-deepcrossattention-de-google-misma-calidad-hasta-3-v.html" rel="noopener noreferrer">DeepCrossAttention</a></li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs3">
+  <div>
+    <h2 id="gs3" class="apartado"><span class="num">3</span>Qué quedó antiguo o superado</h2>
+    <div class="cuerpo-guia">
+<p>Las siete hojas siguen <code>activo</code> y ninguna sustituye a otra. Hay dos casos que conviene leer con cuidado. Las dos hojas de Gemini 4 Neon se solapan: la de presentación es la que tiene el desglose de costes. Las cifras de revisión de código de Sonnet y Haiku son exploratorias, mientras que solo Opus tiene preregistro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs4">
+  <div>
+    <h2 id="gs4" class="apartado"><span class="num">4</span>Qué falta por confirmar</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Haiku 5.5 no aparece en SO-Arena</strong>, así que su fiabilidad al decidir hay que medirla por cuenta propia.</li>
+<li><strong>Hydrogen no tiene cifras</strong> en la hoja de Gemini, y es el modelo que más te interesaría comparar.</li>
+<li><strong>El coste de Gemini se compara con Carbon</strong>, no con modelos baratos. Una tarifa menor por token no garantiza menos gasto total.</li>
+<li><strong>Las cifras de Antigravity dependen del <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>:</strong> en SWE-sweep, el mismo modelo pasa de 12,8 % a 39,0 % según el entorno.</li>
+<li><strong>Las etiquetas de SWE-ABS</strong> derivan de una solución oficial, en parte generada por modelo, y las corrigieron sin evaluador independiente.</li>
+<li><strong>DeepCrossAttention no da tiempo por paso ni latencia de inferencia</strong>, así que no sabemos si el entrenamiento es más rápido en reloj.</li>
+<li><strong>Inkling 2 Mini</strong> tiene cifras de su propio laboratorio, sin verificación independiente.</li>
+<li><strong>En la hoja de posiciones</strong>, el apéndice con las pruebas pequeñas y una parte central del texto no están disponibles.</li>
+</ul>
+    </div>
+  </div>
+</section>
+</div>
+<section class="lateral lateral-guia" aria-labelledby="gs5">
+  <h2 id="gs5" class="apartado"><span class="num">5</span>Las piezas, de la más reciente a la más antigua</h2>
+  <ul class="entradas">
+        <li class="entrada" data-id="732a05b3b5a7" data-buscar="minimax m4: modelo multimodal de 2,74 billones de parametros con contexto de 1 millon de tokens minimax m4 (10 minute read) minimax.io eficiencia y costes ingenieria de contexto lanzamientos de modelos modelos locales y open weights" data-temas="eficiencia-y-costes modelos-y-benchmarks open-source-y-local" data-herramientas=""><span class="fecha">5-12-26</span><span><a href="../p/2026-12-05-minimax-m4-modelo-multimodal-de-2-74-billones-de-par.html">MiniMax M4: modelo multimodal de 2,74 billones de parámetros con contexto de 1 millón de tokens</a></span><span class="pie">minimax.io, 6 min</span></li>
+        <li class="entrada" data-id="5bdc46f36c4a" data-buscar="dentro de artificial analysis v5: como se reconstruyo la clasificacion de ia inside artificial analysis v5: how the ai leaderboard got rebuilt latent.space modelos y benchmarks arneses y orquestacion evaluacion y benchmarks lanzamientos de modelos" data-temas="modelos-y-benchmarks evaluacion-y-seguridad eficiencia-y-costes" data-herramientas=""><span class="fecha">5-12-26</span><span><a href="../p/2026-12-05-dentro-de-artificial-analysis-v5-como-se-reconstruyo.html">Dentro de Artificial Analysis v5: cómo se reconstruyó la clasificación de IA</a></span><span class="pie">latent.space, 6 min</span></li>
+        <li class="entrada" data-id="3267369d6539" data-buscar="medir las capacidades de los modelos para marcar el ritmo de la frontera measuring model capabilities for pacing the frontier anthropic.com evaluacion, fiabilidad y seguridad evaluacion y benchmarks lanzamientos de modelos" data-temas="evaluacion-y-seguridad modelos-y-benchmarks" data-herramientas=""><span class="fecha">5-12-26</span><span><a href="../p/2026-12-05-medir-las-capacidades-de-los-modelos-para-marcar-el.html">Medir las capacidades de los modelos para marcar el ritmo de la frontera</a></span><span class="pie">anthropic.com, 8 min</span></li>
+        <li class="entrada" data-id="dbb2285f26a4" data-buscar="qwen4-35b-a3b: modelo moe multimodal con licencia apache-2.0 y contexto de 1m tokens welcome qwen 4: cutting-edge intelligence on-device huggingface.co modelos y benchmarks evaluacion y benchmarks ingenieria de contexto lanzamientos de modelos modelos locales y open weights" data-temas="modelos-y-benchmarks eficiencia-y-costes open-source-y-local" data-herramientas=""><span class="fecha">4-12-26</span><span><a href="../p/2026-12-04-qwen4-35b-a3b-modelo-moe-multimodal-con-licencia-apa.html">Qwen4-35B-A3B: modelo MoE multimodal con licencia Apache-2.0 y contexto de 1M tokens</a></span><span class="pie">huggingface.co, 6 min</span></li>
+        <li class="entrada" data-id="77ab3d65a278" data-buscar="deepcrossattention de google: misma calidad hasta 3 veces mas rapido google&#x27;s deepcrossattention achieves comparable model quality up to 3x faster research.google modelos y benchmarks evaluacion y benchmarks lanzamientos de modelos" data-temas="modelos-y-benchmarks eficiencia-y-costes" data-herramientas=""><span class="fecha">28-11-26</span><span><a href="../p/2026-11-28-deepcrossattention-de-google-misma-calidad-hasta-3-v.html">DeepCrossAttention de Google: misma calidad hasta 3 veces más rápido</a></span><span class="pie">research.google, 6 min</span></li>
+        <li class="entrada" data-id="ef38228c8d40" data-buscar="cuanto esfuerzo necesita un revisor de codigo con ia: pruebas con claude 5.5 sobre parches que parecen correctos how much effort does an ai code reviewer need? evidence from claude 5.5 models on plausible-but-wrong patches arxiv.org eficiencia y costes evaluacion y benchmarks lanzamientos de modelos verificacion ejecutable" data-temas="eficiencia-y-costes evaluacion-y-seguridad modelos-y-benchmarks" data-herramientas=""><span class="fecha">27-11-26</span><span><a href="../p/2026-11-27-cuanto-esfuerzo-necesita-un-revisor-de-codigo-con-ia.html">Cuánto esfuerzo necesita un revisor de código con IA: pruebas con Claude 5.5 sobre parches que parecen correctos</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="80d31a6dee29" data-buscar="inkling 2 mini: rendimiento puntero para montarlo en local welcome inkling 2 mini, cutting-edge performance for your local setup huggingface.co open source y local evaluacion y benchmarks lanzamientos de modelos modelos locales y open weights" data-temas="open-source-y-local modelos-y-benchmarks eficiencia-y-costes" data-herramientas=""><span class="fecha">20-11-26</span><span><a href="../p/2026-11-20-inkling-2-mini-rendimiento-puntero-para-montarlo-en.html">Inkling 2 Mini: rendimiento puntero para montarlo en local</a></span><span class="pie">huggingface.co, 6 min</span></li>
+        <li class="entrada" data-id="b2c084a41275" data-buscar="gemini 4 neon: nuevo modelo de google para agentes y codigo introducing gemini 4 neon blog.google modelos y benchmarks arneses y orquestacion evaluacion y benchmarks lanzamientos de modelos antigravity cli" data-temas="modelos-y-benchmarks agentes-y-orquestadores eficiencia-y-costes" data-herramientas="antigravity"><span class="fecha">18-11-26</span><span><a href="../p/2026-11-18-gemini-4-neon-nuevo-modelo-de-google-para-agentes-y.html">Gemini 4 Neon: nuevo modelo de Google para agentes y código</a></span><span class="pie">blog.google, 9 min</span></li>
+        <li class="entrada" data-id="950ac38f23f2" data-buscar="como las llm representan la posicion de los tokens: embeddings posicionales modernos understanding positional embeddings in modern llms magazine.sebastianraschka.com modelos y benchmarks lanzamientos de modelos modelos locales y open weights" data-temas="modelos-y-benchmarks prompting-y-contexto" data-herramientas=""><span class="fecha">15-11-26</span><span><a href="../p/2026-11-15-como-las-llm-representan-la-posicion-de-los-tokens-e.html">Cómo las LLM representan la posición de los tokens: embeddings posicionales modernos</a></span><span class="pie">magazine.sebastianraschka.com, 6 min</span></li>
+        <li class="entrada" data-id="cafe4a03e39d" data-buscar="so-arena: benchmark del espectro de capacidades y la fiabilidad de los modelos «system one» so-arena: benchmarking the capability spectrum and reliability of system one models arxiv.org modelos y benchmarks evaluacion y benchmarks lanzamientos de modelos" data-temas="modelos-y-benchmarks eficiencia-y-costes evaluacion-y-seguridad" data-herramientas=""><span class="fecha">13-11-26</span><span><a href="../p/2026-11-13-so-arena-benchmark-del-espectro-de-capacidades-y-la.html">SO-Arena: benchmark del espectro de capacidades y la fiabilidad de los modelos «System One»</a></span><span class="pie">arxiv.org, 7 min</span></li>
+      </ul>
+</section>
+</div>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Guía">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

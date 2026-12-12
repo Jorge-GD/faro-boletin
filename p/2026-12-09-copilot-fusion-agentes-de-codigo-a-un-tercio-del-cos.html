@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Copilot Fusion: agentes de código a un tercio del coste. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 9 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-09" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2f9ccdae5d65" data-version="2" data-id="2f9ccdae5d65" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 9 de diciembre de 2026</span><span>Pieza 2 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Copilot Fusion: agentes de código a un tercio del coste</h1>
+      <p class="titulo-original" lang="en">Copilot Fusion</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="2f9ccdae5d65" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2f9ccdae5d65" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2f9ccdae5d65" data-titulo="Copilot Fusion: agentes de código a un tercio del coste" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-09-copilot-fusion-agentes-de-codigo-a-un-tercio-del-cos">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>73 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Una tarea de programación de una hora puede requerir cientos de llamadas al modelo. La mayoría son rutinarias: leer un archivo, ejecutar un test, corregir un import. Unas pocas deciden si la tarea tiene éxito.</p>
+<p>Enviar cada llamada al modelo más capaz implica pagar de más por las rutinarias. Enviar cada llamada a un modelo eficiente arriesga a fallar en las difíciles. El problema de ingeniería consiste en distinguirlas, turno a turno, sin que la decisión cueste más de lo que ahorra.</p>
+<p>Un coste oculto agrava esto. Los proveedores almacenan en caché la conversación procesada de cada modelo y facturan las lecturas en caché a aproximadamente una décima parte del precio de una lectura completa. Mover una sesión larga a un modelo distinto vuelve a facturar todo su historial. Una telemetría temprana mostró que solo alrededor de uno de cada 10 turnos con el mismo modelo, en una familia de modelos concreta, empezaba con un acierto completo de caché, frente a casi nueve de cada 10 cuando ese modelo se ejecutaba por sí solo. La causa era el cambio del prefijo de la conversación a medida que el trabajo pasaba entre roles.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Copilot Fusion elige un plan para cada turno. Un plan especifica un patrón de flujo de trabajo, más un modelo y un esfuerzo de razonamiento para cada rol de ese patrón.</p>
+<h3>Tres patrones de flujo de trabajo</h3>
+<ul class="lista">
+<li><strong>Single:</strong> un único modelo gestiona el turno. La mayoría de los turnos terminan aquí.</li>
+<li><strong>Cascade:</strong> un modelo eficiente intenta la tarea y después un juez de solo lectura puntúa el resultado de 1 a 5. Una puntuación de 3 o más acepta el borrador. Cualquier puntuación inferior envía el trabajo a un modelo más potente para repararlo.</li>
+<li><strong>Critique:</strong> un modelo redacta un borrador, hasta tres críticos de una familia de modelos distinta revisan el borrador y el modelo original lo revisa.</li>
+</ul>
+<p>Contando modelos y niveles de esfuerzo de razonamiento por rol, existen decenas de miles de planes posibles. Los niveles de esfuerzo hacen que ese espacio sea manejable. Fusion Standard permite un puñado de planes eficientes. Fusion High es un término medio. Fusion Max abre más de 150 planes, incluidos los modelos más potentes con su máximo esfuerzo de razonamiento. Dentro de un nivel, Copilot Fusion evalúa los requisitos del turno y recorre una tabla de decisiones ordenada para elegir el plan.</p>
+<h3>Mantener caliente la caché de prompts</h3>
+<p>La estabilidad de la caché es una restricción de diseño. Un modelo raíz es el propietario de la conversación. Los jueces y los críticos leen el trabajo y devuelven comentarios, pero no toman el contexto principal. Para un turno de seguimiento, Copilot Fusion prefiere el plan más cercano que mantenga el modelo raíz actual y la forma del flujo de trabajo. En un experimento en línea, mantener el modelo raíz por defecto redujo los cambios de modelo raíz del 52 % al 37 % de los turnos. El sistema solo vuelve a enrutar cuando la tarea ha cambiado de verdad, por ejemplo, de una corrección rápida a un refactor transversal.</p>
+<p>También importa enrutar según la conversación, no solo según el último mensaje. En un experimento de enrutamiento en línea en Copilot CLI, volver a evaluar la tarea durante la sesión con los mensajes recientes del usuario redujo el abandono de usuarios un 10.5 % en comparación con enrutar una sola vez por sesión, con un 7 % más de coste.</p>
+<h3>Salvaguardas en producción</h3>
+<ul class="lista">
+<li><strong>Las políticas son datos.</strong> La tabla de decisiones de cada nivel de esfuerzo es un archivo versionado, validado en el arranque. Los cambios de política se despliegan y se revierten sin cambios de código.</li>
+<li><strong>Planes conscientes del estado de salud.</strong> Antes de emitir un plan, se comprueba cada modelo frente al acceso del usuario, la disponibilidad del endpoint y las señales de estado en vivo. Si un modelo no está en buen estado, la petición recurre a un único modelo sano elegido por un ranker ajustado.</li>
+<li><strong>Control administrativo.</strong> Los administradores deciden qué modelos puede usar Copilot Fusion, y cada plan respeta esa lista.</li>
+<li><strong>Recursos alternativos observables.</strong> Cada modelo omitido y cada recurso alternativo queda registrado y contabilizado.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El independiente Artificial Analysis Coding Agent Index v2.1 pondera por igual Terminal-Bench 4.1, FrontierCode-AA 2.0 y SWE-Atlas-QnA-AA. Informa del coste por tarea a los precios de lista de la API, incluida la caché.</p>
+<p>Copilot Fusion Max se clasifica primero de 17 agentes con una puntuación de 60, con el coste por tarea más bajo de los cinco primeros.</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Agente</th>
+<th>Índice</th>
+<th>Coste por tarea</th>
+<th><button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">Tokens</button> por tarea</th>
+<th>Tiempo por tarea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Copilot Fusion Max</td>
+<td>60</td>
+<td>$4.13</td>
+<td>7.7M</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>Antigravity CLI, Gemini 4 Neon (xhigh)</td>
+<td>59</td>
+<td>$6.86</td>
+<td>13.8M</td>
+<td>31 min</td>
+</tr>
+<tr>
+<td>Claude Code, Claude Fable 5.2 (xhigh)</td>
+<td>58</td>
+<td>$15.47</td>
+<td>9.8M</td>
+<td>53 min</td>
+</tr>
+<tr>
+<td>Devin Fusion, Claude Opus 5.5 (max) + GPT-6 Luna (high)</td>
+<td>58</td>
+<td>$8.75</td>
+<td>12.4M</td>
+<td>55 min</td>
+</tr>
+<tr>
+<td>Claude Code, Claude Opus 5.5 (max)</td>
+<td>58</td>
+<td>$12.61</td>
+<td>15.9M</td>
+<td>66 min</td>
+</tr>
+</tbody>
+</table></div>
+<p>En comparación con Claude Code con Claude Opus 5.5 (max), Copilot Fusion Max cuesta un 67 % menos por tarea, usa aproximadamente la mitad de los tokens y termina en menos de la mitad del tiempo.</p>
+<p>En el ranking oficial de Terminal-Bench 4.1, Copilot Fusion Max se clasifica primero con un 71.2 %, 5.4 puntos por delante de Claude Code con Claude Opus 5.5 (max) o con Claude Fable 5.2 (max). El coste total de la evaluación fue de $2.0k frente a $4.7k y $16.5k.</p>
+<p>Copilot Fusion Max alcanzó una tasa de aciertos de caché del 95 % en el índice de Artificial Analysis, empatando la mejor de los cinco primeros agentes, a pesar de mover el trabajo entre modelos.</p>
+<p>De decenas de miles de ejecuciones de agentes surgieron tres lecciones:</p>
+<ul class="lista">
+<li><strong>Los flujos de trabajo ganan donde las tareas son largas y verificables.</strong> En tareas largas de terminal con múltiples pasos, todas las configuraciones óptimas en coste-calidad eran flujos de trabajo multimodelo. En tareas conversacionales de múltiples turnos, ningún flujo de trabajo superó al mejor modelo único.</li>
+<li><strong>El aprendizaje ayuda más donde las reglas se quedan cortas.</strong> Los planificadores aprendidos superaron a las reglas escritas a mano principalmente en las tareas que las reglas enviaban a modelos demasiado débiles.</li>
+<li><strong>Optimiza para lo que el usuario experimenta.</strong> Un enrutador aprendido que parecía fuerte en offline perdió interacción en línea porque su recompensa ignoraba los efectos de la cuota.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Copilot Fusion está disponible en todos los planes de Copilot. Los usuarios eligen un nivel de esfuerzo: Standard para ediciones cotidianas y correcciones rápidas, High para la mayoría del trabajo de funcionalidades y depuración, Max para trabajo largo y de múltiples pasos como refactorizaciones grandes o migraciones. Sea cual sea el nivel elegido, Copilot Fusion sigue adaptándose turno a turno, de modo que los pasos fáciles siguen siendo baratos. Se factura a los usuarios cada modelo que Copilot Fusion utiliza a la tarifa estándar de ese modelo. Hasta el 31 de diciembre de 2026, los planes de Copilot de pago reciben un 30 % de descuento sobre esos costes de modelo.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Actualiza tu cliente de Copilot.</li>
+<li>Abre el selector de modelos y selecciona Copilot Fusion.</li>
+<li>Elige un nivel de esfuerzo: empieza con Fusion High para una tarea de programación típica.</li>
+<li>Dale una tarea de múltiples pasos, como una refactorización o una corrección de errores que requiera ejecutar tests.</li>
+<li>Observa cómo el sistema gestiona la tarea: fíjate en qué pasos se completan de forma rápida y barata, y cómo los pasos más difíciles reciben modelos más potentes.</li>
+<li>Cambia a Fusion Max y repite la misma tarea. Compara la calidad del resultado y el coste.</li>
+<li>Consulta la documentación de Copilot Fusion para conocer los controles de administrador que permiten definir los modelos permitidos y los valores predeterminados.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-09-que-hace-efectiva-una-skill-de-agente-un-estudio-de.html"><span>Anterior, edición del 9 de diciembre</span><b>¿Qué hace efectiva una skill de agente? Un estudio de ablación controlada</b></a>
+      <a class="siguiente" href="2026-12-09-agentic-grep-gestion-de-contexto-basada-en-grep-con.html"><span>Siguiente, edición del 9 de diciembre</span><b>Agentic-Grep: gestión de contexto basada en grep con reranking entrenado por feedback para localizar issues de software</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

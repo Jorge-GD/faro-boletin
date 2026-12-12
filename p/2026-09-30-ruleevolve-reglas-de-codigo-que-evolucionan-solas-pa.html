@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RuleEvolve: reglas de código que evolucionan solas para agentes de programación. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de septiembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-09-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d4e1acbd4cf5" data-version="2" data-id="d4e1acbd4cf5" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de septiembre de 2026</span><span>Pieza 2 de 2</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">RuleEvolve: reglas de código que evolucionan solas para agentes de programación</h1>
+      <p class="titulo-original" lang="en">Self-Evolving Coding Rules for AI Coding Agents</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2610.00650">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="d4e1acbd4cf5" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d4e1acbd4cf5" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d4e1acbd4cf5" data-titulo="RuleEvolve: reglas de código que evolucionan solas para agentes de programación" data-version="2" data-receta="en-es-3923a684" data-slug="2026-09-30-ruleevolve-reglas-de-codigo-que-evolucionan-solas-pa">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>163 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Agentes de codificación con IA como OpenHands, OpenCode, Claude Code y Cursor han desplazado la generación de código de la implementación manual a la orquestación de alto nivel. Central en su rendimiento está el archivo de reglas de codificación, típicamente instanciado como un documento AGENTS.md y antepuesto al contexto de entrada del modelo base. Estas reglas influyen en la corrección, la longitud y el coste de inferencia del código generado.</p>
+<p>A pesar de su importancia, las reglas de codificación se elaboran actualmente casi exclusivamente a mano por desarrolladores humanos. Este proceso manual es laborioso y a menudo subóptimo. Las reglas escritas por humanos carecen con frecuencia de alineación específica con la tarea e incluso pueden degradar el rendimiento del agente.</p>
+<p>Las técnicas existentes de optimización automática de prompts no se transfieren bien a las reglas de codificación. Esas técnicas se dirigen a instrucciones cortas de pocas frases. Las reglas de codificación, por el contrario, son documentos de orientación largos y bien documentados que presentan un espacio de búsqueda significativamente mayor. Además, cada evaluación de un conjunto de reglas de codificación requiere la ejecución completa del agente y la verificación, lo que hace que las estrategias de mutación aleatoria sean computacionalmente prohibitivas.</p>
+<p>El problema se formaliza de la siguiente manera. Dada una tarea de codificación x, unas reglas de codificación r y un LLM base con parámetros θ, el agente muestrea el código generado y a partir de una distribución condicional. El objetivo es doble: el código generado debe ser ejecutable y funcionalmente correcto, y las reglas evolucionadas deben reducir la longitud del código y minimizar los costes de inferencia. Una restricción de corrección asegura que la tasa media de aprobación entre tareas iguale o supere un umbral τ predefinido.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>RuleEvolve consta de tres componentes principales: un conjunto de reglas de tamaño fijo m, un módulo mutador y un módulo evaluador.</p>
+<p><strong>Inicialización.</strong> Dadas las reglas de codificación iniciales r, el módulo mutador genera m versiones mutadas para poblar el conjunto de reglas.</p>
+<p><strong>Mutación iterativa.</strong> En cada iteración posterior, el mutador genera N nuevas candidatas mutadas a partir de las m candidatas actualmente en el conjunto. El mutador está impulsado por un LLM. Recibe como entrada las reglas de codificación y una directriz de orientación de mutación. La orientación típicamente instruye al LLM a mejorar la redacción, reordenar o combinar pasos y variar el estilo.</p>
+<p><strong>Asignación estratégica de mutaciones.</strong> Un desafío clave es cómo distribuir las N mutaciones entre las m candidatas. Las estrategias ingenuas —distribución igualitaria o distribución proporcional basada en puntuaciones medias— producen resultados subóptimos. RuleEvolve utiliza en cambio un método de asignación estratégica. Distribuye dinámicamente las mutaciones priorizando las candidatas con mayor varianza de rendimiento o aquellas cuya media de rendimiento se acerca más a la mejor actual.</p>
+<p><strong>Evaluación y poda.</strong> El módulo evaluador evalúa las m + N candidatas. Valora el rendimiento en cuanto a corrección, longitud de código y coste de generación. Las m mejores candidatas se retienen para la siguiente iteración. Las candidatas restantes se podan.</p>
+<p>Este bucle iterativo de mutación y poda aproxima la optimización sin requerir gradientes. El pipeline no es diferenciable porque la ejecución del agente de codificación implica interacciones de múltiples turnos y llamadas externas a herramientas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Configuración experimental.</strong> RuleEvolve se evaluó en dos marcos de agente de codificación (OpenHands y un agente personalizado basado en GPT mediante el SDK de OpenAI), cuatro LLMs base (gpt-4.1-mini, gpt-5-mini, gpt-5.3-codex y Qwen-Coder-30b) y tres benchmarks de codificación (BigCodeBench, BigCodeBench-Hard y HumanEval). El conjunto de entrenamiento comprendió 1.000 instancias muestreadas de BigCodeBench. Cada benchmark de prueba utilizó 100 muestras seleccionadas aleatoriamente, estrictamente disjuntas del conjunto de entrenamiento.</p>
+<p><strong>Líneas base.</strong> Se utilizaron tres líneas base: No Rule (sin reglas de codificación), Manual Rule (reglas elaboradas a mano del repositorio awesome-cursorrules) y Prompt-Ops (una técnica existente de optimización de prompts).</p>
+<p><strong>Resultados clave en el SDK de OpenAI (Tabla 1).</strong> Sin reglas, la tasa de aprobación en BigCodeBench fue de 0,47 y las líneas medias de código fueron 35,7. Las reglas manuales redujeron la tasa de aprobación a 0,45 mientras aumentaban las líneas de código a 69,0. Prompt-Ops logró una tasa de aprobación de 0,48 con 13,8 líneas de código. RuleEvolve logró una tasa de aprobación de 0,49 con 12,6 líneas de código en BigCodeBench. En HumanEval, RuleEvolve alcanzó una tasa de aprobación de 0,99 con 4,40 líneas medias de código y 367,5 de uso medio de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>.</p>
+<p><strong>Resultados clave en OpenHands (Tabla 2).</strong> RuleEvolve logró una tasa de aprobación de 0,52 en BigCodeBench, frente a 0,49 tanto para No Rule como para Manual Rule. Las líneas medias de código descendieron a 26,6 desde 35,4 (No Rule) y 42,9 (Manual Rule). El uso medio de tokens fue de 1.016, frente a 1.143 (No Rule) y 1.293 (Manual Rule).</p>
+<p><strong>Declaración principal.</strong> En el conjunto de datos BigCodeBench utilizando el SDK de OpenAI con gpt-5.3-codex, RuleEvolve redujo la longitud media de código en más de un 60 % sin sacrificar la tasa de aprobación.</p>
+<p><strong>Letra pequeña.</strong> Las reglas manuales no produjeron mejoras de rendimiento consistentes sobre la línea base sin reglas, probablemente debido a la falta de alineación específica con la tarea. Prompt-Ops logró solo un compromiso subóptimo, sacrificando con frecuencia la corrección funcional. El método de asignación estratégica de mutaciones superó a ambas estrategias de asignación igualitaria y proporcional. Las reglas de codificación se evolucionaron por separado para cada modelo base, por lo que las reglas evolucionadas son específicas del modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>RuleEvolve está diseñado para equipos que despliegan agentes de codificación con IA y desean mejorar sistemáticamente el archivo de reglas que guía la generación de código. Apunta a tres objetivos prácticos: mantener o mejorar la corrección funcional del código generado, reducir la longitud del código para un mejor rendimiento en tiempo de ejecución y disminuir los costes de inferencia (uso de tokens y tiempo de generación) para escalabilidad.</p>
+<p>El marco es aplicable a cualquier agente de codificación que acepte un archivo de reglas o <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">prompt de sistema</button>. Se ha demostrado con OpenHands (mediante AGENTS.md) y con el SDK de OpenAI (mediante integración de prompt de sistema). Las reglas evolucionadas generalizan a tareas y benchmarks no vistos más allá del conjunto de entrenamiento.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Prepara una línea base.</strong> Selecciona un agente de codificación (p. ej., OpenHands o cualquier agente basado en el SDK de OpenAI) y un benchmark de codificación como HumanEval. Ejecuta el agente en 10–20 tareas sin reglas de codificación. Registra la tasa de aprobación, las líneas medias de código y el uso de tokens.</p>
+</li>
+<li>
+<p><strong>Añade reglas manuales.</strong> Proporciona un archivo AGENTS.md elaborado a mano (p. ej., del repositorio awesome-cursorrules). Vuelve a ejecutar las mismas tareas. Compara la tasa de aprobación, la longitud de código y el uso de tokens frente a la línea base sin reglas.</p>
+</li>
+<li>
+<p><strong>Ejecuta RuleEvolve.</strong> Comienza con tus reglas de codificación iniciales. Configura el módulo mutador con una directriz de orientación de mutación (p. ej., "Mutar las reglas de codificación mejorando la redacción, reordenando pasos y variando el estilo"). Establece el tamaño del conjunto m y las mutaciones por iteración N. Ejecuta varias iteraciones, dejando que el módulo evaluador evalúe las candidatas en un pequeño conjunto de entrenamiento de tareas de codificación.</p>
+</li>
+<li>
+<p><strong>Evalúa las reglas evolucionadas.</strong> Toma el conjunto de reglas con mejor rendimiento del conjunto. Ejecútalo en un conjunto reservado de tareas de codificación. Compara la tasa de aprobación, las líneas de código y el uso de tokens frente a las líneas base sin reglas y con reglas manuales. Deberías observar una reducción de la longitud de código y del uso de tokens manteniendo la corrección.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html"><span>Anterior, edición del 30 de septiembre</span><b>¿Cuánto arnés necesita un agente fuerte para ingeniería de ML autónoma?</b></a>
+      <a class="siguiente" href="2026-10-31-contratos-de-frontera-para-acotar-la-autonomia-de-ag.html"><span>Siguiente, edición del 31 de octubre</span><b>Contratos de frontera para acotar la autonomía de agentes de código en mantenimiento</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

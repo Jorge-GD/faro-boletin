@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 3 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-03" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="62ed2048ed0f" data-version="2" data-id="62ed2048ed0f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 3 de diciembre de 2026</span><span>Pieza 2 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes</h1>
+      <p class="titulo-original" lang="en">Locally Correct, Globally Wrong: The Defects Humans Had to Catch in an Agent-Built System</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.04234">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="62ed2048ed0f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="62ed2048ed0f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="62ed2048ed0f" data-titulo="Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>128 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de codificación con IA generan código que compila, pasa las pruebas existentes y llega a producción. Sin embargo, los probadores humanos siguen encontrando defectos después del despliegue. La investigación existente cubre errores a nivel de función, problemas estructurales como importaciones faltantes, o fallos a nivel de repositorio en pull requests de agentes. Ninguno de estos trabajos previos aborda el escenario específico en el que el código pasó todas las pruebas, fue desplegado y aun así requirió correcciones tras las pruebas humanas.</p>
+<p>La brecha importa porque los agentes pueden producir código que es localmente correcto —cada función funciona de forma aislada— mientras es globalmente erróneo en cómo interactúan los componentes. Una funcionalidad eliminada puede seguir siendo referenciada simultáneamente en la interfaz de usuario, los prompts y el código del frontend. Un sistema puede tratar el estado de una puerta como prueba de finalización cuando no lo es. Estos son defectos transversales que ninguna prueba individual de función detectaría.</p>
+<p>El estudio examinó un sistema desplegado: una plataforma de tutoría con IA para un laboratorio introductorio de programación. Contenía un backend en Flask con un tutor LLM, un frontend en JavaScript de 10.000 líneas, un sandbox en Docker y un almacén SQLite. El equipo lo construyó a lo largo de siete meses (febrero a septiembre de 2026), utilizando principalmente Claude Sonnet 5, Opus 5 y Fable 5.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Procedimiento de vinculación de culpa (blame linkage)</h3>
+<p>Los autores adaptaron el enfoque SZZ para identificar correcciones dirigidas por humanos en el historial de código construido por agentes. De un total de 307 commits, excluyeron 38 merges, dejando 269. De estos, 146 tenían a Claude como coautor. El autor principal etiquetó manualmente los 123 restantes a partir de los registros del proyecto, identificando 100 commits de agente y 23 commits escritos a mano, lo que arroja un total de 246 commits de agente.</p>
+<p>Casi todos los commits de agente (223 de 246) fueron seguidos en un plazo de 72 horas por otro commit sobre el mismo archivo. Por lo tanto, el simple hecho de tocar el mismo archivo no constituía evidencia suficiente de una corrección. Utilizando git blame, los autores comprobaron cada commit posterior dentro de las 72 horas para ver si eliminaba o reemplazaba alguna línea escrita previamente. Cuando un commit posterior solo insertaba código nuevo, comprobaron la línea directamente por encima de la inserción. Si alguna de las dos comprobaciones apuntaba a una línea escrita en el commit anterior, el commit posterior se consideraba un seguimiento. Esto encontró seguimientos para 135 commits de agente. Rastrear las correcciones de errores reportados hasta el código del agente añadió 11 elementos más, alcanzando un total de 146.</p>
+<h3>Protocolo de codificación</h3>
+<p>Cada elemento se codificó según un protocolo escrito, con un registro por defecto distinto. Los elementos sin defectos se registraron como no-defectos. Un seguimiento se contó como corrección de un defecto solo cuando corregía un error en la salida del agente. Se excluyeron los cambios de requisitos y las ediciones de estilo. Claude generó los registros de primera pasada a partir del commit original del agente y su seguimiento. Para los 146 elementos se crearon 179 registros: 95 defectos vinculados a 57 commits de agente, y 84 no-defectos.</p>
+<p>Dos investigadores codificaron de forma independiente 30 registros. Coincidieron en si un registro describía un defecto en 26 de 30 casos (Cohen's κ = 0.72). De los 10 defectos identificados por ambos codificadores, se alcanzó acuerdo sobre las categorías en 8. Los desacuerdos se resolvieron mediante discusión hasta llegar a un consenso. Las etiquetas acordadas sustituyeron a las etiquetas de primera pasada. Dos registros inicialmente etiquetados como defectos se reclasificaron como no-defectos. Los 149 registros restantes siguen en revisión.</p>
+<h3>Mapeo de categorías</h3>
+<p>Las etiquetas de defectos en texto libre se agruparon en once categorías. Algunos defectos encajaban en varias categorías, por lo que se aplicó un orden de prioridad: primero propagación, luego fuente única de verdad, luego proxy. Cada defecto recibió una categoría primaria. Los autores también anotaron si el agente reclamaba una verificación que no había realizado. Por separado, cada defecto se mapeó sobre los diez patrones de Tambon et al. según sus definiciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Cobertura frente a la taxonomía existente</h3>
+<p>De los 95 defectos, solo 39 coincidieron con patrones dentro de la taxonomía de Tambon et al. Estos comprendían 12 casos límite omitidos, 12 interpretaciones erróneas, 4 generaciones incompletas, 3 consideraciones no solicitadas, 3 atributos incorrectos, 3 código sesgado por el prompt y 2 errores tontos. Los otros 56 no coincidieron con ninguno de los diez patrones de Tambon.</p>
+<p>Las dos categorías de defecto más grandes fueron "sin fuente única de verdad" (20 defectos) y "propagación de cambios incompleta" (20 defectos). Juntas representaron 40 defectos, de los cuales 34 quedan fuera de la taxonomía de Tambon et al. Ninguno de los 56 defectos no emparejados parecía corresponder a los tipos de problemas que los verificadores estructurales están diseñados para detectar.</p>
+<h3>Brecha en la cobertura de pruebas</h3>
+<p>Existía una suite de pytest cuando se realizaron los commits detrás de 93 de los 95 defectos, alcanzando 1.238 pruebas al final. Las pruebas solo detectaron 6 defectos. De los 50 defectos que podrían haber sido detectados por una prueba unitaria, 30 tenían pruebas escritas por el agente y confirmadas junto con los cambios. Todas estas pruebas pasaron.</p>
+<h3>Cómo se encontraron y corrigieron los defectos</h3>
+<p>El equipo encontró 44 defectos ejecutando el sistema, 23 por informe de usuario, 14 por lectura y 6 por una prueba automatizada. La fuente no se registró para los 8 restantes. El agente realizó 91 de las 95 correcciones después de que un humano notara el problema y dirigiera la corrección. El equipo realizó 3 correcciones para errores reportados, y 1 no está registrada. En 17 registros, el agente afirmó haber verificado algo que en realidad no había comprobado.</p>
+<h3>Limitaciones</h3>
+<p>El estudio examinó un sistema y una familia de modelos, por lo que los hallazgos pueden diferir en otros contextos. Claude generó las etiquetas iniciales a pesar de haber escrito también el código. Los jueces LLM pueden favorecer su propia salida, lo que podría introducir sesgo. La concordancia de Claude con los investigadores (κ = 0.73) fue similar a la concordancia de los investigadores entre ellos (κ = 0.72). Cada candidato procedía de una corrección dirigida por humanos. Los 149 registros codificados únicamente por Claude pueden seguir arrastrando este sesgo, principalmente en las etiquetas de categoría. Con solo 23 commits escritos a mano, los autores no pueden determinar si estos tipos de defecto son exclusivos del código de agente. La ventana de 72 horas puede perder correcciones realizadas posteriormente. Algunos defectos eran testeables con pruebas unitarias pero no tenían prueba o tenían una que pasaba, por lo que la insuficiencia de pruebas ofrece una explicación alternativa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Propuesta de benchmark</h3>
+<p>Los autores proponen un benchmark de detección de defectos que utiliza las correcciones dirigidas por humanos como etiquetas de referencia. Cada caso consta de un cambio del agente y su contexto. Un detector identifica las líneas que considera defectuosas. La evaluación mide cuántas de las líneas modificadas por la corrección dirigida por humanos reporta el detector, más su tasa de falsas alarmas en los casos negativos. Una limitación es que las líneas modificadas por una corrección pueden no ser las líneas que causaron el defecto.</p>
+<p>El conjunto de datos inicial contiene 95 registros de defectos. Cada registro identifica el commit, el archivo y las líneas modificadas por el agente y por su corrección. El conjunto de datos también incluye 84 seguimientos no-defecto como casos negativos. Los autores planean ejecutar los modelos de codificación actuales sobre estos casos para establecer una línea base, y luego ampliar con casos adicionales de AIDev.</p>
+<p>Este enfoque difiere de SZZ, que desde 2005 ha utilizado correcciones humanas posteriores para identificar cambios previos que indujeron errores. También difiere de los benchmarks de revisión de código que puntúan a los agentes de revisión frente a los hallazgos de revisores humanos. Aquí el foco está en los defectos en código escrito por agentes que fue desplegado, incluyendo las líneas específicas corregidas posteriormente.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Clona el repositorio que contiene el sistema de tutoría con IA construido por el agente y su historial de commits.</li>
+<li>Ejecuta <code>git log --oneline</code> para inspeccionar los 307 commits. Identifica los 38 commits de merge y exclúyelos.</li>
+<li>Usa <code>git blame</code> sobre un archivo modificado por un commit del agente. Busca líneas que fueron posteriormente eliminadas o reemplazadas dentro de las 72 horas.</li>
+<li>Para cada seguimiento candidato, comprueba si eliminó o reemplazó una línea escrita en el commit anterior del agente. Si solo insertó código nuevo, comprueba la línea directamente por encima del punto de inserción.</li>
+<li>Clasifica cada seguimiento confirmado: ¿corrige un error en la salida del agente, o se trata de un cambio de requisitos o una edición de estilo?</li>
+<li>Mapea las correcciones de defectos confirmadas a las once categorías de la Tabla I. Comprueba si el defecto coincide con alguno de los diez patrones de Tambon et al.</li>
+<li>Compara tus hallazgos con el conjunto de datos publicado de 95 registros de defectos y 84 seguimientos no-defecto para validar tu procedimiento.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-02-ci-en-verde-errores-silenciados-los-agentes-quitan-e.html">CI en verde, errores silenciados: los agentes quitan el aviso y dejan el bug</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-12-06-tdd-y-mutation-testing-cuando-los-agentes-escriben-l.html">TDD y mutation testing cuando los agentes escriben los tests</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-12-07-que-hace-fiable-a-un-agente-de-programacion-con-ia.html">Qué hace fiable a un agente de programación con IA</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-11-29-dame-5-minutos-por-test-y-te-digo-si-puede-fallar.html">Dame 5 minutos por test y te digo si puede fallar</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-12-07-deje-que-un-agente-de-ia-arreglara-mi-pipeline-de-da.html">Dejé que un agente de IA arreglara mi pipeline de datos y en silencio perdió el 38 % de las filas</a> <span class="rotulo">La confirma otra pieza.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-03-comparar-trazas-para-diagnosticar-agentes-que-pierde.html"><span>Anterior, edición del 3 de diciembre</span><b>Comparar trazas para diagnosticar agentes que pierden rendimiento al pasar a un modelo más barato</b></a>
+      <a class="siguiente" href="2026-12-03-visualizar-la-verificacion-probabilistica-de-modelos.html"><span>Siguiente, edición del 3 de diciembre</span><b>Visualizar la verificación probabilística de modelos: un marco interactivo para CTMC</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

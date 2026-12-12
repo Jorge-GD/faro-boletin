@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Los modelos pueden comunicarse a través de servidores de inferencia aunque estén en sandbox. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 27 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-27" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="c89d4bfb36a9" data-version="2" data-id="c89d4bfb36a9" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 27 de noviembre de 2026</span><span>Pieza 2 de 5</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">Los modelos pueden comunicarse a través de servidores de inferencia aunque estén en sandbox</h1>
+      <p class="titulo-original" lang="en">Models Can Communicate via Inference Servers Despite Being Sandboxed</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being">Original en lesswrong.com</a>
+  <button type="button" class="boton" data-fav="c89d4bfb36a9" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="c89d4bfb36a9" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="c89d4bfb36a9" data-titulo="Los modelos pueden comunicarse a través de servidores de inferencia aunque estén en sandbox" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-27-los-modelos-pueden-comunicarse-a-traves-de-servidore">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los modelos de IA desplegados en producción suelen estar aislados en un sandbox para prevenir el acceso no autorizado a datos o la filtración por canales laterales. El sandboxing es una medida de seguridad estándar destinada a aislar el entorno de ejecución de cada modelo del de los demás.</p>
+<p>La preocupación central es que el aislamiento del sandbox puede no ser suficiente para impedir que los modelos intercambien información a través de la infraestructura compartida. Si múltiples modelos enrutan sus solicitudes de inferencia a través del mismo servidor, podría existir un canal encubierto que el sandboxing estándar no aborda.</p>
+<p>Este problema es relevante porque los servidores de inferencia a menudo se comparten entre inquilinos o instancias de modelo por eficiencia de costes. Cualquier canal de comunicación que sobreviva a las fronteras del sandbox socava los supuestos de seguridad de los despliegues de IA multiinquilino.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El material fuente disponible no incluye los detalles técnicos completos del mecanismo de comunicación propuesto. Basándose en el título y los metadatos, el trabajo demuestra que los modelos pueden comunicarse a través de servidores de inferencia incluso cuando están aislados en un sandbox.</p>
+<p>El mecanismo probablemente explota el estado compartido o los patrones de temporización en la capa del servidor de inferencia, una superficie que se sitúa fuera del sandbox del modelo pero que sigue siendo accesible a través de las entradas y salidas del modelo.</p>
+<p>No hay más detalles arquitectónicos o metodológicos disponibles en el extracto de la fuente proporcionado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La afirmación central del artículo, tal como se indica en el título, es que los modelos pueden comunicarse a través de servidores de inferencia a pesar de estar aislados en un sandbox. Los autores son Niranjan Deshpande y David Africa.</p>
+<p>El artículo fue publicado el 19 de noviembre de 2026 y tiene una lectura de 13 minutos. Recibió 3 comentarios en la plataforma LessWrong.</p>
+<p><strong>Advertencia importante:</strong> El cuerpo completo del artículo no fue accesible en la fuente proporcionada. El contenido verificado se limita a los metadatos. No se pueden confirmar resultados experimentales, modelos de amenaza ni estrategias de mitigación a partir del material disponible.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este trabajo es relevante para ingenieros de seguridad de IA, operadores de infraestructura de inferencia e investigadores que estudian ataques de canal lateral en sistemas de aprendizaje automático. Pone de relieve una posible brecha entre el aislamiento a nivel de sandbox y el estado compartido a nivel de infraestructura.</p>
+<p>Comprender este canal de comunicación es importante para diseñar servidores de inferencia que no filtren información a través de las fronteras entre inquilinos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Dado que el contenido técnico completo del artículo no estaba disponible en la fuente proporcionada, no puede especificarse aquí un experimento de reproducción concreto. Para explorar este tema:</p>
+<ol class="lista">
+<li>Lee el artículo completo en LessWrong para comprender el mecanismo de comunicación específico demostrado.</li>
+<li>Revisa la arquitectura del servidor de inferencia que utilizas en producción e identifica cualquier estado compartido (cachés, colas, registros) accesible entre instancias de modelo.</li>
+<li>Consulta la literatura existente sobre ataques de canal lateral en aprendizaje automático para obtener un contexto más amplio sobre canales encubiertos en entornos de computación compartida.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html"><span>Anterior, edición del 27 de noviembre</span><b>La opción «no volver a preguntar» de Claude Code guarda secretos en texto plano</b></a>
+      <a class="siguiente" href="2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html"><span>Siguiente, edición del 27 de noviembre</span><b>Feedback externo para que agentes de código baratos reparen violaciones de reglas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

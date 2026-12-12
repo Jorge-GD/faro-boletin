@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>git-harness: un arnés de agente de código que usa Git como almacén de sesiones. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 1 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-01" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e21b7466a8f4" data-version="2" data-id="e21b7466a8f4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 1 de diciembre de 2026</span><span>Pieza 4 de 4</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">git-harness: un arnés de agente de código que usa Git como almacén de sesiones</h1>
+      <p class="titulo-original" lang="en">Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.40368">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="e21b7466a8f4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e21b7466a8f4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e21b7466a8f4" data-titulo="git-harness: un arnés de agente de código que usa Git como almacén de sesiones" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>403 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de código modernos combinan un modelo de lenguaje con un runtime <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> para ejecutar comandos de shell, editar ficheros y ejecutar tests. Sistemas como SWE-agent, OpenHands, Prime Agent, Claude Code, Pi y Codex ya resuelven tareas realistas de ingeniería en contenedores. Más allá de los pesos del modelo, cada harness debe gestionar cuatro tipos de estado: la ventana de prompt activa, las salidas efímeras de herramientas y los sandboxes de workers, el historial duradero de conversación y ficheros, y la memoria entre sesiones.</p>
+<p>Auditorías de código fuente muestran que los harnesses en producción difieren principalmente en prompts e interfaces, mientras reinventan repetidamente los mismos cinco subsistemas sobre almacenes desconectados. Esta fragmentación provoca fallos recurrentes:</p>
+<ul class="lista">
+<li><strong>Rebobinados desincronizados.</strong> Rebobinar ficheros sin rebobinar la conversación provoca ediciones alucinadas.</li>
+<li><strong>KV-caches invalidadas.</strong> Reescribir prefijos de prompt anteriores invalida las KV-caches de inferencia en trayectorias largas.</li>
+<li><strong>Diagnósticos perdidos.</strong> Descartar <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> fallidos destruye trazas de diagnóstico.</li>
+<li><strong>Envenenamiento de memoria.</strong> Escribir notas sin validar en carpetas mutables posibilita el envenenamiento de memoria entre sesiones.</li>
+</ul>
+<p>Cada uno de estos cinco subsistemas —árboles de sesión, snapshots del workspace, compactación de contexto, aislamiento de subagentes y memoria persistente— ya es un caso particular del modelo de objetos direccionado por contenido de Git.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>git-harness es un harness TypeScript sin dependencias construido directamente sobre el plumbing nativo de Git. Organiza el estado del agente en seis capas estrictamente acíclicas donde las capas inferiores nunca importan las superiores.</p>
+<h3>Mapeo del estado del agente a primitivas de Git</h3>
+<ul class="lista">
+<li><strong>Blobs</strong> almacenan salidas de herramientas de tamaño excesivo. El prompt activo recibe solo una vista previa corta y un puntero al blob.</li>
+<li><strong>Trees</strong> capturan snapshots privados del workspace. Cada turno mutador captura el directorio de trabajo mediante un shadow index privado a través de <code>GIT_INDEX_FILE</code>, dejando intactos el área de staging y las ramas del usuario.</li>
+<li><strong>Commits y refs</strong> unifican sesiones, subagentes, memoria y skills. Los eventos de conversación y los trees del workspace comparten un único commit inmutable en refs aisladas.</li>
+<li><strong>Segundos padres, notes y bundles</strong> gestionan la procedencia y la portabilidad. Los merges de doble padre enlazan historiales compactados o delegados sin contaminar la espina dorsal de primer padre.</li>
+</ul>
+<h3>Rebobinado atómico de conversación y código</h3>
+<p>Cada commit de turno almacena los eventos del turno, los metadatos de estado, el árbol de trabajo exacto posterior al paso y un resumen opcional. Dado que la conversación y los ficheros comparten un único commit inmutable, rebobinar a cualquier SHA de commit restaura ambos de forma atómica.</p>
+<h3>Prefijos de prompt de solo adición</h3>
+<p>La proyección del prompt recorre <code>git rev-list --first-parent</code> hasta el ancla de compactación más cercana o la raíz. Los objetos Git commiteados son inmutables, los turnos hacia adelante se añaden a lo largo del primer padre, y los merges de subagentes se adjuntan mediante el segundo padre. El prefijo de prompt permanece idéntico a nivel de bytes en cada paso hacia adelante sin compactación, lo que permite la reutilización de la <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV-cache</button>.</p>
+<h3>Descarga de blobs y recuperación en frío</h3>
+<p>Las salidas de herramientas de tamaño excesivo se descargan a blobs de Git direccionados por contenido. El historial compactado sigue siendo buscable literalmente mediante un índice SQLite FTS5 desechable reconstruido directamente desde los objetos de Git.</p>
+<h3>Orquestación de subagentes</h3>
+<p>Los <button type="button" class="glosario-termino" data-termino="worktree" aria-expanded="false">worktrees</button> de subagentes viven en <code>refs/harness/agents/*</code> y se integran en la sesión padre mediante commits de merge de segundo padre. Esto preserva el historial del worker manteniendo intacto el prefijo del padre.</p>
+<h3>Forenses portables</h3>
+<p>Cada ejecución exporta un bundle de Git portable que sobrevive incluso a timeouts duros. El timing por paso y la telemetría de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> acompañan a cada bundle, ayudando a separar fallos del harness de los límites de capacidad del modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Barrido completo de 89 tareas de Terminal-Bench v2.1</h3>
+<p>En el barrido de 89 tareas de Terminal-Bench v2.1 con k=1, git-harness iguala a Pi (79/89 frente a 76/89, p = 0.549). Se ejecuta con una duración mediana de 68.5 s frente a 72.9 s y reduce el coste medio de API un 16 % ($0.238 frente a $0.282; mediana $0.150 frente a $0.141). El checkpointing con Git añade solo un 0.55 % de tiempo real en la mediana. Las 89 ejecuciones exportan bundles válidos con cero crashes del harness.</p>
+<h3>Escalado del repositorio</h3>
+<p>Los commits de turno con shadow index se mantienen por debajo de 100 ms (p95) incluso con 20,000 ficheros rastreados más 500 ficheros ignorados. La latencia mediana de commit escala de 28.2 ms con 100 ficheros a 66.2 ms con 20,000 ficheros. La proyección de prompt en caliente se mantiene plana en 0.1 ms independientemente del tamaño del repositorio.</p>
+<h3>Ablaciones sintéticas</h3>
+<p>El tamaño del prompt activo se reduce un 76.5 % en comparación con transcripciones lineales sin enmascarar. La retención de KV-cache con compactación múltiple sube del 47.5 % (una ventana deslizante de 8 mensajes) al 91.0 %. La recuperación en frío tras tres compactaciones sube del 10 % (solo contexto activo) al 100 %. Los handoffs de subagentes comprimen el contexto al 3.0 % y preservan la procedencia completa del segundo padre.</p>
+<h3>Comparación entre harnesses</h3>
+<p>En 240 ensayos entre harnesses que abarcan cuatro modelos de frontera, git-harness sigue siendo competitivo (hasta 14/15 con Opus 5.5 con el runtime actualizado) con cero timeouts de Anthropic.</p>
+<h3>Limitaciones</h3>
+<ul class="lista">
+<li>Todas las ejecuciones de Terminal-Bench v2.1 usan una única semilla (k=1) y n=15 en los cortes entre modelos, por lo que diferencias pequeñas de precisión (p = 0.549) carecen de potencia estadística.</li>
+<li>El barrido 79/89 refleja una segunda pasada del runtime sobre el mismo benchmark, no un conjunto de test reservado intacto.</li>
+<li>Las cifras en dólares de Anthropic se basan en tarifas unitarias efectivas inferidas del registro de uso de Claude Code, no de una tarifa publicada.</li>
+<li>Los aciertos en vivo de la KV-cache dependen de los TTL del lado del proveedor y de la expulsión fuera del harness.</li>
+<li>Los merges de subagentes solo en frontera renuncian intencionadamente al control de pares en vuelo.</li>
+<li>Las puertas de promoción de memoria de la Capa 4 están cubiertas por tests unitarios, no por un benchmark adversarial de envenenamiento de memoria.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>git-harness está dirigido a desarrolladores que construyen o evalúan harnesses de agentes de código y que necesitan rebobinado atómico, prefijos de prompt de solo adición, recuperación exacta del historial compactado y reproducibilidad de un solo fichero. Sustituye cinco almacenes desconectados por un único runtime sin dependencias construido sobre la base de datos de objetos de Git. El harness se ejecuta de forma nativa en Node.js (≥ 22.18) con cero dependencias de npm.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Clona el repositorio.</strong>
+   <code>bash
+   git clone https://github.com/HJSang/git-harness
+   cd git-harness</code></p>
+</li>
+<li>
+<p><strong>Instala y verifica cero dependencias.</strong>
+   <code>bash
+   npm install
+   npm ls --depth=0   # debería mostrar cero paquetes externos</code></p>
+</li>
+<li>
+<p><strong>Ejecuta el suite de ablaciones sintéticas P1.</strong>
+   <code>bash
+   npm run eval</code>
+   Esto ejecuta cuatro escenarios deterministas con rúbrica que aíslan la descarga de blobs, la retención de prefijo de KV-cache, la recuperación en frío tras compactación y la compresión de handoff de subagentes —sin ninguna llamada a un LLM.</p>
+</li>
+<li>
+<p><strong>Inspecciona un DAG de sesión.</strong>
+   Tras cualquier ejecución del agente, localiza el bundle de Git exportado y descomprímelo:
+   <code>bash
+   git bundle verify &lt;bundle-file&gt;
+   git clone &lt;bundle-file&gt; unpacked-session
+   cd unpacked-session
+   git log --oneline --graph --all</code>
+   Cada commit contiene tanto los eventos de conversación como el árbol del workspace. Usa <code>git show &lt;sha&gt;</code> para inspeccionar los trailers estructurados (nombre del modelo, recuentos de tokens, aciertos de cache, SHA del árbol del workspace).</p>
+</li>
+<li>
+<p><strong>Prueba el rebobinado atómico.</strong>
+   Elige cualquier SHA de commit del log y haz reset:
+   <code>bash
+   git reset --hard &lt;sha&gt;</code>
+   Tanto el estado de la conversación como el contenido de los ficheros se restauran de forma atómica. La ruta descartada permanece en una rama abandonada para su inspección.</p>
+</li>
+<li>
+<p><strong>Mide el overhead de Git.</strong>
+   Compara el tiempo real con y sin checkpointing de Git en una tarea pequeña. El overhead mediano esperado es del 0.55 %.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html"><span>Anterior, edición del 1 de diciembre</span><b>StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas</b></a>
+      <a class="siguiente" href="2026-12-02-ci-en-verde-errores-silenciados-los-agentes-quitan-e.html"><span>Siguiente, edición del 2 de diciembre</span><b>CI en verde, errores silenciados: los agentes quitan el aviso y dejan el bug</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

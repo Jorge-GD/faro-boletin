@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>De vibe-coding a verified-coding: verificación asistida por IA de un fork de vLLM. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b96b7ebae8d6" data-version="1" data-id="b96b7ebae8d6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">15</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 15 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">De vibe-coding a verified-coding: verificación asistida por IA de un fork de vLLM</h1>
+      <p class="titulo-original" lang="en">From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.16993v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="b96b7ebae8d6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b96b7ebae8d6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b96b7ebae8d6" data-titulo="De vibe-coding a verified-coding: verificación asistida por IA de un fork de vLLM" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-de-vibe-coding-a-verified-coding-verificacion-asisti">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>488 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los modelos AI4Code han convertido el "vibe-coding" en algo rutinario. La corrección del código generado por IA sigue dependiendo de las pruebas de ejecución, no de la verificación. Esta brecha resulta especialmente peligrosa donde los componentes se encuentran durante la integración de todo el sistema. Errores estructurales como un mal sharding o <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> descartados pueden dejar salidas plausibles que superan los benchmarks de precisión.</p>
+<p>La verificación formal ofrece la garantía más fuerte, pero históricamente exigía experiencia de clase mundial. Esfuerzos pioneros como compiladores verificados y kernels de sistemas operativos requerían ratios prueba-código de varias líneas de prueba por línea de código. Los sistemas distribuidos verificados y los controladores de gestión de clústeres ampliaron el alcance de la técnica, pero reforzaron la misma lección: las pruebas son costosas y requieren expertos.</p>
+<p>Un cambio reciente altera este cálculo. Los agentes de codificación ya pueden redactar pruebas verificables por máquina a una fracción del coste humano. Esto traslada el rol del experto de escribir pruebas a auditarlas. La cuestión pasa a ser si ese desplazamiento hace viable la codificación verificada de extremo a extremo para una tarea real de ingeniería.</p>
+<p>La tarea objetivo es concreta: añadir soporte de inferencia <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> a nano-vLLM. Esto requiere cambios coordinados en capas densas con paralelismo de tensores, grouped-query attention (GQA), un router disperso con cómputo por experto, despacho expert-parallel (EP) entre GPUs y un kernel GPU MoE fusionado. En conjunto, estos abarcan el espacio de diseño de paralelismo de tensores, de datos y de expertos, junto con sus calendarios de comunicación colectiva.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>División del trabajo</h3>
+<p>El flujo de trabajo mantiene al experto humano donde importa el juicio y delega el trabajo mecánico en los agentes. Un experto en el dominio descompone la funcionalidad en componentes pequeños, implementa cada uno y enuncia el contrato que cada uno debe satisfacer. Un agente de codificación redacta entonces las pruebas correspondientes en Verus. Cada prueba se verifica primero por máquina y después la audita un experto humano en verificación. La auditoría comprueba la correspondencia entre el modelo Verus y la implementación. Por último, dados los componentes verificados y sus contratos, un agente de codificación ensambla la integración de extremo a extremo dentro de nano-vLLM.</p>
+<h3>Arquitectura y disposición del paralelismo</h3>
+<p>Añadir soporte MoE requiere cuatro piezas ausentes del sistema original: GQA con paralelismo de tensores, un router disperso con cómputo por experto, despacho expert-parallel y un kernel Triton de experto fusionado. El arquitecto humano decide cómo encajan el paralelismo de datos, de tensores y de expertos. Siguiendo la organización expert-parallel de vLLM, la restricción se fija como ep = tp × dp = W, donde W es el número de ranks que participan en una ejecución MoE. Los ranks forman réplicas de atención dp, cada una con sharding GQA de tp vías, mientras que los expertos se colocan una sola vez a lo largo de los W ranks.</p>
+<h3>Descomposición en nueve componentes</h3>
+<p>La tarea se descompone en nueve microbenchmarks implementados a mano. Los bloques con paralelismo de tensores forman la ruta de atención: C1, C2 y grouped-query attention C4 (C3 es su caso base multi-cabeza). La capa MoE es la referencia de una sola GPU (C5), refinada por tres regímenes expert-parallel: dp = 1 con un único all-reduce (C6), tp = 1 con despacho all-to-all (C7) y el híbrido general (C8). El kernel Triton fusionado (C9) proporciona el cómputo por experto.</p>
+<h3>Teorema de composición</h3>
+<p>Los componentes se componen mediante encadenamiento de contratos al estilo Hoare: la postcondición de cada componente satisface la precondición del siguiente. Los cuatro objetivos globales de corrección —completitud, disjointness, ausencia de data races y ausencia de deadlocks— se demuestran una vez por componente y se mantienen para la implementación MoE ensamblada. Las variantes compuestas refinan un modelo MoE de referencia compartido en el modelo Verus.</p>
+<h3>Sustituciones certificadas como equivalentes</h3>
+<p>El teorema de composición certifica la corrección funcional de dos sustituciones equivalentes a nivel de bloque. Un kernel Triton fusionado sustituye al bucle Python por experto. Con dp = 1, un único all-reduce sustituye a tres operaciones all-to-all en el calendario EP. Dado que el teorema demuestra que estas variantes son iguales en el modelo exacto compartido, sus aceleraciones se pueden adoptar con seguridad sin alterar la semántica MoE modelada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Suite de microbenchmarks verificados</h3>
+<p>Nueve subcomponentes implementados a mano llevan cada uno un contrato Verus redactado por IA que especifica forma, dtype y los invariantes de routing/sharding. Verus comprueba cada contrato por máquina. Un humano audita tanto la solidez como la correspondencia con la implementación. El artefacto se publica como software abierto.</p>
+<h3>Resultados del teorema de composición</h3>
+<p>Las variantes MoE compuestas refinan una semántica de referencia común en el modelo Verus y satisfacen cuatro propiedades globales: completitud, disjointness, ausencia de data races y ausencia de deadlocks. El teorema certifica la corrección funcional de dos sustituciones equivalentes a nivel de bloque: el kernel Triton fusionado para el bucle FFN por experto, y el único all-reduce para tres operaciones all-to-all en el calendario EP con dp = 1.</p>
+<h3>Precisión de extremo a extremo</h3>
+<p>Las diez configuraciones probadas se encuentran dentro de 0,009 de la precisión de coincidencia estricta de vLLM en GSM8K. Las cuatro variantes con dp = 1 no solo son empíricamente cercanas, sino que se demuestran iguales en el modelo exacto compartido. Para las seis disposiciones con dp &gt; 1, C8 establece invariantes estructurales de routing. Varios errores de desplazamiento de routing pasan el benchmark de precisión de extremo a extremo. Cada uno viola un invariante estructural que los contratos de los componentes formalizan pero que las pruebas de precisión no pueden detectar.</p>
+<h3>Resultados de rendimiento</h3>
+<p>La variante más rápida cubierta por el teorema es dp = 1 con el calendario all-reduce y el kernel fusionado, alcanzando 1625 <button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tok/s</button>. Esto supone 1,43× respecto al bucle all-to-all con precisión equivalente. El kernel Triton fusionado aporta 1,24× y el único all-reduce aporta 1,15×. Los kernels optimizados a mano de vLLM en producción siguen siendo 1,5–2,6× más rápidos con precisión equivalente.</p>
+<h3>Letra pequeña</h3>
+<p>Las afirmaciones de aceleración se aplican solo a las variantes certificadas como equivalentes con dp = 1. El sistema se dirige a un fork pedagógico (nano-vLLM), no a vLLM en producción directamente. Las pruebas se comprueban con Verus 0.2025.07.12.0b6f3cb. La implementación usa PyTorch 2.11 y Triton 3.6. Todos los experimentos emplean un nodo con ocho GPUs A100-SXM4-80GB conectadas por NVLink.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este trabajo demuestra un enfoque para usar modelos de IA en la construcción de software verificable para sistemas críticos, como la infraestructura de inferencia de modelos. Los contratos de los componentes y el teorema de composición proporcionan una forma reutilizable de comprobar futuras implementaciones componente a componente. El enfoque resulta especialmente valioso donde los errores estructurales pueden ocultarse tras puntuaciones de precisión plausibles.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Clona el artefacto de software abierto</strong> desde el repositorio publicado que contiene los nueve microbenchmarks verificados y sus contratos Verus.</p>
+</li>
+<li>
+<p><strong>Instala las dependencias</strong>: PyTorch 2.11, Triton 3.6 y Verus 0.2025.07.12.0b6f3cb.</p>
+</li>
+<li>
+<p><strong>Ejecuta la comprobación del teorema de composición</strong> sobre el modelo Verus para confirmar que las cuatro propiedades globales (completitud, disjointness, ausencia de data races, ausencia de deadlocks) se mantienen para el bloque transformer ensamblado.</p>
+</li>
+<li>
+<p><strong>Ejecuta la suite de microbenchmarks</strong> para observar cómo el contrato de cada componente se comprueba por máquina y para comparar el bucle por experto frente al kernel Triton fusionado.</p>
+</li>
+<li>
+<p><strong>Ejecuta la configuración dp = 1</strong> con el calendario all-reduce y el kernel fusionado en un nodo de 8 GPUs. Mide el rendimiento de generación en el conjunto de pruebas GSM8K (1.319 muestras, prompting 5-shot, decodificación greedy) y confirma la aceleración de 1,43× respecto a la línea base del bucle all-to-all.</p>
+</li>
+<li>
+<p><strong>Inspecciona los errores de desplazamiento de routing</strong> que superan las pruebas de precisión pero violan invariantes estructurales. Compara las violaciones de los contratos de los componentes frente a los resultados de precisión de extremo a extremo para ver por qué los contratos formales detectan lo que los benchmarks pasan por alto.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-gemini-transcribe-1-nuevo-modelo-de-transcripcion-de.html"><span>Anterior, edición del 11 de diciembre</span><b>Gemini Transcribe 1: nuevo modelo de transcripción de Google</b></a>
+      <a class="siguiente" href="2026-12-11-entrenando-el-proximo-olmo-con-tpus-de-google-cloud.html"><span>Siguiente, edición del 11 de diciembre</span><b>Entrenando el próximo Olmo con TPUs de Google Cloud</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

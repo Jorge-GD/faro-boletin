@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Cuándo compensan los subagentes paralelos al programar? Estudio sobre construcción de repositorios. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="659bc4ae463f" data-version="2" data-id="659bc4ae463f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de noviembre de 2026</span><span>Pieza 2 de 5</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">¿Cuándo compensan los subagentes paralelos al programar? Estudio sobre construcción de repositorios</h1>
+      <p class="titulo-original" lang="en">When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.33893">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="659bc4ae463f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="659bc4ae463f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="659bc4ae463f" data-titulo="¿Cuándo compensan los subagentes paralelos al programar? Estudio sobre construcción de repositorios" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-25-cuando-compensan-los-subagentes-paralelos-al-program">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>285 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de programación ahora gestionan tareas de largo horizonte, como construir un programa completo a partir de una especificación. Productos como Codex y Claude Code permiten que un agente principal delegue partes de una tarea a <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> paralelos. Una ejecución con subagentes puede costar varias veces más que un agente único. No está claro si y cuándo ese coste adicional produce un mejor programa.</p>
+<p>Esto importa porque un usuario activa los subagentes con una sola frase y paga el coste extra independientemente de si el programa mejora. Anthropic informa de que el uso de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> por sí solo explica el 80 % de la varianza de rendimiento de su sistema de investigación multiagente. La mayoría de las tareas de programación contienen menos partes realmente paralelizables que las tareas de investigación.</p>
+<p>La experiencia en ingeniería de software sugiere que integrar trabajo realizado en paralelo es costoso. Añadir desarrolladores aumenta la sobrecarga de comunicación y coordinación. En un informe industrial, 16 agentes Claude trabajando en paralelo escribieron un compilador C de 100.000 líneas que construye un kernel de Linux arrancable. La cuestión es si ese paralelismo ayuda de forma fiable en tareas de programación típicas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El estudio compara un agente único (Single) con un agente principal que delega en subagentes (Multi) en tareas de construcción de repositorios. Se utilizan dos benchmarks: NL2Repo, que solo proporciona una especificación escrita, y ProgramBench, que además ofrece un ejecutable del programa de referencia. Ambos benchmarks ocultan sus tests.</p>
+<p>Se proponen tres mecanismos para explicar cualquier ganancia de los subagentes:</p>
+<ul class="lista">
+<li><strong>Autoverificación.</strong> Un subagente puede sondear el programa de referencia o ejecutar más tests diferenciales que un agente único. El estudio lo pone a prueba añadiendo una instrucción de una sola frase a un agente único, indicándole que sondee primero el programa de referencia.</li>
+<li><strong>Contexto fresco.</strong> En ejecuciones prolongadas, un subagente inicia una nueva sesión con una conversación vacía. Un agente único que reanuda su conversación puede ralentizarse. El estudio compara sesiones reanudadas frente a cadenas de sesiones frescas.</li>
+<li><strong>Modularidad.</strong> La configuración multiagente puede producir código más modular, con más archivos y funciones más cortas. Esto acerca la estructura del código a la fuente original.</li>
+</ul>
+<p>El estudio realiza experimentos de intervención y analiza el comportamiento detallado en tres generaciones de modelos: GPT-5.6 Sol, GPT-6 Sol y GPT-6.1 Sol. También replica hallazgos clave con Opus 5.5 en Claude Code.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>En tareas extraídas al azar, los subagentes aportan una ganancia pequeña a varias veces el coste.</strong> Con GPT-5.6 Sol en ProgramBench, Single termina en 76.2 % y Multi (Same Subagent) termina en 77.4 %. Multi cuesta $18.32 de media frente a $5.69 de Single. A coste igual ($3), Single alcanza 67.6 % mientras Multi alcanza 0.0 %.</p>
+<p><strong>La ganancia se concentra en tareas difíciles.</strong> En las dieciséis tareas difíciles de ProgramBench con GPT-5.6 Sol, Multi gana +8.8 puntos sobre Single. Una instrucción de sondeo de una sola frase recupera +6.7 puntos a una fracción del coste. Con GPT-6.1 Sol, la ganancia de Multi se reduce a +2.8 puntos, ya que los agentes únicos verifican su propio trabajo con más frecuencia.</p>
+<p><strong>Las sesiones frescas avanzan más rápido.</strong> En ejecuciones prolongadas, una sesión fresca logra un progreso inicial más rápido que una sesión reanudada en todas las comparaciones. En la tarea delta, Multi-Extended termina claramente por encima a coste igual en ambas generaciones de modelos.</p>
+<p><strong>La modularidad es observacional.</strong> En delta, donde Multi-Extended terminó claramente por encima, su código era modular. El agente único puso la mayor parte de su código en un solo archivo. Un control en delta mostró que la instrucción de dividir el trabajo explica como máximo un cuarto de la ventaja de Multi-Extended a las 4 horas.</p>
+<p><strong>La replicación se sostiene parcialmente.</strong> Con Opus 5.5 en Claude Code, Multi termina 4.7 puntos por encima de Single en ProgramBench a 3.1 veces su coste. En NL2Repo, Multi no termina por encima. La frase de sondeo no se transfiere a dsh ni a NL2Repo.</p>
+<p><strong>Amenazas a la validez.</strong> La mayoría de las comparaciones se basan en una a tres ejecuciones por configuración. La relación entre modularidad y puntuación es observacional. Las tareas de RQ3 fueron elegidas en lugar de muestreadas. El estudio cubre modelos cerrados, tres productos y solo tareas de programa completo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Los hallazgos sugieren reglas prácticas para usuarios de agentes de programación:</p>
+<ul class="lista">
+<li><strong>Reserva el paralelismo para tareas difíciles.</strong> Los subagentes cuestan de 2.6 a 3.8 veces más y solo ganan unos pocos puntos en tareas fáciles y medias.</li>
+<li><strong>Obtén autoverificación mediante instrucción.</strong> Con GPT-5.6 Sol, una sola frase que indica a un agente único que sondee el programa de referencia mueve su puntuación hacia la del multiagente a una fracción del coste.</li>
+<li><strong>Usa sesiones frescas cuando el progreso se ralentice.</strong> Una sesión fresca arranca más rápido que una reanudada.</li>
+<li><strong>Comprueba cómo se divide el código en tareas largas.</strong> El código modular puede ayudar, pero una edición del agente principal puede romper un módulo mientras la puntuación sube.</li>
+</ul>
+<p>Para desarrolladores de modelos y productos, ninguno de los tres factores es específico de los subagentes. La autoverificación se puede entrenar. El contexto fresco solo necesita una función de producto que borre la conversación. Los agentes únicos más recientes ya dividen su código en más archivos, aunque aún menos que los subagentes.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Elige una tarea de programación que tome a tu agente 10–20 minutos (p. ej., construir una pequeña biblioteca Python a partir de una especificación).</li>
+<li>Ejecuta la tarea con un agente único y registra la puntuación final (porcentaje de tests superados) y el coste.</li>
+<li>Ejecuta la misma tarea con subagentes activados y registra las mismas métricas.</li>
+<li>Compara las puntuaciones a coste igual. Si el agente único cuesta $2 y obtiene 60 %, comprueba qué puntuación obtiene la configuración multiagente a $2.</li>
+<li>Si existe un programa de referencia, prueba la intervención de sondeo: añade una frase indicando al agente único que ejecute el programa de referencia con entradas de muestra antes de escribir código. Registra si la puntuación mejora sin subagentes.</li>
+<li>Si la ejecución es larga, prueba a borrar el contexto de la conversación cuando la puntuación se estanca y observa si el progreso se reanuda.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html">¿Cuánto arnés necesita un agente fuerte para ingeniería de ML autónoma?</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-25-cuanto-sobreeditan-los-agentes-de-codigo-y-por-que-e.html"><span>Anterior, edición del 25 de noviembre</span><b>¿Cuánto sobreeditan los agentes de código y por qué? Estudio empírico de ediciones innecesarias en parches de repositorio</b></a>
+      <a class="siguiente" href="2026-11-25-evolink-bench-evaluar-agentes-que-evolucionan-en-sec.html"><span>Siguiente, edición del 25 de noviembre</span><b>EvoLink-Bench: evaluar agentes que evolucionan en secuencias de tareas largas y dependientes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

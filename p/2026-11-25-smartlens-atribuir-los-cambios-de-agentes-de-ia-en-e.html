@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SmartLens: atribuir los cambios de agentes de IA en el IDE para revisar, aprender y medir riesgo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b2da78e39db7" data-version="2" data-id="b2da78e39db7" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de noviembre de 2026</span><span>Pieza 4 de 5</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">SmartLens: atribuir los cambios de agentes de IA en el IDE para revisar, aprender y medir riesgo</h1>
+      <p class="titulo-original" lang="en">SmartLens: Turning AI Agent Changes into Learning, Review, and Risk Signals in the IDE</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.34377">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="b2da78e39db7" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b2da78e39db7" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b2da78e39db7" data-titulo="SmartLens: atribuir los cambios de agentes de IA en el IDE para revisar, aprender y medir riesgo" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>250 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de codificación con IA ahora editan muchos archivos, ejecutan comandos y hacen commits en nombre del desarrollador. Los desarrolladores actúan cada vez más como gestores de agentes: describen una tarea, la delegan y reciben un conjunto de archivos modificados. La responsabilidad recae en el desarrollador, que debe comprender, verificar, publicar y, idealmente, aprender de lo que se cambió, a menudo habiendo visto poco más que un diff.</p>
+<p>Esta delegación crea tres problemas concretos.</p>
+<p><strong>La verificación lleva tiempo.</strong> Los desarrolladores dedican una gran parte de su esfuerzo a leer y verificar código generado. En un ensayo aleatorizado, desarrolladores OSS experimentados fueron en realidad más lentos con herramientas de IA, aunque creían que eran más rápidos.</p>
+<p><strong>Se acumula deuda cognitiva.</strong> El desarrollador ya no conoce los detalles del trabajo delegado. Esta deuda es inherente a cualquier delegación, pero se vuelve dañina cuando el desarrollador ya no puede recuperar el conocimiento necesario para modificar el trabajo. Los desarrolladores también dejan de practicar lo que delegan. Un experimento encontró que los desarrolladores que delegaron en IA aprendieron menos sobre una nueva librería.</p>
+<p><strong>El código sin dueño y con alto churn predice defectos.</strong> Los archivos que cambian a menudo y que nadie en el equipo posee realmente son un predictor conocido de bugs. Los agentes pueden aumentar tanto el churn como la pérdida de propiedad.</p>
+<p>Los IDEs actuales solo ofrecen ayuda parcial. Git blame muestra quién hizo commit de cada línea, y herramientas recientes registran qué líneas commiteadas fueron escritas por IA. Sin embargo, estas herramientas solo cubren código commiteado, y algunas solo cubren agentes que se ejecutan dentro del IDE. Antes de un commit, el IDE muestra una línea escrita por un agente de la misma manera que una línea tecleada por el desarrollador. Estas herramientas usan la atribución para blame o paneles de uso, no para apoyar al desarrollador durante la revisión.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>SmartLens recopila señales de atribución mientras el desarrollador y sus agentes trabajan, y luego calcula tres vistas bajo demanda a partir de la atribución y el historial de Git.</p>
+<h3>Atribución de cambios</h3>
+<p>Ninguna señal por separado puede separar de forma fiable las ediciones del agente de las ediciones del desarrollador. SmartLens combina varias señales:</p>
+<ul class="lista">
+<li><strong>Cambios externos en disco.</strong> Agentes CLI como Claude Code, Codex o Aider escriben archivos directamente en disco. El IDE detecta estos cambios cuando actualiza su sistema de archivos virtual, y SmartLens los registra como ediciones del agente. Las operaciones de Git (checkout, rebase, merge) también cambian archivos en disco. SmartLens las detecta mediante cambios en los archivos de estado de Git e ignora los cambios de archivos durante un breve período de silencio (5 s por defecto) después de ellas.</li>
+<li><strong>Ediciones del desarrollador.</strong> Las ediciones realizadas en el editor del IDE se registran como ediciones del desarrollador. Cuando el IDE recarga un documento debido a un cambio externo, esta recarga no se cuenta, de modo que la edición del agente no se cuenta doblemente.</li>
+<li><strong>Log de hooks del agente.</strong> Muchos agentes soportan hooks de ciclo de vida. Un hook de una línea añade un registro JSON (archivo, agente, marca de tiempo) a un log después de cada edición. Esta es la señal más precisa y también cubre agentes que editan a través del IDE.</li>
+<li><strong>Historial de Git.</strong> Para el trabajo commiteado, SmartLens marca un commit como commit de agente si su autor o un trailer Co-authored-by coincide con una lista configurable de identidades de agente.</li>
+</ul>
+<p>Para cada archivo con cambios pendientes, SmartLens cuenta las ediciones del agente y las ediciones del desarrollador desde el último commit. Clasifica el archivo como <strong>Agent</strong> (solo ediciones del agente), <strong>Mixed</strong> (ambas), <strong>Developer</strong> (solo desarrollador) o <strong>Unknown</strong>. Cada clase recibe una puntuación de origen: 1.0 para Agent, 0.6 para Mixed, 0.0 para Developer y 0.3 para Unknown.</p>
+<h3>Modelo del desarrollador</h3>
+<p>SmartLens identifica al desarrollador por su dirección de correo electrónico de Git y analiza los últimos N commits (300 por defecto). Para cada archivo, calcula el número de commits, el número de autores, la proporción de líneas añadidas de commits de agente y la familiaridad del desarrollador, es decir, la proporción de líneas añadidas que el desarrollador escribió por sí mismo.</p>
+<h3>Las tres vistas</h3>
+<p><strong>Learn</strong> extrae características de las líneas añadidas: APIs importadas, anotaciones y características del lenguaje como records, sealed types, pattern matching, streams o try-with-resources. La extracción es léxica, porque debe funcionar sobre fragmentos de diff que no se pueden analizar. SmartLens informa de características que usó el agente y que están ausentes del vocabulario propio del desarrollador, ordenadas por frecuencia, con una breve explicación y un enlace a un ejemplo.</p>
+<p><strong>Understand</strong> ordena los cambios pendientes mediante una fórmula de prioridad de revisión que combina la puntuación de origen, el tamaño del cambio y la falta de familiaridad del desarrollador. El término de origen refleja que el código generado por IA necesita una verificación cuidadosa. El término de tamaño refleja que los defectos en parches más grandes tienen más probabilidades de pasar desapercibidos. El término de familiaridad refleja que el código sobre el que un desarrollador sabe poco es más difícil de juzgar.</p>
+<p><strong>Risk</strong> puntúa cada archivo usando el churn normalizado, la proporción de líneas escritas por agentes, la falta de familiaridad del desarrollador y un factor de propiedad dispersa. El churn sigue siendo el factor principal, pero un archivo se posiciona más arriba si lo escribieron agentes y el desarrollador no lo conoce. Los archivos dotfile y los archivos Markdown se ignoran.</p>
+<h3>Implementación</h3>
+<p>SmartLens está implementado en Java como un plugin de IntelliJ Platform (IntelliJ IDEA 2025.1 y posteriores) con unas 2,3k líneas de código en 49 clases. No necesita acceso a la red ni un LLM. Los datos de atribución se almacenan en el archivo de espacio de trabajo por usuario del IDE. El análisis se ejecuta como una tarea en segundo plano cancelable.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Precisión de la atribución (RQ1)</h3>
+<p>Los autores escribieron 12 escenarios que se ejecutan en una instancia headless de IntelliJ sobre un repositorio Git real. SmartLens atribuyó correctamente 8 de 12 escenarios de IDE guionizados. Los cuatro fallos estaban en puntos ciegos esperados:</p>
+<ul class="lista">
+<li>El desarrollador tecleando dentro de la ventana de recarga de 3 s tras una edición del agente se pierde.</li>
+<li>Los asistentes dentro del IDE que escriben a través del editor parecen del desarrollador (a menos que haya una entrada de hook, en cuyo caso el archivo pasa a Mixed en lugar de Agent).</li>
+<li>Los formateadores externos parecen agentes.</li>
+</ul>
+<p>Una ablación sin el período de silencio de Git redujo la precisión a 7 de 12, confirmando que el período de silencio es necesario para evitar atribuir un checkout a un agente.</p>
+<h3>Resultados de Learn en repositorios OSS (RQ2)</h3>
+<p>Los autores buscaron en GitHub commits con un trailer Co-Authored-By: Claude, conservaron repositorios Java y Kotlin y seleccionaron 8 que cubren historiales humanos largos con uso reciente de agentes, proyectos escritos mayoritariamente por agentes y un control con casi ningún uso de agente.</p>
+<p>En estos repositorios, los agentes introdujeron hasta 253 habilidades que no aparecen en los commits propios del desarrollador principal. Por ejemplo, en el repositorio <code>wisp</code> (95 % de líneas de IA), los agentes introdujeron 253 nuevas características incluyendo Kotlin coroutines y anotaciones de Room. En <code>lifx-client</code> (19 % de líneas de IA), los agentes introdujeron 60 nuevas características incluyendo anotaciones de nulabilidad JSpecify, records y switch en forma de flecha.</p>
+<p>Se encontraron dos problemas. Primero, la primera versión informaba de las clases propias del proyecto como "habilidades"; esto se corrigió excluyendo las importaciones de paquetes declarados en el proyecto. Segundo, en repositorios escritos mayoritariamente por agentes, casi todos los commits son co-autores, de modo que el vocabulario del repositorio queda casi vacío y cada característica del agente cuenta como nueva.</p>
+<h3>Ranking de Risk (RQ2)</h3>
+<p>Los archivos se ordenaron sobre el primer 80 % de cada historial. Los 10 primeros se comprobaron contra archivos modificados por commits de corrección (asunto que contiene fix, bug, regression o revert) en el 20 % restante. El ranking de SmartLens nunca fue peor que el churn simple y fue mejor en tres repositorios. Comparado con el churn reciente, los resultados fueron mixtos: SmartLens fue mejor en dos repositorios y peor en dos. Los archivos escritos por agentes han sido modificados recientemente por definición, de modo que parte de la mejora sobre el churn simple se debe a la recencia. Con uno a 20 commits de corrección por repositorio, estas cifras son solo indicativas.</p>
+<h3>Amenazas a la validez</h3>
+<p>Los escenarios son sintéticos y miden el comportamiento en casos conocidos, no la precisión en uso real. Los repositorios son una pequeña muestra de conveniencia encontrada mediante una única convención de trailer; los commits de agente sin trailers se cuentan como humanos. La familiaridad usa solo la autoría, no la actividad de lectura. Los commits de corrección se identifican por palabras clave, una heurística común pero ruidosa. Learn informa de características pero no comprueba si los desarrolladores realmente aprenden de ellas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>SmartLens está dirigido a desarrolladores profesionales que gestionan agentes de codificación con IA. Convierte la atribución de cambios en tres señales accionables: qué aprender, qué revisar primero y dónde se está acumulando riesgo. El plugin, los scripts de estudio y los datos se publican como código abierto.</p>
+<p>Las mejoras previstas incluyen la atribución a nivel de método usando el modelo de código del IDE, un vocabulario del desarrollador que abarque varios repositorios, un término explícito de recencia en la puntuación de Risk y explicaciones y ejercicios generados por LLM para los elementos de Learn. Se planea un estudio con usuarios en el que los participantes revisen conjuntos de cambios realizados por agentes con defectos sembrados, con y sin SmartLens, y se les evalúe una semana después sobre las habilidades informadas por Learn.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Instala IntelliJ IDEA 2025.1 o posterior.</li>
+<li>Instala el plugin SmartLens desde el repositorio en <code>https://github.com/vahidetemadi/smartlens</code>.</li>
+<li>Abre cualquier repositorio Git con archivos Java o Kotlin.</li>
+<li>Abre la ventana de herramienta mediante <strong>Tools | SmartLens</strong>.</li>
+<li>Revisa el panel Overview para ver las cifras principales, los cambios pendientes por origen, las nuevas habilidades que más usó el agente y el mapa de hotspots.</li>
+<li>Cambia a la pestaña <strong>Understand</strong> para ver los cambios pendientes ordenados por prioridad de revisión.</li>
+<li>Cambia a la pestaña <strong>Learn</strong> para ver las características que usó el agente y que están ausentes de tu propio historial de commits.</li>
+<li>Cambia a la pestaña <strong>Risk</strong> para ver los archivos hotspot ordenados por churn, proporción de agente y falta de familiaridad.</li>
+<li>Opcionalmente, configura un hook de agente para registrar ediciones y obtener una atribución más precisa.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html">«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-25-evolink-bench-evaluar-agentes-que-evolucionan-en-sec.html"><span>Anterior, edición del 25 de noviembre</span><b>EvoLink-Bench: evaluar agentes que evolucionan en secuencias de tareas largas y dependientes</b></a>
+      <a class="siguiente" href="2026-11-25-que-mide-realmente-la-mejora-por-skills-auditoria-de.html"><span>Siguiente, edición del 25 de noviembre</span><b>Qué mide realmente la mejora por skills: auditoría de SkillsBench a nivel de código fuente</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

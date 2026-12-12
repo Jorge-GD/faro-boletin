@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Salud del contexto en trabajo agentic: medir la calidad de la información que dan los humanos a los agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 27 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-27" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d373bb6885a0" data-version="2" data-id="d373bb6885a0" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 27 de noviembre de 2026</span><span>Pieza 4 de 5</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Salud del contexto en trabajo agentic: medir la calidad de la información que dan los humanos a los agentes</h1>
+      <p class="titulo-original" lang="en">DevEx is for Humans, AX is for Agents: Measuring Context Health in Agentic Software Work</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.33480">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="d373bb6885a0" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d373bb6885a0" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d373bb6885a0" data-titulo="Salud del contexto en trabajo agentic: medir la calidad de la información que dan los humanos a los agentes" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-27-salud-del-contexto-en-trabajo-agentic-medir-la-calid">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>143 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El gasto en IA por desarrollador pasó de 63 $ a 1.314 $ en cuatro trimestres en más de 500 organizaciones de ingeniería. Sin embargo, la proporción mediana de innovación—el porcentaje de tiempo de ingeniería dedicado a nuevas funcionalidades—solo aumentó del 57 % al 59 %. Esta brecha sugiere que el gasto por sí solo no garantiza una mayor ejecución.</p>
+<p>Los agentes de programación tienen éxito o fracasan según el contexto que les aporta el humano. El contexto incluye instrucciones, requisitos, contenido del repositorio, documentos recuperados, interacciones previas y salidas de herramientas. Cuando este contexto está desactualizado, incompleto o es contradictorio, los agentes no pueden rendir al máximo.</p>
+<p>La investigación sobre Developer Experience (DevEx) ha examinado durante mucho tiempo las condiciones en las que se produce el trabajo, no solo el trabajo generado. Marcos como SPACE y EngThrive tratan la productividad como algo multidimensional. Una pregunta análoga se aplica a los agentes: ¿disponen de las condiciones que necesitan para trabajar eficazmente? Medir la actividad y la finalización de tareas es necesario, pero diagnosticar los impedimentos requiere evidencia sobre las condiciones encontradas durante la ejecución.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>AX operacionaliza cuatro dimensiones del marco CAFE(S) como instrumento de puntuación para transcripciones de sesiones:</p>
+<ul class="lista">
+<li><strong>Clarity</strong>: si el agente puede comprender la solicitud.</li>
+<li><strong>Actionability</strong>: si el humano enuncia un objetivo, restricciones y una definición de hecho.</li>
+<li><strong>Fidelity</strong>: si la información aportada es precisa y completa.</li>
+<li><strong>Efficiency</strong>: si el contexto favorece una ejecución ágil.</li>
+</ul>
+<p>Security se trata como un umbral excluyente y no como una dimensión de fricción, por lo que queda fuera del alcance.</p>
+<p>Un modelo de lenguaje guiado por rúbrica puntúa cada dimensión de 1 a 5 y explica lo que el humano podría haber aportado. La escala de cinco puntos utiliza anclajes específicos por dimensión sobre una escala común de fricción relacionada con el contexto:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Puntuación</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>Progreso directo sin recuperación</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Recuperación trivial</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Recuperación acotada (línea base normal y competente)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Recuperación sustancial</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Deficiencia incapacitante</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los evaluadores parten de 3 y ajustan en función de la evidencia. Cada dimensión requiere su propia evidencia de respaldo. Un único problema contextual puede afectar a varias dimensiones. Una recuperación exitosa no borra una deficiencia anterior. La evaluación se centra en las instrucciones y materiales aportados y en la coherencia de la interacción. La dificultad inherente de la tarea, la competencia del agente y los fallos operativos quedan fuera de su alcance de puntuación.</p>
+<p>El modelo evaluador que realiza la evaluación retrospectiva puede ser distinto del modelo que ejecutó originalmente la tarea.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Tres estudios complementarios pusieron a prueba el modelo AX:</p>
+<p><strong>Análisis de encuesta.</strong> En la Stack Overflow Developer Survey se retuvieron 9.753 encuestados. De ellos, 7.847 reportaron al menos un problema de contexto y 336 reportaron un contexto adecuado. Los encuestados que reportaron problemas de contexto tenían menos probabilidades de valorar la IA como muy útil en las siete actividades examinadas (12–28 %). Seis de siete comparaciones tenían intervalos de confianza del 95 % sin ajustar que excluían el uno. Se trata de asociaciones observacionales que no establecen causalidad.</p>
+<p><strong>Valoraciones naturalistas de sesiones.</strong> En 882 sesiones valoradas de una muestra piloto de 1.000, Actionability obtuvo las valoraciones más bajas: el 59,6 % de las valoraciones fueron iguales o inferiores a 3, frente al 26,6 % de Fidelity. Las valoraciones fueron más bajas en sesiones más largas. La revisión no ciega de 15 sesiones muestreadas aleatoriamente por un investigador encontró que todas las puntuaciones eran razonables y las explicaciones estaban respaldadas.</p>
+<p><strong>Estudio controlado de escenarios.</strong> Se inyectaron defectos de contexto en una tarea de análisis de datos y se ejecutó doce veces. Todas las condiciones con defecto utilizaron más <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> que la línea base limpia (media +91 %). Cinco modelos evaluadores señalaron entre el 50 y el 85 % de las dimensiones objetivo y entre el 14 y el 36 % de las dimensiones no objetivo. Los defectos de Fidelity se detectaron de forma más consistente (22 de 25 evaluaciones objetivo señaladas). Los defectos de Actionability se detectaron con menos frecuencia (13 de 25).</p>
+<p><strong>Letra pequeña.</strong> Las intervenciones del escenario no quedaron perfectamente aisladas. Un autor implicado en el desarrollo de CAFE(S) diseñó las intervenciones y actuó como participante humano. La documentación correctiva estaba accesible en el espacio de trabajo compartido. Las siglas descriptivas eran visibles en los nombres de las condiciones para cuatro de cinco evaluadores. El análisis de encuesta es transversal y no ajusta por características de confusión. Las evaluaciones naturalistas utilizaron conversaciones exportadas; algunas condiciones encontradas durante la ejecución no fueron observables. Dado que las intervenciones no quedaron perfectamente aisladas, los resultados del escenario son exploratorios.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>AX proporciona a los equipos evidencia estructurada y accionable sobre la fricción relacionada con el contexto, que complementa las medidas de salida y de resultado. Hace avanzar CAFE de una descripción conceptual de la calidad del contexto hacia una práctica de medición explícita. Actionability emergió como la prioridad más clara: obtuvo las valoraciones más bajas en la práctica y fue la dimensión más difícil de detectar para los evaluadores. Las señales en dimensiones no objetivo emparejaron con mayor frecuencia Clarity con Actionability, lo que convierte la frontera entre estas dos dimensiones en una prioridad para la calibración.</p>
+<p>AX complementa las comprobaciones de disponibilidad de información, las evaluaciones de modelos, entornos de ejecución y herramientas, y las medidas independientes de resultados y uso de recursos. Los hallazgos de AX revisados podrían ayudar a los equipos a aclarar requisitos, corregir conocimiento compartido y mejorar el contexto aportado al trabajo posterior.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Recopila una transcripción de sesión.</strong> Exporta una sesión reciente de programación agéntica en la que el agente tuvo dificultades, requirió múltiples intentos de recuperación o produjo una salida subóptima.</p>
+</li>
+<li>
+<p><strong>Prepara la rúbrica.</strong> Utiliza la escala de cinco puntos: 5 = progreso directo, 4 = recuperación trivial, 3 = recuperación acotada, 2 = recuperación sustancial, 1 = deficiencia incapacitante. Empieza en 3 y ajusta en función de la evidencia.</p>
+</li>
+<li>
+<p><strong>Puntúa cada dimensión.</strong> Para Clarity, Actionability, Fidelity y Efficiency, asigna una puntuación de 1 a 5. Exige evidencia de respaldo para cualquier deducción. Ten en cuenta que un único problema puede afectar a varias dimensiones.</p>
+</li>
+<li>
+<p><strong>Redacta la explicación.</strong> Para cada dimensión puntuada por debajo de 3, describe lo que el humano podría haber aportado de forma diferente: instrucciones más claras, restricciones explícitas, una definición de hecho o información más precisa.</p>
+</li>
+<li>
+<p><strong>Identifica la prioridad.</strong> Compara las cuatro puntuaciones. La dimensión con la puntuación más baja es tu objetivo de mejora con mayor palanca. En el estudio, Actionability fue con diferencia la dimensión más débil en sesiones reales.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html">¿Cambia el enfoque de la tarea el comportamiento de Claude Code? Estudio preliminar</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html">Cuando un diagnóstico plausible empeora la reparación de código verificada</a> <span class="rotulo">La confirma otra pieza.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html"><span>Anterior, edición del 27 de noviembre</span><b>Feedback externo para que agentes de código baratos reparen violaciones de reglas</b></a>
+      <a class="siguiente" href="2026-11-27-cuanto-esfuerzo-necesita-un-revisor-de-codigo-con-ia.html"><span>Siguiente, edición del 27 de noviembre</span><b>Cuánto esfuerzo necesita un revisor de código con IA: pruebas con Claude 5.5 sobre parches que parecen correctos</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

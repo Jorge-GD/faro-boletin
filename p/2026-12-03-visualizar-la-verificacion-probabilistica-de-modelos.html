@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visualizar la verificación probabilística de modelos: un marco interactivo para CTMC. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 3 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-03" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="8cfddcb09076" data-version="2" data-id="8cfddcb09076" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 3 de diciembre de 2026</span><span>Pieza 3 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Visualizar la verificación probabilística de modelos: un marco interactivo para CTMC</h1>
+      <p class="titulo-original" lang="en">Visualizing Probabilistic Model Checking: An Interactive Framework for CTMCs</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.02476">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="8cfddcb09076" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="8cfddcb09076" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="8cfddcb09076" data-titulo="Visualizar la verificación probabilística de modelos: un marco interactivo para CTMC" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-03-visualizar-la-verificacion-probabilistica-de-modelos">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>138 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La verificación probabilística de modelos (PMC) es una técnica automatizada de verificación formal para calcular y verificar propiedades cuantitativas de modelos estocásticos. Las cadenas de Markov de tiempo continuo (CTMCs) son el formalismo de modelado dominante en estos ámbitos. Sin embargo, interpretar las salidas numéricas brutas generadas por los motores de PMC sigue siendo complejo.</p>
+<p>A medida que los modelos escalan, introducen espacios de estados masivos con variables de alta dimensión. Su comportamiento está gobernado por distribuciones de probabilidad que evolucionan continuamente en el tiempo. Las herramientas PMC existentes exponen estos resultados numéricos principalmente como números estáticos. Los investigadores con frecuencia tienen dificultades para construir intuición sobre el comportamiento del modelo, depurar los supuestos subyacentes o comprender cómo los resultados de la verificación formal emergen de la dinámica a nivel de estado.</p>
+<p>Esta brecha de interpretabilidad es particularmente grave en ámbitos como la biología sintética. La explosión del espacio de estados impide con frecuencia la verificación directa debido al coste computacional. La generación de contraejemplos para CTMCs se vuelve rápidamente intratable. No existe ninguna herramienta de generación de contraejemplos para el análisis transitorio de CTMCs. Los investigadores recurren a técnicas de abstracción y refinamiento del espacio de estados, pero los algoritmos de refinamiento totalmente automatizados suelen ser insuficientes para modelos complejos. Esto hace necesario un enfoque human-in-the-loop donde los expertos del dominio evalúen y guíen manualmente el proceso de abstracción.</p>
+<p>Las herramientas de visualización existentes como PMC-VIS y MDPVis se centran predominantemente en modelos discretos en el tiempo y no deterministas. Estas no logran capturar la dinámica temporal inherente a las CTMCs. Las herramientas que sí admiten CTMCs suelen centrarse en rutas de ejecución aisladas o recurrir a diagramas nodo-enlace básicos. Estas representaciones gráficas tradicionales son fundamentalmente estáticas, carecen de interactividad significativa y sufren graves limitaciones de escalabilidad. Rápidamente degeneran en distribuciones enredadas donde el exceso de líneas superpuestas hace imposible leer el modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El marco consta de un pipeline automatizado de procesamiento de datos en el backend y un panel de control en el frontend diseñado para el análisis multivariante sincronizado en el tiempo.</p>
+<p><strong>Pipeline de procesamiento de datos.</strong> El pipeline utiliza la API Python de stormpy para construir programáticamente modelos CTMC dispersos a partir de formatos PRISM estándar o JSON personalizados. Se conecta con los motores de análisis transitorio de Storm para calcular vectores de probabilidad de cada estado alcanzable a lo largo de una rejilla temporal definida. Simultáneamente exporta la matriz de tasas de transición y las valoraciones explícitas de variables de alta dimensión para cada ID de estado. A continuación, el pipeline calcula coordenadas espaciales 2D y 3D aplicando reducción de dimensionalidad (t-SNE o UMAP) directamente sobre los vectores de estado de d dimensiones. Para modelos fuertemente abstraídos, admite distribuciones dirigidas por fuerzas (Fruchterman–Reingold) para preservar la conectividad topológica estructural. Todos los datos se serializan en formato columnar Apache Parquet para interacciones de baja latencia.</p>
+<p><strong>Panel de control del frontend.</strong> El panel integra varias vistas coordinadas sincronizadas por un controlador global de línea de tiempo:</p>
+<ul class="lista">
+<li>
+<p><strong>Vista de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">Embedding</button> de Estados (Grafo de red):</strong> Cada estado se representa como un nodo en sus coordenadas 2D o 3D precalculadas. Los colores de los nodos se mapean dinámicamente a probabilidades transitorias (mediante escalas lineales o logarítmicas) o a variables de estado específicas. Las aristas de transición se ocultan de forma predeterminada para mitigar la saturación visual. Cuando los usuarios hacen zoom o seleccionan un subconjunto de nodos, los paneles de asistencia se actualizan para reflejar únicamente ese vecindario local, incluyendo una tabla de Top-10 Estados Probables y una Vista de Transiciones con mapas de calor de flujo de probabilidad.</p>
+</li>
+<li>
+<p><strong>Gráfico de Coordenadas Paralelas (PCP):</strong> Cada variable de estado se mapea a ejes verticales. Los usuarios pueden aplicar umbrales cuantitativos de forma interactiva mediante selección (brushing). Esta acción está vinculada bidireccionalmente con la Vista de Embedding de Estados, resaltando inmediatamente el subconjunto de estados correspondiente dentro de la topología global.</p>
+</li>
+<li>
+<p><strong>Controlador Global de Línea de Tiempo:</strong> A medida que los usuarios ajustan el tiempo de simulación, la disposición geométrica permanece fija para preservar el mapa mental. Las intensidades de color de los nodos, las distribuciones del PCP y los paneles auxiliares se actualizan simultáneamente para reflejar el desplazamiento de la masa de probabilidad transitoria.</p>
+</li>
+</ul>
+<p>El marco está estructurado como una aplicación web desacoplada. El backend utiliza Python y stormpy. El frontend está construido con Plotly Dash y React.js, aprovechando la aceleración WebGL para renderizar geometrías de transición directamente mediante búferes GPU.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El marco fue evaluado en dos modelos procedentes de suites de benchmarks estándar de PMC.</p>
+<p><strong>Genetic Toggle Switch.</strong> Este modelo compacto 2D presenta dos proteínas represoras competidoras (LacI y TetR). Se evaluó la propiedad de alcanzabilidad P=?[♢0,180]. La constante de IPTG se modificó a 100, desplazando la dinámica de evento raro original (10⁻¹³) hacia un rango de probabilidad más interpretable. El modelo concreto se comparó con varias variaciones de abstracción generadas manualmente.</p>
+<p>La abstracción inicial L0 tenía un valor de propiedad de 0,5688. El análisis visual reveló que la masa de probabilidad se acumulaba cerca de un corredor crítico, pero TetR = 5 estaba ausente de la rejilla. Tras reasignar el presupuesto de la rejilla basándose en la estructura de flujo de probabilidad observada, el modelo resultante L2 tenía exactamente 266 estados, pero su valor de propiedad ascendió a 0,6242. Esto está solo 0,006 por debajo del valor concreto, reduciendo el error en aproximadamente un 90 % respecto a L1 y en un 95 % respecto a L0. La comparación L1–L2 aísla el valor de la guía visual: ambos modelos tienen el mismo número de estados, sin embargo reasignar el mismo presupuesto según la estructura de flujo de probabilidad observada produce una abstracción sustancialmente más precisa.</p>
+<p><strong>Cyclic Server Polling System.</strong> Este modelo genera un espacio de estados de 10 dimensiones que comprende la ubicación del servidor, la acción del servidor y el estado de ocho estaciones independientes. La propiedad CSL adaptada P=?[♢≤0,05(s = 4 ∧ a = 0)] mide la alcanzabilidad transitoria de un nodo intermedio. Diferentes técnicas de reducción de dimensionalidad proporcionaron perspectivas muy distintas. La disposición Spring dirigida por fuerzas reconstruyó con éxito el comportamiento cíclico macroscópico, formando un anillo topológico continuo. En contraste, t-SNE y UMAP priorizaron los vecindarios locales, rompiendo el anillo macroscópico para agrupar estados según los estados binarios de estaciones individuales. El PCP sincronizado de 10 ejes siguió siendo esencial para el filtrado multivariante exacto.</p>
+<p><strong>Letra pequeña.</strong> La cadena concreta en el estudio de caso Genetic Toggle Switch se utiliza como referencia controlada para validar que las regiones resaltadas visualmente corresponden a errores reales de abstracción. No constituye un requisito del flujo de trabajo previsto. Para CTMCs de mayor tamaño, el flujo de trabajo parte de una abstracción tratable y utiliza el análisis visual para identificar dónde se acumula la masa transitoria. Sin una referencia concreta, esta guía es diagnóstica más que un certificado formal de exactitud. La extensión del flujo de trabajo de refinamiento a espacios de estados sustancialmente mayores sigue siendo trabajo futuro. Las abstracciones en el estudio de caso son granulaciones espaciales gruesas de una CTMC de nacimiento–muerte, conceptualmente análogas al τ-leaping de Gillespie pero con un engrosamiento del espacio de estados en lugar del tiempo. La construcción preserva la deriva esperada pero infla la varianza local de salto, por lo que es aproximada más que una bisimulación correcta.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El marco sirve como entorno de diagnóstico visual para evaluar y depurar refinamientos de abstracción del espacio de estados en sistemas estocásticos complejos. Transforma los resultados de PMC de salidas numéricas estáticas en una visualización interpretable de la dinámica estocástica del sistema. La herramienta está diseñada para apoyar el modelado exploratorio, los flujos de trabajo de refinamiento de abstracción y el uso educativo para que los estudiantes comprendan de forma intuitiva la dinámica estocástica compleja.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno.</strong> Instala Python con el paquete stormpy. Clona el repositorio del marco e instala las dependencias del frontend (Plotly Dash, React.js).</p>
+</li>
+<li>
+<p><strong>Prepara un modelo.</strong> Obtén un modelo pequeño de CTMC de Población en formato PRISM (p. ej., una red de reacciones química simple o un circuito genético compacto). Asegúrate de que el modelo tenga un espacio de estados manejable para la exploración inicial.</p>
+</li>
+<li>
+<p><strong>Ejecuta el pipeline de extracción de datos.</strong> Ejecuta el script del pipeline basado en stormpy para calcular distribuciones de probabilidad transitoria a lo largo de una rejilla temporal. Esto genera la matriz de tasas de transición, las valoraciones de variables de estado y los vectores de probabilidad para todos los estados alcanzables.</p>
+</li>
+<li>
+<p><strong>Genera embeddings.</strong> Aplica t-SNE o UMAP a los vectores de estado de d dimensiones para producir coordenadas espaciales 2D o 3D. Alternativamente, utiliza la opción de disposición dirigida por fuerzas para modelos fuertemente abstraídos.</p>
+</li>
+<li>
+<p><strong>Inicia el panel de control.</strong> Arranca el frontend web y carga los datos serializados en Parquet. Utiliza el controlador global de línea de tiempo para animar la masa de probabilidad transitoria a lo largo del tiempo. Observa cómo cambian los colores de los nodos a medida que la probabilidad fluye a través del espacio de estados.</p>
+</li>
+<li>
+<p><strong>Explora con filtrado PCP.</strong> Utiliza el Gráfico de Coordenadas Paralelas para aplicar selección (brushing) a lo largo de los ejes de variables de estado. Observa cómo el subconjunto seleccionado se resalta bidireccionalmente en la vista de embedding. Ajusta el umbral mínimo de probabilidad para aislar la masa de probabilidad activa.</p>
+</li>
+<li>
+<p><strong>Diagnostica la calidad de la abstracción.</strong> Si trabajas con un modelo abstraído, identifica regiones donde la masa de probabilidad parece atascada artificialmente o donde las transiciones parecen discontinuas. Utiliza la guía visual para determinar dónde debe aumentarse la resolución de la rejilla.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec.html"><span>Anterior, edición del 3 de diciembre</span><b>Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes</b></a>
+      <a class="siguiente" href="2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html"><span>Siguiente, edición del 3 de diciembre</span><b>Cuando un diagnóstico plausible empeora la reparación de código verificada</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

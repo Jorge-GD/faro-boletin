@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entrenando el próximo Olmo con TPUs de Google Cloud. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="cf110853a2fa" data-version="1" data-id="cf110853a2fa" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">16</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 16 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Entrenando el próximo Olmo con TPUs de Google Cloud</h1>
+      <p class="titulo-original" lang="en">Training the next Olmo with Google Cloud TPUs</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/allenai/google-cloud-neurips">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="cf110853a2fa" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="cf110853a2fa" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="cf110853a2fa" data-titulo="Entrenando el próximo Olmo con TPUs de Google Cloud" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-entrenando-el-proximo-olmo-con-tpus-de-google-cloud">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>41 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Entrenar modelos de lenguaje grandes a escala requiere presupuestos de cómputo enormes. Los modelos cerrados ocultan sus recetas de entrenamiento, lo que dificulta que la comunidad estudie o reproduzca resultados. Los modelos abiertos como Olmo abordan esto publicando pesos, datos de entrenamiento y código. Sin embargo, escalar una receta abierta a nuevos stacks de hardware y software introduce desafíos de portabilidad. Las implementaciones específicas de cada framework pueden divergir en las curvas de pérdida y en los resultados de evaluación, con riesgo de regresiones silenciosas. El equipo necesitaba verificar que la receta de entrenamiento de Olmo se comportara de forma consistente en PyTorch y JAX antes de comprometerse con una ejecución a gran escala en TPU.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El nuevo modelo Olmo utiliza una arquitectura mixture-of-experts. Cada capa mixture-of-experts enruta un <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> a 8 de sus 256 expertos enrutados, más un experto compartido que procesa cada token. Solo 4,1 mil millones de los 72,6 mil millones de parámetros del modelo están activos para cualquier token dado.</p>
+<p>El modelo también emplea un mecanismo de atención híbrido. Cada octava capa utiliza atención completa, que puede retroceder sobre tokens individuales del contexto. Las capas restantes utilizan Kimi Delta Attention, una forma de atención lineal que mantiene un resumen de tamaño fijo de los tokens anteriores. Esto produce una razón de atención híbrida de 7:1.</p>
+<p>El equipo incorporó EMO, un enfoque para entrenar grupos de expertos que se especializan en dominios como matemáticas y código. Inicialmente, el conjunto de expertos para cada documento se seleccionaba en función de todos sus tokens. Esto introdujo una discrepancia entre entrenamiento e inferencia, porque el enrutador podía usar información de posiciones posteriores de un documento para seleccionar expertos para sus tokens iniciales. Seis días después de iniciado el preentrenamiento, la estrategia de enrutamiento cambió de modo que el conjunto de expertos para cada token se seleccionaba únicamente en función del texto que el modelo había visto hasta ese punto.</p>
+<p>Antes de escalar, el equipo convirtió checkpoints entre Olmo-core de Ai2, basado en PyTorch, y MaxText de Google Cloud. Ambos trainers se ejecutaron con el mismo data loader y una medición de pérdida alineada. Produjeron curvas de pérdida y resultados de evaluación coincidentes. Google Cloud optimizó el stack completo de entrenamiento a través de JAX, MaxText, Cloud Pathways (ejecutando single-controller en 768 hosts), kernels personalizados de Pallas y GKE.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La ejecución de preentrenamiento utilizó una única slice de 3.072 chips Cloud TPU v4. De las 422 horas de wall-clock, 406,5 (96,3 %) se destinaron a pasos de entrenamiento, 7,0 (1,7 %) a checkpointing y evaluación, y 8,4 (2,0 %) a recuperación de reinicios no planificados. El MFU máximo aumentó del 12 % a principios de octubre a ~30 % en la ejecución principal.</p>
+<p>En evaluaciones preliminares, el modelo rindió a la par o mejor que Olmo 3 32B usando aproximadamente un 70 % menos de cómputo de entrenamiento. Los resultados iniciales sugieren que subconjuntos sustancialmente menores de los expertos del modelo pueden retener gran parte de su capacidad en ciertas tareas.</p>
+<p>El postentrenamiento aún estaba en curso en el momento de la redacción. El preentrenamiento finalizó el 18 de noviembre. El mid-training con una nueva mezcla de datos y el supervised <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> se ejecutaron ambos en la misma slice de TPU. El reinforcement learning estaba en marcha. Las capacidades finales del modelo, las comparaciones con otros modelos abiertos y los requisitos de recursos se compartirán una vez que el postentrenamiento esté completo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta colaboración demuestra que una receta de entrenamiento completamente abierta puede trasladarse a un stack de hardware y software diferente. El objetivo es hacer que los modelos abiertos capaces sean más eficientes de entrenar y más fáciles de estudiar y sobre los que construir. Ai2 tiene como objetivo un lanzamiento a principios de 2027 para esta próxima versión de Olmo. Los investigadores pueden solicitar acceso anticipado a checkpoints para investigación no comercial.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Visita la página de lanzamiento de Ai2 con los modelos Olmo publicados previamente, los datos de entrenamiento y el código.</li>
+<li>Revisa el trabajo de reproducción de Olmo 3 7B, donde Google Cloud igualó los resultados de evaluación usando MaxText y Cloud TPUs.</li>
+<li>Explora la explicación de EMO para entender cómo el enrutamiento de expertos especializados por dominio difiere del enrutamiento mixture-of-experts estándar.</li>
+<li>Si te interesa el próximo Olmo, envía una solicitud de acceso anticipado a checkpoints para investigación no comercial.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-de-vibe-coding-a-verified-coding-verificacion-asisti.html"><span>Anterior, edición del 11 de diciembre</span><b>De vibe-coding a verified-coding: verificación asistida por IA de un fork de vLLM</b></a>
+      <a class="siguiente" href="2026-12-11-stackevolve-optimizacion-autonoma-de-sistemas-de-ia.html"><span>Siguiente, edición del 11 de diciembre</span><b>StackEvolve: optimización autónoma de sistemas de IA con agentes de código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

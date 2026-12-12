@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contratos de frontera para acotar la autonomía de agentes de código en mantenimiento. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 31 de octubre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-10-31" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="53354ee47f8c" data-version="2" data-id="53354ee47f8c" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 31 de octubre de 2026</span><span>Pieza 1 de 2</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">Contratos de frontera para acotar la autonomía de agentes de código en mantenimiento</h1>
+      <p class="titulo-original" lang="en">Toward Bounding Coding-Agent Autonomy in Software Maintenance: A Pilot Study of Boundary Contracts</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.01265">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="53354ee47f8c" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="53354ee47f8c" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="53354ee47f8c" data-titulo="Contratos de frontera para acotar la autonomía de agentes de código en mantenimiento" data-version="2" data-receta="en-es-3923a684" data-slug="2026-10-31-contratos-de-frontera-para-acotar-la-autonomia-de-ag">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>88 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El mantenimiento de software a nivel de repositorio exige que los agentes razonen sobre múltiples artefactos conectados: controladores, implementaciones de servicios, objetos de transferencia de datos, mapeos de persistencia, archivos de configuración y pruebas de regresión. Un artefacto puede ser relevante para una tarea sin ser un objetivo de edición apropiado. Un controlador puede requerir inspección para comprender una ruta de API mientras que la ruta en sí debe permanecer sin cambios. Inversamente, una prueba de regresión puede no mencionarse en la solicitud del usuario pero aun así requerir modificación para completar la tarea.</p>
+<p>Los flujos de trabajo actuales de agentes de programación proporcionan búsqueda en el repositorio, recuperación y exploración asistida por herramientas. Estos mecanismos ayudan a responder qué artefactos pueden contener evidencia útil. Sin embargo, el agente aún debe inferir decisiones específicas de la tarea: qué artefactos pueden editarse, cuáles solo deben inspeccionarse, cuáles son requeridos para la finalización y cuáles deben permanecer sin cambios. En el mantenimiento empresarial, estas decisiones suelen estar guiadas por convenciones arquitectónicas, prácticas de mantenimiento, restricciones de interfaz y expectativas de pruebas que los desarrolladores humanos interpretan como parte de la tarea.</p>
+<p>La brecha central no es el acceso al repositorio. Proporcionar a un agente más contexto no necesariamente especifica sus acciones permitidas o requeridas sobre ese contexto. La relevancia no implica editabilidad, y la editabilidad no implica obligación. El artículo caracteriza esto como la diferencia entre la relevancia informacional de un artefacto y su rol operativo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Boundary Contracts son una representación legible por máquina que asigna roles operativos específicos de la tarea a los artefactos de software. El contrato no prescribe la implementación ni proporciona el parche esperado. En cambio, define el espacio operativo dentro del cual el agente de programación realiza la exploración del repositorio y el mantenimiento.</p>
+<p>El diseño actual captura cuatro roles operativos:</p>
+<ul class="lista">
+<li><strong>Editable</strong>: artefactos que el agente tiene permitido modificar.</li>
+<li><strong>Inspect-only</strong>: artefactos que pueden proporcionar evidencia pero deben permanecer sin cambios.</li>
+<li><strong>Required</strong>: artefactos o tipos de artefactos esperados para participar en la finalización de la tarea.</li>
+<li><strong>Protected</strong>: artefactos que no deben modificarse para el cambio solicitado.</li>
+</ul>
+<p>Estos roles se expresan mediante campos como <code>allowed_read_paths</code>, <code>allowed_edit_paths</code>, <code>must_edit</code>, <code>inspect_only</code>, <code>must_not_edit</code> y <code>violation_rules</code> específicos de la tarea. Por ejemplo, un controlador de API puede ser relevante para comprender una solicitud mientras permanece como solo-inspección, mientras que una prueba de regresión puede ser requerida aunque no se nombre explícitamente en la solicitud.</p>
+<p>Boundary Contracts se generan a partir de conocimiento de mantenimiento reutilizable en lugar de ser elaborados manualmente como respuestas doradas específicas de la tarea. Antes de que se procesen las solicitudes individuales, la información del repositorio se organiza en una base de conocimiento de mantenimiento que contiene inventario del repositorio, unidades de mantenimiento, relaciones entre artefactos, esquemas recurrentes de tipos de cambio y reglas de mantenimiento. Una unidad de mantenimiento representa un conjunto de artefactos que comúnmente participan juntos en el mantenimiento. Un esquema de tipo de cambio captura un patrón de mantenimiento recurrente, como añadir un campo de respuesta.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El estudio piloto utiliza un repositorio empresarial real que contiene más de 2.900 artefactos Java y XML. Se construyeron ocho grupos recurrentes de tareas de mantenimiento, cada uno conteniendo cinco instancias de tarea, produciendo 40 tareas de mantenimiento a nivel de repositorio que abarcan 34 unidades de mantenimiento esperadas distintas. El mismo agente de programación basado en Codex se comparó con y sin información de Boundary Contract.</p>
+<p><strong>Resultados clave en 40 tareas:</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Baseline</th>
+<th>Con Boundary Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1 de selección macro</td>
+<td>0.440</td>
+<td>0.682</td>
+</tr>
+<tr>
+<td>F1 de selección micro</td>
+<td>0.438</td>
+<td>0.726</td>
+</tr>
+<tr>
+<td>Ediciones esperadas omitidas</td>
+<td>62</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Ediciones extra</td>
+<td>56</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Cobertura de comportamiento requerido</td>
+<td>0.429</td>
+<td>0.673</td>
+</tr>
+<tr>
+<td>Defectos bloqueantes</td>
+<td>52</td>
+<td>26</td>
+</tr>
+<tr>
+<td>Pruebas requeridas satisfechas</td>
+<td>11/40</td>
+<td>26/40</td>
+</tr>
+<tr>
+<td>Parches estrictamente aceptables</td>
+<td>9/40</td>
+<td>18/40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para sondear si las mejoras se explican únicamente por una mejor localización de archivos, los autores analizan adicionalmente 21 tareas en las que ambas condiciones modifican al menos un archivo idéntico. Las diferencias persisten en la selectividad de edición y los resultados del parche, lo que proporciona evidencia inicial de que los roles explícitos de artefactos pueden influir en el comportamiento de mantenimiento más allá de la localización por sí sola.</p>
+<p><strong>Letra pequeña y limitaciones:</strong></p>
+<ul class="lista">
+<li>El piloto utiliza un repositorio empresarial, 40 tareas y una única configuración de agente basado en Codex.</li>
+<li>Los resultados de los parches se evalúan mediante registros de evaluación predefinidos basados en parches en lugar de la ejecución completa del conjunto de pruebas del repositorio. La corrección en tiempo de ejecución no se establece.</li>
+<li>Cada tarea se ejecutó solo una vez por condición, por lo que la variabilidad entre ejecuciones no se estima.</li>
+<li>El piloto evalúa el efecto combinado de los roles de artefactos candidatos y no mide de forma independiente la precisión de la generación de límites.</li>
+<li>El análisis de archivos compartidos no elimina completamente la localización como posible explicación.</li>
+<li>La codificación de parches fue verificada manualmente por un evaluador pero no incluye codificación doble independiente ni análisis de acuerdo entre evaluadores.</li>
+<li>El piloto no establece la eficacia general de Boundary Contracts a través de repositorios, lenguajes de programación o arquitecturas de agentes de programación.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Boundary Contracts abordan una pregunta de investigación más amplia: ¿cómo deben generarse, validarse, revisarse y finalmente aplicarse los límites operativos de los agentes de programación a medida que el mantenimiento a nivel de repositorio se vuelve cada vez más autónomo? La abstracción es relevante siempre que los agentes de programación operen sobre bases de código existentes con restricciones arquitectónicas, requisitos de estabilidad de interfaz y expectativas de pruebas coordinadas.</p>
+<p>Las preguntas abiertas incluyen cómo deben generarse los límites, cuánta tolerancia a errores de límite puede tener un agente y cómo la calidad del límite se propaga en los resultados del parche. Las futuras evaluaciones deberían medir la calidad del límite directamente comparando límites candidatos con expectativas de mantenimiento definidas de forma independiente.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Selecciona una tarea de mantenimiento pequeña</strong> en un repositorio que conozcas bien—idealmente una que toque múltiples artefactos (p. ej., añadir un campo a una respuesta de API requiere cambios en un controlador, un DTO, un servicio y una prueba).</li>
+<li><strong>Escribe un Boundary Contract mínimo</strong> como archivo JSON o YAML con cuatro campos: <code>allowed_edit_paths</code> (archivos que el agente puede modificar), <code>inspect_only</code> (archivos que proporcionan contexto pero no deben cambiarse), <code>must_edit</code> (artefactos requeridos para la finalización, aunque no se mencionen en la solicitud) y <code>must_not_edit</code> (archivos que deben permanecer sin cambios).</li>
+<li><strong>Ejecuta tu agente de programación dos veces</strong> sobre la misma tarea: una vez solo con la solicitud en lenguaje natural, y otra vez con la solicitud más el Boundary Contract añadido al prompt o proporcionado como contexto estructurado.</li>
+<li><strong>Compara el alcance de edición</strong>: cuenta qué archivos modifica cada ejecución. Comprueba si la ejecución con Boundary Contract evita ediciones en archivos protegidos y cubre artefactos requeridos que el baseline omitió.</li>
+<li><strong>Evalúa la calidad del parche</strong>: verifica si el parche con Boundary Contract satisface la intención de mantenimiento de forma más completa, particularmente en cuanto a cobertura de pruebas y estabilidad de interfaz.</li>
+</ol>
+<p>Esta comparación rápida refleja el diseño controlado del piloto y puede revelar si los roles operativos explícitos cambian el comportamiento del agente en tu propio contexto de repositorio.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-09-30-ruleevolve-reglas-de-codigo-que-evolucionan-solas-pa.html"><span>Anterior, edición del 30 de septiembre</span><b>RuleEvolve: reglas de código que evolucionan solas para agentes de programación</b></a>
+      <a class="siguiente" href="2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html"><span>Siguiente, edición del 31 de octubre</span><b>yoars: gobernar equipos humano-agente mediante el protocolo de mensajes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Medí el coste de contexto de 13.658 servidores MCP: la mayoría son baratos, unos pocos se comen toda la ventana. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 29 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-29" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a2562fd8830a" data-version="2" data-id="a2562fd8830a" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 29 de noviembre de 2026</span><span>Pieza 3 de 3</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">Medí el coste de contexto de 13.658 servidores MCP: la mayoría son baratos, unos pocos se comen toda la ventana</h1>
+      <p class="titulo-original" lang="en">I measured the context cost of 13,658 live MCP servers — most are cheap, a few eat your whole window</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/serverdex/i-measured-the-context-cost-of-13658-live-mcp-servers-most-are-cheap-a-few-eat-your-whole-window-3kp0">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="a2562fd8830a" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a2562fd8830a" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a2562fd8830a" data-titulo="Medí el coste de contexto de 13.658 servidores MCP: la mayoría son baratos, unos pocos se comen toda la ventana" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-29-medi-el-coste-de-contexto-de-13-658-servidores-mcp-l">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>130 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cuando un cliente <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> se conecta a un servidor, el servidor devuelve inmediatamente su respuesta completa de <code>tools/list</code>. Esto incluye el nombre, la descripción y el esquema JSON de entrada de cada herramienta. Ese texto ocupa la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> del modelo durante toda la sesión, independientemente de si se llega a llamar alguna herramienta.</p>
+<p>Este costo es invisible para la mayoría de los usuarios. Nadie publica la sobrecarga en <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de un servidor dado. La premisa en las discusiones de la comunidad es que "MCP está inflado", pero la realidad es más matizada. El problema se concentra en un conjunto pequeño de servidores, y la causa raíz es más específica que simplemente tener demasiadas herramientas.</p>
+<p>El costo se acumula con cada servidor que agregas. Conectar cinco servidores medianos coloca aproximadamente 25.000 tokens de definiciones en el contexto antes de que comience cualquier trabajo útil. Conectar cinco servidores pesados puede consumir una ventana de contexto completa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El autor midió el costo en tokens de cada servidor MCP alojado en el registro oficial sin credenciales ni cuentas. Para cada servidor, una solicitud <code>initialize</code> simple fue seguida de <code>tools/list</code>, y el texto devuelto se contó usando la aproximación estándar de caracteres divididos entre 4.</p>
+<p>La medición cubrió 13.658 servidores que respondieron al handshake, produciendo un total de 314.067 definiciones de herramientas. El servidor mediano expone 13 herramientas y cuesta 4.971 tokens, aproximadamente el 2,5 % de una ventana de contexto de 200K.</p>
+<p>La distribución está fuertemente sesgada. 10.251 servidores (75 %) cuestan menos de 10.000 tokens. El 10 % superior supera los 44.260 tokens. Tres servidores superan los 200.000 tokens, cada uno individualmente desbordando una ventana completa del tamaño de Claude con nada más que su lista de herramientas.</p>
+<p>El hallazgo clave es que el costo en tokens apenas correlaciona con la cantidad de herramientas. Customermates expone 63 herramientas pero cuesta 216.491 tokens (3.436 tokens por herramienta). Agent Data Tools expone 674 herramientas pero cuesta 208.609 tokens (310 tokens por herramienta). Los servidores útiles más ligeros gastan unos 45 tokens por herramienta, una dispersión de aproximadamente 76x para la misma unidad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Los servidores más pesados, medidos en vivo, son:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>#</th>
+<th>Servidor</th>
+<th>Herramientas</th>
+<th>Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LeanrIQ</td>
+<td>139</td>
+<td>236.687</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Customermates</td>
+<td>63</td>
+<td>216.491</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Agent Data Tools</td>
+<td>674</td>
+<td>208.609</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Groundsocial</td>
+<td>593</td>
+<td>199.503</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Vee3</td>
+<td>269</td>
+<td>199.224</td>
+</tr>
+</tbody>
+</table></div>
+<p>Conectar cualquiera de estos consume desde el 83 % hasta más de una ventana completa de 200K antes de tu primer mensaje.</p>
+<p>En dinero real a $3 por millón de tokens de entrada: el servidor mediano cuesta aproximadamente $0,015 en cargarse. El 10 % superior cuesta unos $0,13 por turno. El más pesado cuesta unos $0,71 por turno, si es que cabe. Sin <button type="button" class="glosario-termino" data-termino="prompt-caching" aria-expanded="false">prompt caching</button>, estas definiciones se reenvían en cada mensaje. Una sesión de 30 turnos contra un servidor pesado en el p90 cuesta aproximadamente $4 solo en descripciones de herramientas.</p>
+<p>Más allá de los tokens, la cantidad de herramientas afecta la precisión. 1.982 servidores incluyen 51 o más herramientas. Superando aproximadamente 30–50 herramientas, los modelos tienden a seleccionar la correcta con menos fiabilidad. Un servidor inflado te cobra dos veces: en tokens y en llamadas incorrectas a herramientas.</p>
+<p>La letra pequeña: los conteos de tokens usan la aproximación de caracteres divididos entre 4. Las cifras de reducción por búsqueda de herramientas y ejecución de código son mediciones publicadas por Anthropic, no verificadas de forma independiente aquí. Los datos reflejan una única instantánea diaria del 28 de noviembre de 2026.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Dos soluciones están disponibles, ambas medidas por Anthropic:</p>
+<p><strong>Búsqueda de herramientas</strong> carga solo los nombres de las herramientas y obtiene una definición completa cuando el modelo realmente la necesita. Anthropic reporta que esto recorta una configuración de cinco servidores de aproximadamente 77.000 tokens a aproximadamente 8.700, una reducción del 85 %. Claude Code habilita esto por defecto y limita un único resultado MCP a 25.000 tokens.</p>
+<p><strong>Ejecución de código contra MCP</strong> permite al modelo llamar herramientas a través de código generado en lugar de cargar cada esquema. El ejemplo destacado de Anthropic pasa de 150.000 tokens a 2.000.</p>
+<p>Para creadores de servidores: elimina herramientas muertas, acorta las descripciones a una sola oración concisa, aplana los esquemas y divide los servidores monolíticos en servidores enfocados que un cliente pueda cargar selectivamente.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Conéctate a cualquier servidor MCP y lee su respuesta de <code>tools/list</code>.</li>
+<li>Cuenta los caracteres en la respuesta y divide entre 4. Ese es tu impuesto en tokens.</li>
+<li>Divide esa cifra entre tu cantidad de herramientas. Si superas aproximadamente 500 tokens por herramienta, el problema son tus descripciones, no tu cantidad de herramientas.</li>
+<li>Compara con el ranking del MCP Context-Cost Index en vivo. Si tu servidor cae en el 10 % superior, estás costando a los usuarios una porción significativa de su ventana de contexto y aumentando el riesgo de llamadas incorrectas a herramientas.</li>
+<li>Para arreglarlo: recorta cada descripción a una sola oración, aplana los esquemas anidados y elimina cualquier herramienta que no se esté usando activamente.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-29-dame-5-minutos-por-test-y-te-digo-si-puede-fallar.html"><span>Anterior, edición del 29 de noviembre</span><b>Dame 5 minutos por test y te digo si puede fallar</b></a>
+      <a class="siguiente" href="2026-11-30-demo-minima-de-webmcp-en-chrome-herramientas-tipadas.html"><span>Siguiente, edición del 30 de noviembre</span><b>Demo mínima de WebMCP en Chrome: herramientas tipadas, probadas en headless y usadas por un agente</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

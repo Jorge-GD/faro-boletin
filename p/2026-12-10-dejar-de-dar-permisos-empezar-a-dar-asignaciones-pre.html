@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dejar de dar permisos, empezar a dar asignaciones: presupuestos para agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2ba912b99b4f" data-version="1" data-id="2ba912b99b4f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">5</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 5 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Dejar de dar permisos, empezar a dar asignaciones: presupuestos para agentes</h1>
+      <p class="titulo-original" lang="en">Stop Giving Permissions. Start Giving Allowances.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/debashish_ghosal/stop-giving-permissions-start-giving-allowances-6an">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="2ba912b99b4f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2ba912b99b4f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2ba912b99b4f" data-titulo="Dejar de dar permisos, empezar a dar asignaciones: presupuestos para agentes" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-dejar-de-dar-permisos-empezar-a-dar-asignaciones-pre">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los permisos estáticos asumen un riesgo estático. Un permiso concedido el lunes sigue activo el viernes, mucho después de que el contexto que lo justificó haya expirado. Un agente que obtuvo escritura el lunes tiene escritura el viernes a las 17:00, justo cuando el bug se publica.</p>
+<p>El riesgo del agente no es constante. Crece con la degradación del contexto, la ambigüedad de la tarea y el tiempo de ejecución sin supervisión. El mismo agente con un contexto fresco y una tarea clara tiene un perfil de riesgo distinto al del mismo agente nueve horas dentro de una ejecución autónoma con un objetivo desviado. Los permisos estáticos tratan ambos casos de forma idéntica.</p>
+<p>La discrepancia central es estructural: un permiso responde a "¿puede este agente hacer X en algún momento?". La pregunta que realmente importa es "¿cuánta X debería poder hacer este agente por hora?". Los permisos son estructuralmente incapaces de responderla.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Una asignación es un presupuesto aplicado en un punto de control que el agente no puede sortear: la capa de llamadas a herramientas, un proxy o el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>. Tiene cuatro parámetros de política:</p>
+<p><strong>El presupuesto.</strong> Definido por clase de acción, por ventana temporal. Veinte envíos por hora. Cincuenta dólares por día. Cinco operaciones irreversibles por semana. Definirlo por clase importa porque una llamada a shell y una escritura de archivo son monedas distintas.</p>
+<p><strong>El comportamiento de agotamiento.</strong> Cuando el presupuesto llega a cero, el agente encola o aborta. Encolar es adecuado para trabajo reversible: el lote espera a que la ventana se renueve. Abortar es adecuado para acciones irreversibles y debería ser el comportamiento por defecto: un agente que agota su presupuesto irreversible debería detenerse y escalar, no acumular una cola de la categoría más peligrosa.</p>
+<p><strong>La política de arrastre.</strong> La capacidad no gastada no debería acumularse. Las horas no usadas no se acumulan en un superpresupuesto del viernes por la tarde, porque todo el sentido de una tasa es que no confía en la acumulación sin límite.</p>
+<p><strong>La recarga.</strong> Un humano puede elevar el presupuesto explícitamente, con un registro. Esta es la válvula de escape. Sin ella, los ingenieros sortearán el esquema en una semana. La recarga convierte el presupuesto de obstáculo en decisión.</p>
+<p>Diseña primero el comportamiento de agotamiento. Un presupuesto que se puede encolar es un planificador. Un presupuesto que aborta es un freno. La mayoría de flotas de agentes necesitan ambos, aplicados a distintas clases de acción.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El autor ejecuta presupuestos en sus propios agentes y describe escenarios de fallo como objetivos de diseño, no como cifras de producción a escala de flota. La afirmación es el modelo en sí, que se puede probar en un fin de semana.</p>
+<p><strong>Ejemplo práctico — un agente que envía correos a clientes:</strong></p>
+<ul class="lista">
+<li>Asignación: veinte envíos por hora, cinco dólares de gasto por día, cero acciones irreversibles sin confirmación.</li>
+<li>Agotamiento: encolar envíos, abortar gasto. Sin arrastre. Recarga disponible para el humano de guardia.</li>
+</ul>
+<p><strong>Escenarios de fallo bajo esta asignación:</strong></p>
+<ul class="lista">
+<li>Un bug de reintento intenta enviar 400 correos: obtiene 20, el resto se encola. Un humano ve una cola creciente de envíos idénticos en cuestión de minutos y detiene el lote. Peor caso: 20 correos, acotado, registrado.</li>
+<li>Una inyección de prompt intenta exfiltrar datos mediante una API costosa: quema cinco dólares y se le deniega.</li>
+<li>Un agente confundido intenta borrar una tabla: puerta de confirmación, nada ocurre sin un humano.</li>
+</ul>
+<p>Cada escenario que habría sido un informe de incidente se convierte en una línea en el registro de presupuesto. El mejor caso del modelo de permisos para los mismos bugs es "el permiso estático casualmente no cubría eso", lo cual es suerte disfrazada de archivo de configuración.</p>
+<p><strong>La objeción honesta:</strong> los permisos los aplica el sistema operativo y la API; los presupuestos los aplica tu código. La respuesta es aplicar el control en un punto que el agente no pueda saltarse. Un presupuesto aplicado en el prompt es decoración. Un presupuesto aplicado en la ruta de llamada es un control, igual que una regla de denegación.</p>
+<p><strong>Composición con permisos:</strong> la arquitectura limpia es ambas cosas, en capas. Los permisos definen qué existe en el mundo del agente: qué herramientas, alcances, directorios. Son el suelo. Las asignaciones definen con qué velocidad se mueve el agente por ese mundo. Los permisos sin asignaciones son seguros hasta que son catastróficos, porque nada acota la tasa de daño dentro del alcance concedido. Las asignaciones sin permisos son límites de velocidad en un coche sin frenos en una carretera de acantilado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Las asignaciones son el control de seguridad más barato que puedes construir para una flota de agentes. Convierten el riesgo de binario a tasa, que es la forma en la que siempre estuvo realmente. La pregunta abierta es: ¿cuál sería la asignación horaria de acciones irreversibles de tu agente? Si la respuesta honesta es "no hay ningún número", actualmente nada está acotando tu peor caso.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige un agente y una clase de acción.</strong> Selecciona una única llamada a herramienta que el agente haga con frecuencia: escrituras de archivos, llamadas a API o envíos de correo.</li>
+<li><strong>Identifica el punto de aplicación.</strong> Encuentra la capa por la que ya pasa cada acción: el manejador de llamadas a herramientas, un proxy o el harness.</li>
+<li><strong>Establece un presupuesto.</strong> Elige un número que resulte seguro, por ejemplo, diez acciones por hora para esa clase.</li>
+<li><strong>Define el comportamiento de agotamiento.</strong> Encolar si la acción es reversible. Abortar y escalar si es irreversible.</li>
+<li><strong>Desactiva el arrastre.</strong> La capacidad no gastada no se transfiere al período siguiente.</li>
+<li><strong>Añade una vía de recarga humana.</strong> Un mecanismo simple para elevar el presupuesto con un motivo registrado.</li>
+<li><strong>Observa qué ocurre cuando se activa.</strong> Registra cada bloqueo. Revisa el registro. La primera vez que se active un bloqueo de presupuesto, dejarás de pensar en los presupuestos como contabilidad y empezarás a pensar en ellos como un control de seguridad que resulta ser medible.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-evohint-pistas-entrenables-que-evolucionan-con-el-ar.html"><span>Anterior, edición del 10 de diciembre</span><b>EvoHint: pistas entrenables que evolucionan con el arnés del agente</b></a>
+      <a class="siguiente" href="2026-12-10-preservar-la-intencion-del-desarrollador-en-la-ingen.html"><span>Siguiente, edición del 10 de diciembre</span><b>Preservar la intención del desarrollador en la ingeniería de software asistida por IA</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Context Clash: conflictos entre instrucciones de agentes de código en distintas herramientas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9ff82496752e" data-version="2" data-id="9ff82496752e" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">7</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 2 de diciembre de 2026</span><span>Pieza 7 de 8</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Context Clash: conflictos entre instrucciones de agentes de código en distintas herramientas</h1>
+      <p class="titulo-original" lang="en">Context Clash: Prevalence and Limits of Lightweight Detectors for Cross-Tool Coding-Agent Instruction Conflicts</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.00485">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="9ff82496752e" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9ff82496752e" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9ff82496752e" data-titulo="Context Clash: conflictos entre instrucciones de agentes de código en distintas herramientas" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>154 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los archivos de instrucciones a nivel de repositorio actúan como configuración persistente para los agentes de código con IA. Indican a un agente qué comando ejecuta las pruebas, dónde pertenecen los componentes, qué APIs están obsoletas o qué archivos no deben editarse nunca. A diferencia de un README, estos archivos se cargan habitualmente como contexto persistente, por lo que su redacción altera directamente las decisiones de un agente y el coste de la sesión.</p>
+<p>La interfaz está fragmentada. Claude Code, GitHub Copilot, Gemini CLI, Cursor y los agentes independientes de herramienta reconocen distintos nombres de archivo y reglas de ámbito. Los equipos que dan soporte a más de una herramienta suelen mantener archivos paralelos. Esto crea un problema de mantenimiento: un comando de build se actualiza en un archivo, una versión se incrementa en otro y una regla arquitectónica sobrevive en un tercero. Los tres archivos pueden parecer sensatos de forma aislada mientras prescriben acciones incompatibles.</p>
+<p>Considérese un proyecto muestreado. CLAUDE.md prohíbe <code>uv run python test.py</code> y sugiere <code>bash test</code> o <code>uv run test.py</code> en su lugar. Las reglas de Cursor del mismo proyecto dan el comando prohibido como ejemplo de cómo un agente en segundo plano debería ejecutar un script existente. Dos desarrolladores que usan asistentes distintos podrían recibir consejo opuesto sobre la misma tarea.</p>
+<p>La diferencia textual por sí sola no es un conflicto. La configuración específica de cada herramienta puede ser complementaria, y dos comandos pueden ser correctos para distintos paquetes o entornos. Un conflicto se cuenta solo cuando las declaraciones comparten un sujeto y un ámbito operativo pero no pueden satisfacerse juntas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Diseño del estudio</h3>
+<p>El estudio combina muestreo probabilístico con anotación independiente de documentos completos y estimación de prevalencia basada en el diseño. Un marco público de 40.585 repositorios se filtró hasta 516 con al menos dos archivos de instrucciones específicos de herramienta, lo que produjo 687 pares de archivos. Una muestra probabilística de 128 repositorios aportó 241 pares de archivos para revisión independiente. La adjudicación humana produjo 38 conflictos y 203 no conflictos. Se reservó un conjunto de prueba reservado disjunto por repositorio, con 77 repositorios y 149 pares de archivos, para la evaluación de detectores.</p>
+<h3>Protocolo de anotación</h3>
+<p>Dos anotadores revisaron de forma independiente cada par de archivos elegible. Utilizaron un protocolo fijo para el etiquetado confirmatorio. Tras la adjudicación de documentos completos, la extracción de átomos redujo el análisis. Un átomo de instrucción es la declaración normativa o el hecho concreto de repositorio más pequeño con significado propio e independiente. Cada registro vincula el átomo a un fragmento de origen exacto y captura su modalidad, sujeto, acción o hecho, y tipo de orientación.</p>
+<h3>Definición de conflicto</h3>
+<p>Un conflicto requiere que dos declaraciones compartan un sujeto y un ámbito operativo pero no puedan seguirse ambas. El estudio distingue esto de la especialización legítima específica de herramienta. Las comprobaciones de ámbito y la adjudicación de documentos completos reducen el riesgo de tratar diferencias intencionadas como conflictos.</p>
+<h3>Evaluación de detectores</h3>
+<p>Se compararon tres detectores ligeros en el benchmark reservado:</p>
+<ul class="lista">
+<li><strong>Similitud léxica</strong> — mide la superposición superficial de texto entre pares de archivos.</li>
+<li><strong>Natural language inference (NLI)</strong> — evalúa si las declaraciones de un archivo implican, contradicen o son neutras respecto a las del otro.</li>
+<li><strong>Modelo de átomos estructurados</strong> — utiliza un modelo de ocho características construido a partir de átomos de instrucción extraídos.</li>
+</ul>
+<p>Los tres se evaluaron con umbrales elegidos para apuntar a alta precisión. La división de detectores es disjunta por repositorio respecto a los datos de desarrollo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Prevalencia (RQ1)</h3>
+<p>La estimación ponderada por el diseño de la prevalencia de conflictos entre herramientas es del 20,83 %, con un intervalo de confianza del 95 % de bootstrap agrupado por repositorio de 12,87–29,44 %. El límite inferior unilateral conservador del 95 % es del 14,01 %, por encima del umbral práctico preespecificado del 10 %. Los filtros de sensibilidad preespecificados producen estimaciones entre el 18,48 % y el 24,50 %.</p>
+<p>Los dos anotadores independientes coincidieron en 216 de 241 casos (89,63 %), con κ de Cohen = 0,629. De los 25 etiquetados discordantes, la adjudicación resolvió 12 como conflictos y 13 como no conflictos. La revisión del inventario positivo completo también revocó dos positivos concordantes. Las etiquetas finales contienen 38 pares conflictivos y 203 pares no conflictivos, sin ningún par ambiguo.</p>
+<p>Bajo las etiquetas completas del anotador autor, la prevalencia ponderada es del 17,30 % (límite inferior unilateral del 95 %: 11,59 %). Bajo las etiquetas del anotador externo, es del 21,88 % (límite inferior unilateral del 95 %: 14,78 %). La hipótesis se sostiene con cualquiera de los dos conjuntos de etiquetas independientes.</p>
+<h3>Tipos de conflicto</h3>
+<p>En los 38 pares de archivos conflictivos se registraron 58 menciones de tipo. Los conflictos de comandos y toolchain son los más frecuentes (16 menciones), seguidos de los conflictos de estilo y API (11). Los conflictos de polaridad representan 8, arquitectura/ubicación 7, versión/dependencia 6, validación/release 5, otros 4 y seguridad/permiso 1.</p>
+<h3>Rendimiento de detectores (RQ2)</h3>
+<p>Con umbrales elegidos para apuntar a alta precisión, cada uno de los tres detectores recupera a lo sumo un conflicto reservado. La pequeña clase positiva del benchmark (23 positivos reservados) limita la complejidad del modelo y la precisión. Estos resultados dan a los mantenedores poca base para permitir que un detector bloquee commits o reescriba archivos automáticamente.</p>
+<h3>Hallazgo exploratorio post hoc</h3>
+<p>En un análisis exploratorio post hoc, los 37 pares que NLI clasifica más arriba contienen 13 de los 23 conflictos reservados. Esto sugiere que NLI podría ayudar a priorizar la revisión humana, pero el hallazgo no formaba parte del diseño confirmatorio y requiere validación en una muestra independiente.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>La estimación se aplica a proyectos públicos y activos de GitHub en diez lenguas con instrucciones legibles en inglés para múltiples herramientas. Los proyectos privados, los equipos que configuran agentes fuera del repositorio y los monorepos pueden tener tasas diferentes.</li>
+<li>Una única instantánea no puede establecer cuándo ni por qué divergieron los archivos.</li>
+<li>El autor adjudicó las discrepancias, lo que puede introducir un sesgo residual.</li>
+<li>El ruido residual de etiquetado sitúa un límite superior al rendimiento medible de los detectores.</li>
+<li>El modelo de ocho características se basó en solo 15 positivos de desarrollo.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Implicaciones para el mantenimiento</h3>
+<p>Un flujo de trabajo conservador consiste en mantener la política compartida en una única fuente canónica, generar adaptadores ligeros específicos de herramienta donde los formatos lo permitan, asignar la propiedad de las copias restantes y revisar todas las vistas afectadas en el mismo pull request. Una comprobación de CI puede señalar comandos, versiones, rutas y lenguaje modal modificados para revisión sin declararlos conflictos. Los proveedores de herramientas pueden reducir la replicación admitiendo importaciones explícitas, precedencia y procedencia.</p>
+<h3>Implicaciones para la investigación en detectores</h3>
+<p>Un detector debe recuperar los pasajes relevantes y determinar si sus reglas pueden seguirse juntas. Etiquetar los pasajes decisivos permitiría a los investigadores medir los errores de recuperación y de clasificación por separado. Los 203 pares no conflictivos del benchmark proporcionan controles para probar con qué frecuencia una comprobación señalaría archivos compatibles.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Identifica tus archivos de instrucciones específicos de herramienta.</strong> Lista todos los archivos de contexto en la raíz de tu repositorio (p. ej., <code>CLAUDE.md</code>, <code>.cursorrules</code>, <code>AGENTS.md</code>, <code>.github/copilot-instructions.md</code>).</li>
+<li><strong>Elige un sujeto compartido.</strong> Selecciona un comando, una versión o una ruta que aparezca en más de un archivo.</li>
+<li><strong>Compara el ámbito operativo.</strong> Para cada archivo, anota qué acción prescribe para ese sujeto. Comprueba si las instrucciones comparten el mismo sujeto y ámbito.</li>
+<li><strong>Prueba la incompatibilidad.</strong> Pregúntate: ¿pueden seguirse ambas instrucciones simultáneamente? Si una prohíbe lo que otra requiere, tienes un conflicto.</li>
+<li><strong>Consulta el benchmark.</strong> El paquete de replicación en Zenodo incluye el libro de códigos, las etiquetas de pares adjudicadas y las puntuaciones del conjunto reservado. Usa los 203 pares no conflictivos como controles para calibrar tu propio proceso de revisión.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-02-mas-alla-de-rag-para-la-memoria-de-agentes-recuperac.html"><span>Anterior, edición del 2 de diciembre</span><b>Más allá de RAG para la memoria de agentes: recuperación por desacoplamiento y agregación</b></a>
+      <a class="siguiente" href="2026-12-02-code-mode-dar-a-un-agente-una-api-entera-en-unos-1-0.html"><span>Siguiente, edición del 2 de diciembre</span><b>Code Mode: dar a un agente una API entera en unos 1.000 tokens</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

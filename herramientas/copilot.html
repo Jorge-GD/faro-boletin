@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GitHub Copilot. Faro de Alejandría</title>
+<meta name="description" content="Ficha de GitHub Copilot: cómo se instala, qué la hace distinta, qué trae de nuevo y qué cambió.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html" aria-current="page">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<p class="rastro rastro-ficha no-imprimir"><a href="../herramientas.html">Herramientas</a></p>
+
+<article class="ficha" aria-labelledby="t-ficha">
+  <header class="ficha-cabeza">
+    <div>
+      <h1 id="t-ficha">GitHub Copilot</h1>
+      <p class="rotulo">Comprobada el 11-12-2026 con su documentación oficial</p>
+    </div>
+    <div>
+      <ul class="fuentes-lista">
+        <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli">Copilot, instalar la CLI</a></li>
+        <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions">Copilot, instrucciones propias</a></li>
+        <li><a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals">Copilot, facturación por uso</a></li>
+        <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit">Copilot, límite de sesión</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="ficha-con-indice">
+    <nav class="ficha-indice no-imprimir" aria-label="Apartados de la ficha">
+      <ol>
+        <li><a href="#f1">Instalar</a></li>
+        <li><a href="#f2">Lo que la hace distinta</a></li>
+        <li><a href="#f3">Novedades</a></li>
+        <li><a href="#f4">Cambió</a></li>
+        <li><a href="#f-novedades">Novedades desde la última revisión</a></li>
+        <li><a href="#f-piezas">En la biblioteca</a></li>
+      </ol>
+    </nav>
+    <div class="ficha-cuerpo">
+    <section class="ficha-seccion entera" aria-labelledby="f1">
+      <h2 id="f1"><span class="globo" aria-hidden="true">1</span>Instalar</h2>
+<pre><code>curl -fsSL https://gh.io/copilot-install | bash
+</code></pre>
+<p>También con brew install copilot-cli o npm install -g @github/copilot. Pide una suscripción activa de Copilot.</p>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli">Copilot, instalar la CLI</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f2">
+      <h2 id="f2"><span class="globo" aria-hidden="true">2</span>Lo que la hace distinta</h2>
+<p>Es la que más ficheros de instrucciones lee: los suyos, AGENTS.md, CLAUDE.md y GEMINI.md. Todo gasta créditos, y /fleet más.</p>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions">Copilot, instrucciones propias</a>, <a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals">Copilot, facturación por uso</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f3">
+      <h2 id="f3"><span class="globo" aria-hidden="true">3</span>Novedades</h2>
+<ul class="lista">
+<li>Límite de créditos por sesión con --max-ai-credits (vista previa pública).</li>
+<li>Con Copilot Fusion, 30 % de descuento en el coste de los modelos hasta el 31-12-2026.</li>
+</ul>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit">Copilot, límite de sesión</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f4">
+      <h2 id="f4"><span class="globo" aria-hidden="true">4</span>Cambió</h2>
+<p class="cambio"><b>Cambió el 1-6-2026: </b>antes se cobraba por peticiones premium. Ahora se cobra por tokens, en créditos de IA (1 crédito = 0,01 $). Solo siguen con peticiones los planes anuales antiguos. Más razonamiento y más subagentes gastan más créditos. <a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals">Copilot, facturación por uso</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f-novedades">
+      <h2 id="f-novedades">Novedades desde la última revisión</h2>
+      <ul class="entradas">
+        <li class="entrada" data-id="7b467ee777e9" data-buscar="gpt-6.3 astra ya disponible con caracter general en github copilot gpt-6.3 astra in github copilot blog.github.com coding y devtools github copilot" data-temas="coding-y-devtools modelos-y-benchmarks" data-herramientas="copilot"><span class="fecha">12-12-26</span><span><a href="../p/2026-12-12-gpt-6-3-astra-ya-disponible-con-caracter-general-en.html">GPT-6.3 Astra ya disponible con carácter general en GitHub Copilot</a></span><span class="pie">blog.github.com, 4 min</span></li>
+      </ul>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f-piezas">
+      <h2 id="f-piezas">En la biblioteca</h2>
+      <ul class="entradas">
+        <li class="entrada" data-id="559affab3ac8" data-buscar="llamadas programaticas a herramientas en github copilot programmatic tool calling in github copilot blog.github.com coding y devtools github copilot" data-temas="coding-y-devtools agentes-y-orquestadores" data-herramientas="copilot"><span class="fecha">11-12-26</span><span><a href="../p/2026-12-11-llamadas-programaticas-a-herramientas-en-github-copi.html">Llamadas programáticas a herramientas en GitHub Copilot</a></span><span class="pie">blog.github.com, 4 min</span></li>
+        <li class="entrada" data-id="371685fc9429" data-buscar="como refactorizan los agentes de ia y como lo perciben los desarrolladores how ai agents refactor, and how we perceive it arxiv.org coding y devtools github copilot" data-temas="coding-y-devtools agentes-y-orquestadores" data-herramientas="copilot"><span class="fecha">11-12-26</span><span><a href="../p/2026-12-11-como-refactorizan-los-agentes-de-ia-y-como-lo-percib.html">Cómo refactorizan los agentes de IA y cómo lo perciben los desarrolladores</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="e378f0f157bf" data-buscar="filtros de severidad para la revision de codigo de github copilot ya disponibles (ga) severity filters for github copilot code review blog.github.com coding y devtools github copilot" data-temas="coding-y-devtools" data-herramientas="copilot"><span class="fecha">10-12-26</span><span><a href="../p/2026-12-10-filtros-de-severidad-para-la-revision-de-codigo-de-g.html">Filtros de severidad para la revisión de código de GitHub Copilot ya disponibles (GA)</a></span><span class="pie">blog.github.com, 3 min</span></li>
+        <li class="entrada" data-id="2f9ccdae5d65" data-buscar="copilot fusion: agentes de codigo a un tercio del coste copilot fusion blog.github.com agentes y orquestadores claude code github copilot" data-temas="agentes-y-orquestadores coding-y-devtools eficiencia-y-costes" data-herramientas="claude copilot"><span class="fecha">9-12-26</span><span><a href="../p/2026-12-09-copilot-fusion-agentes-de-codigo-a-un-tercio-del-cos.html">Copilot Fusion: agentes de código a un tercio del coste</a></span><span class="pie">blog.github.com, 8 min</span></li>
+        <li class="entrada" data-id="9d249009f4cc" data-buscar="novedades de github copilot en vs code: versiones de noviembre de 2026 github copilot in vs code, november 2026 releases blog.github.com coding y devtools arneses y orquestacion github copilot herramientas y flujos ia github copilot" data-temas="coding-y-devtools agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas="copilot"><span class="fecha">5-12-26</span><span><a href="../p/2026-12-05-novedades-de-github-copilot-en-vs-code-versiones-de.html">Novedades de GitHub Copilot en VS Code: versiones de noviembre de 2026</a></span><span class="pie">blog.github.com, 6 min</span></li>
+        <li class="entrada" data-id="9ff82496752e" data-buscar="context clash: conflictos entre instrucciones de agentes de codigo en distintas herramientas context clash: prevalence and limits of lightweight detectors for cross-tool coding-agent instruction conflicts arxiv.org prompting y contexto deriva de contexto github copilot ingenieria de contexto claude code github copilot" data-temas="prompting-y-contexto coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude copilot"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen.html">Context Clash: conflictos entre instrucciones de agentes de código en distintas herramientas</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="7d2ca2b8649f" data-buscar="mas agentes, menos puntos ciegos: como funciona la revision de codigo de github copilot more agents, fewer blind spots: inside github copilot code review github.blog coding y devtools arneses y orquestacion github copilot verificacion ejecutable github copilot" data-temas="coding-y-devtools eficiencia-y-costes evaluacion-y-seguridad" data-herramientas="copilot"><span class="fecha">1-12-26</span><span><a href="../p/2026-12-01-mas-agentes-menos-puntos-ciegos-como-funciona-la-rev.html">Más agentes, menos puntos ciegos: cómo funciona la revisión de código de GitHub Copilot</a></span><span class="pie">github.blog, 8 min</span></li>
+        <li class="entrada" data-id="ce5fd4bd15ad" data-buscar="feedback externo para que agentes de codigo baratos reparen violaciones de reglas fixed or deleted? external feedback lets cheaper ai coding agents repair rule violations arxiv.org agentes y orquestadores arneses y orquestacion evaluacion y benchmarks scaffolding modelos debiles verificacion ejecutable github copilot" data-temas="agentes-y-orquestadores coding-y-devtools eficiencia-y-costes" data-herramientas="copilot"><span class="fecha">27-11-26</span><span><a href="../p/2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html">Feedback externo para que agentes de código baratos reparen violaciones de reglas</a></span><span class="pie">arxiv.org, 7 min</span></li>
+      </ul>
+    </section>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="GitHub Copilot">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

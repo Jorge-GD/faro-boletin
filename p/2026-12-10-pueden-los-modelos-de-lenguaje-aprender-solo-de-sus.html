@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Pueden los modelos de lenguaje aprender solo de sus fallos en tiempo de prueba?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="da66c7e41d33" data-version="1" data-id="da66c7e41d33" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">25</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 25 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">¿Pueden los modelos de lenguaje aprender solo de sus fallos en tiempo de prueba?</h1>
+      <p class="titulo-original" lang="en">Can Language Models Learn from Failures Alone at Test Time?</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.15433v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="da66c7e41d33" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="da66c7e41d33" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="da66c7e41d33" data-titulo="¿Pueden los modelos de lenguaje aprender solo de sus fallos en tiempo de prueba?" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-pueden-los-modelos-de-lenguaje-aprender-solo-de-sus">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>332 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los paradigmas modernos de inferencia intercambian cómputo adicional por un procesamiento más profundo del problema. El entrenamiento en tiempo de prueba (TTT) amplía esto actualizando los parámetros del modelo sobre una única instancia de problema durante la inferencia. El modelo genera soluciones candidatas, las evalúa y realiza actualizaciones de parámetros de forma iterativa.</p>
+<p>Las aplicaciones TTT existentes suelen operar con retroalimentación escalar de grano fino. Por ejemplo, la ingeniería de kernels de GPU utiliza objetivos continuos como el tiempo de ejecución para medir la calidad de la solución. Dicha retroalimentación convierte la adaptación en un problema de escalada ascendente. Incluso cuando todas las candidatas fallan, las puntuaciones relativas indican qué soluciones están más cerca del éxito.</p>
+<p>Este artículo estudia un régimen sustancialmente diferente. El modelo recibe únicamente trayectorias fallidas, sin puntuación ni clasificación entre ellas. Antes del primer éxito, cada candidata se rechaza simplemente. No hay evidencia directa sobre qué comportamientos deben reforzarse ni qué fallos están más cerca del éxito. La pregunta central es si TTT puede seguir proporcionando ganancias significativas en este régimen de solo fallos.</p>
+<p>Este escenario importa cuando la verificación es costosa. Las soluciones candidatas pueden requerir una evaluación basada en ejecución muy cara. Los problemas más abiertos pueden depender del juicio de un experto para una verificación fiable. Reducir el número de intentos fallidos reduce la cantidad de verificación requerida.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Planteamiento del problema</h3>
+<p>El marco TTT adapta una política de referencia preentrenada π₀ a un único problema de prueba x. En cada iteración s, la política genera un lote de soluciones candidatas. Un evaluador específico del problema proporciona retroalimentación. Basándose en esta retroalimentación, la política se actualiza.</p>
+<p>En el escenario estándar con recompensas escalares, una actualización de gradiente de política centrada en el lote utiliza la diferencia entre la recompensa de cada candidata y la media del lote. Cuando todas las recompensas del lote son idénticas, la estimación del gradiente centrado es cero. Los métodos existentes dependen de la variación en la señal de recompensa para distinguir candidatas mejores de peores.</p>
+<p>En TTT de solo fallos, la retroalimentación se limita a un verificador binario. El verificador indica rechazo o aceptación. Antes del primer éxito, todas las señales de retroalimentación son rechazos idénticos.</p>
+<h3>Por qué el entrenamiento de improbabilidad estándar se queda corto</h3>
+<p>Una estrategia natural es desaprender las trayectorias rechazadas disminuyendo su probabilidad. Unlikelihood Training (UL) aplica una presión negativa más fuerte a los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> muestreados a los que el modelo asigna actualmente mayor probabilidad. El gradiente del logit del token muestreado es igual a la probabilidad del token.</p>
+<p>Este comportamiento resulta problemático para tareas que requieren mucho razonamiento. Las trazas de razonamiento contienen muchos tokens muy predecibles que son localmente correctos a pesar de aparecer en una solución finalmente incorrecta. En problemas de matemáticas, las ecuaciones y cálculos rutinarios reciben una probabilidad muy alta. En problemas de programación, la sintaxis y los patrones estructurales repetidos se asignan con una probabilidad muy alta. UL estándar concentra la presión negativa en estos tokens de alta confianza, aunque pueden no ser los responsables del fallo. Mientras tanto, los tokens de menor probabilidad en puntos de decisión inciertos reciben actualizaciones débiles.</p>
+<h3>CoRed: dos componentes clave</h3>
+<p><strong>Objetivo de improbabilidad suavizado (SMO).</strong> CoRed introduce una pérdida de improbabilidad remodelada controlada por un parámetro γ. Para 0 &lt; γ &lt; 1, el gradiente es mayor que el gradiente UL correspondiente para tokens con probabilidad en (0, 1). La amplificación se concentra en los tokens muestreados de baja probabilidad y disminuye a medida que la probabilidad aumenta. SMO redistribuye la fuerza de actualización hacia decisiones menos seguras en lugar de penalizar tokens de alta confianza que son localmente correctos.</p>
+<p><strong>Restricción KL fija respecto a la política base.</strong> CoRed utiliza una restricción KL para controlar cómo se redistribuye la masa de probabilidad. Esto evita que el modelo derive arbitrariamente de la política base durante la adaptación.</p>
+<p>En conjunto, estos componentes permiten una exploración dirigida que se aleja de las trayectorias fallidas manteniendo la estabilidad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Benchmarks y modelos</h3>
+<p>Los experimentos cubren dos familias de modelos: Qwen3-4B-Instruct y Llama-3.2-3B-Instruct. Se evalúan tres dominios que requieren mucho razonamiento: Countdown, matemáticas y programación competitiva.</p>
+<h3>Resultados clave</h3>
+<p><strong>Problemas de matemáticas.</strong> En problemas difíciles de matemáticas, Qwen3-4B-Instruct alcanza una tasa de resolución del 46,7 % dentro de 4.096 intentos, frente al 20,0 % del muestreo ingenuo. CoRed permite que Qwen3-4B-Instruct resuelva más del doble de problemas que el modelo base congelado dentro de 4.096 intentos.</p>
+<p><strong>Problemas de Codeforces.</strong> El modelo congelado resuelve solo el 6,7 % dentro de 4.096 intentos. CoRed resuelve el 16,7 % utilizando alrededor de 800 intentos por problema.</p>
+<p><strong>Countdown.</strong> CoRed acumula ecuaciones distintas sustancialmente más rápido que el muestreo ingenuo. En problemas representativos, genera aproximadamente el doble de ecuaciones únicas dentro de 128 intentos y encuentra soluciones correctas, mientras que el muestreo ingenuo no encuentra ninguna dentro de 256 intentos.</p>
+<h3>Baselines comparados</h3>
+<p>El artículo compara con Naive Sampling, Unlikelihood Training (UL), Negative Sample Reinforcement (NSR), Entropy Minimization (EM) y Self-<button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">Distillation</button> Policy Optimization (SDPO). CoRed logra el mejor rendimiento general en todos los escenarios.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>Los subconjuntos difíciles dependen del modelo. Los problemas se retienen solo si el muestreo ingenuo desde el modelo base congelado no logra resolverlos dentro de un presupuesto especificado (1.024 intentos para Qwen3-4B-Instruct, 256 para Llama-3.2-3B-Instruct).</li>
+<li>Cada subconjunto difícil se submuestrea a 30 problemas debido al coste computacional.</li>
+<li>En Countdown, solo se evalúa Qwen3-4B-Instruct porque Llama-3.2-3B-Instruct falla completamente.</li>
+<li>El artículo evalúa a lo largo de dos dimensiones: capacidad de resolución (resolver problemas que el modelo base rara vez resuelve) y eficiencia de muestreo (reducir los intentos necesarios para alcanzar el primer éxito).</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Aplicaciones prácticas</h3>
+<p>CoRed está diseñado para escenarios donde la verificación es binaria y costosa. Se aplica a dominios donde las soluciones candidatas requieren evaluación basada en ejecución o juicio experto. El método mejora tanto la capacidad de resolución como la eficiencia de muestreo, reduciendo el número total de intentos necesarios.</p>
+<p>El enfoque es relevante para el descubrimiento matemático, la optimización de algoritmos y la programación competitiva. El análisis en Countdown muestra que la adaptación basada solo en fallos remodela significativamente la exploración posterior, generando cálculos intermedios más diversos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno.</strong> Clona el repositorio en <code>https://github.com/songtao-x/ttt_failure</code>. Instala las dependencias según lo especificado en el repositorio.</p>
+</li>
+<li>
+<p><strong>Selecciona una instancia de problema.</strong> Elige un problema de Countdown o un problema de matemáticas que el modelo base no pueda resolver en un número reducido de intentos.</p>
+</li>
+<li>
+<p><strong>Ejecuta muestreo ingenuo.</strong> Genera soluciones candidatas desde el modelo base congelado. Registra el número de intentos y si se encuentra alguna solución.</p>
+</li>
+<li>
+<p><strong>Ejecuta CoRed.</strong> Inicializa parámetros de adaptación temporal. En cada iteración, genera un lote de candidatas. Aplica el objetivo de improbabilidad suavizado con la restricción KL respecto a la política base. Actualiza los parámetros utilizando solo trayectorias fallidas.</p>
+</li>
+<li>
+<p><strong>Compara resultados.</strong> Rastrea la tasa de resolución acumulada en función del total de intentos. Mide el número de ecuaciones intermedias únicas generadas. Compara con el baseline congelado bajo el mismo presupuesto de intentos.</p>
+</li>
+<li>
+<p><strong>Analiza la exploración.</strong> Extrae y elimina duplicados de los cálculos intermedios de los rollouts. Verifica que CoRed genera una exploración más diversa que el muestreo ingenuo.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-remit-modelado-de-reglas-que-gobiernan-las-acciones.html"><span>Anterior, edición del 10 de diciembre</span><b>Remit: modelado de reglas que gobiernan las acciones de los Agent Skills</b></a>
+      <a class="siguiente" href="2026-12-10-opticslab-pueden-los-agentes-llm-hacer-experimentos.html"><span>Siguiente, edición del 10 de diciembre</span><b>OpticsLab: ¿pueden los agentes LLM hacer experimentos de laboratorio?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

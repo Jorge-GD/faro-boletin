@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr. Claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 31 de agosto de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-08-31" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="ce355ed725f8" data-version="2" data-id="ce355ed725f8" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 31 de agosto de 2026</span><span>Pieza 3 de 3</span><span>Vigente hasta diciembre de 2026</span></p>
+      <h1 id="titulo-pieza">Dr. Claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills</h1>
+      <p class="titulo-original" lang="en">Dr. Claw: An AI Scientist Workspace for Vibe Research</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2609.00365">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="ce355ed725f8" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="ce355ed725f8" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="ce355ed725f8" data-titulo="Dr. Claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills" data-version="2" data-receta="en-es-3923a684" data-slug="2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>65 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Agentes de programación en línea de comandos como Claude Code y Gemini CLI pueden leer y escribir archivos de proyecto y sostener el contexto a lo largo de sesiones largas. Sin embargo, la investigación de extremo a extremo sigue fragmentada entre herramientas de chat, IDEs, terminales y entornos de escritura. Las decisiones que hacen auditable un proceso de investigación rara vez se conservan. Estos agentes optimizan la ejecución, no el control. El plan, las decisiones intermedias y los artefactos que hacen revisable un proceso de investigación quedan dispersos o se pierden. Los humanos disponen de pocos puntos de toma de control explícitos durante la ejecución.</p>
+<p>El cuello de botella es ahora la orquestación del proceso completo, no la capacidad aislada. Los investigadores saltan entre herramientas para la descomposición, la planificación, el seguimiento, la validación y la escritura. Esto debilita la reproducibilidad y la fiabilidad de la entrega. La evidencia en HCI muestra de forma consistente que el coste de la colaboración está dominado por la verificación y el mantenimiento del contexto. La visibilidad del proceso y un control interrumpible son críticos. Las demos existentes mejoran la usabilidad, pero dejan limitada la continuidad del estado entre etapas y la gestión en bucle cerrado de los artefactos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Dr. Claw no introduce otro agente autónomo. Envuelve un agente de programación en línea de comandos existente y añade la capa de estado, control y auditoría que a esos agentes les falta, reutilizando su capacidad de ejecución. El sistema se diseña en torno a un paradigma llamado Vibe Research: un modo controlable con intervención humana en el que un investigador enuncia objetivos y restricciones de alto nivel en lenguaje natural, y la IA los compila en un bucle de investigación ejecutable.</p>
+<p><strong>Cuatro objetos de estado persistente</strong> forman la columna vertebral. El Task Graph rastrea la descomposición de tareas consciente de las dependencias. El Artifact Store gestiona los resultados de la investigación. El Decision Log registra las aprobaciones y revisiones humanas. El Execution Trace mantiene un registro completo de lo que se generó, aprobó, revisó o rechazó. Juntos convierten el historial de interacción en un proceso revisable. Cada interacción con una tarea se modela como una transición de estado: State_{t+1} = f(State_t, Action_t, Obs_t).</p>
+<p><strong>Tres capas colaborativas del sistema</strong> organizan la arquitectura. La capa de Interacción proporciona un espacio de trabajo unificado para el chat, las vistas de tareas, los archivos y las operaciones de versiones. La capa de Orquestación gestiona el estado y el ciclo de vida, desde la intención de alto nivel hasta las tareas de etapa. La capa de Ejecución gestiona la invocación del backend, el retorno de resultados y el manejo de excepciones entre ejecutores heterogéneos. Este diseño permite cambiar de backend sin alterar la semántica del flujo de trabajo.</p>
+<p><strong>El bucle iterativo de trabajo</strong> sigue un ciclo Plan–Execute–Verify–Write-back. A partir de una idea de investigación, el sistema genera un brief estructurado y un plan de tareas consciente de las dependencias. Los usuarios aportan objetivos, restricciones y criterios de aceptación. El sistema descompone las tareas, ejecuta acciones, escribe de vuelta los artefactos y admite revisar/reintentar/traspasar sin perder el estado del proceso. Una política de seguridad restringe todas las acciones en cada paso.</p>
+<p><strong>La biblioteca de habilidades</strong> proporciona capacidades reutilizables organizadas por etapa de investigación. Los usuarios navegan por las habilidades disponibles, filtran por tema (p. ej., Ideation, Experiment, Publication) y añaden nuevas habilidades al proyecto actual. La selección de la habilidad es determinista dado el tipo y la etapa de una tarea, aunque la invocación se sugiere en lugar de imponerse.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La evaluación mantiene fijo el ejecutor de backend (el proveedor codex con el modelo gpt-5.4 bajo un perfil emparejado danger-full-access / approval-never). Codex sin más y Dr. Claw se diferencian únicamente por la capa de orquestación: task graph, artifact store, decision log, execution trace y biblioteca de habilidades. Estas llegan como un único paquete. La comparación mide lo que la capa de orquestación aporta en su conjunto y no puede atribuir la diferencia a un componente único.</p>
+<p>Se utilizaron tres tareas médicas: clasificación de melanoma y nevus en Derm7pt, y una línea base de riesgo a partir de notas clínicas. Cada tarea recibió una instrucción idéntica y no enumerada. La completitud se midió como la fracción de 21 elementos de buenas prácticas de investigación incluidos espontáneamente, puntuada de forma determinista sobre los archivos producidos, sin juicio de ningún modelo en el bucle.</p>
+<p>Dr. Claw gana dos de las tres tareas y empata la tercera, con un 0.952 agrupado frente al 0.873 del agente sin más. La ventaja no está en el modelado: ambas condiciones entrenan tres o más modelos con validación cruzada, calibración, ablación y rigor estadístico; esos elementos se superan con 1.00 en ambos lados. La ventaja reside íntegramente en la higiene de la investigación. Las habilidades de Dr. Claw añaden de forma fiable una sección de limitaciones (0.33 → 1.00 en la tasa de aprobación agrupada), análisis por subgrupos (0.33 → 1.00) y citas bibliográficas reales (0.00 → 0.67; el agente sin más produjo cero en las tres tareas). En el único empate, la auditoría de referencias de Dr. Claw no se activó, así que también se quedó sin citas.</p>
+<p><strong>Letra pequeña y limitaciones:</strong></p>
+<ul class="lista">
+<li>La evaluación es una demostración exploratoria a pequeña escala, no un estudio comparativo con potencia estadística. Las diferencias reportadas son evidencia direccional, no efectos causales ni con potencia estadística.</li>
+<li>Mantener fijo el ejecutor de backend no es una ablación. La brecha observada no puede atribuirse a un componente único. Una ablación de solo-habilidades frente a solo-orquestación sigue siendo el experimento natural a continuación.</li>
+<li>La completitud cuenta cuántos de los 21 componentes de investigación esperados produce una ejecución. Es una medida de cobertura, no una comprobación de corrección. Establecer la solidez científica requeriría una revisión experta artefacto por artefacto.</li>
+<li>El objetivo de comparación es el ejecutor sin más que Dr. Claw envuelve, no un framework de orquestación del estado del arte.</li>
+<li>Las tareas proceden de un único dominio (médico). La transferencia de la biblioteca de habilidades y de la abstracción estructurada del Task Graph a otras áreas de investigación sigue por demostrar.</li>
+<li>La invocación de habilidades se sugiere, pero no se impone. El resolvedor solo puede colocar una sugerencia en el prompt de la tarea.</li>
+<li>Los autores no reclaman innovación a nivel de modelo. La contribución es la integración del flujo de trabajo. Las ganancias observadas dependen de las decisiones de configuración, incluido el modelo de backend, los ajustes de permisos y la cobertura de habilidades.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Dr. Claw está dirigido a investigadores que necesitan completar la definición del problema, el avance experimental y la producción del artículo en un flujo de trabajo continuo. Está diseñado para un control humano sostenido, no para una investigación autónoma. Cada etapa pasa por puntos de control humanos explícitos. La aceptación final corresponde al investigador. El Decision Log y el Execution Trace conservan un registro completo y auditable. El contenido crítico, como citas, conclusiones experimentales y afirmaciones del manuscrito, requiere verificación humana antes de su uso.</p>
+<p>El sistema es de código abierto y está disponible en https://github.com/OpenLAIR/dr-claw, publicado bajo AGPL-3.0 con componentes upstream bajo GPL-3.0. Admite el cambio de backend sin alterar la semántica del flujo de trabajo, lo que lo hace adaptable a distintos agentes de programación en línea de comandos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio</strong> desde https://github.com/OpenLAIR/dr-claw y sigue las instrucciones de configuración para configurar tu ejecutor de backend preferido (p. ej., Claude Code o Gemini CLI).</li>
+<li><strong>Arranca el espacio de trabajo</strong> y observa la interfaz de tres vistas: la vista central de orquestación, el panel de habilidades a la izquierda y el panel de lista de tareas a la derecha.</li>
+<li><strong>Envía un único prompt de investigación abierto</strong> (p. ej., "realiza un estudio riguroso sobre un problema de clasificación") con objetivos, restricciones y criterios de aceptación explícitos. No enumeres cada requisito.</li>
+<li><strong>Observa cómo se rellena el Task Graph</strong> mientras el sistema descompone tu objetivo en tareas conscientes de las dependencias. Ten en cuenta la media de aproximadamente 17 tareas rastreadas observada en la evaluación.</li>
+<li><strong>Navega por el tablero de habilidades</strong> por etapa de investigación y filtra por tema. Añade una habilidad manualmente al proyecto actual y comprueba que aparece como un paso ejecutable.</li>
+<li><strong>Inspecciona el panel de lista de tareas</strong> para ver el estado de las tareas sincronizado: recuentos globales (Total, Done, In Progress, Pending), una barra de progreso y tarjetas de tareas agrupadas por etapa. Cada tarjeta debería exponer el ID de la tarea, el objetivo y las etiquetas de la habilidad vinculada.</li>
+<li><strong>Consulta el Decision Log y el Execution Trace</strong> para confirmar que las decisiones humanas y las acciones del sistema se persisten como un rastro auditable.</li>
+<li><strong>Dispara una revisión o un reintento</strong> sobre una tarea completada para verificar que el sistema admite la toma de control a mitad de la ejecución sin perder el estado del proceso.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html">AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-08-31-que-sobrevive-al-siguiente-modelo-35-tecnicas-llm-de.html"><span>Anterior, edición del 31 de agosto</span><b>¿Qué sobrevive al siguiente modelo? 35 técnicas LLM de ICSE 2026 frente a un único prompt automático</b></a>
+      <a class="siguiente" href="2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html"><span>Siguiente, edición del 30 de septiembre</span><b>¿Cuánto arnés necesita un agente fuerte para ingeniería de ML autónoma?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SearchEvo: evolución del arnés de agentes de búsqueda mediante automejora recursiva. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="309eba1eae44" data-version="1" data-id="309eba1eae44" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 4 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">SearchEvo: evolución del arnés de agentes de búsqueda mediante automejora recursiva</h1>
+      <p class="titulo-original" lang="en">Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.15230">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="309eba1eae44" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="309eba1eae44" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="309eba1eae44" data-titulo="SearchEvo: evolución del arnés de agentes de búsqueda mediante automejora recursiva" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-searchevo-evolucion-del-arnes-de-agentes-de-busqueda">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>951 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La capacidad de un agente de búsqueda no depende solo de los pesos del modelo, sino en igual medida de su <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>: el framework en tiempo de ejecución de prompts, interfaces de herramientas, gestión de contexto y lógica de control. Cambiar solo la interfaz de recuperación en BrowseComp-Plus desplaza la precisión más de 14 puntos porcentuales. Modificar la gestión de contexto en SWE-bench eleva las tasas medias de paso del 28 % al 49 %. Estos resultados confirman que el harness es un determinante primario de la capacidad del agente.</p>
+<p>Los harnesses existentes se construyen mediante diseño manual y ajuste empírico, lo cual resulta costoso y se transfiere mal entre modelos. Harness Recursive Self-Improvement (Harness RSI) propone un bucle cerrado en tiempo de test donde un optimizador basado en LLM diagnostica fallos y reescribe el harness manteniendo los pesos del modelo fijos. Sin embargo, aplicar Harness RSI a la búsqueda en web abierta rompe simultáneamente las tres etapas de optimización:</p>
+<ul class="lista">
+<li><strong>Verify falla.</strong> Las fallas silenciosas de recuperación hacen que el modelo recurra a su conocimiento paramétrico sin generar errores. Los jueces LLM ruidosos introducen variación de puntuación ajena a los cambios en el harness. El optimizador no puede distinguir ganancias genuinas del ruido.</li>
+<li><strong>Attribute falla.</strong> Las dependencias secuenciales entre recuperación, extracción, gestión de contexto y control de presupuesto permiten que fallas distintas produzcan síntomas similares. Las particiones basadas en módulos no ofrecen un orden causal que guíe el diagnóstico.</li>
+<li><strong>Edit falla.</strong> Las trayectorias largas y de baja señal hacen difícil predecir los efectos de las modificaciones. Las modificaciones heurísticas intuitivas con frecuencia retroceden o se cancelan entre sí.</li>
+</ul>
+<p>Estas fallas motivan una nueva arquitectura que separa físicamente la integridad de la evaluación de la ejecución evolucionable y proporciona estructura causal para el diagnóstico.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>SearchEvo mantiene los parámetros del backbone estrictamente congelados e introduce dos componentes centrales.</p>
+<h3>Descomposición del harness en siete capas</h3>
+<p>El harness se divide en dos grupos:</p>
+<p><strong>Tres Capas de Evaluación Bloqueadas (ℳ):</strong></p>
+<ul class="lista">
+<li><strong>Sandbox</strong> — aislamiento para la ejecución.</li>
+<li><strong>Gateway sin caché</strong> — evita que resultados cacheados enmascaren fallas de recuperación.</li>
+<li><strong>Juez</strong> — puntuación estricta de las salidas.</li>
+</ul>
+<p>Estas capas son inmutables durante la evolución, garantizando la integridad de la evaluación.</p>
+<p><strong>Cuatro Capas de Ejecución Evolucionables (H = L₁, L₂, L₃, L₄):</strong></p>
+<ul class="lista">
+<li><strong>L₄ Herramientas de recuperación</strong> — controla qué herramientas se exponen, cómo se redactan las descripciones y los esquemas de las herramientas, y cómo se ejecutan las búsquedas y las descargas de páginas.</li>
+<li><strong>L₃ Memoria de evidencia</strong> — gestiona cómo se almacena y recupera el contenido obtenido.</li>
+<li><strong>L₂ Control del bucle</strong> — gobierna la lógica de terminación y el comportamiento iterativo.</li>
+<li><strong>L₁ Planificación de investigación</strong> — determina cómo se descomponen y planifican las tareas de búsqueda.</li>
+</ul>
+<p>La evidencia fluye de abajo hacia arriba desde L₄ hasta L₁. Un defecto en una capa inferior se propaga hacia arriba y degrada las capas superiores, pero un defecto en una capa superior no interrumpe la adquisición de evidencia en capas inferiores. Este orden causal permite un diagnóstico de abajo hacia arriba.</p>
+<h3>Bucle de evolución</h3>
+<p>Las tareas se particionan en un conjunto de práctica (25 % de las tareas) y un conjunto ciego de prueba sellado (75 %). El bucle de evolución se ejecuta estrictamente sobre el conjunto de práctica con un presupuesto de T iteraciones. Cada iteración sigue cuatro pasos:</p>
+<ol class="lista">
+<li><strong>Diagnóstico</strong> — identificar la capa inferior que falla de abajo hacia arriba (L₄ → L₁) a partir de señales de telemetría conductual, de forma independiente a las puntuaciones del juez.</li>
+<li><strong>Edición</strong> — aplicar una edición de capa única y restringida guiada por un registro de evolución persistente ℒ que documenta los resultados anteriores.</li>
+<li><strong>Ejecución</strong> — ejecutar el harness candidato bajo las capas de evaluación bloqueadas.</li>
+<li><strong>Compuerta</strong> — filtrar el candidato mediante una compuerta de aceptación de tres estados (Aceptar / Rechazar / Invalidar) antes de registrar el resultado. Los bloqueos en la capa de prompts se escalan a L₂.</li>
+</ol>
+<p>Una vez finalizada la evolución, solo el harness vigente final H* se evalúa una única vez sobre el conjunto ciego de prueba. Ninguna retroalimentación del test vuelve al bucle de evolución.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados principales</h3>
+<p>SearchEvo se evaluó en cuatro benchmarks —DRACO, ResearchRubrics, BrowseComp y WideSearch— utilizando tres backbones congelados: DeepSeek-V4.1-Flash-1017 (552B <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button>), Qwen3.8-27B y Qwen3.5-9B.</p>
+<p><strong>Frente a seis harnesses externos</strong> (Codex, Claude Code, Pi, DSH, Agents-A1, MiroFlow 1.7):</p>
+<ul class="lista">
+<li>Las puntuaciones en DRACO mejoraron hasta 10.1 puntos sobre la mejor línea base externa.</li>
+<li>Las llamadas a herramientas se redujeron en un factor de hasta 6.9×.</li>
+<li>El coste de extremo a extremo se disminuyó hasta en un 57 %.</li>
+</ul>
+<p><strong>Bajo evolución sin límite:</strong></p>
+<ul class="lista">
+<li>DeepSeek-V4.1-Flash-1017 alcanzó 82.4 en ResearchRubrics y un 88.3 % de precisión en el benchmark completo BrowseComp.</li>
+</ul>
+<p><strong>Generalización <button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button>:</strong></p>
+<ul class="lista">
+<li>Los harnesses evolucionados únicamente sobre el conjunto de práctica de DRACO se transfieron sin cambios a ResearchRubrics, produciendo ganancias zero-shot de hasta 15.9 puntos.</li>
+<li>En el conjunto ciego de prueba de DRACO, el rendimiento mejoró monótonamente de S0 a S4: DeepSeek-V4.1-Flash-1017 de 66.2 a 77.2 (+11.0 puntos), Qwen3.8-27B de 61.1 a 72.7 (+11.6 puntos) y Qwen3.5-9B de 37.2 a 53.1 (+15.9 puntos).</li>
+</ul>
+<h3>Letra pequeña y limitaciones</h3>
+<ul class="lista">
+<li>El estudio se centra únicamente en la búsqueda de información en web abierta basada en texto y la síntesis de investigación.</li>
+<li>Los pesos del backbone permanecen estrictamente congelados para aislar los efectos del harness; la integración con aprendizaje por refuerzo o post-entrenamiento se deja para trabajo futuro.</li>
+<li>Internet cambia continuamente, lo que convierte la adaptación continua o periódica del harness en un desafío abierto para el despliegue a largo plazo.</li>
+<li>Los agentes web autónomos más potentes conllevan riesgos de despliegue, incluyendo tráfico automatizado excesivo, amplificación de información inexacta y posible uso indebido para recolección de datos no autorizada.</li>
+<li>Todos los modelos comparten una <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> de 249K y un umbral de compactación de 180K con parámetros de muestreo fijos (<button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperature</button>=1.0, top_p=0.95, top_k=20, presence_penalty=1.5).</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>SearchEvo está diseñado para profesionales que quieren mejorar el rendimiento de agentes de búsqueda en web abierta sin reentrenar los pesos del modelo. Reduce la brecha de capacidad entre modelos compactos de pesos abiertos y los sistemas de frontera. El framework permite un benchmarking de agentes reproducible y resistente a fugas mediante una estricta separación práctica–test y evaluación sin caché.</p>
+<p>Casos de uso incluyen:</p>
+<ul class="lista">
+<li>Desplegar agentes de investigación capaces sobre modelos más pequeños y baratos.</li>
+<li>Mejorar iterativamente los harnesses de búsqueda para dominios específicos sin ajuste manual.</li>
+<li>Evaluar el rendimiento de agentes con capas de evaluación controladas.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un backbone congelado.</strong> Elige cualquier LLM de pesos abiertos (p. ej., un modelo de escala 9B). Mantén los pesos fijos durante todo el proceso.</li>
+<li><strong>Define el harness de siete capas.</strong> Separa tu infraestructura de evaluación (sandbox, gateway sin caché, juez) como capas bloqueadas. Identifica las cuatro capas evolucionables: herramientas de recuperación, memoria de evidencia, control del bucle y planificación de investigación.</li>
+<li><strong>Particiona tus tareas.</strong> Divide tu benchmark en un conjunto de práctica del 25 % y un conjunto ciego de prueba del 75 %. Nunca alimentes los resultados del test de vuelta a la evolución.</li>
+<li><strong>Ejecuta una iteración de evolución.</strong> Ejecuta el harness actual sobre el conjunto de práctica. Recoge telemetría conductual (recuentos de llamadas a herramientas, tasas de éxito de recuperación, longitudes del bucle). Diagnostica la capa inferior que falla de abajo hacia arriba. Aplica una edición de capa única a esa capa. Ejecuta el candidato bajo evaluación bloqueada. Acepta o rechaza según la compuerta de tres estados.</li>
+<li><strong>Mide la transferencia.</strong> Toma el harness evolucionado y ejecútalo sin cambios sobre un benchmark diferente. Comprueba si las ganancias persisten sin ningún ajuste específico del benchmark.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-cada-llamada-de-herramienta-es-una-peticion-saliente.html"><span>Anterior, edición del 12 de diciembre</span><b>Cada llamada de herramienta es una petición saliente: mapea la superficie de red de tu agente</b></a>
+      <a class="siguiente" href="2026-12-12-entender-y-aprovechar-el-conocimiento-latente-en-gra.html"><span>Siguiente, edición del 12 de diciembre</span><b>Entender y aprovechar el conocimiento latente en grandes modelos fundacionales</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

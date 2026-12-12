@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AgentOpt v0.2: optimización multiobjetivo de modelos por rol en agentes LLM. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="72df0ebce340" data-version="1" data-id="72df0ebce340" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">9</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 9 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">AgentOpt v0.2: optimización multiobjetivo de modelos por rol en agentes LLM</h1>
+      <p class="titulo-original" lang="en">AgentOpt v0.2 Technical Report: Cost-Efficient Multi-Objective Client-Side Optimization for LLM Agent Systems</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.17228v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="72df0ebce340" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="72df0ebce340" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="72df0ebce340" data-titulo="AgentOpt v0.2: optimización multiobjetivo de modelos por rol en agentes LLM" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-agentopt-v0-2-optimizacion-multiobjetivo-de-modelos">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>267 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un flujo de trabajo de agente LLM asigna diferentes modelos a diferentes roles. En un flujo de trabajo planificador–solucionador, un modelo planifica y otro ejecuta. En un flujo de trabajo respondedor–crítico, un modelo redacta y otro revisa. La calidad de la salida final depende de cómo trabajan juntos esos modelos. Cambiar el planificador cambia la entrada del solucionador y puede afectar a su comportamiento y al uso de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. Las puntuaciones independientes por modelo pasan por alto estas interacciones.</p>
+<p>El espacio de búsqueda crece rápidamente. Con diez modelos candidatos para cada uno de tres roles, hay 1.000 asignaciones. Probar cada una con 200 preguntas requeriría 200.000 evaluaciones del flujo de trabajo, cada una de las cuales puede implicar varias llamadas a modelos. Evaluar cada asignación se vuelve costoso a medida que crece el número de roles y modelos candidatos.</p>
+<p>La planificación del lado del servidor, el batching y el almacenamiento en caché mejoran cómo se sirven las peticiones al modelo. Los desarrolladores de agentes pueden complementar estas mejoras eligiendo qué modelos ocupan los roles de su flujo de trabajo bajo requisitos específicos de calidad, coste y latencia de la aplicación. AgentOpt apoya estas decisiones del lado del cliente evaluando configuraciones candidatas antes del despliegue.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Configuración y evaluación</h3>
+<p>Una configuración especifica un modelo para cada rol manteniendo fijo el flujo de trabajo. Los desarrolladores proporcionan un agente, una lista de modelos candidatos para cada rol, un conjunto de datos de evaluación y una función de puntuación. La función de puntuación compara una referencia con la salida del agente y devuelve una puntuación entre 0 y 1, el rango predeterminado para Gittins.</p>
+<p>El runtime de evaluación instancia el flujo de trabajo existente con cada asignación de rol candidata y puntúa su salida. El rastreador atribuye las llamadas HTTP a su asignación y pregunta. Registra los tokens de entrada y salida, la latencia de la API y estima el coste utilizando tarifas específicas de cada modelo.</p>
+<h3>Búsqueda de un solo objetivo (v0.1)</h3>
+<p>AgentOpt v0.1 introdujo el rastreo de llamadas a modelos y la búsqueda eficiente en coste de un solo objetivo para una asignación de modelos. Los desarrolladores pueden usar la calidad de la tarea como objetivo o combinarla con el coste de despliegue y la latencia en una puntuación ponderada. Gittins utiliza un índice para decidir qué asignación no terminada evaluar a continuación. El índice tiene en cuenta las puntuaciones observadas y la incertidumbre sobre el objetivo final de benchmark de la asignación. También utiliza el coste estimado en dólares por pregunta a partir de ejecuciones de calentamiento, escalado por cost_scaling_factor (10⁻⁴ por defecto).</p>
+<h3>Búsqueda multiobjetivo (v0.2)</h3>
+<p>Sobre la base de la búsqueda de un solo objetivo en v0.1, v0.2 añade recomendaciones de Pareto sobre calidad de tarea y coste de despliegue. Una asignación se encuentra en esta frontera si ninguna otra asignación obtiene una puntuación al menos igual y cuesta no más, con una mejora estricta en al menos una medida.</p>
+<p>Cost-Coupled Gittins (CC-Gittins) asigna evaluaciones entre asignaciones y estima esta frontera a medida que avanza la búsqueda. El algoritmo central utiliza el acoplamiento entre los costes de evaluación y de despliegue para decidir qué asignaciones evaluar a continuación. Las asignaciones que son costosas de desplegar generalmente cuestan más de evaluar, porque ambos implican ejecutar el mismo flujo de trabajo. Para asignaciones parcialmente evaluadas, CC-Gittins ajusta la calidad estimada a la baja y el coste estimado a la alta para tener en cuenta la incertidumbre.</p>
+<p>En modo multiobjetivo, un controlador CC-Gittins busca mayor calidad y el otro busca menor coste de despliegue. Se turnan para elegir qué asignación evaluar utilizando un índice de Gittins que tiene en cuenta el coste de evaluación esperado. Ambos actualizan sus estimaciones a partir de cada lote.</p>
+<h3>Interfaz interactiva</h3>
+<p>Una interfaz interactiva muestra el gasto en evaluación, la frontera estimada y las asignaciones de modelos detrás de sus recomendaciones. Los desarrolladores pueden usar una sola búsqueda para elegir asignaciones para diferentes presupuestos de despliegue. El presupuesto de evaluación paga por encontrar candidatos, y el coste de la asignación seleccionada se repite con cada consulta desplegada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Estudio de reproducción offline</h3>
+<p>El estudio complementario evaluó CC-Gittins mediante reproducción offline en ocho benchmarks que abarcan de dos a cinco roles y hasta 1.681 asignaciones candidatas. Los resultados para cada matriz de benchmark fija se promediaron sobre 20 semillas de búsqueda.</p>
+<p>En el punto de control correspondiente al 30 % del coste de evaluación exhaustiva, la precisión media frente a la frontera de Pareto de referencia empírica osciló entre el 82 % y el 100 %, y la exhaustividad media osciló entre el 65 % y el 100 % entre benchmarks.</p>
+<h3>Ejemplo de despliegue en HotpotQA</h3>
+<p>Un equipo con un presupuesto de despliegue de $1 por 1.000 consultas utilizó AgentOpt para seleccionar un planificador y un solucionador. La búsqueda multiobjetivo alcanzó su límite de recuento de evaluaciones de 10.000 de 20.000 celdas (50 %), con $16,6886 en costes de evaluación registrados. El par seleccionado (Qwen3 Next 80B A3B como planificador con gpt-oss-120b como solucionador) logró un F1 medio de 71,83 puntos a $0,639 por 1.000 consultas. Una verificación contra la matriz completa confirmó que tenía el F1 medido más alto de los 42 pares dentro del presupuesto.</p>
+<h3>Sensibilidad al rol</h3>
+<p>El efecto de cambiar un modelo dependía de su rol y de su compañero. En HotpotQA, el planificador tuvo un rango mediano de calidad de 37,4 puntos F1 y un rango mediano de coste de $10,00 por 1.000 consultas. El solucionador tuvo un rango mediano de calidad de 15,5 puntos F1 y un rango mediano de coste de $7,26. En MathQA, el respondedor tuvo un rango mediano de calidad de 22,0 puntos porcentuales de exactitud y un rango mediano de coste de $45,06. El crítico tuvo un rango mediano de calidad de 3,0 y un rango mediano de coste de $9,48.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El presupuesto de evaluación paga por encontrar candidatos. El coste de la asignación seleccionada se repite con cada consulta desplegada.</li>
+<li>Los costes reales por consulta pueden variar con el uso de tokens y los precios de los modelos.</li>
+<li>El selector de Pareto utiliza calidad y coste de despliegue. Los experimentos de tres objetivos del estudio complementario utilizan el tiempo acumulado del lado del servidor por modelo por consulta, excluyendo la ejecución de herramientas.</li>
+<li>Mida el flujo de trabajo completo en el entorno de servicio para la latencia de despliegue de extremo a extremo.</li>
+<li>Antes del despliegue, fije la asignación seleccionada para su presupuesto y mida su calidad y coste en consultas retenidas.</li>
+<li>En v0.2.1, los autores planean extender la selección a combinaciones (modelo, <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>).</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>AgentOpt está dirigido a desarrolladores que necesitan elegir qué LLM ocupa cada rol en un flujo de trabajo de agente. Es agnóstico del framework y puede rastrear llamadas a modelos desde procesos de agente externos que utilicen sus ajustes de proxy. La herramienta ayuda a los desarrolladores a comparar calidad y coste de despliegue para asignaciones completas de modelos desde una sola búsqueda e inspeccionar las recomendaciones a través de una interfaz interactiva.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Instala AgentOpt</strong> y prepara tu clase de flujo de trabajo de agente, las listas de modelos candidatos por rol, un conjunto de datos de evaluación de pares entrada–referencia y una función de puntuación que devuelva un valor entre 0 y 1.</p>
+</li>
+<li>
+<p><strong>Configura el selector</strong> en modo multiobjetivo con un presupuesto de evaluación suave:</p>
+</li>
+</ol>
+<pre><code>from agentopt import ModelSelector
+
+models = {
+    "planner": planner_models,
+    "solver": solver_models,
+}
+
+selector = ModelSelector(
+    agent=Agent,
+    models=models,
+    dataset=examples,
+    eval_fn=score,
+    objective_mode="multi",
+    max_search_cost_usd=1.0,
+    upload=False,
+)
+result = selector.select_best()
+</code></pre>
+<ol start="3" class="lista">
+<li><strong>Elige una asignación</strong> que se ajuste a tu presupuesto de despliegue. Para un límite de $0,001 por consulta (equivalente a $1 por 1.000 consultas):</li>
+</ol>
+<pre><code>choice = result.choose(max_cost_usd=0.001)
+if choice is not None:
+    print(choice.combo)
+</code></pre>
+<ol start="4" class="lista">
+<li>
+<p><strong>Inspecciona la frontera de Pareto.</strong> Llama a <code>result.get_recommendations()</code> para ver el conjunto de Pareto estimado. Cada recomendación compensa calidad frente a coste de despliegue.</p>
+</li>
+<li>
+<p><strong>Revisa los resultados.</strong> El resultado contiene las puntuaciones observadas, los costes estimados y las latencias para las asignaciones evaluadas. Exporta los registros con <code>result.to_csv(path)</code>. Usa <code>upload=False</code> para mantener los resultados locales.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-modelos-de-decision-para-seguridad-gemini-lidera-jev.html"><span>Anterior, edición del 11 de diciembre</span><b>Modelos de decisión para seguridad: Gemini lidera, Jev filtra y Clef duplica el coste</b></a>
+      <a class="siguiente" href="2026-12-11-por-dentro-de-lovable-la-ingenieria-detras-de-su-maq.html"><span>Siguiente, edición del 11 de diciembre</span><b>Por dentro de Lovable: la ingeniería detrás de su máquina de «vibe coding» valorada en 13.000 millones de dólares</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

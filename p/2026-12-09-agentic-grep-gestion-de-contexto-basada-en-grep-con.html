@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agentic-Grep: gestión de contexto basada en grep con reranking entrenado por feedback para localizar issues de software. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 9 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-09" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="80f26cd7c16f" data-version="2" data-id="80f26cd7c16f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 9 de diciembre de 2026</span><span>Pieza 3 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Agentic-Grep: gestión de contexto basada en grep con reranking entrenado por feedback para localizar issues de software</h1>
+      <p class="titulo-original" lang="en">Agentic-Grep: Grep-Centric Context Management with Feedback-Trained Reranking for Software Issue Localization</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.13150v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="80f26cd7c16f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="80f26cd7c16f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="80f26cd7c16f" data-titulo="Agentic-Grep: gestión de contexto basada en grep con reranking entrenado por feedback para localizar issues de software" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-09-agentic-grep-gestion-de-contexto-basada-en-grep-con">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>336 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La reparación de issues de software depende de localizar los archivos y funciones que necesitan inspección o modificación. Los agentes de codificación realizan esta localización mediante flujos de trabajo iterativos: buscan código, lo inspeccionan, hacen ediciones y usan la retroalimentación de los tests para decidir dónde buscar a continuación.</p>
+<p>Los sistemas de Code <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> tradicionales recuperan código desde un corpus pre-construido. Aplicarlos a un repositorio nuevo o en cambio requiere construir o refrescar una representación buscable, añadiendo sobrecarga de configuración y mantenimiento.</p>
+<p>Grep evita la indexación buscando directamente en el árbol de trabajo actual. Observa ediciones sin confirmar de inmediato y su coincidencia léxica exacta resulta adecuada para localizar identificadores mencionados en los issues. Sin embargo, grep devuelve resultados sin ordenar por ubicación de archivo en lugar de por relevancia. Las consultas amplias pueden devolver muchas coincidencias irrelevantes. Búsquedas posteriores pueden repetir código que el agente ya ha visto. Estas salidas consumen <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de contexto y pueden forzar una compactación, que puede omitir detalles útiles.</p>
+<p>Un agente de compactación separado introduce llamadas adicionales al modelo, añadiendo sobrecarga de tokens y latencia. Un reordenador semántico genérico puede mejorar la relevancia consulta-código, pero no tiene en cuenta la trayectoria actual del agente ni el código visto previamente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Agentic-Grep sustituye la búsqueda grep del agente preservando el control del agente sobre las consultas. El agente escribe patrones grep como de costumbre. Agentic-Grep reordena las coincidencias usando el contexto de la trayectoria, coloca el código relevante primero y desduplica el código ya mostrado.</p>
+<p><strong>Reordenación consciente de la trayectoria.</strong> Para cada acción grep en el paso <em>t</em>, la herramienta recopila hasta 200 coincidencias del árbol de trabajo. Cada coincidencia se convierte en un candidato con su ruta de archivo, número de línea y ventana de código circundante (source completion). Un reordenador puntúa cada candidato frente a una consulta construida a partir de la descripción del issue, el turno anterior, la respuesta actual del asistente y el comando grep actual. Esta consulta combina la tarea general con la intención de búsqueda actual del agente. El mismo patrón grep puede recibir distintas clasificaciones a medida que cambia el objetivo del agente.</p>
+<p>El reordenador base es Qwen3-<button type="button" class="glosario-termino" data-termino="reranker" aria-expanded="false">Reranker</button>-0.6B, lo bastante ligero para puntuar el conjunto completo de candidatos en cada acción grep.</p>
+<p><strong>Salida acotada y desduplicación.</strong> Solo un prefijo corto de la clasificación entra en el contexto del agente. Por defecto, cada acción grep devuelve los puestos 1–8. El agente puede establecer un indicador de expansión en la misma llamada para recibir los puestos 1–16 en su lugar. Las acciones grep sucesivas a menudo se solapan, por lo que el mismo candidato puede reaparecer entre turnos. Agentic-Grep acorta el código mostrado previamente para evitar repeticiones.</p>
+<p><strong>Reordenación entrenada con retroalimentación.</strong> El reordenador se entrena utilizando la retroalimentación de trayectoria descendente. Vistas posteriores, ediciones, tests y parches proporcionan señales de supervisión sobre cómo se utiliza la evidencia recuperada durante la reparación. Esto alinea la clasificación con la utilidad para las acciones posteriores del agente sin etiquetas manuales.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Resultados de LocBench (560 tareas).</strong> Agentic-Grep logra el mejor NDCG en los tres niveles de localización (File@5, Module@10, Function@10) a $0,118 por tarea, lo que representa el 40,3 % del coste estimado del agente con grep simple ($0,293 por tarea). Utiliza un 42,2 % menos de llamadas al modelo de media. Grep simple ya supera a SweRank, el recuperador tradicional más fuerte, en NDCG. Truncar grep a sus primeras ocho coincidencias reduce el coste pero también reduce las puntuaciones a nivel de módulo y de función. Qwen3 Dense logra la mayor precisión a nivel de función, pero cuesta 1,9 veces más que Grep Only y requiere índices vectoriales pre-construidos que ocupan 53 GB para las 560 tareas.</p>
+<p><strong>Resultados de SWE-bench Verified (500 tareas).</strong> Agentic-Grep resuelve el 60,4 % de los issues, la cifra más alta entre todas las configuraciones evaluadas, frente al 59,0 % del agente con grep simple. Utiliza un 10 % menos de tokens que grep simple. La fuerte localización en una sola pasada de SweRank no se traduce en reparación: pasar sus ubicaciones a una única llamada de generación de parches resuelve solo el 27,4 % de las tareas.</p>
+<p><strong>Ablaciones.</strong> La recuperación ordenada con expansión opcional y desduplicación entre turnos reduce el uso de tokens manteniendo la precisión de localización. El entrenamiento con retroalimentación de trayectoria mejora adicionalmente la localización.</p>
+<p><strong>Letra pequeña.</strong> La evaluación cubre principalmente repositorios Python de código abierto, agentes OpenHands y modelos de la familia GPT. La generalización a otros lenguajes, bases de código privadas, scaffolds de agentes y familias de modelos sigue sin probarse. Los resultados utilizan un prompt de reparación ligero que desaconseja la configuración del entorno, las compilaciones y las ejecuciones completas de la suite de tests. El coste estimado cuenta los tokens del LLM a precio de lista sin descuentos por caché y excluye la computación del reordenador. Las etiquetas de entrenamiento son proxies conductuales; los agentes pueden ver o editar código irrelevante, mientras que ubicaciones útiles pueden no recibir retroalimentación posterior. Agentic-Grep solo puede reordenar los candidatos devueltos por grep y no puede recuperar código relevante que la consulta haya pasado por alto.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Agentic-Grep está dirigido a agentes de codificación que necesitan localizar y reparar issues de software. Reduce el coste en tokens de la exploración del repositorio mediante la clasificación, el acotamiento y la desduplicación de la salida de grep. El framework preserva el control del agente sobre las consultas mientras dirige el contexto limitado hacia evidencia útil. No requiere índice y busca en el árbol de trabajo en vivo, reflejando las ediciones de inmediato.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un agente de codificación</strong> con OpenHands o un scaffold similar que soporte búsqueda de código basada en herramientas.</li>
+<li><strong>Configura grep simple</strong> como herramienta de búsqueda y ejecuta una tarea de localización en un repositorio pequeño. Registra el número de llamadas al modelo, los tokens totales consumidos y si se identificó el archivo correcto.</li>
+<li><strong>Sustituye grep simple por Agentic-Grep.</strong> El agente escribe los mismos patrones grep. El framework reordena las coincidencias usando el contexto de la trayectoria y devuelve solo los 8 mejores resultados por defecto.</li>
+<li><strong>Compara las salidas.</strong> Comprueba si el agente alcanza la ubicación correcta en menos pasos. Observa si el código repetido de turnos anteriores se acorta en resultados posteriores.</li>
+<li><strong>Prueba la expansión.</strong> Lanza una llamada grep con el indicador de expansión activado. Verifica que el agente recibe 16 resultados en lugar de 8 y evalúa si el contexto adicional ayuda o añade ruido.</li>
+<li><strong>Mide el coste.</strong> Compara el uso total de tokens entre las dos configuraciones en la misma tarea. El resultado esperado es menos tokens con una precisión de localización equivalente o mejor.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-09-copilot-fusion-agentes-de-codigo-a-un-tercio-del-cos.html"><span>Anterior, edición del 9 de diciembre</span><b>Copilot Fusion: agentes de código a un tercio del coste</b></a>
+      <a class="siguiente" href="2026-12-09-transcripcion-en-vivo-con-cohere-transcribe-2-en-una.html"><span>Siguiente, edición del 9 de diciembre</span><b>Transcripción en vivo con Cohere Transcribe 2 en una aplicación web</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

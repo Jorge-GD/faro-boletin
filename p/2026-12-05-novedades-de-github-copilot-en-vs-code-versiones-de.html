@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Novedades de GitHub Copilot en VS Code: versiones de noviembre de 2026. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 5 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-05" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9d249009f4cc" data-version="2" data-id="9d249009f4cc" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 5 de diciembre de 2026</span><span>Pieza 4 de 5</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">Novedades de GitHub Copilot en VS Code: versiones de noviembre de 2026</h1>
+      <p class="titulo-original" lang="en">GitHub Copilot in VS Code, November 2026 releases</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="9d249009f4cc" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9d249009f4cc" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9d249009f4cc" data-titulo="Novedades de GitHub Copilot en VS Code: versiones de noviembre de 2026" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-05-novedades-de-github-copilot-en-vs-code-versiones-de">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Nueve cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Ejecutar múltiples sesiones del agente Copilot en paralelo genera una sobrecarga de coordinación. Las sesiones distribuidas entre proyectos y entornos resultan difíciles de seguir: cuáles necesitan entrada, cuáles siguen en ejecución y cuáles están listas para finalizar.</p>
+<p>Los agentes que trabajan en entornos sandboxed se topam con muros de permisos. Los comandos de terminal bloqueados por restricciones de archivos o carpetas detienen el progreso. Las solicitudes de autenticación interactiva (sudo, ssh, git) fallaban silenciosamente en las sesiones del <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de Copilot.</p>
+<p>El desarrollo remoto introduce fricción. Los archivos HTML en hosts SSH, distribuciones WSL o Dev Containers no podían previsualizarse sin copiarlos localmente. Las sesiones del agente no podían moverse fácilmente entre dispositivos ni levantar espacios de trabajo Linux aislados bajo demanda.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Browser Use (preview).</strong> Copilot interactúa directamente con el navegador Chrome o Edge predeterminado, incluidas las sesiones ya iniciadas. Requiere la extensión de navegador GitHub Copilot, Node.js 22 o posterior en el PATH y el ajuste <code>chat.agentHost.browserUse.enabled</code>. En una sesión local del harness de Copilot, ejecuta <code>/plugin enable browser-use</code> y aprueba el acceso al sitio cuando se solicite. El inicio de sesión y los pasos sensibles se completan manualmente.</p>
+<p><strong>Previsualización remota de HTML.</strong> El navegador integrado ahora carga archivos HTML y sus recursos directamente desde carpetas remotas de confianza en SSH, WSL y Dev Containers. Activa <code>workbench.browser.enableRemoteProxy</code>, haz clic derecho en un archivo HTML remoto y selecciona Abrir en el navegador integrado.</p>
+<p><strong>Modo Inbox (experimental).</strong> Las sesiones del agente se organizan como una bandeja de correo electrónico. Las sesiones que necesitan atención aparecen en la parte superior. Acknowledge aparta una sesión sin detenerla ni archivarla. Put on Hold y Snooze aplazan el seguimiento. Una nueva actividad o notificación borra el acuse de recibo. Se activa mediante <code>sessions.list.inboxEnabled</code>.</p>
+<p><strong>Ventanas de chat (preview).</strong> Los chats se abren en ventanas separadas del sistema operativo junto a editores y terminales. Cada ventana contiene múltiples chats de una o más sesiones con un diseño personalizable. Las ventanas se restauran tras reiniciar VS Code. Se activa mediante <code>sessions.chatWindows.enabled</code>, luego haz clic derecho en un chat y selecciona Abrir en &gt; Nueva ventana.</p>
+<p><strong>Gestión de entornos remotos.</strong> El editor rediseñado de Entornos remotos muestra el estado de la conexión, la última actividad y el sistema operativo. Los entornos se pueden compartir como GitHub Environments para el acceso entre dispositivos. La creación experimental de Dev Containers (<code>chat.agentHost.devContainer.environments.enabled</code>) permite a los agentes ejecutarse en espacios de trabajo Linux aislados en un host conectado con Docker.</p>
+<p><strong>Permisos del sandbox y autenticación de shell.</strong> Cuando un comando está bloqueado, Copilot lo reintenta dentro del sandbox con permisos actualizados. Con el sandbox bypass activado, el menú desplegable de aprobación concede acceso para la sesión, el espacio de trabajo o el usuario. Los comandos que requieren contraseñas o frases de contraseña ahora solicitan la entrada directamente en el chat. La respuesta va únicamente al programa solicitante, no al modelo, cuando la conexión admite relay privado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>Browser Use está en preview y requiere aprobación manual para el acceso al sitio y los pasos sensibles.</li>
+<li>La previsualización remota de HTML requiere <code>workbench.browser.enableRemoteProxy</code> y solo carga desde carpetas remotas de confianza.</li>
+<li>El modo Inbox es experimental y no detiene ni archiva las sesiones con acuse de recibo.</li>
+<li>Las ventanas de chat restauran su diseño tras el reinicio, pero están en preview.</li>
+<li>La creación de Dev Containers para agentes es experimental y requiere Docker en el host conectado.</li>
+<li>Las solicitudes de contraseña en el chat solo funcionan cuando la conexión puede enviar la respuesta de forma privada. En algunas sesiones retransmitidas, VS Code no puede entregar la respuesta, por lo que solo puedes cancelar la solicitud.</li>
+<li>Todas las funciones se distribuyen en VS Code v1.145, v1.146, v1.147 y v1.148.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Estas actualizaciones están dirigidas a desarrolladores que ejecutan sesiones del agente Copilot en paralelo en entornos locales y remotos. El objetivo es reducir el cambio de contexto, mantener a los agentes sin bloqueos y dar a los desarrolladores control sobre el acceso al sandbox sin salir del editor.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Activa el modo Inbox.</strong> Abre Configuración, busca <code>sessions.list.inboxEnabled</code> y actívalo. Abre la lista de sesiones y cambia a la vista Inbox. Marca una sesión como Acknowledge y confirma que sigue en ejecución.</li>
+<li><strong>Abre una ventana de chat.</strong> Activa <code>sessions.chatWindows.enabled</code>. Haz clic derecho en cualquier chat activo y selecciona Abrir en &gt; Nueva ventana. Arrastra un editor a la nueva ventana para verificar la persistencia del diseño.</li>
+<li><strong>Previsualiza un archivo HTML remoto.</strong> Activa <code>workbench.browser.enableRemoteProxy</code>. Conéctate a un host SSH o WSL, haz clic derecho en un archivo HTML en el Explorador y selecciona Abrir en el navegador integrado. Confirma que la página se carga sin copiar archivos localmente.</li>
+<li><strong>Prueba el reintento en el sandbox.</strong> Ejecuta un comando de terminal que active un bloqueo de acceso a archivos. Usa el menú desplegable de aprobación para conceder acceso a nivel de sesión y confirma que el comando se reintenta dentro del sandbox.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-05-minimax-m4-modelo-multimodal-de-2-74-billones-de-par.html"><span>Anterior, edición del 5 de diciembre</span><b>MiniMax M4: modelo multimodal de 2,74 billones de parámetros con contexto de 1 millón de tokens</b></a>
+      <a class="siguiente" href="2026-12-05-make-me-a-million-bench-un-benchmark-donde-las-ias-m.html"><span>Siguiente, edición del 5 de diciembre</span><b>Make Me a Million-Bench: un benchmark donde las IAs montan empresas de verdad</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

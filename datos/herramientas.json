@@ -1,0 +1,1619 @@
+{
+  "esquema": 1,
+  "verificado_en": "2026-12-11",
+  "nota_gemini": {
+    "texto": "No entra en la matriz. Sigue con Code Assist Standard y Enterprise y con clave de API de pago. Las cuentas gratis y Google AI Pro y Ultra pasaron a Antigravity CLI.",
+    "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli",
+    "sello": "Doc. oficial"
+  },
+  "estaciones": [
+    {
+      "id": "memoria",
+      "chip": "Memoria",
+      "largo": "Memoria del proyecto",
+      "corto": "Lee lo que el proyecto sabe de sí",
+      "texto": "Antes de empezar, el agente lee un fichero donde el proyecto cuenta cómo se trabaja en él. Como no recuerda nada de ayer, lo que no está escrito ahí, no lo sabe.",
+      "icono": "memoria",
+      "patron": "memoria_proyecto",
+      "conceptos": [
+        "harness",
+        "loop",
+        "context"
+      ]
+    },
+    {
+      "id": "plan",
+      "chip": "Plan",
+      "largo": "Plan",
+      "corto": "Propone antes de tocar nada",
+      "texto": "El agente explora el código y propone un plan, sin editar nada hasta que lo apruebes. Corregir un plan cuesta una frase; deshacer un cambio ya hecho cuesta mucho más.",
+      "icono": "plan",
+      "patron": "plan_antes",
+      "conceptos": [
+        "orquestacion"
+      ]
+    },
+    {
+      "id": "objetivo",
+      "chip": "Objetivo",
+      "largo": "Objetivo largo",
+      "corto": "Sigue hasta cumplir una condición",
+      "texto": "Le das una condición de fin, por ejemplo «todos los tests pasan», y el agente sigue hasta cumplirla, sin que tengas que empujarlo turno a turno.",
+      "icono": "objetivo",
+      "patron": "objetivo_largo",
+      "conceptos": [
+        "harness",
+        "loop"
+      ]
+    },
+    {
+      "id": "agentes",
+      "chip": "Agentes",
+      "largo": "Varios agentes",
+      "corto": "Trabajo en paralelo sin chocar",
+      "texto": "El trabajo se reparte entre varios agentes que trabajan a la vez, cada uno en su propia copia del código. Así los cambios de uno no pisan los del otro, y ninguno llena su memoria con el trabajo de los demás.",
+      "icono": "agentes",
+      "patron": "varios_agentes",
+      "conceptos": [
+        "loop",
+        "context",
+        "orquestacion"
+      ]
+    },
+    {
+      "id": "ganchos",
+      "chip": "Ganchos",
+      "largo": "Ganchos",
+      "corto": "Un comando tuyo en cada edición",
+      "texto": "Un comando tuyo, como el formato, el lint o los tests, se ejecuta solo en cada edición. Así la comprobación ocurre siempre, aunque el modelo no se acuerde de hacerla.",
+      "icono": "ganchos",
+      "patron": "ganchos",
+      "conceptos": [
+        "harness"
+      ]
+    },
+    {
+      "id": "revision",
+      "chip": "Revisión",
+      "largo": "Revisión",
+      "corto": "Otro lee el cambio antes de darlo por bueno",
+      "texto": "Otro agente, con la cabeza limpia, lee el cambio antes de darlo por bueno. Quien escribió el código es el peor para juzgarlo.",
+      "icono": "revision",
+      "patron": "revision_codigo",
+      "conceptos": [
+        "harness",
+        "loop"
+      ]
+    },
+    {
+      "id": "sin_interfaz",
+      "chip": "Sin interfaz",
+      "largo": "Sin interfaz o CI",
+      "corto": "Sin pantalla: scripts y CI",
+      "texto": "El mismo encargo, sin pantalla: un script o un trabajo de CI (el sistema que prueba tu código en cada cambio) lo lanza y recoge el resultado. Así el agente puede trabajar sin que tú estés delante.",
+      "icono": "sin_interfaz",
+      "patron": "sin_interfaz",
+      "conceptos": [
+        "loop"
+      ]
+    },
+    {
+      "id": "mcp",
+      "chip": "MCP",
+      "largo": "Conectar herramientas (MCP)",
+      "corto": "Se enchufa a varias estaciones",
+      "texto": "No es un paso más: es una conexión lateral. Los servidores MCP (un estándar para enchufar herramientas externas) conectan al agente a la documentación, a los tickets o a los datos, y sirven a varias estaciones a la vez. Ojo: cada herramienta que conectas ocupa sitio en la memoria del agente.",
+      "icono": "mcp",
+      "patron": "conectar_mcp",
+      "lateral": true,
+      "conceptos": [
+        "context"
+      ]
+    }
+  ],
+  "conceptos": [
+    {
+      "id": "harness",
+      "nombre": "Harness engineering",
+      "definicion_llana": "El harness (arnés) es todo lo que rodea al modelo para que trabaje bien: las instrucciones del proyecto, las herramientas y las comprobaciones automáticas. Harness engineering es mejorar ese entorno cada vez que el agente se equivoca, para que no repita el error.",
+      "matiz_termino": "Tiene unos 10 meses. Lo nombró un desarrollador en un blog (5-02-2026) y OpenAI lo popularizó seis días después. La palabra 'harness' sola es anterior (Anthropic ya hablaba de 'agent harness' en nov-2025).",
+      "origen": {
+        "quien": "Mitchell Hashimoto lo nombró en su blog; OpenAI (Ryan Lopopolo) lo popularizó con un caso real de un producto escrito casi entero por agentes",
+        "cuando": "5-02-2026 (nombre) y 11-02-2026 (OpenAI)",
+        "url": "https://mitchellh.com/writing/my-ai-adoption-journey",
+        "cita": "I don't know if there is a broad industry-accepted term for this yet, but I've grown to calling this \"harness engineering.\" It is the idea that anytime you find an agent makes a mistake, you take the time to engineer a solution such that the agent never makes that mistake again.",
+        "url_popularizacion": "https://openai.com/index/harness-engineering/",
+        "cita_popularizacion": "we needed to understand what changes when a software engineering team’s primary job is no longer to write code, but to design environments, specify intent, and build feedback loops that allow Codex agents to do reliable work."
+      },
+      "lamina": "Un círculo central, 'Modelo', rodeado por un anillo de línea partido en cuatro tramos rotulados: 'Instrucciones' (memoria), 'Comprobaciones automáticas' (ganchos y revisión), 'Estado del trabajo' (objetivo) y 'Herramientas'. Una flecha de fuera hacia dentro dice 'el agente se equivoca' y otra, discontinua, devuelve al anillo con el rótulo 'arreglas el anillo, no solo el fallo'. El acento marca el tramo del anillo que se ha reforzado, de uno en uno con cada clic.",
+      "pasos": [
+        {
+          "texto": "El agente se equivoca. En lugar de repetirle la orden, arreglas lo que lo rodea. Primero, las instrucciones: un fichero corto que dice cómo se trabaja aquí."
+        },
+        {
+          "texto": "Después, comprobaciones que se ejecutan solas, como los linters (revisores automáticos de estilo) y los tests. Sus mensajes de error dicen cómo arreglar el fallo.",
+          "sello": "Doc. oficial",
+          "url": "https://openai.com/index/harness-engineering/"
+        },
+        {
+          "texto": "Después, el estado del trabajo escrito fuera de la conversación: qué está hecho y qué falta, para que la sesión siguiente sepa dónde se quedó.",
+          "sello": "Doc. oficial",
+          "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+        },
+        {
+          "texto": "Y las herramientas que tiene a mano. Cada fallo deja el anillo un poco más fuerte: arreglas el entorno, no solo el error."
+        }
+      ],
+      "practicas": [
+        {
+          "texto": "Un fichero de instrucciones corto que sirve de mapa. Apunta a documentos más detallados en lugar de contarlo todo.",
+          "sello": "Doc. oficial",
+          "url": "https://openai.com/index/harness-engineering/",
+          "cita": "So instead of treating AGENTS.md as the encyclopedia, we treat it as the table of contents."
+        },
+        {
+          "texto": "Reglas que se comprueban solas (linters y tests) y cuyos mensajes de error dicen cómo arreglarlo. Es el mismo propósito que un gancho: una comprobación que se ejecuta siempre, sin depender de que el modelo se acuerde. Lo que no admite excepciones pasa de la instrucción escrita a la configuración. Y se escribe primero un test que falle: un test que nunca ha fallado no demuestra nada.",
+          "sello": "Doc. oficial",
+          "url": "https://openai.com/index/harness-engineering/",
+          "cita": "In practice, we enforce these rules with custom linters and structural tests, plus a small set of “taste invariants.” ... Because the lints are custom, we write the error messages to inject remediation instructions into agent context.",
+          "nota": "OpenAI habla de linters y CI, no de ganchos. El enlace con la estación 'ganchos' es nuestro: en Claude Code, la documentación de ganchos dice 'deterministic control: certain actions always happen rather than relying on the LLM to choose to run them' (https://code.claude.com/docs/en/hooks-guide.md).",
+          "tambien": [
+            {
+              "sello": "Doc. oficial",
+              "url": "https://code.claude.com/docs/en/best-practices",
+              "cita": "For the few where \"almost\" isn't good enough, move them out of `CLAUDE.md` and into configuration that Claude Code (the harness) applies itself."
+            },
+            {
+              "sello": "Doc. oficial",
+              "url": "https://code.claude.com/docs/en/best-practices",
+              "cita": "write a failing test that reproduces it, then fix it"
+            },
+            {
+              "sello": "Doc. oficial",
+              "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices",
+              "cita": "Write failing tests for the user registration flow"
+            },
+            {
+              "sello": "Estudio",
+              "url": "https://arxiv.org/abs/2612.02421",
+              "cita": "Plain CI accepted 85.8% of these wrong repairs"
+            }
+          ]
+        },
+        {
+          "texto": "Dejar el estado del trabajo escrito fuera de la conversación: una lista de tareas con su estado y un registro de avance, para que la sesión siguiente sepa dónde se quedó la anterior.",
+          "sello": "Doc. oficial",
+          "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+          "cita": "The key insight here was finding a way for agents to quickly understand the state of work when starting with a fresh context window, which is accomplished with the claude-progress.txt file alongside the git history."
+        },
+        {
+          "texto": "Da al agente solo los permisos que la tarea necesita y deja el modo sin límites para entornos aislados. Un permiso amplio le da el mismo acceso que tienes tú.",
+          "sello": "Doc. oficial",
+          "url": "https://learn.chatgpt.com/guides/best-practices",
+          "cita": "Keep approval and sandboxing tight by default, then loosen permissions only for trusted repos or specific workflows once the need is clear.",
+          "nota": "Desde Claude Code 2.1.323, una regla de «no volver a preguntar» que parece llevar un secreto, o que se guardaría en un fichero que git sigue, vale solo para la sesión y no se guarda.",
+          "tambien": [
+            {
+              "sello": "Doc. oficial",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+              "cita": "Changed \"don't ask again\" so an allow rule that looks like it holds a secret, or would be saved to a `settings.local.json` that git tracks, lasts for the session only and isn't saved"
+            }
+          ]
+        }
+      ],
+      "estaciones": [
+        "memoria",
+        "objetivo",
+        "ganchos",
+        "revision"
+      ]
+    },
+    {
+      "id": "loop",
+      "nombre": "Loop engineering",
+      "definicion_llana": "Un bucle es un sistema que le pide trabajo al agente por ti, comprueba el resultado y decide el siguiente paso, sin que escribas cada orden. Loop engineering es diseñar ese sistema: cuándo arranca, cómo se sabe que ha terminado y cuándo debe parar.",
+      "matiz_termino": "Es un término muy joven, el más reciente de los cuatro: nació en junio de 2026 y ya lo usan IBM, LangChain y un artículo en arXiv, pero no aparece como disciplina en la documentación de Claude Code ni de Codex (allí se llaman /goal, /loop y ganchos de parada). Los textos revisados coinciden en qué lleva un bucle bien hecho, pero no hay evidencia sistemática de que mejore los resultados. Un artículo divulgativo lo describe como 'a product name and a rallying phrase'.",
+      "origen": {
+        "quien": "Peter Steinberger lo lanzó en X; Addy Osmani publicó el ensayo que lo definió con sus piezas",
+        "cuando": "principios de junio de 2026 (el ensayo de Osmani lleva fecha 7-06-2026)",
+        "url": "https://addyosmani.com/blog/loop-engineering/",
+        "cita": "Peter Steinberger recently said: “You shouldn’t be prompting coding agents anymore. You should be designing loops that prompt your agents.”",
+        "via": "La frase es de Steinberger y la recogemos tal cual del ensayo de Osmani. No hemos podido ver el mensaje original.",
+        "precedente": {
+          "quien": "Geoffrey Huntley, la técnica 'Ralph Wiggum'",
+          "cuando": "14-07-2025",
+          "url": "https://ghuntley.com/ralph/",
+          "cita": "Ralph is a technique. In its purest form, Ralph is a Bash loop."
+        }
+      },
+      "lamina": "Un círculo de flechas con cuatro nodos rotulados 'Encuentra el trabajo', 'El agente lo hace', 'Otro lo comprueba' y 'Anota el estado', y una puerta de salida 'Condición cumplida: para'. Cada clic enciende un nodo y su flecha. Dentro del círculo, un cuaderno 'estado en disco' conecta con los cuatro nodos. Fuera, un rótulo 'tú diseñas el círculo, no cada vuelta'. Una barra de 'tope de turnos' bajo el círculo se llena con las vueltas.",
+      "aviso": {
+        "texto": "Es un término muy joven (junio de 2026) y, por ahora, ningún estudio ha medido que mejore los resultados.",
+        "sello": "Estudio",
+        "url": "https://arxiv.org/abs/2608.21884",
+        "enlace": "arXiv 2608.21884"
+      },
+      "pasos": [
+        {
+          "texto": "El bucle encuentra trabajo solo: arranca por un horario o por un evento del repositorio, sin que le escribas la orden."
+        },
+        {
+          "texto": "El agente hace ese trabajo."
+        },
+        {
+          "texto": "Otro agente lo comprueba. El que escribió el código se da por bueno con demasiada facilidad.",
+          "sello": "Criterio",
+          "url": "https://addyosmani.com/blog/loop-engineering/"
+        },
+        {
+          "texto": "Se anota el estado en disco y se decide: si la condición se cumple, para; si no, otra vuelta. Un tope de turnos evita que gire sin fin.",
+          "sello": "Estudio",
+          "url": "https://arxiv.org/abs/2608.21884"
+        }
+      ],
+      "practicas": [
+        {
+          "texto": "Fija una condición de fin que se pueda comprobar y deja que otro modelo la evalúe tras cada turno. En Claude Code es /goal.",
+          "sello": "Doc. oficial",
+          "url": "https://code.claude.com/docs/en/goal.md",
+          "cita": "`/goal` adds a separate evaluator that checks your condition after every turn, so completion is decided by a fresh model rather than the one doing the work.",
+          "tambien": [
+            {
+              "sello": "Doc. oficial",
+              "url": "https://learn.chatgpt.com/guides/best-practices",
+              "cita": "What should be true before the task is complete, such as tests passing, behavior changing, or a bug no longer reproducing?"
+            }
+          ]
+        },
+        {
+          "texto": "Separa al que escribe del que comprueba. Un segundo agente, con otras instrucciones y a veces otro modelo, atrapa lo que el primero se dio por bueno.",
+          "sello": "Criterio",
+          "url": "https://addyosmani.com/blog/loop-engineering/",
+          "cita": "The model that wrote the code is way too nice grading its own homework. A second agent with different instructions and sometimes a different model catches the stuff the first one talked itself into.",
+          "tambien": [
+            {
+              "sello": "Doc. oficial",
+              "url": "https://code.claude.com/docs/en/best-practices",
+              "cita": "A fresh reviewer does help, because it hasn't seen your reasoning"
+            },
+            {
+              "sello": "Doc. oficial",
+              "url": "https://code.claude.com/docs/en/best-practices",
+              "cita": "A second session is also the easiest independent reviewer you can get."
+            }
+          ]
+        },
+        {
+          "texto": "Un bucle bien hecho lleva tope y deja rastro: arranca por horario o por un evento, se para con una condición comprobable, guarda su estado en ficheros, tiene un presupuesto de tokens y sabe cuándo avisar a una persona.",
+          "sello": "Estudio",
+          "url": "https://arxiv.org/abs/2608.21884",
+          "cita": "Our literature review found broad agreement on what a well-engineered loop contains: agent loops started on a schedule or by repository events and bounded by machine-checkable stop conditions, persistent state files, verifier subagents, token budgets, and defined points of escalation to humans. These sources provide no systematic evidence of the claimed benefits.",
+          "nota": "Es una revisión de literatura gris con minería de 36.710 repositorios (se hallaron bucles autónomos en 217). El propio artículo avisa de que no hay evidencia sistemática de los beneficios."
+        }
+      ],
+      "estaciones": [
+        "memoria",
+        "objetivo",
+        "agentes",
+        "revision",
+        "sin_interfaz"
+      ]
+    },
+    {
+      "id": "context",
+      "nombre": "Context engineering",
+      "definicion_llana": "El contexto es todo lo que el modelo tiene delante en cada paso: las instrucciones, los ficheros leídos y los resultados de las herramientas. Context engineering es elegir qué entra ahí y qué se queda fuera, porque cuanto más se llena, peor lo aprovecha el modelo.",
+      "matiz_termino": "Establecido desde mediados de 2025. Anthropic lo trata como la evolución natural del 'prompt engineering'.",
+      "origen": {
+        "quien": "Tobi Lütke (Shopify) lo propuso en un mensaje y Andrej Karpathy lo apoyó. Simon Willison lo recogió; LangChain y Anthropic lo definieron en sus blogs",
+        "cuando": "junio de 2025 (Willison, 27-06-2025; LangChain, 23-06-2025); Anthropic, 29-09-2025",
+        "url": "https://simonwillison.net/2025/Jun/27/context-engineering/",
+        "cita": "I really like the term “context engineering” over prompt engineering. It describes the core skill better: the art of providing all the context for the task to be plausibly solvable by the LLM.",
+        "via": "El mensaje es de Lütke y lo recogemos tal cual de la entrada de Simon Willison. No hemos podido ver el mensaje original ni fijar su fecha exacta.",
+        "definicion_oficial": {
+          "quien": "Anthropic, 'Effective context engineering for AI agents'",
+          "cuando": "29-09-2025",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+          "cita": "Context engineering refers to the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference, including all the other information that may land there outside of the prompts."
+        }
+      },
+      "lamina": "Una ventana rectangular rotulada 'Contexto del modelo' con un nivel que se llena de piezas: instrucciones, ficheros, herramientas y resultados. Una línea de 'se pierde el foco' marca el borde de arriba. Cada clic mete una pieza; tres flechas de salida llevan piezas fuera de la ventana: 'notas en un fichero' (memoria), 'un subagente lo busca y resume' (agentes) y 'menos herramientas' (mcp).",
+      "pasos": [
+        {
+          "texto": "El modelo solo trabaja con lo que cabe en su ventana, su contexto. Primero entran las instrucciones y los ficheros que lee."
+        },
+        {
+          "texto": "Después entran las herramientas conectadas y los resultados de cada búsqueda o de cada prueba. Todo ocupa sitio."
+        },
+        {
+          "texto": "Cuando la ventana se llena, el modelo aprovecha peor lo que tiene delante: se pierde el foco.",
+          "sello": "Doc. oficial",
+          "url": "https://code.claude.com/docs/en/memory.md"
+        },
+        {
+          "texto": "Por eso sacas piezas de la ventana: notas en un fichero, un subagente que busca y devuelve solo un resumen, y menos herramientas.",
+          "sello": "Doc. oficial",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+        }
+      ],
+      "practicas": [
+        {
+          "texto": "Un fichero de memoria corto, que se carga siempre. Escribe solo lo que el agente no deduce del código; lo que solo importa en una parte del proyecto se carga solo cuando se trabaja en ella.",
+          "sello": "Doc. oficial",
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "cita": "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence.",
+          "tambien": [
+            {
+              "sello": "Doc. oficial",
+              "url": "https://code.claude.com/docs/en/best-practices",
+              "cita": "the file works best when it only holds what Claude couldn't work out from the code itself"
+            },
+            {
+              "sello": "Doc. oficial",
+              "url": "https://learn.chatgpt.com/guides/best-practices",
+              "cita": "A short, accurate AGENTS.md is more useful than a long file full of vague rules."
+            },
+            {
+              "sello": "Estudio",
+              "url": "https://arxiv.org/abs/2612.00485",
+              "cita": "Conflicts affect roughly one in five eligible repositories"
+            }
+          ],
+          "nota": "Si conviven ficheros de varias herramientas y se contradicen, cada una da consejos distintos sobre el mismo proyecto; el estudio mide esos conflictos."
+        },
+        {
+          "texto": "Subagentes con contexto limpio. Cada uno explora a fondo y devuelve solo un resumen, así que el agente principal no se llena de búsquedas.",
+          "sello": "Doc. oficial",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+          "cita": "Each subagent might explore extensively, using tens of thousands of tokens or more, but returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens)."
+        },
+        {
+          "texto": "Pocas herramientas conectadas y bien separadas. Si una persona no sabría decir cuál usar, el agente tampoco.",
+          "sello": "Doc. oficial",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+          "cita": "One of the most common failure modes we see is bloated tool sets that cover too much functionality or lead to ambiguous decision points about which tool to use. If a human engineer can’t definitively say which tool should be used in a given situation, an AI agent can’t be expected to do better.",
+          "tambien": [
+            {
+              "sello": "Doc. oficial",
+              "url": "https://learn.chatgpt.com/guides/best-practices",
+              "cita": "Add tools only when they unlock a real workflow."
+            },
+            {
+              "sello": "Doc. oficial",
+              "url": "https://code.claude.com/docs/en/mcp",
+              "cita": "Only tool names and server instructions load at session start, so adding more MCP servers has minimal impact on your context window."
+            }
+          ],
+          "nota": "En Claude Code, con la búsqueda de herramientas activa, al empezar solo se cargan los nombres; sin ella, entra la lista completa de cada servidor."
+        },
+        {
+          "texto": "Corrige una vez y, tras dos intentos fallidos, abre una sesión limpia con un encargo mejor. Cada intento fallido queda en la conversación y el agente lo sigue leyendo.",
+          "sello": "Doc. oficial",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "cita": "after two failed corrections run `/clear` and write a better prompt instead of a third.",
+          "nota": "Solo lo dice la documentación de Claude Code. Codex dice casi lo contrario si el trabajo es el mismo.",
+          "tambien": [
+            {
+              "sello": "Doc. oficial",
+              "url": "https://learn.chatgpt.com/guides/best-practices",
+              "cita": "staying in the same chat is often better because it preserves the reasoning trail"
+            }
+          ]
+        }
+      ],
+      "estaciones": [
+        "memoria",
+        "agentes",
+        "mcp"
+      ]
+    },
+    {
+      "id": "orquestacion",
+      "nombre": "Orquestación con modelo fuerte y débil",
+      "definicion_llana": "Un modelo orquestador reparte el trabajo y otros modelos lo ejecutan: el fuerte es el más listo y caro, el débil el rápido y barato. Lo medido hasta hoy es que el que planifica pesa más que el que ejecuta.",
+      "matiz_termino": "El patrón 'orquestador-trabajadores' sí es un término establecido (Anthropic, dic-2024). La etiqueta 'fuerte y débil' es descriptiva, no un nombre de la disciplina. No hay cifra publicada del coste total cuando el débil lleva el mando.",
+      "origen": {
+        "quien": "Anthropic, 'Building effective agents'; la prueba más citada del reparto fuerte/barato es su sistema multiagente de investigación (13-06-2025)",
+        "cuando": "19-12-2024 (patrón) y 13-06-2025 (cifras)",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "cita": "In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.",
+        "url_cifras": "https://www.anthropic.com/engineering/multi-agent-research-system",
+        "cita_cifras": "We found that a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus 4 by 90.2% on our internal research eval."
+      },
+      "lamina": "Dos filas de piezas. Arriba, el orquestador (una figura grande, rotulada 'planifica y reparte'). Abajo, tres ejecutores pequeños unidos por flechas. Un conmutador de dos posiciones, 'fuerte arriba' y 'débil arriba', cambia el color del orquestador y de las flechas: con 'débil arriba', las flechas salen torcidas hacia los ejecutores y una barra pequeña de 'acierto' baja. Un recuadro fijo dice 'coste total con el débil al mando: sin dato publicado'.",
+      "pasos": [
+        {
+          "texto": "Un modelo orquestador planifica y reparte el trabajo; otros modelos lo ejecutan. El fuerte es el más listo y caro; el débil, el rápido y barato."
+        },
+        {
+          "texto": "Con el fuerte al mando, en trabajo que se reparte bien como investigar, mejoró casi el doble frente al fuerte solo. A cambio, gasta unas 4 veces más tokens (texto procesado) que un agente solo (15 veces más que un chat).",
+          "sello": "Doc. oficial",
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+        },
+        {
+          "texto": "Con el débil al mando, en los estudios el conjunto acierta mucho menos: un planificador débil hunde más que un ejecutor débil. Ningún estudio lo mide con agentes de código reales.",
+          "sello": "Estudio",
+          "url": "https://arxiv.org/abs/2510.07505"
+        },
+        {
+          "texto": "Delegar en modelos baratos solo compensa en dos casos: trabajo rutinario con muchas repeticiones y trabajo mayor que una ventana de contexto. Del coste total con el débil al mando no hay dato publicado.",
+          "sello": "Doc. oficial",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence.md"
+        }
+      ],
+      "practicas": [
+        {
+          "texto": "No pongas al modelo débil a planificar. En los estudios, un planificador débil hunde al conjunto más que un ejecutor débil. Ningún estudio lo mide con agentes de código reales.",
+          "sello": "Estudio",
+          "url": "https://arxiv.org/abs/2510.07505",
+          "cita": "(1) a weak planner degrades overall clean task performance more severely than a weak executor",
+          "nota": "PEAR: con Gemini-2.0-flash de planificador y 2.5-flash de ejecutor, 33,81 % frente a 64,37 % con 2.5-flash en los dos puestos (AgentDojo, no código). Lo apoyan COPE (https://arxiv.org/abs/2506.11578: 'Smaller planners degrade larger executors.') y Small Agents (https://arxiv.org/abs/2601.11327: 'Overall system performance is driven primarily by orchestrator capacity rather than sub-agent capacity.'). En la familia Claude de PEAR no se probó un planificador débil."
+        },
+        {
+          "texto": "Fuerte al mando, barato ejecutando, en trabajo que se reparte bien, como investigar. Mejoró un 90,2 % frente al fuerte solo, a cambio de gastar unas 4 veces más tokens que un agente solo (15 veces más que un chat).",
+          "sello": "Doc. oficial",
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+          "cita": "In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats.",
+          "nota": "Evaluación interna de investigación, sin tamaño de muestra publicado. Compara multiagente frente a un solo agente, no un líder débil frente a uno fuerte. Para código, la misma fuente dice: 'most coding tasks involve fewer truly parallelizable tasks than research'. Configuración de producto: opusplan en Claude Code usa Opus al planificar y Sonnet al ejecutar ('In plan mode: uses `opus` for complex reasoning and architecture decisions', https://code.claude.com/docs/en/model-config.md); la página no da cifras."
+        },
+        {
+          "texto": "Delegar en modelos baratos solo compensa en dos casos. Con subagentes Haiku en código, el coste bajó un 32 % y el acierto unos 4 puntos: es una alternativa a bajar el esfuerzo, no una mejora. Fija el modelo de cada subagente: sin fijarlo, hereda el del principal y su precio.",
+          "sello": "Doc. oficial",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence.md",
+          "cita": "In Anthropic’s measurements, delegation came out ahead in only two situations: Routine work with a long cost tail ... Work larger than one context window",
+          "nota": "Medidas internas de Anthropic, 'directional', sin replicar. Subagentes Haiku 5.5 sobre Opus 5.5 en medium: 'cut cost per attempt by 32% and the pass rate by about 4 percentage points (95% interval 1.3 to 7.1)'.",
+          "tambien": [
+            {
+              "sello": "Doc. oficial",
+              "url": "https://code.claude.com/docs/en/sub-agents",
+              "cita": "By default, a subagent you define runs on the same model as the conversation that starts it."
+            },
+            {
+              "sello": "Doc. oficial",
+              "url": "https://code.claude.com/docs/en/best-practices",
+              "cita": "Haiku is a good fit for subagents doing simple jobs."
+            }
+          ]
+        },
+        {
+          "texto": "Antes de editar, acota el alcance del encargo y pide un plan si la tarea es grande o confusa. Di qué ficheros tocar, qué dejar igual y cuándo está hecho: un plan deja corregir un malentendido antes de que haya cambios que deshacer.",
+          "sello": "Doc. oficial",
+          "url": "https://learn.chatgpt.com/guides/best-practices",
+          "cita": "If the task is complex, ambiguous, or hard to describe well, ask Codex to plan before it starts coding.",
+          "nota": "Los parches de los agentes tocan más líneas que los de las personas, y entre el 11 % y el 20 % del código añadido no hacía falta. Cada cambio de más es trabajo extra de revisión.",
+          "tambien": [
+            {
+              "sello": "Doc. oficial",
+              "url": "https://learn.chatgpt.com/guides/best-practices",
+              "cita": "Constraints: What standards, architecture, safety requirements, or conventions should Codex follow?"
+            },
+            {
+              "sello": "Estudio",
+              "url": "https://arxiv.org/abs/2611.34875",
+              "cita": "Agent patches do change more lines than developers'"
+            }
+          ]
+        }
+      ],
+      "estaciones": [
+        "plan",
+        "agentes"
+      ]
+    }
+  ],
+  "patrones": [
+    {
+      "id": "memoria_proyecto",
+      "nombre": "Memoria del proyecto",
+      "glosa": "Qué fichero lee cada una",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "escena": "memoria",
+          "stem": "CLAUDE.md",
+          "ordenes": [
+            {
+              "rotulo": "CLAUDE.md, en la raíz del proyecto",
+              "texto": "@AGENTS.md\n\n## Claude Code\n\nUse plan mode for changes under `src/billing/`."
+            }
+          ],
+          "que_hace": "Lee CLAUDE.md (usuario, proyecto, local, política) y .claude/rules; todo se concatena de lo amplio a lo específico. AGENTS.md se lee solo si no hay ningún CLAUDE.md (v2.1.277 o posterior); con ambos manda CLAUDE.md, y @AGENTS.md lo importa. copilot-instructions.md y cursor rules solo los incorpora /init una vez; GEMINI.md no aparece en la documentación. Las skills (.claude/skills/<nombre>/SKILL.md) cargan su cuerpo solo al usarse y sirven para procedimientos; CLAUDE.md se carga siempre.",
+          "cita": "Claude Code can read `AGENTS.md` as your project instructions, so a repository already set up for other coding agents works without adding a `CLAUDE.md`, an import, or a setting. ... Unlike CLAUDE.md content, a skill's body loads only when it's used",
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Creas el fichero en el repositorio, en esta ruta.",
+            "Escribes dentro las reglas del proyecto, en texto normal.",
+            "El agente lo lee al empezar cada sesión, sin que se lo pidas."
+          ],
+          "frase": "Es un fichero de texto del repositorio, no una orden. El agente lo lee solo al empezar cada sesión."
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "escena": "memoria",
+          "stem": "AGENTS.md",
+          "ordenes": [
+            {
+              "rotulo": "AGENTS.md, en la raíz del repo",
+              "texto": "# AGENTS.md\n\n## Repository expectations\n\n- Run `npm run lint` before opening a pull request.\n- Document public utilities in `docs/` when you change behavior."
+            }
+          ],
+          "que_hace": "Codex lee AGENTS.md: primero el global (~/.codex, AGENTS.override.md o AGENTS.md), luego uno por carpeta desde la raíz hasta el directorio actual; manda el más cercano. Tope de 32 KiB. No lee CLAUDE.md, GEMINI.md ni copilot-instructions.md de forma documentada; /import convierte instrucciones de Claude Code a AGENTS.md. Las skills cargan solo nombre y descripción hasta que se eligen.",
+          "cita": "\"Codex reads `AGENTS.md` files before doing any work.\" / \"Codex concatenates files from the root down, joining them with blank lines. Files closer to your current directory override earlier guidance because they appear later in the combined prompt.\" / \"Skills use **progressive disclosure** to manage context efficiently.\"",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Creas el fichero en el repositorio, en esta ruta.",
+            "Escribes dentro las reglas del proyecto, en texto normal.",
+            "El agente lo lee al empezar cada sesión, sin que se lo pidas."
+          ],
+          "frase": "Es un fichero de texto del repositorio, no una orden. El agente lo lee solo al empezar cada sesión."
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "escena": "memoria",
+          "stem": "copilot-instructions.md",
+          "ordenes": [
+            {
+              "rotulo": ".github/copilot-instructions.md",
+              "texto": "# Project rules\n- Build: `npm run build`. Test: `npm test`.\n- Use TypeScript strict mode."
+            }
+          ],
+          "que_hace": "El CLI lee .github/copilot-instructions.md, .github/instructions/**/*.instructions.md, AGENTS.md, CLAUDE.md y GEMINI.md, y combina todo sin orden de precedencia. El agente en la nube lee también AGENTS.md, CLAUDE.md y GEMINI.md. Las instrucciones se cargan siempre. Un skill se carga solo cuando su descripción encaja con la tarea.",
+          "cita": "AGENTS.md | Agent instructions, discovered in the standard locations. CLAUDE.md | Agent instructions [...] GitHub Copilot CLI also uses `.claude/CLAUDE.md`. GEMINI.md | Agent instructions [...] does not define a general precedence order between these files. Avoid conflicting instructions.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Creas el fichero en el repositorio, en esta ruta.",
+            "Escribes dentro las reglas del proyecto, en texto normal.",
+            "El agente lo lee al empezar cada sesión, sin que se lo pidas."
+          ],
+          "frase": "Es un fichero de texto del repositorio, no una orden. El agente lo lee solo al empezar cada sesión."
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "escena": "memoria",
+          "stem": "AGENTS.md",
+          "ordenes": [
+            {
+              "rotulo": "AGENTS.md (o GEMINI.md), en la raíz del repo, sin frontmatter",
+              "texto": "# Reglas del proyecto\n- Usar zod para validar toda entrada.\n- Tests: `npm test`."
+            }
+          ],
+          "que_hace": "Lee AGENTS.md y GEMINI.md (ambos) de la carpeta de trabajo y de cada padre hasta la raíz del repo, más .agents/rules/*.md y los globales en ~/.gemini/. No lee CLAUDE.md ni copilot-instructions.md. Las reglas se suman, sin precedencia entre ficheros. Una skill es una carpeta con SKILL.md que se carga entera solo cuando hace falta y el CLI la convierte en /<nombre>. La regla marca restricciones siempre activas.",
+          "cita": "Write a rule for constraints and invariants (for example, \"Always use `zod` for validation\" or \"Never import `internal/` across packages\"). Write a skill for multi-step workflows (for example, \"How to run database migrations\").",
+          "url": "https://antigravity.google/docs/rules",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Creas el fichero en el repositorio, en esta ruta.",
+            "Escribes dentro las reglas del proyecto, en texto normal.",
+            "El agente lo lee al empezar cada sesión, sin que se lo pidas."
+          ],
+          "frase": "Es un fichero de texto del repositorio, no una orden. El agente lo lee solo al empezar cada sesión."
+        }
+      }
+    },
+    {
+      "id": "plan_antes",
+      "nombre": "Planificar antes",
+      "glosa": "Leer y proponer, sin tocar",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "plan",
+          "stem": "--permission-mode plan",
+          "ordenes": [
+            {
+              "texto": "claude --permission-mode plan"
+            }
+          ],
+          "que_hace": "Arranca en modo plan: Claude lee, explora y propone un plan sin editar hasta que se apruebe. En sesión se entra con Shift+Tab o con el prefijo /plan. Para fijarlo por proyecto: \"defaultMode\": \"plan\" en .claude/settings.json.",
+          "cita": "Plan mode tells Claude to research and propose changes before starting the work. ... Enter plan mode by pressing `Shift+Tab` or prefixing a single prompt with `/plan`. You can also start in plan mode from the CLI:",
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "El agente lee el código y prepara un plan. No edita nada.",
+            "Te enseña el plan y espera tu visto bueno."
+          ],
+          "frase": "Se escribe en la terminal y abre el agente ya en modo plan. Lee, propone y espera tu visto bueno antes de tocar nada."
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "escena": "plan",
+          "stem": "/plan",
+          "ordenes": [
+            {
+              "texto": "/plan Proponer un plan de migración para este servicio"
+            }
+          ],
+          "que_hace": "Cambia el chat a modo plan. Codex investiga y propone un plan sin implementar. Al aceptar, puede arrancar un chat limpio con el plan completo. No hay modo plan documentado en codex exec.",
+          "cita": "\"Type `/plan` and press Enter to switch the active chat into plan mode.\" / \"Choose **Yes, clear context and implement** to start a fresh chat with the complete plan.\"",
+          "url": "https://learn.chatgpt.com/docs/developer-commands.md?surface=cli",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "El agente lee el código y prepara un plan. No edita nada.",
+            "Te enseña el plan y espera tu visto bueno."
+          ],
+          "frase": "Se escribe dentro de la sesión del agente, que es donde van los comandos con «/». Lee y propone; no cambia nada hasta que le des el visto bueno."
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "escena": "plan",
+          "stem": "/plan",
+          "ordenes": [
+            {
+              "texto": "/plan Add OAuth2 authentication with Google and GitHub providers"
+            }
+          ],
+          "que_hace": "El modo plan explora el código y redacta un plan sin editar ficheros del proyecto. Espera la aprobación antes de implementar. Se arranca también con copilot --plan o con Shift+Tab.",
+          "cita": "`/plan` starts a planning session where GitHub Copilot CLI can explore and analyze your codebase but is blocked from editing your project files. [...] Once you're happy with the plan, approve it to exit plan mode and let GitHub Copilot make the actual changes.",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#plan-mode",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "El agente lee el código y prepara un plan. No edita nada.",
+            "Te enseña el plan y espera tu visto bueno."
+          ],
+          "frase": "Se escribe dentro de la sesión del agente, que es donde van los comandos con «/». Lee y propone; no cambia nada hasta que le des el visto bueno."
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "plan",
+          "stem": "--mode=plan",
+          "ordenes": [
+            {
+              "texto": "agy --mode=plan"
+            }
+          ],
+          "que_hace": "Arranca en modo plan. El agente explora el código sin escribir y presenta un plan para aprobar. También vale /plan <tarea> dentro de la sesión, o Mayús+Tab para ciclar modos.",
+          "cita": "The agent investigates relevant files using read-only search and file-viewing tools and presents a structured execution outline for your approval before writing code.",
+          "url": "https://antigravity.google/docs/cli/modes",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "El agente lee el código y prepara un plan. No edita nada.",
+            "Te enseña el plan y espera tu visto bueno."
+          ],
+          "frase": "Se escribe en la terminal y abre el agente ya en modo plan. Lee, propone y espera tu visto bueno antes de tocar nada."
+        }
+      }
+    },
+    {
+      "id": "objetivo_largo",
+      "nombre": "Objetivo largo",
+      "glosa": "Sigue hasta cumplir una condición",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "escena": "bucle",
+          "stem": "/goal",
+          "ordenes": [
+            {
+              "texto": "/goal all tests in test/auth pass and the lint step is clean"
+            }
+          ],
+          "que_hace": "/goal fija una condición de fin y un modelo evaluador la comprueba tras cada turno; si no se cumple, Claude sigue. Vale solo para la sesión actual. Sin interfaz: claude -p \"/goal ...\" --permission-mode auto. Otros mecanismos: /loop (repite un prompt por intervalo con la sesión abierta), /schedule (tareas programadas en la nube, vista previa) y claude --cloud \"tarea\" (sesión en la nube). Autopilot no existe como función: es solo el lema de la página de tareas programadas.",
+          "cita": "The `/goal` command sets a completion condition and Claude keeps working toward it without you prompting each step. After each turn, a model checks whether the condition holds. If the model judges it not yet met, Claude starts another turn instead of returning control to you.",
+          "url": "https://code.claude.com/docs/en/goal.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "El agente trabaja solo y, al acabar cada vuelta, comprueba si ya se cumple lo que pediste.",
+            "Cuando se cumple, para. Si no, da otra vuelta."
+          ],
+          "frase": "Se escribe dentro de la sesión del agente, no en la terminal. Desde ahí trabaja solo hasta cumplir la condición."
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "escena": "bucle",
+          "stem": "/goal",
+          "ordenes": [
+            {
+              "texto": "/goal Migrar el módulo a TypeScript estricto y dejar la suite de tests en verde"
+            }
+          ],
+          "que_hace": "Fija un objetivo persistente en el chat. El texto es el primer encargo y el criterio de terminación. Codex sigue solo y para cuando necesita una decisión. Control con /goal pause, resume, edit y clear. Autopilot y bucle propio no están documentados; la nube existe en web y app.",
+          "cita": "\"Type `/goal` in the ChatGPT desktop app, Codex CLI, or the IDE extension. The goal text becomes both the first prompt and the completion criteria for the task.\" / \"`features.goals`: Enable persisted goals and automatic continuation (stable; on by default).\"",
+          "url": "https://learn.chatgpt.com/docs/long-running-work.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "El agente trabaja solo y, al acabar cada vuelta, comprueba si ya se cumple lo que pediste.",
+            "Cuando se cumple, para. Si no, da otra vuelta."
+          ],
+          "frase": "Se escribe dentro de la sesión del agente, no en la terminal. Desde ahí trabaja solo hasta cumplir la condición."
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "bucle",
+          "stem": "--autopilot",
+          "ordenes": [
+            {
+              "texto": "copilot --autopilot --yolo --max-autopilot-continues 10 -p \"YOUR PROMPT HERE\""
+            }
+          ],
+          "que_hace": "Autopilot deja que el agente siga por varios pasos hasta dar la tarea por hecha. /goal es un alias de /autopilot con objetivo y tope de gasto, no un mecanismo aparte. /every (alias /loop, solo experimental) repite un prompt mientras la sesión siga abierta. /delegate manda la tarea al agente en la nube.",
+          "cita": "Autopilot mode allows GitHub Copilot to work through a task without waiting for your input after each step. [...] `/autopilot [OBJECTIVE]`, `/goal [OBJECTIVE]` | Start or refocus autopilot mode, optionally with an explicit objective (for example, `/goal Refactor the auth module`).",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "El agente trabaja solo y, al acabar cada vuelta, comprueba si ya se cumple lo que pediste.",
+            "Cuando se cumple, para. Si no, da otra vuelta."
+          ],
+          "frase": "Se escribe en la terminal. Copilot sigue solo, vuelta tras vuelta, hasta cumplir lo que pediste o llegar al tope."
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "escena": "bucle",
+          "stem": "/goal",
+          "ordenes": [
+            {
+              "texto": "/goal Migrar el paquete auth a OAuth2 y dejar en verde todos los tests unitarios y de integración"
+            }
+          ],
+          "que_hace": "Orden de sesión interactiva. El agente sigue trabajando hasta verificar que cumplió el objetivo y no puede parar antes. No hay tope de iteraciones. Vecinos: /schedule (cron o temporizador mientras la sesión está abierta), Remote Agents en la nube (agy --remote-agent, solo AI Pro/Ultra personal) y /teamwork (de pago). /automation es solo de la App. No se ha documentado /goal con agy -p.",
+          "cita": "The agent keeps working, verifying, and fixing until it's confident the goal is completely fulfilled, instead of yielding back to you after each intermediate step.",
+          "url": "https://antigravity.google/docs/commands/goal",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "El agente trabaja solo y, al acabar cada vuelta, comprueba si ya se cumple lo que pediste.",
+            "Cuando se cumple, para. Si no, da otra vuelta."
+          ],
+          "frase": "Se escribe dentro de la sesión del agente, no en la terminal. Desde ahí trabaja solo hasta cumplir la condición."
+        }
+      }
+    },
+    {
+      "id": "varios_agentes",
+      "nombre": "Varios agentes a la vez",
+      "glosa": "Trabajo en paralelo sin chocar",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "copias",
+          "stem": "--worktree",
+          "ordenes": [
+            {
+              "texto": "claude --worktree feature-auth"
+            }
+          ],
+          "que_hace": "Abre una sesión en un worktree propio (.claude/worktrees/<nombre>, rama worktree-<nombre>) para que las sesiones en paralelo no choquen. También: subagentes en .claude/agents/*.md (con isolation: worktree), claude --cloud \"tarea\" (una sesión en la nube por orden), claude agents y /batch. Equipos de agentes: experimentales y desactivados por defecto.",
+          "cita": "Pass `--worktree` or `-w` with a name to create a worktree and start Claude in it. By default, the worktree is created under `.claude/worktrees/<name>/` at your repository root, on a new branch named `worktree-<name>`",
+          "url": "https://code.claude.com/docs/en/worktrees.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "El trabajo se reparte: cada agente trabaja en su propia copia del código, así no se pisan.",
+            "Cada uno termina en su copia y tú juntas los resultados."
+          ],
+          "frase": "Se escribe en la terminal. Cada agente trabaja en su propia copia del código, así que no se pisan, y luego juntas el resultado."
+        },
+        "codex": {
+          "disponible": "parcial",
+          "lugar": "sesion",
+          "escena": "subagentes",
+          "stem": "subagentes",
+          "ordenes": [
+            {
+              "rotulo": "Como encargo, dentro de la sesión",
+              "texto": "Review this branch with parallel subagents. Spawn one subagent for security risks, one for test gaps, and one for maintainability. Wait for all three, then summarize the findings by category with file references."
+            },
+            {
+              "rotulo": "Un worktree propio por ejecución",
+              "texto": "codex exec --worktree \"implement the next step\""
+            }
+          ],
+          "que_hace": "Subagentes en paralelo (activos por defecto; /subagents para verlos), agentes propios en .codex/agents/*.toml y worktrees gestionados con --worktree o /worktree. La nube está documentada para web y app; en la CLI solo hay --cloud en el código fuente y un modo experimental en la TUI, por eso parcial.",
+          "aviso": "Parcial: los subagentes y los worktrees funcionan en la CLI. La nube está documentada para web y app; en la CLI solo aparece --cloud en el código fuente y un modo experimental en la TUI.",
+          "cita": "\"Current Codex releases enable subagent workflows by default.\" / \"Add `--worktree` to a new or forked run to create a managed Git worktree\" / \"Each task has its own workspace and can keep working while your computer is asleep.\"",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "El agente reparte el trabajo entre subagentes que van a la vez.",
+            "Cada uno devuelve lo suyo y el agente te da un solo resumen."
+          ],
+          "frase": "Se pide dentro de la sesión, con tus palabras. El agente reparte el trabajo entre subagentes y te devuelve un solo resumen."
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "copias",
+          "stem": "/fleet",
+          "ordenes": [
+            {
+              "texto": "copilot --fleet -p \"Implement the plan in plan.md. Use parallel subagents for independent parts.\"",
+              "nota": "Con -p, cualquier acción sin permiso previo se deniega sola. Añade --allow-tool o --yolo, o usa /fleet en la sesión interactiva."
+            }
+          ],
+          "que_hace": "/fleet reparte partes del trabajo a subagentes que corren en paralelo, cada uno con su propio contexto. --worktree abre la sesión en un worktree de git aislado. /delegate o el prefijo & mandan la tarea a la nube con rama y PR en borrador.",
+          "aviso": "Con -p, --fleet necesita --allow-tool o --yolo; sin ellos no implementa nada.",
+          "cita": "Where a task involves multiple operations, some or all of which can be worked on in parallel, the `/fleet` slash command can speed up task completion. When you use this command, GitHub Copilot assigns separate parts of the work to subagents.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "El trabajo se reparte: cada agente trabaja en su propia copia del código, así no se pisan.",
+            "Cada uno termina en su copia y tú juntas los resultados."
+          ],
+          "frase": "Se escribe en la terminal. Cada agente trabaja en su propia copia del código, así que no se pisan, y luego juntas el resultado."
+        },
+        "antigravity": {
+          "disponible": "vista_previa",
+          "lugar": "sesion",
+          "escena": "subagentes",
+          "stem": "/swarm",
+          "ordenes": [
+            {
+              "texto": "/swarm Añadir tests a src/utils/date.ts y src/utils/currency.ts y ejecutar npm test"
+            }
+          ],
+          "que_hace": "El enjambre (vista previa) divide la tarea entre trabajadores con nombre y un verificador que coordinan en un tablero común (/swarm board). Los subagentes pueden trabajar en un worktree de Git aislado (workspace branch). También hay /run-workflow (script Python con agentes en paralelo) y --remote-agent para la nube.",
+          "aviso": "Vista previa: la documentación marca el enjambre (/swarm) como preview.",
+          "cita": "Unlike subagents, which report privately to the agent that started them, swarm workers coordinate on one shared message board with @mentions, and idle workers wait without using tokens until someone mentions them.",
+          "url": "https://antigravity.google/docs/swarm",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "El agente reparte el trabajo entre subagentes que van a la vez.",
+            "Cada uno devuelve lo suyo y el agente te da un solo resumen."
+          ],
+          "frase": "Se pide dentro de la sesión, con tus palabras. El agente reparte el trabajo entre subagentes y te devuelve un solo resumen."
+        }
+      }
+    },
+    {
+      "id": "ganchos",
+      "nombre": "Ganchos",
+      "glosa": "Un comando tuyo en cada evento",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "escena": "gancho",
+          "stem": "settings.json",
+          "ordenes": [
+            {
+              "rotulo": ".claude/settings.json",
+              "texto": "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Edit|Write\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \\\"$f\\\"\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "que_hace": "Ejecuta un comando de shell tras cada edición de fichero (cambiar prettier por el linter propio). Otros eventos: PreToolUse, Stop, Notification, SessionStart. Para tests antes de parar, hook Stop de tipo agent (experimental) con prompt de ejecutar los tests. Con claude -p los hooks del proyecto corren salvo con --bare.",
+          "cita": "Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle, which gives you deterministic control: certain actions always happen rather than relying on the LLM to choose to run them.",
+          "url": "https://code.claude.com/docs/en/hooks-guide.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Creas el fichero de configuración, en esta ruta.",
+            "Escribes la regla: qué comando correr y después de qué evento.",
+            "El agente edita un fichero.",
+            "Tu comando corre solo justo después, sin que nadie se lo pida."
+          ],
+          "frase": "Es un fichero de configuración del repositorio. Cuando el agente edita algo, tu comando corre solo, sin que nadie se lo pida."
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "escena": "gancho",
+          "stem": ".codex/hooks.json",
+          "ordenes": [
+            {
+              "rotulo": ".codex/hooks.json",
+              "texto": "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Bash\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 \\\"$(git rev-parse --show-toplevel)/.codex/hooks/post_tool_use_review.py\\\"\",\n            \"statusMessage\": \"Reviewing Bash output\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+              "nota": "El script .py hay que escribirlo tú; la documentación usa /usr/bin/python3."
+            }
+          ],
+          "que_hace": "Ejecuta un script o herramienta MCP en eventos del ciclo de vida (PreToolUse, PostToolUse, Stop, SessionStart...). Un gancho Stop que devuelve decision block hace que Codex siga trabajando, útil para forzar tests. Cada gancho nuevo o cambiado exige confianza previa con /hooks.",
+          "cita": "\"Hooks are an extensibility framework for Codex. They let you run scripts or MCP tools during the agentic loop\" / \"Before a non-managed hook can run, Codex requires you to review and trust the exact hook definition.\"",
+          "url": "https://learn.chatgpt.com/docs/hooks.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Creas el fichero de configuración, en esta ruta.",
+            "Escribes la regla: qué comando correr y después de qué evento.",
+            "El agente edita un fichero.",
+            "Tu comando corre solo justo después, sin que nadie se lo pida."
+          ],
+          "frase": "Es un fichero de configuración del repositorio. Cuando el agente edita algo, tu comando corre solo, sin que nadie se lo pida."
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "escena": "gancho",
+          "stem": ".github/hooks",
+          "ordenes": [
+            {
+              "rotulo": ".github/hooks/lint.json",
+              "texto": "{\n  \"version\": 1,\n  \"hooks\": {\n    \"postToolUse\": [\n      {\n        \"type\": \"command\",\n        \"matcher\": \"edit|create\",\n        \"bash\": \"npm run lint --silent\",\n        \"timeoutSec\": 30\n      }\n    ]\n  }\n}",
+              "nota": "Ejemplo adaptado de los campos documentados."
+            }
+          ],
+          "que_hace": "Ejecuta un comando de shell en eventos del agente (sessionStart, preToolUse, postToolUse, agentStop...). preToolUse puede denegar una herramienta. El matcher es una regex sobre el nombre de la herramienta. El ejemplo con linter es adaptado de los campos documentados.",
+          "cita": "Hooks allow you to extend and customize the behavior of GitHub Copilot agents by executing custom shell commands at key points during agent execution. [...] you can define repository hooks in `.github/hooks/*.json`. GitHub Copilot CLI also supports personal hooks in `~/.copilot/hooks/*.json`.",
+          "url": "https://docs.github.com/en/copilot/concepts/customizations/hooks",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Creas el fichero de configuración, en esta ruta.",
+            "Escribes la regla: qué comando correr y después de qué evento.",
+            "El agente edita un fichero.",
+            "Tu comando corre solo justo después, sin que nadie se lo pida."
+          ],
+          "frase": "Es un fichero de configuración del repositorio. Cuando el agente edita algo, tu comando corre solo, sin que nadie se lo pida."
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "escena": "gancho",
+          "stem": ".agents/hooks.json",
+          "ordenes": [
+            {
+              "rotulo": ".agents/hooks.json",
+              "texto": "{\n  \"lint-tras-editar\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"write_file|edit_file\",\n        \"hooks\": [ { \"type\": \"command\", \"command\": \"./scripts/lint.sh\", \"timeout\": 10 } ]\n      }\n    ]\n  }\n}",
+              "nota": "Ejemplo adaptado del oficial: el matcher es write_file|edit_file."
+            }
+          ],
+          "que_hace": "Ejecuta un script en eventos (SessionStart, PreToolUse, PostToolUse, PreInvocation, PostInvocation, Stop). Recibe JSON por stdin. Un gancho Stop puede impedir que el agente pare. Ejemplo adaptado del oficial: se cambió el matcher run_command por write_file|edit_file. Los ganchos de settings.json no se cargan.",
+          "cita": "Hooks allow you to run custom scripts or shell commands at specific points during Antigravity's execution loop to enforce rules, execute linters, or capture diagnostics.",
+          "url": "https://antigravity.google/docs/hooks",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Creas el fichero de configuración, en esta ruta.",
+            "Escribes la regla: qué comando correr y después de qué evento.",
+            "El agente edita un fichero.",
+            "Tu comando corre solo justo después, sin que nadie se lo pida."
+          ],
+          "frase": "Es un fichero de configuración del repositorio. Cuando el agente edita algo, tu comando corre solo, sin que nadie se lo pida."
+        }
+      }
+    },
+    {
+      "id": "revision_codigo",
+      "nombre": "Revisión de código",
+      "glosa": "Un revisor aparte lee el diff",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "escena": "comentarios",
+          "stem": "/code-review",
+          "ordenes": [
+            {
+              "rotulo": "Dentro de la sesión (/review es alias)",
+              "texto": "/code-review"
+            },
+            {
+              "rotulo": "Sin interfaz",
+              "texto": "claude -p \"/code-review\"",
+              "nota": "Combinación deducida de la documentación, sin ejemplo literal."
+            }
+          ],
+          "que_hace": "Revisa los cambios de la rama actual en busca de bugs de corrección (/review es alias). Acepta un PR (/code-review 1234), una rama o una ruta, y las banderas --fix y --comment. Con -p espera y devuelve los hallazgos (la combinación claude -p \"/code-review\" se deduce de la doc, sin ejemplo literal). Para PR automáticos existe el servicio Code Review (Team y Enterprise) y la GitHub Action claude-code-action.",
+          "cita": "`/code-review` is a command you type at the Claude Code prompt, in the session where you're working. Claude reviews the changes on your branch, looks for correctness bugs, and reports what it found in your conversation. ... `/review` is an alias of `/code-review`.",
+          "url": "https://code.claude.com/docs/en/code-review-local.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "Un revisor lee los cambios y busca fallos. Nadie le contesta.",
+            "Te deja una lista de comentarios sobre lo que vio."
+          ],
+          "frase": "Se escribe dentro de la sesión del agente, donde ya estás trabajando. Un revisor lee los cambios y te deja una lista de comentarios."
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "comentarios",
+          "stem": "codex review",
+          "ordenes": [
+            {
+              "texto": "codex review --base main"
+            }
+          ],
+          "que_hace": "Lanza un revisor que lee el diff y da hallazgos priorizados sin tocar el árbol. Alcances: rama base, cambios sin confirmar (--uncommitted), un commit (--commit SHA) o instrucciones propias. Dentro de la sesión, /review. En GitHub, el comentario @codex review en el PR.",
+          "cita": "\"Type `/review` to open the CLI review presets. Codex starts a dedicated reviewer that reads the selected diff and reports prioritized, actionable findings without changing your working tree.\" / \"### `codex review` Run a code review non-interactively.\"",
+          "url": "https://learn.chatgpt.com/docs/code-review.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "Un revisor lee los cambios y busca fallos. Nadie le contesta.",
+            "Te deja una lista de comentarios sobre lo que vio."
+          ],
+          "frase": "Se escribe en la terminal, sin abrir el agente. Codex lee los cambios y te devuelve sus comentarios."
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "escena": "comentarios",
+          "stem": "/review",
+          "ordenes": [
+            {
+              "rotulo": "Dentro de la sesión",
+              "texto": "/review"
+            },
+            {
+              "rotulo": "Sin interfaz",
+              "texto": "copilot -p '/review the changes on this branch compared to main. Focus on bugs and security issues.' -s --allow-tool='shell(git:*)'"
+            },
+            {
+              "rotulo": "En un PR de GitHub",
+              "texto": "gh pr edit PR-NUMBER --add-reviewer @copilot"
+            }
+          ],
+          "que_hace": "/review lanza el agente code-review sobre los cambios locales o de la rama y no modifica código. En un PR de GitHub, Copilot se pide como revisor y deja un review de tipo Comment.",
+          "cita": "You can use the `/review` slash command to have GitHub Copilot analyze code changes without leaving the CLI. This lets you get quick feedback on your changes prior to committing.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/agentic-code-review",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "Un revisor lee los cambios y busca fallos. Nadie le contesta.",
+            "Te deja una lista de comentarios sobre lo que vio."
+          ],
+          "frase": "Se escribe dentro de la sesión del agente, donde ya estás trabajando. Un revisor lee los cambios y te deja una lista de comentarios."
+        },
+        "antigravity": {
+          "disponible": "parcial",
+          "lugar": "sesion",
+          "escena": "visor",
+          "stem": "/diff",
+          "ordenes": [
+            {
+              "rotulo": "Visor para revisar y comentar lo que hizo el agente",
+              "texto": "/diff",
+              "nota": "Es lo que documenta la CLI."
+            },
+            {
+              "rotulo": "Sin interfaz",
+              "texto": "agy -p \"Revisa los cambios sin confirmar de este repositorio. Lista fallos por fichero y línea.\" --mode=plan",
+              "nota": "Prompt libre: no es una función oficial."
+            }
+          ],
+          "que_hace": "No existe un comando /review ni revisión de PR documentada en el CLI. /diff abre un visor donde la persona revisa y comenta lo que hizo el agente. La revisión por el agente se pide con un prompt libre en modo sin interfaz o con una skill propia. El prompt de la orden es texto libre, no una función oficial.",
+          "aviso": "Parcial: la CLI no tiene /review ni revisión de PR documentada. /diff es un visor para la persona; la revisión por el agente es un prompt libre.",
+          "cita": "It has three views (All Changes, Per Turn, and Commit Tree) and provides an interactive review workflow where you can add line-by-line comments to steer the agent's next steps.",
+          "url": "https://antigravity.google/docs/cli/commands/diff",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la caja de texto del agente, con la sesión ya abierta.",
+            "Se abre un visor con los cambios que hizo el agente.",
+            "Tú comentas ahí lo que no te convence."
+          ],
+          "frase": "Se escribe dentro de la sesión. Abre un visor con lo que cambió el agente y tú comentas lo que no te convence."
+        }
+      }
+    },
+    {
+      "id": "sin_interfaz",
+      "nombre": "Sin interfaz",
+      "glosa": "Scripts y CI, sin pantalla",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "json",
+          "stem": "claude -p",
+          "ordenes": [
+            {
+              "texto": "claude -p \"Summarize this project\" --output-format json"
+            }
+          ],
+          "que_hace": "Ejecuta una sola vez sin interfaz y sale con código 0 si acaba bien. La salida JSON trae resultado, id de sesión y metadatos. En CI se añade --bare (arranque rápido, sin hooks ni CLAUDE.md) y --allowedTools.",
+          "cita": "To run Claude Code in non-interactive mode, pass `-p` with your prompt and the CLI options you need: ... `json`: structured JSON with result, session ID, and metadata",
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "Claude trabaja solo: lee ficheros y ejecuta lo que haga falta. Nadie le contesta.",
+            "Termina y deja el resultado en JSON, listo para que lo use otro programa."
+          ],
+          "frase": "Se escribe en la terminal, no dentro del agente. Claude trabaja solo y termina; nadie le contesta."
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "json",
+          "stem": "codex exec",
+          "ordenes": [
+            {
+              "texto": "codex exec --json \"resume la estructura del repo\" > salida.jsonl"
+            }
+          ],
+          "que_hace": "Ejecuta una tarea sin pantalla interactiva y termina solo. Con --json emite un evento por línea; por defecto trabaja en solo lectura. Con -o guarda el mensaje final y con --output-schema fuerza JSON.",
+          "cita": "\"Non-interactive mode lets you run Codex from scripts (for example, continuous integration (CI) jobs) without opening the interactive TUI. You invoke it with `codex exec`.\" / \"By default, `codex exec` runs in a read-only sandbox.\" / \"When you enable `--json`, `stdout` becomes a JSON Lines (JSONL) stream\"",
+          "url": "https://learn.chatgpt.com/docs/non-interactive-mode.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "Codex trabaja solo: lee ficheros y ejecuta lo que haga falta. Nadie le contesta.",
+            "Termina y deja el resultado en JSON, listo para que lo use otro programa."
+          ],
+          "frase": "Se escribe en la terminal, no dentro del agente. Codex trabaja solo y termina; nadie le contesta."
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "json",
+          "stem": "copilot -p",
+          "ordenes": [
+            {
+              "texto": "copilot -p \"Run the test suite and summarize failures\" -s --allow-tool='shell(npm:*)' --no-ask-user --output-format json"
+            }
+          ],
+          "que_hace": "Ejecuta un prompt y sale al acabar. -s quita las estadísticas y --output-format json emite JSONL, un objeto por línea. --allow-tool da solo los permisos necesarios, porque un -p no puede preguntar.",
+          "cita": "You can pass a prompt directly to GitHub Copilot CLI in a single command, without entering an interactive session. [...] --output-format=FORMAT | FORMAT can be `text` (default) or `json` (outputs JSONL: one JSON object per line). [...] Non-interactive (`-p`) runs can't display an interactive approval prompt, so any action that isn't pre-approved is denied automatically.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "Copilot trabaja solo: lee ficheros y ejecuta lo que haga falta. Nadie le contesta.",
+            "Termina y deja el resultado en JSON, listo para que lo use otro programa."
+          ],
+          "frase": "Se escribe en la terminal, no dentro del agente. Copilot trabaja solo y termina; nadie le contesta."
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "json",
+          "stem": "agy -p",
+          "ordenes": [
+            {
+              "texto": "agy -p \"Resume los cambios pendientes\" --output-format json | jq -r '.response'"
+            }
+          ],
+          "que_hace": "Ejecuta un solo prompt y sale. La salida puede ser text, json o stream-json, y --json-schema fuerza una salida estructurada. Sin interfaz, lo que pediría aprobación se deniega y la salida es 0.",
+          "cita": "Pass a prompt with `-p` (or its aliases `--print` and `--prompt`) to run once and exit",
+          "url": "https://antigravity.google/docs/cli/headless",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "Agy trabaja solo: lee ficheros y ejecuta lo que haga falta. Nadie le contesta.",
+            "Termina y deja el resultado en JSON, listo para que lo use otro programa."
+          ],
+          "frase": "Se escribe en la terminal, no dentro del agente. Agy trabaja solo y termina; nadie le contesta."
+        }
+      }
+    },
+    {
+      "id": "conectar_mcp",
+      "nombre": "Conectar herramientas",
+      "glosa": "Servidores MCP",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "mcp",
+          "stem": "claude mcp add",
+          "ordenes": [
+            {
+              "texto": "claude mcp add --transport http claude-code-docs https://code.claude.com/docs/mcp"
+            }
+          ],
+          "que_hace": "Registra un servidor MCP remoto (se ejecuta en el terminal, no dentro de la sesión). claude mcp list comprueba la conexión. Para compartirlo con el equipo: --scope project o un .mcp.json con \"mcpServers\".",
+          "cita": "`claude mcp add`: registers a server with Claude Code. `--transport http`: the server is hosted at a URL rather than run as a local process.",
+          "url": "https://code.claude.com/docs/en/mcp-quickstart.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "Se anota una línea en la configuración del agente.",
+            "Desde entonces, el agente puede usar ese servidor."
+          ],
+          "frase": "Se escribe una sola vez en la terminal. Queda guardado en la configuración y, desde entonces, el agente puede usar ese servidor."
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "mcp",
+          "stem": "codex mcp add",
+          "ordenes": [
+            {
+              "texto": "codex mcp add context7 -- npx -y @upstash/context7-mcp"
+            }
+          ],
+          "que_hace": "Registra un servidor MCP (stdio o HTTP) en ~/.codex/config.toml. Equivale a una tabla [mcp_servers.<nombre>] con command y args. codex mcp list y /mcp muestran los servidores y sus herramientas.",
+          "cita": "\"codex mcp add <server-name> --env VAR1=VALUE1 --env VAR2=VALUE2 -- <stdio server-command>\" / \"Configure each MCP server with a `[mcp_servers.<server-name>]` table in the configuration file.\"",
+          "url": "https://learn.chatgpt.com/docs/extend/mcp.md",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "Se anota una línea en la configuración del agente.",
+            "Desde entonces, el agente puede usar ese servidor."
+          ],
+          "frase": "Se escribe una sola vez en la terminal. Queda guardado en la configuración y, desde entonces, el agente puede usar ese servidor."
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "mcp",
+          "stem": "copilot mcp add",
+          "ordenes": [
+            {
+              "texto": "copilot mcp add context7 -- npx -y @upstash/context7-mcp"
+            }
+          ],
+          "que_hace": "Añade un servidor MCP local (stdio) o remoto (HTTP/SSE) a ~/.copilot/mcp-config.json. También se leen .mcp.json y .github/mcp.json del repositorio. El servidor MCP de GitHub ya viene integrado.",
+          "cita": "You can add MCP servers from the terminal using the `copilot mcp add` subcommand, without entering interactive mode. The server is added to the user configuration at `~/.copilot/mcp-config.json`. `copilot mcp add SERVER-NAME -- COMMAND [ARGS...]`",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "Se anota una línea en la configuración del agente.",
+            "Desde entonces, el agente puede usar ese servidor."
+          ],
+          "frase": "Se escribe una sola vez en la terminal. Queda guardado en la configuración y, desde entonces, el agente puede usar ese servidor."
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "escena": "mcp",
+          "stem": "agy mcp add",
+          "ordenes": [
+            {
+              "texto": "agy mcp add --type http -H \"Authorization: Bearer TU_TOKEN\" mi-servidor https://api.ejemplo.com/mcp/"
+            }
+          ],
+          "que_hace": "Registra un servidor MCP remoto (Streamable HTTP) en ~/.gemini/config/mcp_config.json. Para uno local: agy mcp add -e CLAVE=valor nombre -- npx -y paquete. Fichero de proyecto: .agents/mcp_config.json con clave serverUrl. Dentro de la sesión, /mcp.",
+          "cita": "Remote MCP servers must use the Streamable HTTP transport. Set the server's endpoint in `serverUrl` (`url` also works). The legacy HTTP+SSE transport and the `httpUrl` and `sseUrl` fields aren't supported.",
+          "url": "https://antigravity.google/docs/mcp",
+          "sello": "Doc. oficial",
+          "pasos": [
+            "Lo escribes en la terminal y pulsas Intro.",
+            "Se anota una línea en la configuración del agente.",
+            "Desde entonces, el agente puede usar ese servidor."
+          ],
+          "frase": "Se escribe una sola vez en la terminal. Queda guardado en la configuración y, desde entonces, el agente puede usar ese servidor."
+        }
+      }
+    }
+  ],
+  "fichas": [
+    {
+      "id": "claude",
+      "nombre": "Claude Code",
+      "alias": [
+        "Claude Code",
+        "Claude-Code",
+        "claude code"
+      ],
+      "corto": "Claude",
+      "version": "2.1.345",
+      "version_fecha": "2026-12-10",
+      "verificado_en": "2026-12-11",
+      "destacados": [
+        "objetivo_largo",
+        "memoria_proyecto",
+        "ganchos"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Claude Code, instalación",
+          "url": "https://code.claude.com/docs/en/setup.md"
+        },
+        {
+          "titulo": "Claude Code, objetivo largo (/goal)",
+          "url": "https://code.claude.com/docs/en/goal.md"
+        },
+        {
+          "titulo": "Claude Code, memoria del proyecto (CLAUDE.md)",
+          "url": "https://code.claude.com/docs/en/memory.md"
+        },
+        {
+          "titulo": "Claude Code, guía de ganchos",
+          "url": "https://code.claude.com/docs/en/hooks-guide.md"
+        },
+        {
+          "titulo": "Claude Code, registro de cambios",
+          "url": "https://code.claude.com/docs/en/changelog.md"
+        }
+      ],
+      "apartados": [
+        {
+          "titulo": "Instalar",
+          "texto": "```\ncurl -fsSL https://claude.ai/install.sh | bash\n```\n\nmacOS, Linux y WSL. Con Homebrew, claude-code va el canal estable, una semana por detrás de claude-code@latest.",
+          "fuentes": [
+            "https://code.claude.com/docs/en/setup.md"
+          ]
+        },
+        {
+          "titulo": "Lo que la hace distinta",
+          "texto": "Un modelo evaluador comprueba el objetivo de /goal tras cada turno. Lee CLAUDE.md, y AGENTS.md solo si no hay ninguno. Los ganchos admiten un tipo agent.",
+          "fuentes": [
+            "https://code.claude.com/docs/en/goal.md",
+            "https://code.claude.com/docs/en/memory.md",
+            "https://code.claude.com/docs/en/hooks-guide.md"
+          ]
+        },
+        {
+          "titulo": "Novedades",
+          "texto": "- El modo plan decide por sí mismo si usa los agentes Explore y Plan (2.1.345, 10-12).\n- Fable y el modo rápido se cobran con créditos de uso en muchos planes.",
+          "fuentes": [
+            "https://code.claude.com/docs/en/changelog.md"
+          ]
+        },
+        {
+          "titulo": "Cambió",
+          "texto": "- Cambió el 10-12-2026: antes la orden se llamaba /release-notes. Ahora se llama /changelog, muestra lo nuevo desde tu última actualización y admite búsqueda. El nombre viejo sigue valiendo. (https://code.claude.com/docs/en/changelog.md)\n- Cambió con la v2.1.277 [memoria_proyecto]: antes Claude Code solo leía CLAUDE.md y había que importar AGENTS.md con @AGENTS.md. Ahora lee AGENTS.md directamente si no hay ningún CLAUDE.md. Si hay los dos, manda CLAUDE.md. (https://code.claude.com/docs/en/memory.md)",
+          "fuentes": [
+            "https://code.claude.com/docs/en/changelog.md",
+            "https://code.claude.com/docs/en/memory.md"
+          ]
+        }
+      ],
+      "cambios": [
+        {
+          "cuando": "el 10-12-2026",
+          "patrones": [],
+          "antes": "la orden se llamaba /release-notes",
+          "ahora": "se llama /changelog, muestra lo nuevo desde tu última actualización y admite búsqueda. El nombre viejo sigue valiendo.",
+          "url": "https://code.claude.com/docs/en/changelog.md"
+        },
+        {
+          "cuando": "con la v2.1.277",
+          "patrones": [
+            "memoria_proyecto"
+          ],
+          "antes": "Claude Code solo leía CLAUDE.md y había que importar AGENTS.md con @AGENTS.md",
+          "ahora": "lee AGENTS.md directamente si no hay ningún CLAUDE.md. Si hay los dos, manda CLAUDE.md.",
+          "url": "https://code.claude.com/docs/en/memory.md"
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "nombre": "Codex",
+      "alias": [
+        "Codex",
+        "Codex CLI",
+        "OpenAI Codex"
+      ],
+      "corto": "Codex",
+      "version": "0.176.0",
+      "version_fecha": "2026-12-10",
+      "verificado_en": "2026-12-11",
+      "destacados": [
+        "revision_codigo",
+        "varios_agentes",
+        "memoria_proyecto"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Codex, instalar la CLI",
+          "url": "https://developers.openai.com/codex/cli.md"
+        },
+        {
+          "titulo": "Codex, agentes en paralelo",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md"
+        },
+        {
+          "titulo": "Codex, revisión de código",
+          "url": "https://learn.chatgpt.com/docs/code-review.md"
+        },
+        {
+          "titulo": "Codex, ficheros AGENTS.md",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md"
+        },
+        {
+          "titulo": "Codex, registro de cambios",
+          "url": "https://developers.openai.com/codex/changelog"
+        },
+        {
+          "titulo": "Codex, modelos disponibles",
+          "url": "https://developers.openai.com/codex/models.md"
+        }
+      ],
+      "apartados": [
+        {
+          "titulo": "Instalar",
+          "texto": "```\nnpm install -g @openai/codex\n```\n\nTambién con curl desde chatgpt.com/codex/install.sh o con brew install --cask codex. La documentación vive ahora en learn.chatgpt.com.",
+          "fuentes": [
+            "https://developers.openai.com/codex/cli.md"
+          ]
+        },
+        {
+          "titulo": "Lo que la hace distinta",
+          "texto": "Subagentes en paralelo activos por defecto y codex review con alcance a elegir. Solo lee AGENTS.md: ni CLAUDE.md ni GEMINI.md.",
+          "fuentes": [
+            "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+            "https://learn.chatgpt.com/docs/code-review.md",
+            "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md"
+          ]
+        },
+        {
+          "titulo": "Novedades",
+          "texto": "- codex exec --cloud y codex resume --cloud sacan tareas a la nube desde la terminal (0.175.0, 09-12).\n- La revisión automática de aprobaciones (--approve-for-me) gasta llamadas extra al modelo.",
+          "fuentes": [
+            "https://developers.openai.com/codex/changelog"
+          ]
+        },
+        {
+          "titulo": "Cambió",
+          "texto": "- Cambió el 2-12-2026: antes el selector ofrecía GPT-5.6 Sol y GPT-5.6 Terra. Ahora Codex los quitó para la mayoría de usuarios y, desde el 23-12, cambiará solo los hilos afectados a GPT-6.2 Sol y GPT-6.1 Terra. (https://developers.openai.com/codex/models.md)",
+          "fuentes": [
+            "https://developers.openai.com/codex/models.md"
+          ]
+        }
+      ],
+      "cambios": [
+        {
+          "cuando": "el 2-12-2026",
+          "patrones": [],
+          "antes": "el selector ofrecía GPT-5.6 Sol y GPT-5.6 Terra",
+          "ahora": "Codex los quitó para la mayoría de usuarios y, desde el 23-12, cambiará solo los hilos afectados a GPT-6.2 Sol y GPT-6.1 Terra.",
+          "url": "https://developers.openai.com/codex/models.md"
+        }
+      ]
+    },
+    {
+      "id": "copilot",
+      "nombre": "GitHub Copilot",
+      "alias": [
+        "GitHub Copilot",
+        "Copilot CLI",
+        "GitHub Copilot CLI",
+        "Copilot"
+      ],
+      "corto": "Copilot",
+      "version": "1.0.124",
+      "version_fecha": "2026-12-09",
+      "verificado_en": "2026-12-11",
+      "destacados": [
+        "varios_agentes",
+        "memoria_proyecto",
+        "objetivo_largo"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Copilot, instalar la CLI",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+        },
+        {
+          "titulo": "Copilot, instrucciones propias",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions"
+        },
+        {
+          "titulo": "Copilot, facturación por uso",
+          "url": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals"
+        },
+        {
+          "titulo": "Copilot, límite de sesión",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit"
+        }
+      ],
+      "apartados": [
+        {
+          "titulo": "Instalar",
+          "texto": "```\ncurl -fsSL https://gh.io/copilot-install | bash\n```\n\nTambién con brew install copilot-cli o npm install -g @github/copilot. Pide una suscripción activa de Copilot.",
+          "fuentes": [
+            "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+          ]
+        },
+        {
+          "titulo": "Lo que la hace distinta",
+          "texto": "Es la que más ficheros de instrucciones lee: los suyos, AGENTS.md, CLAUDE.md y GEMINI.md. Todo gasta créditos, y /fleet más.",
+          "fuentes": [
+            "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
+            "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals"
+          ]
+        },
+        {
+          "titulo": "Novedades",
+          "texto": "- Límite de créditos por sesión con --max-ai-credits (vista previa pública).\n- Con Copilot Fusion, 30 % de descuento en el coste de los modelos hasta el 31-12-2026.",
+          "fuentes": [
+            "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit"
+          ]
+        },
+        {
+          "titulo": "Cambió",
+          "texto": "- Cambió el 1-6-2026 [objetivo_largo, varios_agentes]: antes se cobraba por peticiones premium. Ahora se cobra por tokens, en créditos de IA (1 crédito = 0,01 $). Solo siguen con peticiones los planes anuales antiguos. Más razonamiento y más subagentes gastan más créditos. (https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals)",
+          "fuentes": [
+            "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals"
+          ]
+        }
+      ],
+      "cambios": [
+        {
+          "cuando": "el 1-6-2026",
+          "patrones": [
+            "objetivo_largo",
+            "varios_agentes"
+          ],
+          "antes": "se cobraba por peticiones premium",
+          "ahora": "se cobra por tokens, en créditos de IA (1 crédito = 0,01 $). Solo siguen con peticiones los planes anuales antiguos. Más razonamiento y más subagentes gastan más créditos.",
+          "url": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals"
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "nombre": "Antigravity CLI",
+      "alias": [
+        "Antigravity CLI",
+        "Antigravity",
+        "agy"
+      ],
+      "corto": "Agy",
+      "version": "1.5.16",
+      "version_fecha": "2026-11-24",
+      "verificado_en": "2026-12-11",
+      "destacados": [
+        "varios_agentes",
+        "revision_codigo",
+        "conectar_mcp"
+      ],
+      "fuentes": [
+        {
+          "titulo": "Antigravity CLI, instalación",
+          "url": "https://antigravity.google/docs/install"
+        },
+        {
+          "titulo": "Antigravity CLI, enjambre de agentes",
+          "url": "https://antigravity.google/docs/swarm"
+        },
+        {
+          "titulo": "Antigravity CLI, revisión de cambios (diff)",
+          "url": "https://antigravity.google/docs/cli/commands/diff"
+        },
+        {
+          "titulo": "Antigravity CLI, registro de cambios",
+          "url": "https://antigravity.google/docs/changelog/"
+        },
+        {
+          "titulo": "Google, de Gemini CLI a Antigravity CLI",
+          "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli"
+        }
+      ],
+      "apartados": [
+        {
+          "titulo": "Instalar",
+          "texto": "```\ncurl -fsSL https://antigravity.google/cli/install.sh | bash\n```\n\nEl binario se llama agy y se actualiza solo. En Windows, irm https://antigravity.google/cli/install.ps1 | iex.",
+          "fuentes": [
+            "https://antigravity.google/docs/install"
+          ]
+        },
+        {
+          "titulo": "Lo que la hace distinta",
+          "texto": "Un enjambre (/swarm, en vista previa) con verificador y tablero común. No tiene /review: la revisión es un prompt libre o /diff.",
+          "fuentes": [
+            "https://antigravity.google/docs/swarm",
+            "https://antigravity.google/docs/cli/commands/diff"
+          ]
+        },
+        {
+          "titulo": "Novedades",
+          "texto": "- La documentación de referencia ya cita funciones de la 1.5.19 a la 1.5.23, por delante de la última versión publicada.\n- Sustituye a Gemini CLI para cuentas gratis y Google AI Pro y Ultra.",
+          "fuentes": [
+            "https://antigravity.google/docs/changelog/"
+          ]
+        },
+        {
+          "titulo": "Cambió",
+          "texto": "- Cambió el 18-6-2026: antes Gemini CLI servía a cuentas gratis y a Google AI Pro y Ultra. Ahora esas cuentas pasaron a Antigravity CLI. Gemini CLI sigue con Code Assist Standard y Enterprise y con clave de API de pago. (https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli)",
+          "fuentes": [
+            "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli"
+          ]
+        }
+      ],
+      "cambios": [
+        {
+          "cuando": "el 18-6-2026",
+          "patrones": [],
+          "antes": "Gemini CLI servía a cuentas gratis y a Google AI Pro y Ultra",
+          "ahora": "esas cuentas pasaron a Antigravity CLI. Gemini CLI sigue con Code Assist Standard y Enterprise y con clave de API de pago.",
+          "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modelos locales Qwen dentro de Datasette para analizar datos y crear paneles (con llama-server). Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="88bb3f2e1967" data-version="1" data-id="88bb3f2e1967" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">14</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 14 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Modelos locales Qwen dentro de Datasette para analizar datos y crear paneles (con llama-server)</h1>
+      <p class="titulo-original" lang="en">Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)</p>
+      <div class="acciones">
+  <a class="boton" href="https://simonwillison.net/2026/Dec/9/running-local-llms/">Original en simonwillison.net</a>
+  <button type="button" class="boton" data-fav="88bb3f2e1967" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="88bb3f2e1967" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="88bb3f2e1967" data-titulo="Modelos locales Qwen dentro de Datasette para analizar datos y crear paneles (con llama-server)" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-modelos-locales-qwen-dentro-de-datasette-para-analiz">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Catorce cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Analizar datos con grandes modelos de lenguaje normalmente requiere enviar consultas a APIs remotas. Esto introduce latencia, coste y problemas de privacidad. Los usuarios que quieren interactuar con sus propios conjuntos de datos usando LLMs no han tenido una forma sencilla de ejecutar modelos localmente junto a sus herramientas de exploración de datos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><code>datasette-llama-server</code> es un plugin de Datasette que lanza un subproceso <code>llama-server</code> de llama.cpp. Este subproceso sirve modelos locales que después pueden consultarse a través de Datasette Agent. El plugin se integra directamente en la arquitectura existente de Datasette, permitiendo a los usuarios consultar datos, obtener respuestas y construir aplicaciones personalizadas usando Datasette Apps — todo con modelos alojados localmente.</p>
+<p>El comando de arranque instala los plugins necesarios mediante <code>uvx</code>:</p>
+<pre><code>uvx --with datasette-apps \
+  --with datasette-llama-server-mac \
+  --with datasette-agent \
+  datasette content.db --root --internal internal.db
+</code></pre>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La demostración ejecutó dos modelos de tamaños muy diferentes: Qwen 3.5 4B con 2.7 GB y Qwen 4 35B-A3B con 58.8 GB. Ambos se usaron para explorar datos en Datasette, responder preguntas y construir un panel personalizado usando Datasette Apps. Dado que los modelos se ejecutan localmente, todas las operaciones funcionan completamente sin conexión una vez que los modelos han sido instalados. La fuente no reporta benchmarks, métricas de precisión ni comparaciones de latencia entre los dos tamaños de modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta configuración es útil para cualquier persona que quiera interactuar con datos estructurados usando lenguaje natural sin depender de servicios en la nube. Resulta adecuada para entornos sin conexión, conjuntos de datos sensibles o usuarios que prefieren flujos de trabajo local-first.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Descarga la base de datos de ejemplo:
+   <code>bash
+   wget https://datasette.io/content.db</code></li>
+<li>Instala y lanza Datasette con los plugins necesarios:
+   <code>bash
+   uvx --with datasette-apps \
+     --with datasette-llama-server-mac \
+     --with datasette-agent \
+     datasette content.db --root --internal internal.db</code></li>
+<li>Abre la interfaz de Datasette en tu navegador.</li>
+<li>Usa Datasette Agent para consultar el modelo local — pídele que explore tablas, responda preguntas sobre los datos o construya un panel personalizado.</li>
+<li>Desconéctate de internet para confirmar que todo funciona sin conexión.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-catch-benchmark-para-evaluar-si-los-agentes-de-largo.html"><span>Anterior, edición del 10 de diciembre</span><b>CATCH: benchmark para evaluar si los agentes de largo plazo conservan el contexto de la trayectoria</b></a>
+      <a class="siguiente" href="2026-12-10-razonamiento-consciente-de-actualizaciones-en-un-mod.html"><span>Siguiente, edición del 10 de diciembre</span><b>Razonamiento consciente de actualizaciones en un modelo interno de OpenAI</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

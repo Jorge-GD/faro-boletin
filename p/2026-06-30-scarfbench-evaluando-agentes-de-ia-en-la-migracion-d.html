@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ScarfBench: evaluando agentes de IA en la migración de frameworks Java empresariales. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de junio de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-06-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="8654826289ec" data-version="2" data-id="8654826289ec" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de junio de 2026</span><span>Pieza 1 de 1</span><span>Vigencia vencida en septiembre de 2026</span></p>
+      <h1 id="titulo-pieza">ScarfBench: evaluando agentes de IA en la migración de frameworks Java empresariales</h1>
+      <p class="titulo-original" lang="en">ScarfBench: Benchmarking AI Agents for Enterprise Java Framework Migration</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/ibm-research/scarfbench">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="8654826289ec" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="8654826289ec" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="8654826289ec" data-titulo="ScarfBench: evaluando agentes de IA en la migración de frameworks Java empresariales" data-version="2" data-receta="en-es-3923a684" data-slug="2026-06-30-scarfbench-evaluando-agentes-de-ia-en-la-migracion-d">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Tres cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La modernización de aplicaciones empresariales es una de las actividades de ingeniería de software más grandes y costosas que las organizaciones emprenden. Los equipos migran aplicaciones entre frameworks para mejorar la mantenibilidad, la preparación para la nube, la productividad de los desarrolladores y el acceso a capacidades modernas.</p>
+<p>Los avances recientes en agentes de codificación han generado entusiasmo en torno a la modernización asistida por IA. Sin embargo, los benchmarks existentes de ingeniería de software se han centrado en la corrección de errores y la generación de código. La migración de frameworks plantea un desafío fundamentalmente diferente.</p>
+<p>El éxito en la migración requiere no solo traducir código, sino también preservar el comportamiento, adaptar los sistemas de compilación y navegar por las dependencias en tiempo de ejecución. Una migración sencilla de un repositorio puede requerir cambios en inyección de dependencias, configuración de persistencia, consultas y descriptores de framework. Pequeños errores en cualquiera de estas piezas pueden impedir un despliegue exitoso.</p>
+<p>La pregunta central sigue siendo: ¿pueden los agentes de IA modernizar de forma fiable aplicaciones empresariales del mundo real?</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>ScarfBench (Self-Contained Application Refactoring Benchmark) proporciona una forma sistemática de evaluar agentes de IA en tareas de migración de frameworks Java empresarial. Se centra en migraciones entre tres grandes ecosistemas Java: Spring, Jakarta EE y Quarkus.</p>
+<p>A diferencia de los benchmarks tradicionales que comparan el código generado con implementaciones de referencia, ScarfBench evalúa si las aplicaciones migradas realmente se compilan, se despliegan y superan la validación de comportamiento. Esto proporciona una medida mucho más realista de la calidad de la modernización.</p>
+<p>El benchmark incluye tanto tareas de migración focalizadas como migraciones de aplicaciones completas. Partiendo de una taxonomía empresarial Java basada en JSR, migraciones realizadas por expertos crean implementaciones verificadas en los tres frameworks de destino.</p>
+<p>Las aplicaciones del benchmark deben compilar con éxito, desplegarse correctamente y superar la validación de comportamiento. Esta progresión en tres etapas — compilar, desplegar, probar — forma el pipeline de evaluación.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>A pesar del rendimiento sólido en benchmarks tradicionales de ingeniería de software, la migración de frameworks sigue siendo difícil para los agentes de frontera. Las tasas de éxito varían considerablemente entre pares de frameworks, y las migraciones de aplicaciones completas siguen siendo particularmente difíciles.</p>
+<p><strong>Los agentes son excesivamente confiados.</strong> Claude Code reportó compilaciones exitosas en 29 de 30 aplicaciones completas. Solo 22 de esas aplicaciones se compilaron realmente con éxito. Mientras tanto, la única aplicación clasificada como fallida por el agente finalmente se compiló correctamente. Esto sugiere que la autoevaluación del agente no debe tratarse como una señal fiable de finalización de la migración.</p>
+<p><strong>El éxito de compilación sobreestima la calidad.</strong> El éxito de compilación supera consistentemente al éxito de despliegue, que a su vez supera al éxito de comportamiento. El éxito de compilación por sí solo sobreestima significativamente la calidad de la migración.</p>
+<p><strong>Jakarta EE es particularmente difícil.</strong> La dificultad de la migración depende fuertemente del framework de destino, siendo Jakarta EE particularmente difícil.</p>
+<p><strong>La migración es iterativa, no lineal.</strong> Las capas visitadas con mayor frecuencia fueron configuración, web, base de datos y servicio. Las transiciones más comunes incluyeron configuración ↔ web y servicio ↔ base de datos. Los agentes volvieron repetidamente a artefactos relacionados con la configuración mientras resolvían diferencias de framework y problemas de dependencias. La configuración domina el esfuerzo de migración.</p>
+<p><strong>El entorno y las herramientas importan.</strong> Los agentes tuvieron frecuentes dificultades con inconsistencias en la caché de Docker, problemas de conectividad de puertos y problemas con el wrapper de Maven y las herramientas de compilación. Estas preocupaciones operativas a menudo retrasaron la validación incluso cuando la migración del código fuente en sí estaba en gran medida completa.</p>
+<p><strong>Los fallos abarcan muchos dominios.</strong> Los fallos de modernización abarcan sistemas de compilación, entornos de despliegue, inyección de dependencias, bases de datos, endpoints, aserciones e infraestructura.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>ScarfBench está diseñado como un recurso abierto para investigadores y profesionales. Los investigadores pueden comparar arquitecturas y técnicas de agentes. Los profesionales pueden usar ScarfBench para evaluar soluciones de modernización antes de desplegarlas en entornos de producción.</p>
+<p>La conclusión principal es que el mayor desafío en la modernización de frameworks no es traducir código Java. Es gestionar la red de dependencias entre configuración, infraestructura y entornos de ejecución. Aunque los agentes de frontera pueden automatizar porciones sustanciales del proceso de migración, la validación fiable y el razonamiento arquitectónico siguen siendo críticos para lograr resultados exitosos.</p>
+<p>Los recursos incluyen el conjunto de datos del benchmark, la infraestructura de evaluación, un leaderboard público, documentación y código de fuente abierta.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Visita el leaderboard de ScarfBench en scarfbench.info/leaderboard para revisar el rendimiento actual de los agentes entre pares de frameworks.</li>
+<li>Clona el repositorio de GitHub en github.com/scarfbench/scarfbench para explorar la estructura del benchmark y el pipeline de evaluación.</li>
+<li>Descarga el conjunto de datos desde Hugging Face (huggingface.co/datasets/ibm-research/ScarfBench) para inspeccionar las tareas de migración y las implementaciones de referencia verificadas.</li>
+<li>Ejecuta la infraestructura de evaluación contra un agente de codificación de tu elección en una tarea de migración focalizada.</li>
+<li>Compara el éxito autoreportado del agente con la validación independiente de compilación y pruebas para medir la brecha de exceso de confianza.</li>
+<li>Explora el Hugging Face Space (huggingface.co/spaces/ibm-research/ScarfBench) para una vista interactiva de los resultados del benchmark.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-07-31-extractbench-extraccion-enterprise-guiada-por-esquem.html">ExtractBench: extracción enterprise guiada por esquema, con evidencia y coste medidos</a> <span class="rotulo">La mejora otra pieza.</span></li>
+          <li><a href="2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html">«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html"><span>Anterior, edición del 29 de junio</span><b>«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</b></a>
+      <a class="siguiente" href="2026-07-31-extractbench-extraccion-enterprise-guiada-por-esquem.html"><span>Siguiente, edición del 31 de julio</span><b>ExtractBench: extracción enterprise guiada por esquema, con evidencia y coste medidos</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

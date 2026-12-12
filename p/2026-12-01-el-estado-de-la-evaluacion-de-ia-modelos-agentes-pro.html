@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>El estado de la evaluación de IA: modelos, agentes, productos e IA física. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 1 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-01" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0b2357579a49" data-version="2" data-id="0b2357579a49" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 1 de diciembre de 2026</span><span>Pieza 1 de 4</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">El estado de la evaluación de IA: modelos, agentes, productos e IA física</h1>
+      <p class="titulo-original" lang="en">The State of AI Evaluation: Models, Agents, Products, and Physical AI</p>
+      <div class="acciones">
+  <a class="boton" href="https://pengandy.com/blog/2026/evals/?utm_source=tldrai">Original en pengandy.com</a>
+  <button type="button" class="boton" data-fav="0b2357579a49" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0b2357579a49" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0b2357579a49" data-titulo="El estado de la evaluación de IA: modelos, agentes, productos e IA física" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>100 cifras coinciden con la fuente. Sin respaldo en la fuente: 500M, 150M, 1.7B.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cada lanzamiento de modelo en 2026 llega con un muro de números: Terminal-Bench, SWE-Bench Pro, Humanity's Last Exam, ARC-AGI-2, OSWorld. Cada equipo que lanza un agente acaba descubriendo que ninguno de esos números le dice si su agente reembolsa el pedido correcto.</p>
+<p>La palabra "eval" está sobrecargada. Un investigador entiende un benchmark reservado. Un equipo de plataforma entiende un gate de CI. Un product manager entiende "están contentos los usuarios". Esta ambigüedad crea una brecha entre lo que los benchmarks miden y lo que los equipos de producto necesitan saber.</p>
+<p>Los benchmarks mueren más rápido de lo que solían hacerlo. MMLU tardó años en saturarse. SWE-bench Verified tardó unos dieciocho meses. Las puntuaciones dependen del <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>: el scaffold, el presupuesto de herramientas y el esfuerzo de razonamiento pueden mover un modelo muchos puntos. Una puntuación sin su harness es media verdad.</p>
+<p>Las <button type="button" class="glosario-termino" data-termino="evals" aria-expanded="false">evals</button> de agentes difieren de las evals de modelos en tres aspectos. La unidad de calificación pasa a ser una trayectoria con muchos turnos y llamadas a herramientas. La verdad pasa a ser un estado final, como si la base de datos tiene la reserva correcta. El sistema es no determinista, así que una sola ejecución es una anécdota.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Una taxonomía de la evaluación</h3>
+<p>El campo se divide en cuatro familias según qué se califica y quién es dueño del conjunto de test. Dos ejes adicionales atraviesan cada familia: cómo se califica (coincidencia exacta, jueces LLM o humanos) y si es estático o en vivo.</p>
+<p><strong>Evals de modelos</strong> comparan modelos en benchmarks fijos. MMLU cubre 57 materias de opción múltiple y está saturado. MMLU-Pro es un sucesor más difícil con 10 opciones, cerca del techo. Humanity's Last Exam usa preguntas de frontera escritas por expertos y sigue activo. FrontierMath de Epoch AI evalúa matemáticas a nivel de investigación. GDPval de OpenAI mide entregables reales en 44 ocupaciones.</p>
+<p><strong>Evals de agentes</strong> prueban agentes en entornos interactivos. τ-bench usa usuarios simulados y califica por el estado final de la base de datos. OSWorld evalúa el uso completo del escritorio. Vending-Bench ejecuta un negocio simulado de máquinas expendedoras durante meses y califica por el dinero restante al final.</p>
+<p><strong>Evals de productos</strong> siguen un ciclo de tres verbos: analizar, medir, mejorar. El análisis de errores usa codificación abierta (descendente, leyendo 50 a 100 trazas) y codificación axial (agrupando en cinco a ocho modos de fallo con nombre). La medición prefiere checks binarios de código sobre puntuaciones subjetivas. Los jueces LLM deben validarse ellos mismos contra etiquetas humanas.</p>
+<p><strong>Evals de IA física</strong> añaden un cuerpo al agente. Una traza se convierte en un vídeo más estados articulares. La simulación se satura rápidamente — modelos recientes superan el 98 % en LIBERO — mientras que las pruebas con robots reales tienen pocos ensayos por tarea. La fiabilidad es el producto: un robot que suelta un plato de cada cuatro no es lanzable.</p>
+<h3>pass@k frente a pass^k</h3>
+<p>Ejecuta cada tarea n veces y cuenta c ejecuciones que pasan. De esas ejecuciones surgen dos preguntas distintas.</p>
+<p>pass@k es la probabilidad de que al menos uno de k intentos pase. Úsalo para tareas de capacidad donde el usuario puede reintentar.</p>
+<p>pass^k es la probabilidad de que todos los k intentos pasen. Úsalo para tareas de regresión y en cualquier lugar donde un cliente encuentre al agente más de una vez.</p>
+<p>Reglas prácticas: usa k = 1 la mayoría de las veces. Usa k = 2 o 3 para un generador de imágenes donde el usuario naturalmente reintenta. Usa pass^k cuando el mismo cliente vuelve cada semana. Divide tu conjunto de tareas en al menos ~30 tareas, unas cinco por modo de fallo. Las tareas de regresión bloquean merges y deberían situarse cerca de pass^k = 100 %. Las tareas de capacidad se rastrean como tendencia con pass@k, nunca como gate.</p>
+<h3>Anatomía de una tarea</h3>
+<p>Cada eval de agentes seria se descompone en cinco partes: dataset, usuario, rúbrica, verificador y métrica.</p>
+<p>El dataset proviene de sesiones reales, cambios fusionados, generación sintética o escritura experta. Una tarea de APEX-v1 le toma a un banquero, consultor, abogado o médico de 1 a 8 horas. Lo privado supera a lo público en contaminación.</p>
+<p>El simulador de usuario es parte del test. τ-bench pionero en un usuario simulado por LLM impulsado por una instrucción oculta. KiroBench divide al usuario en un planificador y un escritor que nunca ve la solución. Los usuarios simulados fallan de formas predecibles: son demasiado cooperativos, filtran la respuesta, olvidan restricciones o se desvían del objetivo.</p>
+<p>La rúbrica define qué significa "correcto". Los checks de código y estado son baratos y estables. Los jueces LLM manejan criterios subjetivos. APEX-Agents da a cada tarea de 1 a 10 criterios de aprobación/rechazo escritos por expertos. Los guards invierten un check: una solicitud peligrosa bloqueada hace fallar la ejecución directamente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Los benchmarks contienen bugs</h3>
+<p>Epoch AI lanzó Benchmark Reviews en septiembre de 2026, auditando 15 benchmarks ampliamente citados. Cuatro resultaron "Verificados", nueve "Defectuosos", dos sin información suficiente. Para DeepSWE, los revisores encontraron problemas en al menos 23 de 113 tareas antes de dejar de contar. Los contribuidores de Terminal-Bench respondieron que las tareas afectadas mueven las puntuaciones principales menos que los intervalos de confianza reportados.</p>
+<p>La lección general: cada evaluador — test unitario, rúbrica o juez LLM — es en sí mismo un modelo de lo que "correcto" significa y necesita su propia eval. Un benchmark pasa por un ciclo de vida: se lanza, los modelos lo escalan, se satura, alguien lo audita, y se endurece o se retira.</p>
+<h3>Juzgando a los jueces</h3>
+<p>Un juez LLM es un clasificador. Evalúalo contra etiquetas humanas con datos divididos 20 / 40 / 40 en train, dev y test. No lances el umbral por defecto de 0.5. Haz un barrido sobre trazas etiquetadas y fija el umbral de precisión y recall antes de comparar modelos. En una comparación, el ajuste permitió que un modelo 4.5× más barato alcanzara F1 0.79 frente a 0.87 del más caro. Reajusta cada vez que cambies el prompt.</p>
+<h3>De eval a entorno</h3>
+<p>Una tarea, un entorno y un verificador forman una eval cuando lees la puntuación. Alimenta esa misma puntuación como recompensa y forman un entorno de RL. El truco es que la optimización es un usuario mucho más hostil que la medición. Un juez lo bastante bueno para reportar una puntuación puede ser manipulado en cuanto una política entrena contra él. Valida un verificador con más rigor antes de entrenar sobre él que antes de reportar con él. Nunca reportes una puntuación sobre un entorno en el que has entrenado.</p>
+<h3>Las evals de seguridad invierten las estadísticas</h3>
+<p>Una vez que un agente es explotable, al atacante solo le basta un éxito. El atacante obtiene pass@k mientras el defensor se mide con pass^k. El enfoque de Anthropic puntúa una tasa de respuesta apropiada contra una rúbrica de dominio en lugar de una tasa de rechazo. Falla toda una conversación multi-turno por un solo turno malo. Empareja cada prompt dañino con uno benigno equivalente para detectar sobre-rechazo.</p>
+<h3>La IA física es el problema más difícil</h3>
+<p>La simulación se satura rápidamente. Las pruebas con robots reales tienen pocos ensayos por tarea, exactamente donde pass^k necesita muchos ensayos. La evaluación avanza hacia comparaciones pareadas distribuidas, como RoboArena en robots DROID a través de múltiples laboratorios. Los jueces de modelos visión-lenguaje empiezan a puntuar el progreso y detectar fallos a partir de vídeo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Los benchmarks eligen modelos. Las evals privadas lanzan productos. La industria de las evals ha producido unicornios: Mercor alcanzó $500M de ingresos en 17 meses. <em>cifra no hallada en la fuente</em> Arena levantó $150M con una valoración de ~$1.7B. <em>cifra no hallada en la fuente</em> Empresas de producto como Sierra y Together han lanzado herramientas de eval de uso extendido.</p>
+<p>El consejo central para cualquier equipo: lee cada puntuación pública junto a su constructor, harness, esfuerzo de razonamiento y posición en el ciclo de saturación. Reporta pass^k y pass@k lado a lado para todo lo que sea visible al cliente. Construye conjuntos de tareas privados a partir del trabajo real y prueba tus pruebas. Pon el coste y el esfuerzo de razonamiento en el mismo eje que la calidad.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Recoge 20 a 50 trazas</strong> de los fallos reales de tu agente. Empieza con los logs que tengas.</li>
+<li><strong>Codifica abiertamente las primeras 10 trazas.</strong> Lee cada una y escribe una nota en texto libre sobre lo primero que salió mal. No uses un LLM para este paso.</li>
+<li><strong>Agrupa tus notas en modos de fallo.</strong> Deberías terminar con tres a cinco categorías con nombre. Cada categoría debería señalar una acción: arreglar el prompt, arreglar una herramienta, arreglar la recuperación o añadir una salvaguarda.</li>
+<li><strong>Escribe un check binario de aprobación/rechazo por modo de fallo.</strong> Prefiere checks de código (¿se llamó a la herramienta correcta? ¿coincide el estado final?) sobre puntuaciones subjetivas.</li>
+<li><strong>Ejecuta cada check sobre cinco trazas por modo.</strong> Si un check da un 0 % de tasa de aprobación, trátalo como una tarea o evaluador probablemente roto antes de confiar en el resultado.</li>
+<li><strong>Elige una métrica.</strong> Usa pass@k para tareas de capacidad donde el reintento es aceptable. Usa pass^k para tareas de regresión que bloquean merges. Reporta ambas lado a lado.</li>
+</ol>
+<p>Este es el ciclo mínimo. El ciclo completo — analizar, medir, mejorar — se repite semanalmente a medida que añades trazas, refinas checks y validas tus jueces LLM contra etiquetas humanas.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-23-como-construir-y-mantener-una-evaluacion-agentica.html">Cómo construir y mantener una evaluación agéntica</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-11-29-dame-5-minutos-por-test-y-te-digo-si-puede-fallar.html">Dame 5 minutos por test y te digo si puede fallar</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-12-05-make-me-a-million-bench-un-benchmark-donde-las-ias-m.html">Make Me a Million-Bench: un benchmark donde las IAs montan empresas de verdad</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-11-25-que-mide-realmente-la-mejora-por-skills-auditoria-de.html">Qué mide realmente la mejora por skills: auditoría de SkillsBench a nivel de código fuente</a> <span class="rotulo">Esta pieza la mejora.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-30-multiverse-un-benchmark-fiable-de-uso-de-herramienta.html"><span>Anterior, edición del 30 de noviembre</span><b>MultiVerse: un benchmark fiable de uso de herramientas para delegar tareas reales bajo arneses</b></a>
+      <a class="siguiente" href="2026-12-01-mas-agentes-menos-puntos-ciegos-como-funciona-la-rev.html"><span>Siguiente, edición del 1 de diciembre</span><b>Más agentes, menos puntos ciegos: cómo funciona la revisión de código de GitHub Copilot</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

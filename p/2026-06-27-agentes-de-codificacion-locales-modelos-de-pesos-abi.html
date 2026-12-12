@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agentes de codificación locales: modelos de pesos abiertos como alternativa a Claude Code y Codex. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 27 de junio de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-06-27" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="39217bafd159" data-version="4" data-id="39217bafd159" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 27 de junio de 2026</span><span>Pieza 1 de 1</span><span>Vigencia vencida en agosto de 2026</span></p>
+      <h1 id="titulo-pieza">Agentes de codificación locales: modelos de pesos abiertos como alternativa a Claude Code y Codex</h1>
+      <p class="titulo-original" lang="en">Using Local Coding Agents</p>
+      <div class="acciones">
+  <a class="boton" href="https://magazine.sebastianraschka.com/p/using-local-coding-agents">Original en magazine.sebastianraschka.com</a>
+  <button type="button" class="boton" data-fav="39217bafd159" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="39217bafd159" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="39217bafd159" data-titulo="Agentes de codificación locales: modelos de pesos abiertos como alternativa a Claude Code y Codex" data-version="4" data-receta="en-es-3923a684" data-slug="2026-06-27-agentes-de-codificacion-locales-modelos-de-pesos-abi">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>136 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los desarrolladores dependen cada vez más de agentes de programación propietarios como Codex o Claude Code para sus flujos de trabajo diarios. Estos servicios funcionan bien pero introducen varias preocupaciones prácticas:</p>
+<ul class="lista">
+<li><strong>Coste impredecible.</strong> Los límites de los planes de suscripción y los cambios de precios de la API pueden interrumpir los flujos de trabajo.</li>
+<li><strong>Riesgos de privacidad.</strong> Enviar código, recibos o datos de proyectos a proveedores externos puede no ser deseable.</li>
+<li><strong>Problemas de reproducibilidad.</strong> Las actualizaciones de modelos (p. ej., GPT 5.4 → GPT 5.5 → GPT 5.6) pueden romper silenciosamente los flujos de trabajo existentes.</li>
+<li><strong>Indisponibilidad sin conexión.</strong> Sin internet, no hay agente.</li>
+<li><strong>Falta de control.</strong> Los harnesses propietarios no se pueden modificar ni inspeccionar.</li>
+</ul>
+<p>Una pila local aborda estas preocupaciones manteniendo el modelo, el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> y los datos completamente bajo el control del usuario.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Un agente de programación local consta de dos capas:</p>
+<ol class="lista">
+<li><strong>Capa de servicio del modelo.</strong> Un LLM de pesos abiertos se sirve localmente usando un framework como Ollama. El autor selecciona Qwen3.6 35B-A3B como modelo principal porque domina todos los benchmarks salvo uno en su clase de tamaño y se ejecuta en hardware de consumo como un Mac Mini con M4 o una DGX Spark.</li>
+<li><strong>Capa de harness de programación.</strong> Un harness proporciona el entorno de operación: lectura de archivos, edición, ejecución de comandos y verificación. El autor utiliza Qwen-Code (código abierto, optimizado para modelos Qwen) como harness principal, y también muestra cómo conectar el mismo modelo local a Codex y Claude Code.</li>
+</ol>
+<p>La idea clave es que los modelos a menudo están optimizados para harnesses específicos. El paper de Polar de Nvidia (mayo de 2026) mostró que Qwen3.5-4B logró el mejor rendimiento de programación dentro de Qwen-Code. El autor asume que los modelos Qwen3.6 están aún más optimizados para este harness.</p>
+<h3>Servicio del modelo</h3>
+<p>Ollama se elige por su simplicidad entre sistemas operativos. Comandos de instalación:</p>
+<pre><code># macOS (Apple Silicon, optimizado para Metal)
+ollama pull qwen3.6:35b-mlx
+
+# Linux
+ollama pull qwen3.6:35b
+</code></pre>
+<h3>Servicio remoto vía túnel SSH</h3>
+<p>El modelo puede ejecutarse en una máquina separada (p. ej., DGX Spark) mientras el harness se ejecuta en un Mac. Un túnel SSH reenvía el puerto local:</p>
+<pre><code>ssh -N -L 11434:127.0.0.1:11434 rasbt@DGX-Spark
+</code></pre>
+<p>Después de esto, las herramientas locales acceden al servidor Ollama remoto como si se ejecutara en la misma máquina.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Velocidad</h3>
+<p>Con contextos de 50k <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, Qwen3.6 y North Mini Code usan hasta 30 GB de RAM y generan salida a unos 40 tok/sec en un Mac Mini reciente y 30 tok/sec en una DGX. El autor considera razonable cualquier velocidad superior a 20–30 tok/sec para trabajo con agentes locales, aproximadamente la misma velocidad que GPT 5.5 con razonamiento "high".</p>
+<h3>Benchmark de razonamiento con uso de herramientas</h3>
+<p>Un benchmark personalizado de 5 tareas evaluó capacidades de razonamiento y llamada a herramientas:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Puntuación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>qwen3.6:35b</td>
+<td>3/5 (60.0 %)</td>
+</tr>
+<tr>
+<td>north-mini-code-1.0</td>
+<td>1/5 (20.0 %)</td>
+</tr>
+<tr>
+<td>gemma4:e2b</td>
+<td>0/5 (0.0 %)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qwen3.6 supera las tareas de depuración conceptual y revisión de seguridad, pero tiene dificultades con el juicio agéntico en tareas de "qué archivo/acción primero". El autor señala que un harness que restrinja acciones, añada reintentos y proporcione un contexto de proyecto más sólido podría hacerlo "bastante utilizable".</p>
+<h3>Eficiencia de tokens del harness</h3>
+<p>Codex utiliza aproximadamente un 50 % menos de tokens que Claude Code para tasas de éxito equivalentes en tareas. La diferencia proviene principalmente de los tokens de entrada: el harness de Claude acumula más historial del lado del prompt en ejecuciones multi-paso. Una ejecución de Claude usó unos 578k tokens de entrada pero solo unos 4.5k tokens de salida en 25 turnos.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El benchmark es pequeño; el autor dice explícitamente que hay que "tomarlo con mucha pinza de sal".</li>
+<li>La corrección de tareas no mide la calidad ni la legibilidad del código.</li>
+<li>El reporte de RAM RSS no es muy preciso en macOS, especialmente para variantes MLX.</li>
+<li>Los modelos que requieren menos de 30 GB de RAM pueden tener dificultades; el autor encontró que los modelos más pequeños hacen "agentes de programación locales bastante malos".</li>
+<li>GPT 5.5 y Opus 4.8 son actualmente mejores que los modelos de pesos abiertos más pequeños, pero los modelos en el rango de 30–35B son "muy, muy capaces y realmente suficientes para muchas tareas".</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta configuración es adecuada para desarrolladores que quieren:</p>
+<ul class="lista">
+<li>Un agente de programación transparente, inspeccionable y modificable.</li>
+<li>Costes predecibles inmunes a cambios de precios de la API.</li>
+<li>Capacidad sin conexión para viajes o retiros.</li>
+<li>Privacidad para el procesamiento de datos sensibles.</li>
+</ul>
+<p>El autor recomienda auditar cualquier harness de código abierto antes de ejecutarlo: revisar el egreso de datos, el radio de impacto de permisos de archivos y la robustez ante inyección de prompts. Ejecuta los agentes en hardware separado o en entornos aislados.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Instala Ollama</strong> desde la página oficial de descargas para tu sistema operativo.</p>
+</li>
+<li>
+<p><strong>Descarga el modelo:</strong>
+   ```bash
+   # macOS Apple Silicon
+   ollama pull qwen3.6:35b-mlx</p>
+</li>
+</ol>
+<p># Linux
+   ollama pull qwen3.6:35b
+   ```</p>
+<ol start="3" class="lista">
+<li>
+<p><strong>Verifica que funciona:</strong>
+   <code>bash
+   ollama run qwen3.6:35b</code>
+   Escribe un prompt y sal con <code>/bye</code>.</p>
+</li>
+<li>
+<p><strong>Ejecuta el benchmark de velocidad</strong> (tarda ~5 minutos):
+   <code>bash
+   git clone https://github.com/rasbt/local-coding-agent-evals
+   uv run speed-memory-benchmark/ollama_speed_memory_bench.py --model qwen3.6:35b</code></p>
+</li>
+<li>
+<p><strong>Ejecuta el benchmark de razonamiento con uso de herramientas:</strong>
+   <code>bash
+   uv run ollama_hard_reasoning_bench.py --model qwen3.6:35b</code></p>
+</li>
+<li>
+<p><strong>Conecta un harness.</strong> Instala Qwen-Code desde <code>https://github.com/QwenLM/qwen-code</code> y apúntalo a tu endpoint local de Ollama (<code>http://127.0.0.1:11434</code>). Alternativamente, configura Codex o Claude Code para usar el mismo endpoint local.</p>
+</li>
+</ol>
+<p>Si tienes menos de 30 GB de RAM, sustituye el modelo por uno más pequeño como <code>gemma4:e2b</code> (usa hasta unos 8 GB de RAM en contextos largos), aunque espera un rendimiento significativamente menor en las tareas.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a class="siguiente" href="2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html"><span>Siguiente, edición del 29 de junio</span><b>«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

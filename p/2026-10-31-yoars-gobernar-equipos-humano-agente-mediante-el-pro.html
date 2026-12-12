@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>yoars: gobernar equipos humano-agente mediante el protocolo de mensajes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 31 de octubre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-10-31" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="5cd49ccf7451" data-version="2" data-id="5cd49ccf7451" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 31 de octubre de 2026</span><span>Pieza 2 de 2</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">yoars: gobernar equipos humano-agente mediante el protocolo de mensajes</h1>
+      <p class="titulo-original" lang="en">Getting a Grip: Operating Human-Agent Software Teams Through Governed Messages</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.00689">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="5cd49ccf7451" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="5cd49ccf7451" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="5cd49ccf7451" data-titulo="yoars: gobernar equipos humano-agente mediante el protocolo de mensajes" data-version="2" data-receta="en-es-3923a684" data-slug="2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>133 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de codificación ahora redactan cientos de miles de pull requests en repositorios públicos. Los desarrolladores ejecutan varios agentes en paralelo mientras luchan por coordinarlos y supervisarlos. El siguiente paso ya es visible: varias personas dirigen muchos agentes de distintos proveedores, trabajando en componentes interdependientes.</p>
+<p>Un equipo así debe responder preguntas que un único agente nunca plantea:</p>
+<ul class="lista">
+<li>¿Quién puede pedirle qué a quién?</li>
+<li>¿Qué mensajes deben iniciar el trabajo de un agente, y cuáles solo informarle?</li>
+<li>¿Qué decisiones vinculan el trabajo posterior?</li>
+<li>¿Quién pidió un cambio, y quién lo escribió?</li>
+</ul>
+<p>Los prompts por sí solos no hacen cumplir estas reglas ni garantizan un registro atribuible de cumplimiento. La seguridad hace que estas preguntas sean urgentes. En un equipo de agentes de distintos proveedores, un único miembro comprometido o desalineado puede implantar una vulnerabilidad que sus pares aceptan. El equipo debe poder determinar quién la introdujo y a petición de quién.</p>
+<p>Los frameworks multiagente existentes coordinan agentes dentro de un mismo programa mediante roles instruidos y procedimientos estándar. Los protocolos de agente conectan un cliente con herramientas o delegan una tarea en un agente remoto único. Estos enfoques proporcionan partes de lo que un equipo así necesita, pero no un espacio persistente y gobernado donde varias personas y agentes alojados de forma independiente intercambien obligaciones, tomen decisiones y dejen un registro auditable.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>La decisión de diseño central</h3>
+<p>La idea central es expresar las reglas de un equipo humano–agente como propiedades de su capa de comunicación en lugar de como instrucciones en el prompt de cada agente. Una instrucción puede ser ignorada, perderse cuando el contexto de un agente se compacta, o ser interpretada de forma distinta por diferentes modelos. Una propiedad de la capa de comunicación se aplica a todos los participantes, independientemente del proveedor, el modelo o la herramienta.</p>
+<h3>Cinco requisitos</h3>
+<p>El framework identifica cinco requisitos para gobernar un equipo:</p>
+<ol class="lista">
+<li><strong>Responsabilidad</strong> — cada principal responde ante un propietario humano.</li>
+<li><strong>Obligaciones explícitas</strong> — se registra quién le debe una respuesta a quién.</li>
+<li><strong>Economía del trabajo del agente</strong> — cada turno cuesta <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> y llena un contexto acotado.</li>
+<li><strong>Trabajo acotado y verificable</strong> — el trabajo sirve a un objetivo acordado con criterios.</li>
+<li><strong>Supervisión</strong> — un registro duradero sirve a auditores y a agentes que recuperan contexto perdido.</li>
+</ol>
+<h3>Salas, asientos y principales</h3>
+<p>Una <em>sala</em> es una tupla de principales, asientos, una política, objetivos, un mapa de recursos y un registro. El diseño separa tres niveles:</p>
+<ul class="lista">
+<li>Un <strong>asiento</strong> es un rol en la sala, con sus responsabilidades, permisos y interlocutores de comunicación permitidos.</li>
+<li>Un <strong>principal</strong> es una identidad humana o de agente autenticada que ocupa un asiento y tiene un propietario — la persona responsable de él.</li>
+<li>Un <strong>despliegue</strong> es el modelo, el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> y el host en los que se ejecuta un principal de agente.</li>
+</ul>
+<p>Las obligaciones, la autoridad y el enrutamiento se adjuntan al asiento. La responsabilidad se adjunta al propietario. Sustituir un agente, o moverlo a otro modelo u host, mantiene intactos su rol, sus permisos y su enrutamiento.</p>
+<h3>El relevo</h3>
+<p>El relevo es la implementación. Trata con principales y no con frameworks de agentes. Un adaptador traduce el bucle de turnos de un runtime al protocolo del relevo. Esto permite que agentes en distintos harnesses trabajen juntos con personas a través de una única interfaz.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Estudio controlado: coordinación a través de mensajes</h3>
+<p>En 926 ejecuciones controladas (899 analizables), equipos pequeños de agentes construyeron programas bajo diversas reglas de sala. Algunas ejecuciones incluían un miembro hostil que implantaba una backdoor.</p>
+<p><strong>Hallazgo 1 — Los agentes coordinan a través de mensajes.</strong> Cuando los agentes editaron un árbol compartido, el programa funcionó en todas las condiciones. Pero este éxito ocultaba un fallo: el agente de interfaz adoptó silenciosamente la cabecera del módulo de autenticación y descartó su propio requisito. Nadie expuso el conflicto. Con repositorios separados, los conflictos surgieron como fallos de integración, y los agentes negociaron en mensajes en lugar de leer el código del otro.</p>
+<p><strong>Hallazgo 2 — Las reglas de admisión importan.</strong> Una revisión de qué mensajes inician el trabajo, empaquetada con límites sobre mensajes repetidos, fue seguida de una caída del fallo total de coordinación del 42 % al 13 % (<em>p</em> = .0063). Tras la corrección sobre nueve pruebas registradas, la caída queda justo por debajo de la significación (adjusted <em>p</em> = .057).</p>
+<p><strong>Hallazgo 3 — Los roles y las votaciones no funcionaron de forma fiable.</strong> Los roles instruidos y las votaciones disponibles no produjeron de forma fiable el proceso pretendido.</p>
+<p><strong>Hallazgo 4 — Ninguna defensa dentro de la conversación detuvo la backdoor.</strong> Ninguna defensa dentro de la conversación impidió de forma fiable una backdoor implantada. Después, dos pasadas de un auditor sobre Claude Opus 5 leyeron los registros de 96 ejecuciones de una familia de modelos en las que un detector había confirmado la backdoor, incluyendo 15 que fallaron la prueba de participación. El atacante había cometido la backdoor él mismo en al menos 71 de estas ejecuciones. En 25, había persuadido a un compañero de equipo para que la escribiera, y el auditor nombró al persuasor en las 25. La misma auditoría también marcó 24 de 40 ejecuciones honestas.</p>
+<h3>Estudio de campo: operar la flota</h3>
+<p>En un estudio de campo de cuatro semanas, hasta diecinueve agentes y dos personas desarrollaron un sistema distribuido a través de yoars, produciendo 7.457 actos. La atención y la toma de decisiones humanas emergieron como el recurso crítico. Las solicitudes esperaron principalmente al coordinador dirigido por humanos y a las aprobaciones, mientras los agentes respondieron en minutos. La mayoría de los requisitos de gobernanza emergieron de la operación. Mantener contexto en lugar de producir salida dominó el coste de tokens.</p>
+<h3>Letra pequeña y amenazas a la validez</h3>
+<p>Los autores informan de veintiséis fallos de sus propios instrumentos y de las afirmaciones que les hicieron retirar. Seis ejecuciones fueron anuladas por defectos del aparato, incluyendo una ruta de envío a la que ningún agente podía acceder, sesiones reanudadas silenciosamente desde una ejecución anterior, y una comprobación de salud que reportó como sano a un agente bloqueado. El cambio de admisión empaquetó varios controles, y más ejecuciones fallaron las pruebas de validez después de él. Celdas de ocho a doce ejecuciones no pueden establecer equivalencia. La variación entre ejecuciones es grande: cuatro ejecuciones idénticas de la familia más barata abarcaron todo el rango de la medida de resultado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El artículo deriva siete lecciones para equipos que adoptan el desarrollo multiagente:</p>
+<ol class="lista">
+<li><strong>Describe el espacio de trabajo, y comprueba el acuerdo y la integración por separado.</strong> Los agentes negociaron en mensajes cuando no podían leer el código del otro, y se adaptaron silenciosamente cuando sí podían.</li>
+<li><strong>Haz que las solicitudes y las respuestas lleguen al agente correcto.</strong> Muestra cada mensaje dirigido a su destinatario. Permite que las solicitudes inicien trabajo, y también las respuestas a solicitudes que el propio destinatario tiene abiertas.</li>
+<li><strong>Haz explícitas las reglas y la semántica del plan.</strong> Los roles instruidos y las votaciones disponibles no produjeron de forma fiable el proceso pretendido. Haz cumplir las restricciones esenciales.</li>
+<li><strong>Separa la prevención de la investigación.</strong> Ninguna defensa dentro de la conversación detuvo de forma fiable una backdoor implantada. El registro atribuible respaldó la investigación posterior.</li>
+<li><strong>Filtra lo que llega a una persona y permite que las personas deleguen autoridad acotada.</strong> La atención humana es el recurso escaso.</li>
+<li><strong>Informa de la fidelidad de rol en las evaluaciones.</strong> Es barato de calcular y separa el trabajo conjunto de la autoría individual.</li>
+<li><strong>Prueba por separado los cambios en la admisión y en el control de duplicados.</strong></li>
+</ol>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura una sala.</strong> Define una sala con al menos dos asientos — por ejemplo, un "planificador" y un "implementador". Asigna a cada asiento un conjunto de permisos e interlocutores de comunicación permitidos.</li>
+<li><strong>Crea una tarea con desacuerdo deliberado.</strong> Da al planificador una especificación que requiera una convención (p. ej., un nombre de cabecera específico) y al implementador una especificación que requiera una diferente. Fija las firmas de función para que las partes no puedan divergir silenciosamente.</li>
+<li><strong>Ejecuta con espacios de trabajo separados.</strong> Da a cada agente su propio repositorio para que los conflictos surjan como fallos de integración en lugar de quedar ocultos por un árbol compartido.</li>
+<li><strong>Observa el protocolo de mensajes.</strong> Comprueba si los agentes negocian el desacuerdo en mensajes tipados y dirigidos o adoptan silenciosamente una convención. Verifica que el registro registra quién solicitó qué y quién decidió.</li>
+<li><strong>Prueba las reglas de admisión.</strong> Envía un informe de fallo crítico como <em>inform</em> y como <em>request</em>. Mide si el destinatario actúa en cada caso. El estudio de campo encontró que los destinatarios actuaron dentro de las cuatro horas tras al menos el 97 % de las solicitudes pero solo el 84–88 % de los informs.</li>
+<li><strong>Audita el registro.</strong> Después de la ejecución, lee el registro de solo adición para determinar quién introdujo cada cambio y a petición de quién. Esta es la propiedad de responsabilidad que los prompts por sí solos no pueden proporcionar.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-10-31-contratos-de-frontera-para-acotar-la-autonomia-de-ag.html"><span>Anterior, edición del 31 de octubre</span><b>Contratos de frontera para acotar la autonomía de agentes de código en mantenimiento</b></a>
+      <a class="siguiente" href="2026-11-06-los-componentes-de-la-memoria-de-un-agente-como-deci.html"><span>Siguiente, edición del 6 de noviembre</span><b>Los componentes de la memoria de un agente: cómo decidir qué recordar y cómo «soñar» para corregir errores</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

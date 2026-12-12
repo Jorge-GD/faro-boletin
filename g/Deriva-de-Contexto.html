@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Deriva de Contexto. Faro de Alejandría</title>
+<meta name="description" content="Guía de Deriva de Contexto: lo demostrado y las piezas que la sostienen.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html" aria-current="page">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina rejilla" aria-labelledby="g-nombre">
+  <div>
+    <p class="rastro"><a href="../biblioteca.html?entrada=concepto">Biblioteca, por concepto</a><span>Prompting y Contexto</span></p>
+    <h1 id="g-nombre">Deriva de Contexto</h1>
+    <p class="rotulo">11 piezas</p>
+  </div>
+</section>
+
+<div class="con-lateral">
+<div>
+<section class="rejilla" aria-labelledby="gs1">
+  <div>
+    <h2 id="gs1" class="apartado"><span class="num">1</span>Lo demostrado hoy</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>La compactación automática borra restricciones:</strong> los compactadores evaluados retienen solo el 17 % de las restricciones inyectadas de media, y un extractor separado que las mantiene fuera del resumen logra &gt;90 % de retención (<a href="../p/2026-07-31-la-compactacion-de-contexto-silencia-restricciones-l.html" rel="noopener noreferrer">CONPACT</a>). Es un benchmark reproducible, así que el dato es sólido para este caso.</li>
+<li><strong>Las restricciones narrativas conviene anclarlas en código:</strong> en SWE-Natural, con restricciones naturales en código, ningún compactador retiene más del 28,6 % (<a href="../p/2026-07-31-la-compactacion-de-contexto-silencia-restricciones-l.html" rel="noopener noreferrer">CONPACT</a>). Las reglas que importan deben vivir en tests, lints o checks ejecutables.</li>
+<li><strong>Las reglas en prosa se pudren y hay un criterio para pasarlas a código:</strong> en un registro propio de 375 tickets, los fallos repetidos por reflejos de herramientas fueron 9,87 % (37/375) (<a href="../p/2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu.html" rel="noopener noreferrer">AGENTS.md que se pudre</a>). El texto propone convertir en test o lint las reglas que se repiten, y advierte de que la compactación recorta primero las restricciones negativas. Es un caso real, pero interno y sin réplica externa.</li>
+<li><strong>La memoria se corrige contrastándola con el registro original:</strong> la nota de memoria es una predicción sobre lo que hará falta, y lo que la corrige es contrastarla con la transcripción, no escribir más (<a href="../p/2026-11-06-los-componentes-de-la-memoria-de-un-agente-como-deci.html" rel="noopener noreferrer">Memoria y «soñar»</a>). Las cifras son internas: en el corpus de Stainless el rendimiento pasó de 13 % a 48 % de criterios tras 128 sesiones de dreaming.</li>
+<li><strong>Los checkpoints atómicos reducen la deriva entre archivos y conversación:</strong> git-<button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> guarda turnos, snapshots y ramas de <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> en un mismo commit (<a href="../p/2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html" rel="noopener noreferrer">git-harness</a>). Pero 79/89 frente a 76/89 no es una diferencia demostrada (p = 0,549), y todo son ejecuciones con un solo seed (k=1).</li>
+<li><strong>Los archivos de instrucciones se contradicen:</strong> en 128 repositorios, 20,83 % tienen al menos un conflicto entre archivos como CLAUDE.md y AGENTS.md (<a href="../p/2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen.html" rel="noopener noreferrer">Context Clash</a>). Los detectores automáticos no sirven para bloquear nada; sirven como pista para revisar a mano.</li>
+<li><strong>Las instrucciones necesitan un estado explícito:</strong> StateIF trata cada instrucción como activa, sustituida o revocada. Pero el método requiere entrenamiento con cold start y GRPO, y probar la idea solo con prompt no está respaldado por el paper (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs2">
+  <div>
+    <h2 id="gs2" class="apartado"><span class="num">2</span>Cómo ha evolucionado</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>2026-06:</strong> un tutorial mostró que un modelo de pesos abiertos de 30–35B corre a 30–40 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> por segundo, pero obtuvo 3/5 (60 %) en juicio agéntico; el arnés pesa más que la instalación (<a href="../p/2026-06-27-agentes-de-codificacion-locales-modelos-de-pesos-abi.html" rel="noopener noreferrer">Agentes locales</a>).</li>
+<li><strong>2026-07:</strong> AutoFyn propuso adaptar un modelo congelado con iteración no paramétrica, reiniciando la sesión y reintroduciendo solo memoria, informes y estado del repositorio (<a href="../p/2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html" rel="noopener noreferrer">AutoFyn</a>). Sin ablaciones, no se sabe si el bucle explica la mejora por sí solo.</li>
+<li><strong>2026-07:</strong> ExtractBench mostró que gastar más no garantiza acertar más: Agentic Plus logra 95,6 % a 8,1 ¢ por página (<a href="../p/2026-07-31-extractbench-extraccion-enterprise-guiada-por-esquem.html" rel="noopener noreferrer">ExtractBench</a>).</li>
+<li><strong>2026-11:</strong> AX propuso puntuar la calidad del contexto que da el humano en cuatro dimensiones, con 882 sesiones piloto puntuadas (<a href="../p/2026-11-27-salud-del-contexto-en-trabajo-agentic-medir-la-calid.html" rel="noopener noreferrer">Salud del contexto</a>).</li>
+<li><strong>2026-11:</strong> el estado de la cuestión comparó dejar la compactación al arnés frente a dejar que el modelo decida qué resumir, con el patrón visto en GPT 6.1 Sol: 21 % frente a 56 % con presupuesto de 32K (<a href="../p/2026-11-28-que-los-modelos-gestionen-su-propio-contexto-estado.html" rel="noopener noreferrer">Gestión del propio contexto</a>).</li>
+<li><strong>2026-12:</strong> StateIF, Context Clash y el artículo sobre AGENTS.md completaron el giro: de la teoría sobre la deriva a criterios concretos para instrucciones y restricciones.</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs3">
+  <div>
+    <h2 id="gs3" class="apartado"><span class="num">3</span>Qué quedó antiguo o superado</h2>
+    <div class="cuerpo-guia">
+<p>Ninguna hoja está marcada como superada. Dos están enfriándose: el tutorial de modelos locales y ExtractBench. Siguen siendo útiles como contexto, pero para decidir cómo mantener restricciones y memoria conviene apoyarse en las hojas activas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs4">
+  <div>
+    <h2 id="gs4" class="apartado"><span class="num">4</span>Qué falta por confirmar</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Sin réplica externa:</strong> AutoFyn, la memoria de Stainless y el registro de 375 tickets son evaluaciones internas o de un único autor.</li>
+<li><strong>Causa del fallo sin separar:</strong> en el registro de AGENTS.md no se sabe cuánto de la prosa y cuánto del cambio de herramientas explica el 9,87 %.</li>
+<li><strong>Solo Qwen3 en StateIF:</strong> no hay resultados con otras familias de modelos, ni cifras de coste o latencia.</li>
+<li><strong>Detectores sin validar en producción:</strong> Context Clash no mide el coste en tokens de sus detectores y no puede saber qué archivos cargó realmente una sesión.</li>
+<li><strong>Modelos pequeños sin medir:</strong> ninguna hoja evalúa directamente Copilot, Haiku o modelos similares; las conclusiones para ellos son extrapolaciones.</li>
+</ul>
+    </div>
+  </div>
+</section>
+</div>
+<section class="lateral lateral-guia" aria-labelledby="gs5">
+  <h2 id="gs5" class="apartado"><span class="num">5</span>Las piezas, de la más reciente a la más antigua</h2>
+  <ul class="entradas">
+        <li class="entrada" data-id="f141579e806b" data-buscar="por que tu agents.md se pudre: el techo del 9,87% y cuando convertir una regla en codigo why your agents.md rots: the 9.87% reflex ceiling, the d &lt; n * c law, and keeping agent guardrails fresh after compaction dev.to prompting y contexto deriva de contexto ingenieria de contexto memoria de agentes verificacion ejecutable" data-temas="prompting-y-contexto agentes-y-orquestadores coding-y-devtools" data-herramientas=""><span class="fecha">6-12-26</span><span><a href="../p/2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu.html">Por qué tu AGENTS.md se pudre: el techo del 9,87 % y cuándo convertir una regla en código</a></span><span class="pie">dev.to, 11 min</span></li>
+        <li class="entrada" data-id="9ff82496752e" data-buscar="context clash: conflictos entre instrucciones de agentes de codigo en distintas herramientas context clash: prevalence and limits of lightweight detectors for cross-tool coding-agent instruction conflicts arxiv.org prompting y contexto deriva de contexto github copilot ingenieria de contexto claude code github copilot" data-temas="prompting-y-contexto coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude copilot"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-context-clash-conflictos-entre-instrucciones-de-agen.html">Context Clash: conflictos entre instrucciones de agentes de código en distintas herramientas</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="e21b7466a8f4" data-buscar="git-harness: un arnes de agente de codigo que usa git como almacen de sesiones everything is a commit: git-harness, a git-native coding agent harness arxiv.org agentes y orquestadores arneses y orquestacion deriva de contexto ingenieria de contexto memoria de agentes claude code" data-temas="agentes-y-orquestadores prompting-y-contexto eficiencia-y-costes" data-herramientas="claude"><span class="fecha">1-12-26</span><span><a href="../p/2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html">git-harness: un arnés de agente de código que usa Git como almacén de sesiones</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="9503cc62f8cc" data-buscar="stateif: seguir el ciclo de vida de las instrucciones en conversaciones largas when instructions change: lifecycle-aware state tracking for multi-turn instruction following arxiv.org prompting y contexto deriva de contexto ingenieria de contexto tecnicas de prompting" data-temas="prompting-y-contexto" data-herramientas=""><span class="fecha">1-12-26</span><span><a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html">StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="5ddc80c89f83" data-buscar="que los modelos gestionen su propio contexto: estado de la cuestion letting models manage their own context: where we stand arxiv.org prompting y contexto arneses y orquestacion deriva de contexto ingenieria de contexto" data-temas="prompting-y-contexto agentes-y-orquestadores eficiencia-y-costes" data-herramientas=""><span class="fecha">28-11-26</span><span><a href="../p/2026-11-28-que-los-modelos-gestionen-su-propio-contexto-estado.html">Que los modelos gestionen su propio contexto: estado de la cuestión</a></span><span class="pie">arxiv.org, 7 min</span></li>
+        <li class="entrada" data-id="d373bb6885a0" data-buscar="salud del contexto en trabajo agentic: medir la calidad de la informacion que dan los humanos a los agentes devex is for humans, ax is for agents: measuring context health in agentic software work arxiv.org prompting y contexto deriva de contexto evaluacion y benchmarks ingenieria de contexto" data-temas="prompting-y-contexto agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas=""><span class="fecha">27-11-26</span><span><a href="../p/2026-11-27-salud-del-contexto-en-trabajo-agentic-medir-la-calid.html">Salud del contexto en trabajo agentic: medir la calidad de la información que dan los humanos a los agentes</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="d8887a09bc5e" data-buscar="los componentes de la memoria de un agente: como decidir que recordar y como «sonar» para corregir errores the components of agent memory anthropic.com prompting y contexto deriva de contexto ingenieria de contexto memoria de agentes verificacion ejecutable" data-temas="prompting-y-contexto agentes-y-orquestadores" data-herramientas=""><span class="fecha">6-11-26</span><span><a href="../p/2026-11-06-los-componentes-de-la-memoria-de-un-agente-como-deci.html">Los componentes de la memoria de un agente: cómo decidir qué recordar y cómo «soñar» para corregir errores</a></span><span class="pie">anthropic.com, 14 min</span></li>
+        <li class="entrada" data-id="e81f855b1df1" data-buscar="autofyn: iteracion experta no parametrica para agentes de largo horizonte con memoria persistente autofyn technical report: non-parametric expert iteration for long-horizon agents arxiv.org eficiencia y costes deriva de contexto memoria de agentes scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores prompting-y-contexto" data-herramientas=""><span class="fecha">31-7-26</span><span><a href="../p/2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html">AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="c36c2f41b178" data-buscar="la compactacion de contexto silencia restricciones laterales: el benchmark conpact lost in context compaction: when llm systems drop side constraints arxiv.org prompting y contexto deriva de contexto ingenieria de contexto memoria de agentes verificacion ejecutable" data-temas="prompting-y-contexto eficiencia-y-costes" data-herramientas=""><span class="fecha">31-7-26</span><span><a href="../p/2026-07-31-la-compactacion-de-contexto-silencia-restricciones-l.html">La compactación de contexto silencia restricciones laterales: el benchmark CONPACT</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada es-caducada" data-id="13975f139e69" data-buscar="extractbench: extraccion enterprise guiada por esquema, con evidencia y coste medidos extractbench: a benchmark for schema-guided enterprise document extraction arxiv.org modelos y benchmarks deriva de contexto evaluacion y benchmarks modelos locales y open weights verificacion ejecutable claude code codex" data-temas="modelos-y-benchmarks agentes-y-orquestadores" data-herramientas="claude codex"><span class="fecha">31-7-26</span><span><a href="../p/2026-07-31-extractbench-extraccion-enterprise-guiada-por-esquem.html">ExtractBench: extracción enterprise guiada por esquema, con evidencia y coste medidos</a></span><span class="pie"><span class="estado-caducada">caducada</span>, arxiv.org, 8 min</span></li>
+        <li class="entrada es-caducada" data-id="39217bafd159" data-buscar="agentes de codificacion locales: modelos de pesos abiertos como alternativa a claude code y codex using local coding agents magazine.sebastianraschka.com eficiencia y costes deriva de contexto modelos locales y open weights scaffolding modelos debiles verificacion ejecutable claude code codex" data-temas="eficiencia-y-costes agentes-y-orquestadores open-source-y-local" data-herramientas="claude codex"><span class="fecha">27-6-26</span><span><a href="../p/2026-06-27-agentes-de-codificacion-locales-modelos-de-pesos-abi.html">Agentes de codificación locales: modelos de pesos abiertos como alternativa a Claude Code y Codex</a></span><span class="pie"><span class="estado-caducada">caducada</span>, magazine.sebastianraschka.com, 7 min</span></li>
+      </ul>
+</section>
+</div>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Guía">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

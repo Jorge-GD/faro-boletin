@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Llamadas programáticas a herramientas en GitHub Copilot. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="559affab3ac8" data-version="1" data-id="559affab3ac8" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">6</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 6 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Llamadas programáticas a herramientas en GitHub Copilot</h1>
+      <p class="titulo-original" lang="en">Programmatic tool calling in GitHub Copilot</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="559affab3ac8" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="559affab3ac8" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="559affab3ac8" data-titulo="Llamadas programáticas a herramientas en GitHub Copilot" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-llamadas-programaticas-a-herramientas-en-github-copi">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cuando Copilot necesita realizar una tarea multi-paso que implica varias tool calls, el enfoque tradicional requiere un viaje de ida y vuelta al modelo después de cada llamada individual. Cada viaje de ida y vuelta añade latencia, llena la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> con resultados intermedios y aumenta el consumo de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. Para flujos de trabajo previsibles —como iterar sobre una lista de archivos o filtrar salidas grandes— este coste adicional es innecesario. El modelo reevalúa repetidamente el mismo plan, aunque los pasos siguientes ya están determinados.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>En lugar de emitir una tool call a la vez, el modelo escribe un breve programa JavaScript. Copilot ejecuta este programa a través de una herramienta llamada <code>run_program</code>. El programa puede encadenar llamadas dependientes, iterar sobre elementos, filtrar salidas grandes y devolver solo el resultado final.</p>
+<p>Los programas se ejecutan localmente en un entorno JavaScript restringido integrado en el runtime de Copilot. No tienen acceso directo al sistema de archivos, a la red ni al shell fuera de las herramientas existentes de Copilot. Cada programa y cada tool call que invoca sigue pasando por los avisos de permisos, hooks y configuraciones de sandbox habituales.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>El programmatic <button type="button" class="glosario-termino" data-termino="tool-calling" aria-expanded="false">tool calling</button> está en <strong>vista previa pública</strong> y disponible para todos los planes de GitHub Copilot.</li>
+<li>Está <strong>desactivado de forma predeterminada</strong>. Los usuarios deben activarlo explícitamente.</li>
+<li>En Copilot Business y Copilot Enterprise, el acceso sigue las políticas de Copilot existentes de la organización.</li>
+<li>La función está disponible en:</li>
+<li><strong>GitHub Copilot CLI</strong> (v1.0.123+)</li>
+<li><strong>GitHub Copilot app</strong> (v1.7.0+)</li>
+<li><strong>Visual Studio Code</strong> (v1.150.0+)</li>
+<li><strong>Copilot SDK</strong> (v2.0.11+)</li>
+<li>El entorno JavaScript está en sandbox. Los programas no pueden eludir el modelo de permisos de Copilot.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta función está orientada a flujos de trabajo agénticos multi-paso en los que el modelo necesitaría muchas tool calls secuenciales. Los casos de uso típicos incluyen iterar sobre un conjunto de archivos, encadenar búsquedas dependientes o filtrar conjuntos de datos grandes antes de devolver un resumen.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Actualiza tu cliente.</strong> Asegúrate de estar usando una versión compatible (p. ej., VS Code v1.150.0+ o Copilot CLI v1.0.123+).</li>
+<li><strong>Activa la función.</strong>
+   - En VS Code: establece <code>chat.copilot.programmaticToolCalling.enabled</code> en <code>true</code> en Settings.
+   - En Copilot CLI: ejecuta <code>/settings programmaticToolCalling on</code> y luego reinicia.
+   - En la app de Copilot: activa Programmatic tool calling en Settings → Experimental.
+   - En el SDK: establece <code>tools.programmaticToolCalling.enabled</code> en <code>true</code> en las opciones de sesión.</li>
+<li><strong>Inicia una nueva sesión</strong> (obligatorio en la app de Copilot; VS Code lo aplica tanto a sesiones nuevas como reanudadas).</li>
+<li><strong>Hazle una pregunta multi-paso a Copilot</strong> que implique varias tool calls —por ejemplo: «Lista todos los archivos TypeScript de este proyecto, comprueba cuáles tienen comentarios TODO y resume los hallazgos.»</li>
+<li><strong>Observa el comportamiento.</strong> Copilot debería generar un programa que encadene estos pasos internamente en lugar de realizar viajes de ida y vuelta separados para cada uno.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-dsh-superagent-un-harness-de-super-agente-que-delega.html"><span>Anterior, edición del 11 de diciembre</span><b>dsh-superagent: un harness de super-agente que delega en subagentes</b></a>
+      <a class="siguiente" href="2026-12-11-zaya1-5-8b-diffusion-61-1-en-swe-bench-verified-y-de.html"><span>Siguiente, edición del 11 de diciembre</span><b>ZAYA1.5-8B-Diffusion: 61,1 % en SWE-bench Verified y decodificación 2,1 veces más rápida</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

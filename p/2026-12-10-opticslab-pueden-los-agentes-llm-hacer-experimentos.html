@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OpticsLab: ¿pueden los agentes LLM hacer experimentos de laboratorio?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="de77bd85fcee" data-version="1" data-id="de77bd85fcee" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">26</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 26 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">OpticsLab: ¿pueden los agentes LLM hacer experimentos de laboratorio?</h1>
+      <p class="titulo-original" lang="en">OpticsLab: Can LLM Agents Run Laboratory Experiments?</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.13082">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="de77bd85fcee" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="de77bd85fcee" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="de77bd85fcee" data-titulo="OpticsLab: ¿pueden los agentes LLM hacer experimentos de laboratorio?" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-opticslab-pueden-los-agentes-llm-hacer-experimentos">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>5863 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los LLMs han mostrado avances rápidos en razonamiento y capacidades agénticas, lo que ha motivado afirmaciones de soluciones asistidas por IA a los Problemas del Milenio. En la ciencia experimental, sin embargo, un argumento sólido no basta. Las respuestas deben ganarse en la mesa de laboratorio con instrumentos ruidosos e imperfectos bajo un presupuesto finito. Los resultados deben informarse con una barra de error que cubra la verdad.</p>
+<p>Los benchmarks existentes no alcanzan a evaluar esta capacidad. Las evaluaciones científicas estándar proporcionan entradas limpias y completamente especificadas y califican una respuesta simbólica o computacional sin exigir al modelo que adquiera mediciones físicas. Los benchmarks de agentes interactivos evalúan la ejecución de herramientas en bases de código, terminales e interfaces de escritorio, pero ninguno combina simulación física interactiva, sistemáticos ocultos, restricciones de presupuesto y daño irreversible. Los benchmarks de agentes científicos bien sea usan conjuntos de datos estáticos, mediciones reproducidas o rejillas de configuración precalculadas. Ninguno satisface simultáneamente los cuatro pasos de la ciencia experimental en lazo cerrado: actuar, observar, iterar y concluir.</p>
+<p>La brecha es clara: ningún benchmark existente pregunta si un agente LLM puede genuinamente ejecutar un experimento de laboratorio.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Dominio: óptica de mesa</h3>
+<p>Un experimento de óptica de mesa parte de un láser sobre una mesa aislada de vibraciones. Espejos, lentes, láminas de onda, rejillas, cristales y muestras se colocan sobre soportes ajustables a lo largo del recorrido del haz. Detectores como fotodiodos, cámaras y espectrómetros registran el resultado. El objetivo del experimentador es medir una cantidad física oculta o llevar el montaje a un estado objetivo.</p>
+<h3>Motor de física</h3>
+<p>OpticsLab simula este dominio mediante un motor de física directa de cuatro capas y rápido. Cada medición atraviesa cuatro capas:</p>
+<ol class="lista">
+<li><strong>Geometría (G):</strong> enrutamiento geométrico de los haces a través de la mesa óptica.</li>
+<li><strong>Propagación (P):</strong> propagación de onda a lo largo del recorrido del haz.</li>
+<li><strong>Acoplamiento luz-materia (N):</strong> interacción de la luz con medios ópticos, incluidos efectos no lineales y daño.</li>
+<li><strong>Detección (D):</strong> registro de brillo (intensidad promediada en el tiempo), que borra la fase de onda en cualquier lectura individual.</li>
+</ol>
+<p>El motor cubre enrutamiento geométrico, propagación de onda, interacción luz-materia y detección.</p>
+<h3>Seis clases de imperfecciones del mundo real</h3>
+<p>Seis tipos de error entran en las interfaces de mundo, accionamiento y observación:</p>
+<ul class="lista">
+<li><strong>[E1] Tolerancias de fabricación:</strong> los componentes se desvían de las especificaciones nominales.</li>
+<li><strong>[E2] Juego del actuador:</strong> una mesa se sitúa en posiciones distintas según la dirección de aproximación.</li>
+<li><strong>[E3] Desplazamientos y líneas base:</strong> los soportes y detectores presentan desplazamientos de cero desconocidos o señales oscuras.</li>
+<li><strong>[E4] Deriva térmica:</strong> el montaje cambia lentamente durante las mediciones.</li>
+<li><strong>[E5] Ruido del detector:</strong> ruido estocástico corrompe las lecturas.</li>
+<li><strong>[E6] Daño óptico irreversible:</strong> ciertas acciones degradan permanentemente los componentes.</li>
+</ul>
+<p>Cada tipo de error tiene una forma estática y una forma dinámica o irreversible. Existen contramedidas de experto para cada uno: medir los componentes in situ, aproximarse a los puntos desde la misma dirección, registrar líneas base, alternar lecturas de referencia y de muestra, y así sucesivamente.</p>
+<h3>Diseño de tareas y calificación</h3>
+<p>El benchmark abarca 20 temas de laboratorio basados en experimentos publicados, monografías y estándares de metrología. Las tareas se instancian proceduralmente bajo estados físicos ocultos que sirven directamente como verdad fundamental verificable. Esto permite una calificación determinista sin un juez LLM. El benchmark proporciona un conjunto de desarrollo de 800 tareas disjunto junto con el conjunto de evaluación de 200 tareas.</p>
+<h3>Arquitectura de banco de dos niveles</h3>
+<p>El entorno modela dos granularidades estructurales. Cuatro laboratorios de mesa libre (T1–T4) presentan un plano de coordenadas continuo de 2,4 m × 1,8 m con dos plataformas verticales de altura de haz, donde los agentes construyen o reparan montajes desde cero. Dieciséis instrumentos dedicados proporcionan configuraciones fijas donde los agentes miden una cantidad oculta o ajustan el instrumento a un estado objetivo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Solubilidad por expertos</h3>
+<p>Los protocolos de expertos revisados por especialistas en óptica resuelven el 92–100 % de las instancias de cada tema. Esto confirma que cada tarea es genuinamente resoluble mediante una práctica de laboratorio disciplinada.</p>
+<h3>Validación del simulador</h3>
+<p>El simulador fue validado frente a datos reales de laboratorio. Calibrado con una medición, predice con precisión una segunda medición reservada. Una reproducción preregistrada de espectros SFG ultrarrápidos publicados coincidió en 5 de 6 curvas dentro de la tolerancia preregistrada. Los laboratorios restantes se verifican contra límites analíticos.</p>
+<h3>Resultados de la evaluación de LLMs</h3>
+<p>La evaluación de 18 LLMs cerrados y de pesos abiertos a lo largo de 3.600 episodios revela tres hallazgos clave:</p>
+<ul class="lista">
+<li><strong>Incluso el mejor modelo resuelve solo la mitad de las tareas.</strong> Claude Opus 5.5 supera solo alrededor de la mitad de las tareas bajo calibración estricta. Su Pass Rate es del 55,0 % con un IC Wilson del 95 % de [48,1, 61,7].</li>
+<li><strong>Los modelos conocen el procedimiento pero no logran el resultado.</strong> Cada modelo sigue el procedimiento correcto con mucha más frecuencia de la que entrega un resultado calibrado.</li>
+<li><strong>Los modelos difieren notablemente en estilo experimental y seguridad.</strong> El volumen de interacción no se correlaciona con el éxito: el modelo más fuerte realiza 59 llamadas a herramientas por episodio, mientras que varios modelos más débiles realizan más de 100.</li>
+</ul>
+<p>En las tareas de montaje en mesa libre más difíciles (T1, T4), los dos modelos más fuertes superan solo el 17 % de estas tareas combinados, y el 14 % cuando se les proporcionan imágenes renderizadas de la mesa. Claude Opus 5.5 obtiene cero al montar configuraciones complejas desde cero en el tema más difícil.</p>
+<h3>Comprobaciones de robustez</h3>
+<p>Los hallazgos resisten cinco cambios: eliminar información privilegiada de un piloto inicial, añadir una herramienta de búsqueda web, relajar el umbral de calibración, proporcionar herramientas de ajuste de curvas y mostrar a los agentes imágenes renderizadas de la mesa.</p>
+<h3>Letra pequeña y limitaciones</h3>
+<ul class="lista">
+<li>La validación con datos reales cubre solo un subconjunto de los laboratorios; extenderla a todos los laboratorios sigue siendo un paso pendiente.</li>
+<li>Conectar agentes a instrumentos físicos mediante interfaces de control estándar aún no se ha probado.</li>
+<li>Construir un montaje desde cero o reparar uno en una mesa libre sigue siendo la habilidad más difícil.</li>
+<li>El simulador omite algunas perturbaciones presentes en los instrumentos reales, como muestra un tema de validación separado.</li>
+<li>Cada modelo se ejecuta una vez en cada tarea de evaluación; ejecuciones repetidas capturarían varianza de muestreo adicional.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>OpticsLab está diseñado como un benchmark rápido, determinista y reproducible para la ciencia experimental en lazo cerrado. Proporciona un conjunto de desarrollo de 800 tareas disjunto para entrenar y ajustar agentes. El benchmark evalúa si los agentes pueden reunir su propia evidencia, lidiar con instrumentos imperfectos, trabajar dentro de un presupuesto finito e informar mediciones calibradas. Está pensado para motivar agentes que combinen el razonamiento lingüístico con la optimización física en lazo cerrado y la propagación sistemática de incertidumbres.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno.</strong> Instala OpticsLab y carga un único tema de laboratorio del conjunto de desarrollo. Empieza con una tarea de nivel Easy como T5 (Gaussian Beam ABCD Mode-Matching), que tiene un presupuesto de 8,0 horas y requiere colocar y ajustar dos lentes sobre un riel para acoplar el haz de un láser en una cavidad con una eficiencia de acoplamiento ≥ 96 %.</p>
+</li>
+<li>
+<p><strong>Inspecciona el espacio de acciones.</strong> Lista las herramientas disponibles: selección de lentes desde un armario, traslación de la mesa, rotación y lecturas del detector. Ten en cuenta que el estado físico oculto (distancias focales reales, desplazamientos de los soportes, deriva térmica) no se expone.</p>
+</li>
+<li>
+<p><strong>Ejecuta un episodio.</strong> Intenta la tarea con un enfoque ingenuo en lazo abierto: introduce las distancias focales nominales de las lentes en un solucionador analítico. Observa que esto falla porque las tolerancias de fabricación y la deriva térmica desplazan los parámetros reales lejos de sus etiquetas.</p>
+</li>
+<li>
+<p><strong>Itera con calibración en lazo cerrado.</strong> Usa el detector para medir el perfil real del haz. Ajusta las posiciones de las lentes basándote en la retroalimentación. Registra una línea base para sustraer señales oscuras. Alterna lecturas de referencia y de muestra para contrarrestar la deriva térmica.</p>
+</li>
+<li>
+<p><strong>Comprueba la calificación.</strong> Envía tu medición con una barra de error. El evaluador determinista comprueba tanto la precisión física (dentro de la tolerancia de especificación) como la calibración (la barra de error cubre la verdad). Compara tu resultado con el protocolo de experto, que resuelve el 92–100 % de las instancias para este tema.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-pueden-los-modelos-de-lenguaje-aprender-solo-de-sus.html"><span>Anterior, edición del 10 de diciembre</span><b>¿Pueden los modelos de lenguaje aprender solo de sus fallos en tiempo de prueba?</b></a>
+      <a class="siguiente" href="2026-12-10-seis-trampas-al-medir-el-coste-de-agentes-de-codigo.html"><span>Siguiente, edición del 10 de diciembre</span><b>Seis trampas al medir el coste de agentes de código (code mode frente a llamadas nativas)</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

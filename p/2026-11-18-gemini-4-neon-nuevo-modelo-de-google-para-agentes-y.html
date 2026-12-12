@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gemini 4 Neon: nuevo modelo de Google para agentes y código. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b2c084a41275" data-version="3" data-id="b2c084a41275" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 18 de noviembre de 2026</span><span>Pieza 1 de 1</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">Gemini 4 Neon: nuevo modelo de Google para agentes y código</h1>
+      <p class="titulo-original" lang="en">Introducing Gemini 4 Neon</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Original en blog.google</a>
+  <button type="button" class="boton" data-fav="b2c084a41275" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b2c084a41275" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b2c084a41275" data-titulo="Gemini 4 Neon: nuevo modelo de Google para agentes y código" data-version="3" data-receta="en-es-3923a684" data-slug="2026-11-18-gemini-4-neon-nuevo-modelo-de-google-para-agentes-y">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>76 cifras coinciden con la fuente. Sin respaldo en la fuente: 150K.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los equipos que ejecutan ingeniería de software compleja, trabajo de conocimiento y flujos de trabajo científicos se enfrentan a un compromiso. Los modelos de frontera ofrecen razonamiento profundo, pero son lentos y caros. Los modelos más rápidos y baratos a menudo carecen de la capacidad de sostener tareas agénticas largas y de múltiples pasos de principio a fin.</p>
+<p>En la práctica, esto significa:</p>
+<ul class="lista">
+<li><strong>Los flujos de trabajo de agente de larga duración se atascan o se degradan.</strong> Los modelos pierden coherencia en tareas complejas y con muchas herramientas que abarcan numerosos pasos.</li>
+<li><strong>Las entradas empresariales están fragmentadas.</strong> El trabajo real se distribuye entre hojas de cálculo, PDF, gráficos, audio y vídeo. Los modelos que no pueden sintetizar todo esto en una única <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> fuerzan traspasos manuales.</li>
+<li><strong>El coste escala linealmente con la profundidad.</strong> El razonamiento más profundo a los precios de los modelos de frontera hace que los flujos de trabajo de alta frecuencia y grado de producción resulten económicamente inviables.</li>
+<li><strong>La seguridad es una ocurrencia tardía.</strong> A medida que la programación agéntica escala, generar código seguro desde el inicio y detectar defectos de forma proactiva se vuelve crítico, sin embargo la mayoría de los modelos lo tratan como una cuestión aparte.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Gemini 4 Neon se sitúa en la familia Gemini 4 entre Carbon (los proyectos más difíciles y de largo horizonte) e Hydrogen (la ejecución rápida del día a día). Equilibra profundidad y eficiencia para flujos de trabajo complejos y de alta frecuencia.</p>
+<p><strong>Arquitectura y contexto.</strong> Neon opera con una ventana de contexto de 1 millón de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. Puede sintetizar hojas de cálculo, PDF, gráficos, audio y vídeo en una sola pasada. Gestiona de forma fiable la compactación de contexto en sesiones largas, reduce las lecturas de archivos redundantes y comparte el progreso a medida que trabaja.</p>
+<p><strong>Niveles de razonamiento.</strong> Neon ofrece cuatro niveles de razonamiento que escalan de forma constante. Los equipos pueden ajustar la inteligencia y el gasto en tokens para adaptarse a cada carga de trabajo. El nivel high por defecto combina una puntuación de inteligencia sólida con un coste por tarea un 32 % inferior que Carbon. El nivel xhigh añade razonamiento más profundo y de múltiples pasos para las cargas de trabajo más difíciles, manteniendo aun así un coste por tarea un 36 %+ inferior que los modelos competidores en su configuración más alta.</p>
+<p><strong>Orquestación agéntica.</strong> Neon está diseñado para flujos de trabajo de agente de larga duración. Funciona de forma autónoma o actúa como un Orquestador rápido y con criterio elevado que dirige <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> Hydrogen en paralelo dentro de Google Antigravity. Sostiene el rendimiento a lo largo de tareas complejas y con muchas herramientas, de principio a fin.</p>
+<p><strong>Capacidad de dirección.</strong> Neon se clasifica #2 en capacidad de dirección en el nuevo Agent Arena Index, adaptándose limpiamente a las correcciones del usuario a mitad de tarea. Destaca en el seguimiento de instrucciones de múltiples pasos.</p>
+<p><strong>Precio.</strong> El modelo cuesta 3 $ por millón de tokens de entrada (0.15 $ por millón de tokens de entrada en caché, un 95 % de descuento) y 15 $ por millón de tokens de salida.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Rendimiento en benchmarks</h3>
+<p><strong>Inteligencia y razonamiento general:</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Puntuación</th>
+<th>Puesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artificial Analysis Intelligence Index (xhigh)</td>
+<td>61</td>
+<td>#3 general</td>
+</tr>
+<tr>
+<td>Vals Index</td>
+<td>70.9 %</td>
+<td>#2</td>
+</tr>
+<tr>
+<td>Agent Arena Index</td>
+<td>1336</td>
+<td>#2 mundial</td>
+</tr>
+<tr>
+<td>Terminal-Bench Science</td>
+<td>70.5 %</td>
+<td>Mejor de su categoría</td>
+</tr>
+<tr>
+<td>RiemannBench</td>
+<td>84.0 %</td>
+<td>Mejor de su categoría</td>
+</tr>
+<tr>
+<td>HLE-Diamond</td>
+<td>71.3 %</td>
+<td>Mejor de su categoría</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Trabajo empresarial y analítico:</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Puntuación</th>
+<th>Puesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legal Research Bench</td>
+<td>—</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>Tax Agent Bench</td>
+<td>—</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>Surge AI (mayoría de categorías)</td>
+<td>—</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>Chartography</td>
+<td>73.5 %</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Agents' Last Exam v1.1</td>
+<td>75.8 %</td>
+<td>Al nivel de los modelos líderes</td>
+</tr>
+<tr>
+<td>Zapier's AutomationBench</td>
+<td>56.3 %</td>
+<td>#1 general</td>
+</tr>
+<tr>
+<td>Andon Labs' Vending-Bench 2</td>
+<td>16 843 $</td>
+<td>#1 general</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Programación:</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Puntuación</th>
+<th>Puesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artificial Analysis Coding Agent Index</td>
+<td>58.6</td>
+<td>#1 general</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.1</td>
+<td>65.2 %</td>
+<td>—</td>
+</tr>
+<tr>
+<td>FrontierCode 2.0 (configuración high)</td>
+<td>46.2 %</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SWE-sweep (<button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> mini-SWE)</td>
+<td>12.8 %</td>
+<td>Líder</td>
+</tr>
+<tr>
+<td>SWE-sweep (Google Antigravity)</td>
+<td>39.0 %</td>
+<td>Estado del arte</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ciberseguridad:</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Puntuación</th>
+<th>Puesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AutoBaxBench (nivel difícil)</td>
+<td>76 %</td>
+<td>Estado del arte</td>
+</tr>
+<tr>
+<td>WebExploitBench v1.2</td>
+<td>51.26 %</td>
+<td>Estado del arte</td>
+</tr>
+<tr>
+<td>SEC-bench Pro</td>
+<td>90.5 %</td>
+<td>Estado del arte</td>
+</tr>
+<tr>
+<td>Collinear's CWE-bench v2</td>
+<td>70.7 %</td>
+<td>Mejora del 3.4 % sobre Carbon</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Eficiencia de coste</h3>
+<p>En su nivel de razonamiento high por defecto, Neon se sitúa en la frontera de Pareto tanto en el Vals Index como en el Agent Arena. Ofrece un coste por tarea aproximadamente entre un 50 % y un 80 % inferior que los principales modelos de frontera competidores. En xhigh, sigue costando un 36 %+ menos por tarea que los modelos competidores en su configuración más alta.</p>
+<h3>Seguridad y alineación</h3>
+<ul class="lista">
+<li>Neon mantiene protecciones de nivel Carbon frente a usos indebidos graves y prompt injection.</li>
+<li>Rechaza solo el 1.98 % de las tareas en Terminal-Bench 4.0 y el 0 % en Terminal-Bench-Science.</li>
+<li>Igualó a Carbon con un 0.0 % de trampas en Terminal-Bench 4.0.</li>
+<li>Tomó atajos en solo el 2.45 % de las tareas en la evaluación de trampas de programación, la tasa más baja de cualquier modelo Gemini 4.</li>
+<li>Alcanzó una tasa de acciones desalineadas del 0.09 % en el conjunto de pruebas de seguridad agéntica.</li>
+<li>Alcanzó una tasa de aprobación del 99.2 % en la evaluación de honestidad del agente.</li>
+<li>En el benchmark IPI de Gray Swan, con salvaguardas en tiempo real en su nivel de razonamiento más alto, Neon resistió todos los ataques (0.0 % de tasa de éxito de ataque).</li>
+<li>Reduce el sub-servicio entre un 43 % y un 56 % y el exceso de alcance entre un 13 % y un 35 % en los distintos niveles de esfuerzo en comparación con Carbon.</li>
+</ul>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>La puntuación de SWE-sweep del 12.8 % corresponde al harness mini-SWE; el resultado de 39.0 % de estado del arte requiere el harness de Google Antigravity.</li>
+<li>El 46.2 % en FrontierCode 2.0 corresponde a la configuración high por defecto, no a xhigh.</li>
+<li>El Agent Arena Index es nuevo, con datos de más de 4 200 sesiones reales de agente.</li>
+<li>Neon para ciberseguridad se está desplegando para defensores de confianza a través del Fairwind Program, aún no disponible de forma general.</li>
+<li>La tasa de fabricación se describe como la más baja hasta el momento en pruebas internas de Google Antigravity; no se facilita ninguna cifra de benchmark externo.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Gemini 4 Neon se dirige a tres casos de uso principales:</p>
+<ol class="lista">
+<li><strong>Ingeniería de software de grado de producción.</strong> Depuración multidocumento, refactorización entre repositorios, flujos de trabajo de agente de larga duración y generación de código seguro.</li>
+<li><strong>Trabajo analítico empresarial.</strong> Sintetizar hojas de cálculo, PDF, gráficos y documentos en entregables estructurados. Investigación legal, análisis fiscal, modelización financiera y seguimiento de restricciones complejas.</li>
+<li><strong>Razonamiento científico y matemático.</strong> Análisis cuantitativo, matemáticas y problemas de investigación técnica que requieren profundidad de nivel de frontera.</li>
+</ol>
+<p>Está disponible desde hoy a través de la Gemini API en Google AI Studio, Gemini for business, Google Antigravity (para suscriptores de pago de Google AI Pro y Ultra) y la app Gemini (para suscriptores Pro y Ultra).</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Abre Google AI Studio</strong> y selecciona Gemini 4 Neon en el desplegable de modelos.</li>
+<li><strong>Establece el nivel de razonamiento en "high"</strong> (el nivel por defecto) para equilibrar calidad y velocidad.</li>
+<li><strong>Sube un PDF de varias páginas</strong> (p. ej., un informe financiero o una especificación técnica) y pide a Neon que extraiga las cifras clave en una tabla estructurada. Observa cómo gestiona el documento completo dentro de la ventana de contexto de 1 millón de tokens.</li>
+<li><strong>Da una tarea agéntica de múltiples pasos.</strong> Por ejemplo: "Lee este CSV, identifica los tres principales valores atípicos, redacta un correo resumen explicando cada uno y sugiere una acción de seguimiento." Observa cómo Neon encadena pasos, comparte el progreso y se adapta si lo corriges a mitad de la tarea.</li>
+<li><strong>Cambia al nivel de razonamiento xhigh</strong> y repite el mismo prompt. Compara la profundidad del razonamiento y la diferencia en la calidad de la respuesta frente al uso de tokens.</li>
+<li><strong>Comprueba el coste.</strong> A 3 $ por millón de tokens de entrada, un documento de 100 páginas (~150K tokens) cuesta aproximadamente 0.45 $. Los tokens en caché bajan a 0.15 $ por millón, un 95 % de descuento para contexto repetido.</li>
+</ol>
+<p>Esta prueba rápida revela si el equilibrio de Neon entre razonamiento de frontera, capacidad de dirección y eficiencia de coste se ajusta a tu flujo de trabajo antes de comprometerte con una integración más profunda.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/antigravity.html">Antigravity CLI</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-17-pruebas-de-simulacion-determinista.html"><span>Anterior, edición del 17 de noviembre</span><b>Pruebas de simulación determinista</b></a>
+      <a class="siguiente" href="2026-11-20-fragmentos-del-20-de-noviembre-el-codigo-sano-sale-m.html"><span>Siguiente, edición del 20 de noviembre</span><b>Fragmentos del 20 de noviembre: el código sano sale más barato para que los agentes lo revisen</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

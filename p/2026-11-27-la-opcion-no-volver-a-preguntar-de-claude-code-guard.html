@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La opción «no volver a preguntar» de Claude Code guarda secretos en texto plano. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 27 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-27" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="52bee24c1293" data-version="2" data-id="52bee24c1293" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 27 de noviembre de 2026</span><span>Pieza 1 de 5</span><span>Vigente hasta enero de 2027</span></p>
+      <h1 id="titulo-pieza">La opción «no volver a preguntar» de Claude Code guarda secretos en texto plano</h1>
+      <p class="titulo-original" lang="en">Claude Code&#x27;s &quot;don&#x27;t ask again&quot; option saves secrets to a file that ends up on GitHub</p>
+      <div class="acciones">
+  <a class="boton" href="https://daily.dev/posts/claude-code-s-don-t-ask-again-option-saves-secrets-to-a-file-that-ends-up-on-github-aygamuylc">Original en daily.dev</a>
+  <button type="button" class="boton" data-fav="52bee24c1293" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="52bee24c1293" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="52bee24c1293" data-titulo="La opción «no volver a preguntar» de Claude Code guarda secretos en texto plano" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Once cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cuando un desarrollador aprueba un comando en Claude Code con «Yes, and don't ask again», el comando se guarda como regla en <code>.claude/settings.local.json</code>. Si ese comando contenía una credencial —una API key, un <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button>, una contraseña— queda allí en texto plano.</p>
+<p>El archivo no está cubierto por el <code>.gitignore</code> del propio repositorio. Ejecutar <code>git add .</code> puede, por tanto, publicarlo en un repositorio remoto sin ninguna advertencia.</p>
+<p>Apiiro encontró más de 100.000 repositorios públicos que contienen este archivo. Alrededor del 1 % de esos más de 100.000 repositorios contenían secretos, abarcando 63 organizaciones.</p>
+<p>GitGuardian encontró por separado 31.088 secretos expuestos en estos archivos, de los cuales 5.343 seguían siendo válidos en el momento del descubrimiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La filtración sigue una cadena directa:</p>
+<ol class="lista">
+<li>Un desarrollador ejecuta un comando a través de Claude Code que incluye una credencial (p. ej., una exportación de variable de entorno o una llamada API con un token).</li>
+<li>El desarrollador selecciona «Yes, and don't ask again» para evitar avisos repetidos.</li>
+<li>Claude Code escribe la cadena completa del comando en <code>.claude/settings.local.json</code> como regla aprobada.</li>
+<li>El archivo no figura en <code>.gitignore</code>, por lo que las operaciones estándar de Git pueden prepararlo y enviarlo.</li>
+<li>La credencial está ahora en un repositorio público, potencialmente indexado por motores de búsqueda y bots de scraping.</li>
+</ol>
+<p>El problema central es que la herramienta trata la regla guardada como una función de conveniencia sin aplicar ninguna detección de secretos ni protección <code>.gitignore</code> al archivo de salida.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Apiiro contabilizó 1.122 secretos directamente en archivos <code>settings.local.json</code>. Otros 1.160 secretos se encontraron en el historial de git, archivos <code>settings.json</code> compartidos y transcripciones de chat del agente, lo que eleva el total a más de 2.200 en conjunto.</p>
+<p>Los escáneres de secretos tradicionales tienen dificultades con este vector de filtración. Aproximadamente un 20 % de los secretos expuestos se pasaron por alto a gitleaks y TruffleHog. La razón es estructural: las credenciales están incrustadas dentro de cadenas de comandos de shell en lugar de aparecer como pares clave-valor ordenados que los escáneres basados en regex esperan.</p>
+<p>Sysdig también encontró que los registros del agente pasaron por alto lecturas de archivos de credenciales el 82 % de las veces, mientras que el monitoreo a nivel de kernel detectó cada una. Esto pone de relieve una brecha entre el registro en la capa de aplicación y la visibilidad a nivel de SO.</p>
+<p>La letra pequeña: la cifra del 1 % se refiere a la proporción de los más de 100.000 repositorios que contenían secretos, no a la proporción de todos los repositorios en GitHub. Los 5.343 secretos válidos de GitGuardian representan un subconjunto de los 31.088 secretos expuestos que seguían siendo credenciales activas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este informe está dirigido a desarrolladores y equipos de seguridad que utilizan agentes de programación con IA. Aclara el mecanismo exacto de la filtración, cuantifica la exposición y explica por qué las herramientas existentes rinden por debajo de lo esperado.</p>
+<p><strong>Mitigaciones a considerar:</strong></p>
+<ul class="lista">
+<li>Añade <code>.claude/settings.local.json</code> a <code>.gitignore</code> en cada proyecto que use Claude Code.</li>
+<li>Audita repositorios existentes buscando el archivo con <code>find . -name "settings.local.json"</code>.</li>
+<li>Rota cualquier credencial que pueda haberse guardado en comandos aprobados.</li>
+<li>No dependas únicamente de gitleaks o TruffleHog para detectar secretos en archivos de configuración de agentes.</li>
+<li>Usa monitoreo a nivel de kernel o basado en eBPF para el acceso a credenciales si se necesita un alto nivel de garantía.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Crea un repositorio de prueba.</strong> Ejecuta <code>mkdir test-leak &amp;&amp; cd test-leak &amp;&amp; git init</code>.</li>
+<li><strong>Activa el guardado.</strong> Ejecuta un comando de Claude Code que incluya una credencial de prueba (p. ej., <code>export TEST_KEY=abc123</code>). Cuando se solicite, selecciona «Yes, and don't ask again».</li>
+<li><strong>Inspecciona el archivo.</strong> Ejecuta <code>cat .claude/settings.local.json</code> y confirma que el comando con la credencial está almacenado en texto plano.</li>
+<li><strong>Comprueba la cobertura de .gitignore.</strong> Ejecuta <code>git status</code> y verifica que <code>.claude/settings.local.json</code> aparece como archivo sin seguimiento —no ignorado.</li>
+<li><strong>Simula la filtración.</strong> Ejecuta <code>git add . &amp;&amp; git commit -m "test"</code> y confirma que el archivo de secretos queda preparado para el envío.</li>
+<li><strong>Limpia.</strong> Elimina el archivo, añade <code>.claude/settings.local.json</code> a <code>.gitignore</code> y enmienda el commit.</li>
+</ol>
+<p>Este ejercicio demuestra la ruta completa de la filtración en menos de 15 minutos y confirma si tus proyectos actuales están expuestos.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-26-modelos-de-decision-en-spring-ai-2-1-si-no-y-con-que.html"><span>Anterior, edición del 26 de noviembre</span><b>Modelos de decisión en Spring AI 2.1: sí, no y con qué grado de certeza</b></a>
+      <a class="siguiente" href="2026-11-27-los-modelos-pueden-comunicarse-a-traves-de-servidore.html"><span>Siguiente, edición del 27 de noviembre</span><b>Los modelos pueden comunicarse a través de servidores de inferencia aunque estén en sandbox</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Cuánto sobreeditan los agentes de código y por qué? Estudio empírico de ediciones innecesarias en parches de repositorio. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="1edb70c33065" data-version="2" data-id="1edb70c33065" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de noviembre de 2026</span><span>Pieza 1 de 5</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">¿Cuánto sobreeditan los agentes de código y por qué? Estudio empírico de ediciones innecesarias en parches de repositorio</h1>
+      <p class="titulo-original" lang="en">How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.34875">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="1edb70c33065" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="1edb70c33065" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="1edb70c33065" data-titulo="¿Cuánto sobreeditan los agentes de código y por qué? Estudio empírico de ediciones innecesarias en parches de repositorio" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-25-cuanto-sobreeditan-los-agentes-de-codigo-y-por-que-e">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>243 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Se pide rutinariamente a los modelos de lenguaje que editen código existente en lugar de escribirlo desde cero. Aprobar los tests es necesario pero no suficiente. Un parche que corrige un bug de tres líneas reescribiendo cincuenta líneas es más difícil de revisar y tiene más probabilidades de arrastrar cambios no deseados. En un estudio con mantenedores, aproximadamente la mitad de los parches que pasan SWE-bench no habrían sido fusionados. Muchos parches plausibles se comportan de forma diferente a la corrección del desarrollador en entradas que los tests no cubren.</p>
+<p>Esta tendencia a cambiar más de lo necesario se denomina <strong>over-editing</strong>. A nivel de repositorio, los parches exitosos de agentes contienen aproximadamente el doble de cambios que los parches de los desarrolladores, y los prompts de minimalidad apenas ayudan. Los parches más grandes de los agentes se interpretan por tanto ampliamente como over-editing.</p>
+<p>Sin embargo, el tamaño del parche no dice si las ediciones adicionales son necesarias, qué tipo de ediciones son, ni cuándo en la trayectoria fueron escritas. Las respuestas determinan cómo debería ser una corrección. Si las ediciones adicionales son restos de depuración, un <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> puede limpiarlas. Si son tests, pueden ser bienvenidas. Si están integradas en la corrección, el modelo tiene que cambiar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>DRA tiene cuatro pasos: replay, procedencia de unidades, etiquetado de rol del paso y evaluación de necesidad.</p>
+<p><strong>Replay.</strong> DRA reproduce una trayectoria de agente resuelta sobre los archivos base, registrando la responsabilidad línea a línea después de cada paso. Verifica que el estado final reproducido sea igual al parche enviado.</p>
+<p><strong>Procedencia de unidades.</strong> El parche final se descompone en unidades: bloques contiguos de líneas cambiadas que pueden revertirse individualmente. Cada unidad se rastrea hasta el último paso de la trayectoria que escribió o eliminó una de sus líneas.</p>
+<p><strong>Etiquetado de rol del paso.</strong> Cada paso se etiqueta con un rol (p. ej., debug, fix) usando reglas o un juez LLM.</p>
+<p><strong>Evaluación de necesidad.</strong> Para cada unidad, DRA la revierte y vuelve a ejecutar los tests de la tarea. Si los tests siguen pasando, la unidad es innecesaria. La proporción de unidades necesarias es la precisión de necesidad (NP). NP_code es esa proporción restringida a unidades de código.</p>
+<p>Dado que los tests del benchmark pasan por alto algunas conductas necesarias, DRA también comprueba el código innecesario con sondas de comportamiento. Los parches de los desarrolladores se evalúan con el mismo método, proporcionando una línea base de calibración.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Los parches de los agentes son más grandes, pero las ediciones adicionales son mayormente tests y documentación.</strong> En SWE-bench Verified, el modelo mediano cambia 2.33 veces más líneas que el parche del desarrollador. Sin embargo, el 61 % de las ediciones adicionales añaden tests y el 13 % añaden documentación. En DeepSWE, la mayoría de las ediciones adicionales son código (58 %).</p>
+<p><strong>El código de los agentes es, en promedio, al menos tan necesario como el de los desarrolladores.</strong> En SWE-bench Verified, el NP_code medio es 0.887 para agentes vs. 0.864 para desarrolladores. Once de 18 modelos dejan menos código innecesario que los desarrolladores. En DeepSWE, los agentes obtienen 0.797 vs. 0.785 para los desarrolladores, sin ningún modelo significativamente por encima de la línea base del desarrollador.</p>
+<p><strong>El código innecesario es pequeño pero conductualmente significativo.</strong> En promedio, el 11 % de las unidades de código de un parche de agente en SWE-bench Verified siguen siendo innecesarias. De esas, el 89 % cambia el comportamiento, por ejemplo, al lanzar o silenciar una excepción en entradas cercanas.</p>
+<p><strong>Los tests añadidos por el agente detectan la mayoría de los bugs inyectados.</strong> Los tests que el agente añade detectan el 68 % de los bugs inyectados, frente al 77 % de los tests de la tarea. El cinco por ciento de todos los bugs inyectados son detectados por los tests nuevos o reforzados del agente pero no por los tests de la tarea.</p>
+<p><strong>Los pasos de depuración apenas escriben código innecesario.</strong> Los pasos de corrección escriben el 83 % del residuo de código. Los pasos de depuración (explorar, reproducir o sondear) apenas escriben nada de él.</p>
+<p><strong>La necesidad del código varía por modelo y no sigue la tasa de resolución.</strong> En SWE-bench Verified, la necesidad del código no está relacionada con la tasa de resolución. En DeepSWE, está correlacionada negativamente (Spearman −0.59, p = 0.01).</p>
+<p><strong>La poda automática compensa recall y precisión.</strong> Podar con los tests del propio agente y los tests de regresión del repositorio elimina el 67 % del código innecesario (recall) con un 46 % de precisión. Pedir al agente que audite su propio diff es más preciso (66 %) pero menos efectivo (36 % de recall). El ochenta y nueve por ciento de los parches podados siguen resolviendo la tarea.</p>
+<p><strong>Letra pequeña.</strong> La necesidad depende del oráculo. En DeepSWE y SWE-bench Pro, es un límite superior del código innecesario. Las unidades se revierten de una en una, por lo que pares conjuntamente necesarios pueden inducir a error. El estudio cubre solo parches resueltos. Las etiquetas de rol se validaron únicamente contra un segundo juez LLM, sin auditoría humana. Los resultados principales usan un solo harness (Copilot CLI). SWE-bench Verified es solo Python y puede estar contaminado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Los autores recomiendan que los benchmarks informen de la necesidad del código (NP_code) junto a la tasa de resolución, con una línea base de parches de desarrolladores. El over-editing debería abordarse mediante entrenamiento del modelo y poda a nivel de harness. Dado que el código innecesario se escribe mientras se construye y revisa la corrección, desengordurar trayectorias de entrenamiento, eliminando unidades que los tests no necesitan antes del <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">ajuste fino</button> supervisado, es una dirección prometedora.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Recoge una trayectoria resuelta.</strong> Ejecuta un agente de programación en una tarea de SWE-bench Verified hasta que produzca un parche que pase los tests de la tarea. Guarda la trayectoria completa (acciones y observaciones) y el parche final.</p>
+</li>
+<li>
+<p><strong>Descompón el parche en unidades.</strong> Divide el diff en bloques contiguos de líneas cambiadas. Cada bloque debería poder revertirse por separado.</p>
+</li>
+<li>
+<p><strong>Rastrea cada unidad hasta un paso.</strong> Reproduce la trayectoria sobre los archivos base. Después de cada paso, registra qué líneas cambiaron. Para cada unidad, identifica el último paso que escribió o eliminó una de sus líneas.</p>
+</li>
+<li>
+<p><strong>Evalúa la necesidad.</strong> Para cada unidad, reviertela desde el estado final. Vuelve a ejecutar los tests FAIL_TO_PASS y PASS_TO_PASS de la tarea. Si todos los tests siguen pasando, la unidad es innecesaria. Calcula NP_code como la fracción de unidades de código que siguen siendo necesarias tras este proceso.</p>
+</li>
+<li>
+<p><strong>Compara con un parche de desarrollador.</strong> Ejecuta la misma evaluación sobre el parche del desarrollador para la misma tarea. Un NP_code más alto para el agente significa menos código innecesario que el que escribió el desarrollador.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-27-cuanto-esfuerzo-necesita-un-revisor-de-codigo-con-ia.html">Cuánto esfuerzo necesita un revisor de código con IA: pruebas con Claude 5.5 sobre parches que parecen correctos</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-24-humano-en-el-bucle-con-spring-ai-2-1-llamadas-a-herr.html"><span>Anterior, edición del 24 de noviembre</span><b>Humano en el bucle con Spring AI 2.1: llamadas a herramientas que sobreviven a un reinicio</b></a>
+      <a class="siguiente" href="2026-11-25-cuando-compensan-los-subagentes-paralelos-al-program.html"><span>Siguiente, edición del 25 de noviembre</span><b>¿Cuándo compensan los subagentes paralelos al programar? Estudio sobre construcción de repositorios</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

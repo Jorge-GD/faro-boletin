@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MiniMax Code: ingeniería del arnés para la eficiencia de agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e00c4c281521" data-version="1" data-id="e00c4c281521" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">19</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 19 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">MiniMax Code: ingeniería del arnés para la eficiencia de agentes</h1>
+      <p class="titulo-original" lang="en">MiniMax Code: Harness Engineering for Agent Efficiency</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.13801">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="e00c4c281521" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e00c4c281521" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e00c4c281521" data-titulo="MiniMax Code: ingeniería del arnés para la eficiencia de agentes" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-minimax-code-ingenieria-del-arnes-para-la-eficiencia">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>2767 cifras coinciden con la fuente. Sin respaldo en la fuente: 30%.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los harnesses de agentes suelen descartarse como simples envoltorios alrededor de un modelo de frontera. La ciencia real, se asume, ocurre en el entrenamiento del modelo. Pero cuando el mismo checkpoint M4 se ejecutó dentro de ocho harnesses de agentes de programación ampliamente utilizados sobre 230 tareas, los resultados expusieron una brecha oculta de costes.</p>
+<p>Los seis mejores harnesses terminaron dentro de 1,31 puntos porcentuales entre sí, puntuando entre 56,87 % y 58,18 %. Sin embargo, gastaron hasta 2,3× más <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> en el mismo trabajo: 20,68M frente a 48,23M por tarea. En los ocho harnesses, la dispersión alcanzó 2,8×. El entrenamiento del modelo determina si un agente <em>puede</em> completar un trabajo. La ingeniería del <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> gobierna lo que cada trabajo aceptado <em>cuesta</em>.</p>
+<p>Estos costes afectan a las personas, no solo a las máquinas. Un agente que recorta tokens de máquina mientras deja a un desarrollador agotado vigilando ventanas y repitiendo instrucciones simplemente ha trasladado el gasto de cómputo a un impuesto sobre la atención humana. Un ensayo aleatorizado con mantenedores experimentados de código abierto encontró que las herramientas de IA de principios de 2025 aumentaron el tiempo de finalización un 19 %, aunque los participantes creían que la IA les había acelerado.</p>
+<p>El cuello de botella en el despliegue ya no es si la inteligencia de frontera puede completar un trabajo. Es si cada tarea aceptada es lo suficientemente económica —en cómputo, supervisión humana y reutilización en equipo— para ejecutarse a lo largo de una jornada laboral.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El artículo formaliza un sistema s = (m, h): un modelo m (o política multimodelo) dentro de un harness h, evaluado sobre un conjunto de tareas. Cada tarea produce una puntuación de verificador en [0, 1], induciendo aceptación binaria. La eficiencia se define como el valor entregado (tareas aceptadas) dividido por el recurso escaso consumido, sumado sobre todas las tareas incluyendo las rechazadas. Esto significa que fallar barato nunca parece eficiente.</p>
+<p>El marco abarca tres capas centradas en las personas:</p>
+<p><strong>Eficiencia de Tokens</strong> aborda el impuesto cuadrático de contexto en los bucles de agentes. Cada solicitud vuelve a facturar las instrucciones del sistema, las declaraciones de herramientas y las salidas de herramientas acumuladas. Con 162 herramientas <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> conectadas, las declaraciones en línea ocupan por sí solas unas 46k tokens por solicitud antes de que empiece ningún trabajo. Cinco mecanismos acotan este coste: Tool Search (recuperando solo los esquemas de herramientas relevantes bajo demanda), llamadas programáticas a herramientas, congelación de ventana compatible con caché de prefijo, compactación y gestión de memoria, y percepción compacta de navegador/escritorio. La congelación de ventana de prefijo logra prefijos byte a byte idénticos al 100 % tras actualizaciones de herramientas, reduciendo la entrada sin caché un 95,9 %. Tool Search reduce la entrada un 46,4 % en el conjunto de 162 herramientas.</p>
+<p><strong>Eficiencia de Atención</strong> mide el tiempo escaso de la persona, no el mecanismo de atención del modelo. Un runtime coordinador llamado Bunny se sitúa entre una persona y muchas sesiones de agente aisladas. En lugar de malabarear pestañas de chat separadas, la persona interactúa con una única conversación persistente mientras Bunny descompone solicitudes, despacha tareas, rastrea la ejecución y reporta resultados consolidados. Los workers consumen aproximadamente el 90 % de los tokens mientras el coordinador consume aproximadamente el 10 %, pero el coordinador gobierna la preservación de restricciones, la verificación y las interrupciones humanas. Enrutar la supervisión multitarea a través de un único hilo coordinador reduce la atención humana convertida en todas las configuraciones probadas.</p>
+<p><strong>Eficiencia de Apalancamiento</strong> empaqueta flujos de trabajo probados en skills, plugins y Mini Apps reutilizables que se acumulan entre tareas. Una capacidad pagada una vez genera ahorros en cada tarea posterior que sirve. Las Mini Apps son paquetes de doble superficie: las personas las operan visualmente, los agentes las invocan programáticamente. Acotar el coste de mantener contexto reduce el umbral de reutilización de punto de equilibrio en 23×.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El resultado empírico central es la brecha de coste entre harnesses. Sobre 230 tareas con un checkpoint M4, MiniMax Code redujo los tokens brutos un 57,1 % (55,1 % en coste ponderado) respecto a Claude Code, sin que ningún harness puntuara más alto con menos tokens. MiniMax Code se sitúa en la frontera de Pareto.</p>
+<p>Ablaciones entre niveles y entre familias revelan qué inversiones perduran. Los shims que corrigen errores del modelo local se absorben a medida que los modelos mejoran. Los mecanismos que acotan la factura cuadrática de contexto persisten a través de generaciones y familias de modelos: congelación de ventana de prefijo, Tool Search, programas de navegador, interfaces de computer-use (reduciendo tokens un 40 % en WebArena Verified y un 51 % en OSWorld 2.1 con puntuaciones más altas), y llamadas programáticas a herramientas.</p>
+<p>Para la coordinación multiagente, colocar M4 en el rol de coordinador del 10 % y modelos de nivel Flash en el volumen de workers del 90 % reduce el coste a precio de lista de API a 0,23×–0,45× de las configuraciones con todos M4 en 111 tareas. La calidad cae ligeramente (0,688–0,689 frente a 0,700), reportado como estimaciones puntuales sin reclamar equivalencia formal. Invertir la asignación —coordinador Flash sobre workers M4— deja más del 94 % de los tokens en M4, elevando el coste mientras reduce la calidad a 0,654.</p>
+<p>Varias limitaciones gobiernan cómo deben interpretarse estos resultados. La métrica de valor cuenta tareas aceptadas por el verificador en lugar de valor económico. Las mediciones de atención se convierten a partir de límites de texto a través de una rejilla de tasas en lugar de cronometrarse con participantes humanos. Los resultados de apalancamiento son observacionales, sin estimaciones contrafactuales emparejadas de ahorros por reutilización. Solo el conjunto de Tool Search fijó su margen de no inferioridad antes de la ejecución; otras evaluaciones reportan diferencias puntuales o intervalos emparejados post hoc.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este marco se aplica a cualquier equipo que despliegue agentes de programación a escala. La clave es que las afirmaciones de eficiencia deben evaluarse a nivel de sistema —modelo más harness juntos— bajo una puerta de calidad. Reportar solo la precisión oculta una dispersión de costes de 2–3×. Reportar solo los tokens ignora la atención humana y la capacidad reutilizable.</p>
+<p>El modelo de tres capas da a los equipos una forma estructurada de auditar su stack de agentes. Eficiencia de Tokens pregunta: ¿cuánto contexto se relee innecesariamente? Eficiencia de Atención pregunta: ¿cuánto tiempo humano se destina a cambiar de contexto, consultar el progreso y reorientarse en lugar del trabajo real? Eficiencia de Apalancamiento pregunta: ¿están los flujos de trabajo probados atrapados en sesiones de un solo uso, o empaquetados para reutilización?</p>
+<p>MiniMax Code está publicado como código abierto bajo la licencia MIT, haciendo estos mecanismos disponibles para inspección y adaptación.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Mide tu impuesto de contexto.</strong> Ejecuta una única tarea de programación con tu harness de agente actual. Registra el total de tokens de entrada en todas las solicitudes. Luego cuenta cuántos tokens provienen de declaraciones de herramientas e instrucciones del sistema frente al contenido real de la tarea. Si los esquemas de herramientas superan el 30 % de los tokens de entrada, tienes una oportunidad para Tool Search.</p>
+</li>
+<li>
+<p><strong>Comprueba la estabilidad del prefijo.</strong> Compara los primeros 1000 tokens de solicitudes consecutivas en una sesión multivuelta. Si divergen temprano (antes del historial acumulado), tu harness está rompiendo el caché de prefijo y pagando el coste completo sin caché en cada turno.</p>
+</li>
+<li>
+<p><strong>Audita la sobrecarga de atención.</strong> Durante una jornada laboral, rastrea cuántos minutos dedicas a tareas donde el agente está ejecutando frente a minutos dedicados a reorientarte, comprobar el progreso o retransmitir contexto entre sesiones. Si la sobrecarga de supervisión supera el 30 % del tiempo total de tarea, una arquitectura coordinadora podría recuperar ese tiempo.</p>
+</li>
+<li>
+<p><strong>Prueba una skill reutilizable.</strong> Toma un flujo de trabajo que repites entre sesiones. Empaquéllalo como una skill o plugin con una huella de esquema mínima. Mide si los ahorros acumulados en cinco o más usos futuros superan el coste de construcción más el impuesto de mantenimiento por solicitud. Si el punto de equilibrio requiere más de 23 usos, la capacidad puede no compensar sin una reducción del coste de contexto.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-unidades-portables-de-conocimiento-para-sistemas-cie.html"><span>Anterior, edición del 11 de diciembre</span><b>Unidades portables de conocimiento para sistemas científicos de agentes sin framework</b></a>
+      <a class="siguiente" href="2026-12-11-assay-probar-las-ediciones-del-arnes-del-agente-dond.html"><span>Siguiente, edición del 11 de diciembre</span><b>ASSAY: probar las ediciones del arnés del agente donde falla</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Ha muerto RAG? Contexto largo, grep y el fin de la base de datos vectorial obligatoria. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="3dd5a7c6e099" data-version="2" data-id="3dd5a7c6e099" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 2 de diciembre de 2026</span><span>Pieza 2 de 8</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">¿Ha muerto RAG? Contexto largo, grep y el fin de la base de datos vectorial obligatoria</h1>
+      <p class="titulo-original" lang="en">Is RAG Dead? Long Context, Grep, and the End of the Mandatory Vector DB</p>
+      <div class="acciones">
+  <a class="boton" href="https://akitaonrails.com/en/2026/04/06/rag-is-dead-long-context/">Original en akitaonrails.com</a>
+  <button type="button" class="boton" data-fav="3dd5a7c6e099" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="3dd5a7c6e099" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="3dd5a7c6e099" data-titulo="¿Ha muerto RAG? Contexto largo, grep y el fin de la base de datos vectorial obligatoria" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-02-ha-muerto-rag-contexto-largo-grep-y-el-fin-de-la-bas">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>118 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>En los primeros días de los LLM, alrededor de 2022/2023, GPT 3.5 ofrecía 4k de contexto, 8k si tenías suerte, y 32k era un lujo. Para trabajar con cualquier documento real, los desarrolladores no tenían más opción que trocear el texto en fragmentos, generar <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button>, almacenarlos en una base de datos vectorial, ejecutar una búsqueda por similitud, coger los 5 fragmentos con mejor puntuación y rezar para que volvieran los correctos.</p>
+<p>Este patrón se convirtió en el "hello world" de los LLM aplicados. Creció toda una industria a su alrededor: Pinecone, Weaviate, Qdrant, Chroma, Milvus, pgvector, LangChain, LlamaIndex, Haystack. Los tutoriales y las consultoras se alimentaban del pipeline documento → fragmento → embedding → base de datos vectorial → consulta.</p>
+<p>Las bases de datos vectoriales arrastran problemas reales que el marketing rara vez menciona:</p>
+<ul class="lista">
+<li><strong>Falsos vecinos.</strong> La similitud coseno premia la similitud temática, no la relevancia. Una consulta sobre "errores de autenticación" devuelve todos los fragmentos que mencionan autenticación, mientras que la respuesta real puede quedar en el puesto diez o usar la palabra "login" en su lugar.</li>
+<li><strong>El troceado destruye el contexto.</strong> Una ventana de 512 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> con un solapamiento de 64 tokens suena razonable hasta que una tabla queda partida por la mitad, una definición de función se separa de su uso, o un comando queda huérfano de su sección.</li>
+<li><strong>Fallos opacos.</strong> Cuando BM25 falla, sabes por qué: la palabra no está. Cuando una base de datos vectorial devuelve basura, obtienes un fragmento erróneo con pinta de correcto y ninguna señal de diagnóstico.</li>
+<li><strong>Índices obsoletos.</strong> Con 10.000 documentos y 200 que cambian al día, necesitas procesos por lotes, monitorización, colas, reintentos, costes de la API de embeddings y una ventana de inconsistencia entre el disco y el índice.</li>
+<li><strong>Coste operativo.</strong> Cada servicio de base de datos vectorial exige tiempo de ingeniería, monitorización, pruebas y despliegues — todo para hacer una búsqueda que ripgrep a menudo resolvería en 200ms.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La tesis es sencilla: un grep bien apuntado más una <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> generosa supera a un stack <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> completo en la mayoría de los casos. Es más barato, más fácil de mantener y depurable cuando se rompe.</p>
+<p>La inversión ocurrió porque cambió el lector. Cuando el techo era 32k de contexto, la recuperación era el cuello de botella. El LLM era caro y limitado, así que el recuperador tenía que ser listo y selectivo. Hoy el lector es la entidad más lista de la mesa, y la ventana es lo bastante grande para contener un documento entero. El recuperador puede volver a ser tonto — y eso es una mejora.</p>
+<p><strong>La evidencia de Claude Code.</strong> El 31 de marzo de 2026, Anthropic publicó accidentalmente la versión 2.1.88 del paquete @anthropic-ai/claude-code en npm con un source map de casi 60 MB, filtrando unas 512.000 líneas de TypeScript. La arquitectura de memoria reveló tres capas:</p>
+<ol class="lista">
+<li><strong>MEMORY.md</strong> — cargado permanentemente en el contexto, pero no contiene datos reales. Es un índice de punteros, de unos 150 caracteres por línea, mantenido por debajo de 200 líneas y unos 25 KB.</li>
+<li><strong>Archivos de tema</strong> — hechos reales que se recuperan bajo demanda cuando el agente los necesita.</li>
+<li><strong>Transcripciones sin procesar</strong> — nunca se recargan completas, solo se buscan con grep por identificadores concretos.</li>
+</ol>
+<p>Sin embeddings. Sin Pinecone. Solo disciplina de escritura y búsqueda léxica.</p>
+<p>El bucle principal usa cinco estrategias de compactación de contexto: microcompact (limpia resultados de herramientas antiguos por edad), context collapse (resume tramos largos) y autocompact (se activa cerca del límite de contexto). El archivo CLAUDE.md se relee en cada iteración.</p>
+<p><strong>El sistema autoDream.</strong> Un <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagente</button> bifurcado con acceso de solo lectura a bash se ejecuta en segundo plano para consolidar la memoria. Deben abrirse tres puertas simultáneamente: 24 horas desde el último dream, al menos 5 sesiones desde el último dream, y un bloqueo de consolidación que impide dreams concurrentes. Ejecuta cuatro fases: Orient (leer el índice), Gather (encontrar señales nuevas mediante grep sobre transcripciones JSONL), Consolidate (actualizar archivos de tema, convertir fechas relativas, borrar hechos contradichos) y Prune (mantener el índice por debajo de 200 líneas).</p>
+<p>La memoria se trata como una pista, no como verdad. El sistema asume que los hechos almacenados pueden estar obsoletos o contradichos, y el modelo debe verificar antes de confiar. Esto es lo contrario del discurso de las bases de datos vectoriales: indexa todo, busca por similitud, devuelve top-k, confía en el resultado.</p>
+<p><strong>La estrategia de dos capas:</strong></p>
+<ul class="lista">
+<li><strong>Dentro de una sesión:</strong> contexto generoso + grep + compactación inteligente.</li>
+<li><strong>Entre sesiones:</strong> un subagente bifurcado consolida la memoria de forma asíncrona usando grep sobre transcripciones, tratando los resultados como pistas, no como verdad.</li>
+</ul>
+<p>Los embeddings y las bases de datos vectoriales no aparecen en ninguna de las dos capas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La literatura de investigación no afirma que "RAG esté muerto". Dice que el contexto largo tiende a ganar en calidad cuando está disponible, que la ventaja de coste de RAG sigue siendo real, y que BM25 léxico es mucho más fuerte de lo que sugiere el marketing de las bases de datos vectoriales.</p>
+<p>Hallazgos clave de trabajos publicados:</p>
+<ul class="lista">
+<li>Los <strong>benchmarks BEIR</strong> muestran que BM25 iguala o supera a muchos recuperadores densos en escenarios fuera de dominio. Los modelos densos solo ganan de forma consistente con <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> in-domain.</li>
+<li><strong>Contextual Retrieval de Anthropic</strong> (septiembre de 2024) mostró que combinar embedding contextual con BM25 contextual reduce la tasa de fallo en el top-20 del 5,7 % al 2,9 %. Añadir un <button type="button" class="glosario-termino" data-termino="reranker" aria-expanded="false">reranker</button> la reduce al 1,9 %. BM25 es la pieza central, no un secundario.</li>
+<li><strong>Google DeepMind (EMNLP 2024)</strong> encontró que el contexto largo supera a RAG en calidad media cuando el modelo tiene recursos suficientes, pero RAG sigue siendo más barato en tokens. Proponen Self-Route, donde el modelo decide si la recuperación es necesaria.</li>
+<li><strong>LaRA (ICML 2025)</strong> probó 2326 casos en 11 LLM y concluyó que no existe bala de plata. RAG gana en diálogo y consultas genéricas; el contexto largo gana en QA estilo Wikipedia.</li>
+<li><strong>Lost in the Middle (Liu et al., 2023/TACL 2024)</strong> mostró una degradación de rendimiento dependiente de la posición. Los modelos de hoy manejan el centro mucho mejor que los modelos de la época de 2023, pero no está del todo resuelto.</li>
+</ul>
+<p><strong>Comparación de costes.</strong> Una consulta que lanza 200k tokens de entrada y produce 2k tokens de salida cuesta:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Entrada</th>
+<th>Salida</th>
+<th>Total por consulta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Sonnet 4.6</td>
+<td>$0.60</td>
+<td>$0.03</td>
+<td>$0.63</td>
+</tr>
+<tr>
+<td>Claude Opus 4.6</td>
+<td>$3.00</td>
+<td>$0.15</td>
+<td>$3.15</td>
+</tr>
+<tr>
+<td>GLM 5</td>
+<td>$0.12</td>
+<td>$0.0044</td>
+<td>$0.12</td>
+</tr>
+<tr>
+<td>Gemini 3.1 Pro</td>
+<td>$0.40</td>
+<td>$0.024</td>
+<td>$0.42</td>
+</tr>
+<tr>
+<td>GPT 5.4 Pro</td>
+<td>$3.00</td>
+<td>$0.36</td>
+<td>$3.36</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con <button type="button" class="glosario-termino" data-termino="prompt-caching" aria-expanded="false">prompt caching</button>, las consultas de seguimiento con Sonnet bajan a unos $0.10. Montar un pipeline de base de datos vectorial cuesta conservadoramente 40–80 horas de ingeniería ($1.600–$3.200 USD). Con ese presupuesto en Sonnet con caching, puedes ejecutar aproximadamente 30.000 consultas de 200k tokens cada una — meses o un año de una herramienta interna media.</p>
+<p><strong>Dónde la tesis no se sostiene:</strong></p>
+<ul class="lista">
+<li><strong>Corpus masivos</strong> (500 GB+ de texto sin procesar) siguen necesitando indexación, aunque la indexación léxica (Tantivy, Elasticsearch) puede bastar.</li>
+<li><strong>Vocabulario muy disperso</strong> (el usuario escribe "my wifi's down", los documentos dicen "loss of connectivity at the physical layer") se beneficia de los embeddings.</li>
+<li><strong>Modalidades no textuales</strong> (búsqueda de imagen, audio) requieren embeddings.</li>
+<li><strong>Latencia absoluta crítica</strong> (respuesta en 100ms con un presupuesto de 5k de entrada) requiere prefiltrado.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este enfoque encaja en herramientas internas, agentes de programación, sistemas de Q&amp;A sobre documentos y cualquier aplicación donde controles los archivos fuente y tengas acceso a modelos con ventanas de contexto generosas. El modelo mental es: filtro tonto + lector listo.</p>
+<p>Para codebases, el agente usa Glob y Grep para encontrar archivos relevantes, los lee bajo demanda y responde. Para bases de datos, sustituye ripgrep por una consulta SQL con LIKE o tsvector (full-text de Postgres), carga las filas relevantes y lánzalas al contexto. Esto maneja hasta 10k registros con comodidad. Por encima de 10 millones, necesitas una paginación más lista o una capa de prefiltrado más seria.</p>
+<p>La lección práctica: los agentes más avanzados se dirigen hacia el contexto generoso, la búsqueda léxica y la compactación inteligente — no hacia pipelines RAG clásicos. Si Anthropic eligió este camino para Claude Code, quienes construyen con presupuestos más pequeños deberían considerar al menos la misma dirección.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Elige un conjunto de documentos.</strong> Selecciona una carpeta con 5–20 archivos de texto o código que representen tu caso de uso (una codebase, un conjunto de documentos internos, una base de conocimiento).</p>
+</li>
+<li>
+<p><strong>Construye un recuperador basado en grep.</strong> Escribe un script sencillo que reciba una consulta del usuario, ejecute <code>ripgrep</code> (o <code>grep -r</code>) sobre la carpeta, recopile las rutas de archivo coincidentes y lea el contenido completo de las mejores coincidencias.</p>
+</li>
+<li>
+<p><strong>Aliméntalo a un modelo de contexto largo.</strong> Envía la consulta junto con el contenido de los archivos recuperados a cualquier modelo con una ventana de 100k+ tokens (Claude Sonnet 4.6, Gemini 3.1 Pro, o similar). Pide al modelo que responda la pregunta usando solo el contexto proporcionado.</p>
+</li>
+<li>
+<p><strong>Compáralo con una baseline RAG.</strong> Monta un pipeline mínimo de base de datos vectorial (p. ej., Chroma o pgvector con un modelo de embeddings pequeño). Ejecuta la misma consulta por ambos sistemas. Compara calidad de respuesta, transparencia del depurado y tiempo de configuración.</p>
+</li>
+<li>
+<p><strong>Mide lo que importa.</strong> Registra: tiempo hasta el primer prototipo funcional, número de componentes de infraestructura, capacidad de depurar una respuesta errónea y frescura cuando cambian los archivos. Probablemente descubrirás que el enfoque con grep gana en todos los ejes salvo escala extrema o desajuste de vocabulario.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-02-ci-en-verde-errores-silenciados-los-agentes-quitan-e.html"><span>Anterior, edición del 2 de diciembre</span><b>CI en verde, errores silenciados: los agentes quitan el aviso y dejan el bug</b></a>
+      <a class="siguiente" href="2026-12-02-de-una-sesion-de-claude-code-a-un-equipo-de-agentes.html"><span>Siguiente, edición del 2 de diciembre</span><b>De una sesión de Claude Code a un equipo de agentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

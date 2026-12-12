@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trazar un curso de cuatro agentes ADK en Cloud Run con Sentry. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d0a6b902cdd9" data-version="1" data-id="d0a6b902cdd9" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">18</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 18 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Trazar un curso de cuatro agentes ADK en Cloud Run con Sentry</h1>
+      <p class="titulo-original" lang="en">Tracing a Four-Agent ADK Course Creator Across Cloud Run With Sentry</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/xbill/tracing-a-four-agent-adk-course-creator-across-cloud-run-with-sentry-k3j">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="d0a6b902cdd9" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d0a6b902cdd9" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d0a6b902cdd9" data-titulo="Trazar un curso de cuatro agentes ADK en Cloud Run con Sentry" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-trazar-un-curso-de-cuatro-agentes-adk-en-cloud-run-c">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>179 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un sistema multi-agente construido con el Agent Development Kit (ADK) 2.x de Google distribuye el trabajo entre varios servicios. Cada agente se ejecuta como su propio servicio de Cloud Run, y un clic en el navegador cruza cinco servicios. Sin trazado distribuido, es imposible ver dónde se van el tiempo y el dinero a través de esos saltos.</p>
+<p>Sentry no tiene integración con ADK. Distribuye integraciones para OpenAI Agents y Pydantic AI, pero no para ADK. Por tanto, los spans de agente y de herramienta necesitan un plugin personalizado. Mientras tanto, el contexto de traza debe propagarse a través de cada salto A2A entre servicios para que una petición se convierta en una sola traza.</p>
+<p>El sistema bajo estudio es un creador de cursos. Un usuario escribe un tema y recibe un curso estructurado. Cuatro agentes colaboran: un Researcher recopila información, un Judge la evalúa, un Content Builder escribe el curso, y un Orchestrator repite el Researcher y el Judge hasta tres veces antes de llamar al Content Builder. Cada agente ejecuta gemini-3-flash-preview en Vertex AI.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Paso 1 — Inicializar el SDK de Sentry en cada servicio</h3>
+<p>Cada servicio llama a un único <code>init()</code> al arrancar. El DSN procede de una variable de entorno. El nombre del servicio va en <code>server_name</code>. La cadena de release se construye a partir de las versiones de los paquetes instalados, así que cada span registra qué contenedor lo produjo y con qué versiones. Los servicios de agente reportan <code>adk-2.16.1_genai-3.9.0</code>. La aplicación web, que no tiene ADK, reporta <code>adk-none_genai-3.9.0</code>.</p>
+<p>Con solo <code>init()</code>, el SDK de Sentry para Python 3.1.0 activa tres integraciones:</p>
+<ul class="lista">
+<li><strong>google-genai</strong> registra cada llamada a Gemini como un span <code>gen_ai.chat</code> con los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de modelo, de entrada y de salida, y la estimación de coste de Sentry.</li>
+<li><strong>httpx</strong> coloca las cabeceras <code>sentry-trace</code> y <code>baggage</code> en cada petición saliente, incluidas las llamadas A2A entre agentes.</li>
+<li><strong>FastAPI</strong> lee esas cabeceras a la entrada, de modo que los spans del agente remoto se unen a la traza del llamante.</li>
+</ul>
+<p>Esto da una traza por petición a través de cinco servicios.</p>
+<h3>Paso 2 — Añadir spans de agente y de herramienta con un plugin de ADK</h3>
+<p>Los plugins de ADK reciben un callback antes y después de cada ejecución de agente y de cada llamada a herramienta. El <code>SentryPlugin</code> abre un span en el callback <code>before_</code> y lo cierra en el <code>after_</code>. Los spans de agente usan <code>gen_ai.invoke_agent</code> con el nombre del agente y el modelo. Los spans de herramienta usan <code>gen_ai.execute_tool</code> con el nombre de la herramienta, los argumentos y el resultado.</p>
+<p>El plugin se registra en dos lugares: la aplicación FastAPI de ADK lo toma como plugin adicional, y las rutas A2A que sirve cada agente lo reciben en su propio Runner.</p>
+<h3>Paso 3 — Desplegar con el DSN</h3>
+<p>El script de despliegue pasa el DSN y un nombre de entorno a cada uno de los cinco servicios de Cloud Run. La bandera <code>--no-cpu-throttling</code> cambia los servicios a facturación basada en instancias. Bajo la facturación por petición predeterminada de Cloud Run, la CPU se recorta en cuanto se envía la respuesta. El SDK de Sentry envía los spans desde un hilo en segundo plano, así que la bandera permite que los últimos spans de una petición salgan después de la respuesta.</p>
+<h3>Corregir la división de la conversación</h3>
+<p>Cada servicio ejecuta su propia sesión de ADK, así que una petición listaba cuatro conversaciones. La corrección usa el trace id como conversation id. Los ocho ejecuciones con el cambio reportan un único id a través de los cuatro servicios.</p>
+<h3>Corregir la herramienta de búsqueda invisible</h3>
+<p>ADK entrega <code>google_search</code> a Gemini como grounding integrado. La búsqueda se ejecuta dentro de la llamada al modelo en el lado de Google, así que ningún callback de herramienta se dispara localmente. El plugin lee <code>grounding_metadata</code> de la respuesta en <code>after_model_callback</code> y sintetiza un span <code>execute_tool google_search</code> con las consultas reales y los sitios fuente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Rendimiento en seis ejecuciones de Cloud Run</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Tema</th>
+<th>Rondas del Judge</th>
+<th>Llamadas al modelo</th>
+<th>Tokens entrada / salida</th>
+<th>Coste</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curling</td>
+<td>1</td>
+<td>3</td>
+<td>2.607 / 4.410</td>
+<td>$0,014534</td>
+<td>32,4 s</td>
+</tr>
+<tr>
+<td>Introducción al avistamiento de aves</td>
+<td>1</td>
+<td>3</td>
+<td>2.880 / 4.315</td>
+<td>$0,014385</td>
+<td>35,2 s</td>
+</tr>
+<tr>
+<td>Básicos de afilado de cuchillos</td>
+<td>1</td>
+<td>3</td>
+<td>3.468 / 4.423</td>
+<td>$0,015003</td>
+<td>40,6 s</td>
+</tr>
+<tr>
+<td>Panadería de masa madre</td>
+<td>2</td>
+<td>5</td>
+<td>8.285 / 6.725</td>
+<td>$0,024317</td>
+<td>48,7 s</td>
+</tr>
+<tr>
+<td>Espresso casero para principiantes</td>
+<td>2</td>
+<td>5</td>
+<td>10.213 / 9.051</td>
+<td>$0,032259</td>
+<td>74,3 s</td>
+</tr>
+<tr>
+<td>Apicultura para principiantes</td>
+<td>2</td>
+<td>5</td>
+<td>8.841 / 9.930</td>
+<td>$0,034211</td>
+<td>75,2 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un curso cuesta entre $0,014385 y $0,034211. En las tres ejecuciones de una ronda, las llamadas a Gemini suman el 99,0–99,2 % del tiempo de la petición.</p>
+<h3>Hallazgo 1: Los saltos locales perdieron más de 12 segundos en búsquedas de ID-token</h3>
+<p>Fuera de Google Cloud, la biblioteca de autenticación espera a un servidor de metadatos que no está ahí. Cada span del orquestador para un agente remoto era 12.680–12.817 ms más largo que el span propio de ese agente. Omitir la obtención del token en localhost redujo esa brecha a 275 ms o menos. En Cloud Run, el token procede del servidor de metadatos y las llamadas tomaron 1,42–21,64 ms.</p>
+<h3>Hallazgo 2: Una segunda ronda del judge cuesta el 30,7–40,5 % de una ejecución</h3>
+<p>Cinco de las nueve ejecuciones necesitaron una segunda ronda. La segunda ronda costó $0,008144–$0,013859, lo que equivale al 30,7–40,5 % de su ejecución. El content builder leyó 1.285–1.717 tokens de entrada tras una ronda y 2.822–3.604 tras dos.</p>
+<h3>Hallazgo 3: Los arranques en frío añadieron 39,36 segundos a una ejecución</h3>
+<p>El primer curso tras 30 minutos de inactividad tomó 79,5 segundos. Tres servicios arrancaron en frío, añadiendo 39,36 segundos (49,5 % de la ejecución). Los 40,18 segundos restantes coinciden con la ejecución de una ronda más lenta.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>Todas las cifras proceden de ejecuciones individuales, no de promedios. Seis ejecuciones se realizaron en Cloud Run y tres localmente, más una ejecución en frío mantenida aparte de las nueve.</li>
+<li>Los costes son estimaciones de Sentry a partir de su tabla de precios de modelos.</li>
+<li>El efecto de <code>--min-instances 1</code> sobre los arranques en frío no está probado.</li>
+<li>El número de spans perdidos sin <code>--no-cpu-throttling</code> no está probado.</li>
+<li>El lado de Cloud Trace de la comparación no se midió.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este enfoque da a cualquier sistema ADK multi-agente en Cloud Run una traza unificada a través de todos los servicios. Sentry añade el coste en dólares por llamada, por ejecución y por conversación: vistas que Cloud Trace no proporciona. El mismo SDK funciona para agentes que se ejecuten en cualquier lugar, no solo en Google Cloud. La contrapartida es el plugin personalizado, ya que los callbacks de agente y de herramienta de ADK son la única vía de entrada.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio</strong> desde <code>https://github.com/xbill9/multi-agent-loop-sentry</code>.</li>
+<li><strong>Configura tu DSN de Sentry</strong> como la variable de entorno <code>SENTRY_DSN</code>.</li>
+<li><strong>Ejecuta <code>make run</code></strong> para arrancar los cinco servicios localmente.</li>
+<li><strong>Ejecuta <code>make ask</code></strong> con un tema para enviar una petición a través del pipeline.</li>
+<li><strong>Abre tu proyecto de Sentry</strong> y navega a Traces. Deberías ver una traza que abarca los cinco servicios.</li>
+<li><strong>Consulta el panel de Agents</strong> para ver las llamadas al LLM, los tokens y el coste por llamada al modelo.</li>
+<li><strong>Inspecciona el waterfall</strong> para ver el desglose del tiempo entre servicios, incluidos los spans <code>gen_ai.invoke_agent</code> del plugin y los spans <code>gen_ai.chat</code> de la integración google-genai.</li>
+<li><strong>Verifica la vista de conversación</strong> muestre una conversación por curso, indexada por el trace id.</li>
+<li><strong>Comprueba Tool Calls</strong> para ver los spans <code>google_search</code> con las consultas reales y los sitios fuente, sintetizados a partir del grounding metadata.</li>
+<li><strong>Compara las trazas locales frente a las de Cloud Run</strong> para ver desaparecer el retraso del ID-token al ejecutar en Cloud Run.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-di-a-un-agente-de-ia-acceso-a-la-contabilidad-de-mi.html"><span>Anterior, edición del 12 de diciembre</span><b>Di a un agente de IA acceso a la contabilidad de mi ERP; no pudo mover dinero sin aprobación humana</b></a>
+      <a class="siguiente" href="2026-12-12-mini-frontier-lab-pueden-los-agentes-automatizar-la.html"><span>Siguiente, edición del 12 de diciembre</span><b>Mini-Frontier-Lab: ¿pueden los agentes automatizar la investigación en IA y entrenar modelos desde cero?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

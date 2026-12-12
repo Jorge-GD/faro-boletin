@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 1 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-01" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9503cc62f8cc" data-version="2" data-id="9503cc62f8cc" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 1 de diciembre de 2026</span><span>Pieza 3 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas</h1>
+      <p class="titulo-original" lang="en">When Instructions Change: Lifecycle-Aware State Tracking for Multi-turn Instruction Following</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.40691">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="9503cc62f8cc" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9503cc62f8cc" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9503cc62f8cc" data-titulo="StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>223 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>En interacciones del mundo real, las restricciones rara vez se especifican todas a la vez. Los usuarios añaden requisitos a lo largo de los turnos, cambian de opinión, revocan instrucciones, introducen excepciones locales o imponen restricciones condicionales. El modelo se enfrenta por tanto a un conjunto de restricciones que evoluciona en lugar de estático.</p>
+<p>Los enfoques existentes tratan las restricciones multi-turno como acumulativas o estáticamente ordenadas por origen. Los estudios de seguimiento de instrucciones multi-turno evalúan principalmente la retención de restricciones acumuladas, asumiendo implícitamente que las instrucciones más recientes tienen prioridad sin distinguir entre sustituciones, revocaciones, excepciones y expiraciones. Los estudios de jerarquía de instrucciones modelan la prioridad como función del rol del origen, omitiendo la dimensión temporal.</p>
+<p>Laban et al. (2026) reportan una caída media de rendimiento del 39 % del entorno single-turno al multi-turno. El fallo característico es una salida internamente consistente que viola silenciosamente una restricción anterior. Esto apunta a un olvido sobre si una restricción sigue activa o se ha vuelto inactiva, más que a elegir la instrucción incorrecta para priorizar.</p>
+<p>Una prioridad escalar no puede representar el hecho discreto de que una instrucción ha sido revocada. Cuando cada instrucción se acumula, el conjunto solo crece y acaba con requisitos en conflicto y revocados. Bajo la visión del ciclo de vida, las restricciones transitan entre estados a lo largo de los turnos, y una salida correcta satisface el conjunto ACTIVE sin retener restricciones que ya no aplican.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Instruction State Machine (ISM)</h3>
+<p>Cada restricción atómica se representa como un objeto de instrucción con campos para id, contenido, origen, procedencia, alcance, estado, por y condición. El origen puede ser system, user o assistant, con prioridad de rol en ese orden. El alcance es uno de: sesión, turno actual, próximos k turnos o condicional.</p>
+<p>El estado toma uno de seis valores: ACTIVE, SUPERSEDED, REVOKED, EXPIRED, DORMANT o CONFLICT. El estado en cada turno es la instantánea de todos los objetos de instrucción, proyectada en dos conjuntos: el conjunto ACTIVE (restricciones aún vigentes) y el conjunto inactivo (SUPERSEDED, REVOKED o EXPIRED).</p>
+<h3>Acciones discursivas y transiciones</h3>
+<p>Las transiciones de estado están impulsadas por siete acciones discursivas:</p>
+<ul class="lista">
+<li><strong>Add</strong>: una nueva instrucción pasa a ACTIVE.</li>
+<li><strong>Override</strong>: una instrucción antigua pasa a SUPERSEDED por el nuevo valor.</li>
+<li><strong>Revoke</strong>: una instrucción pasa a REVOKED de forma permanente.</li>
+<li><strong>Except</strong>: una instrucción pasa a SUPERSEDED por una excepción acotada; cuando la excepción expira, la original vuelve a ACTIVE.</li>
+<li><strong>Conditional</strong>: una nueva instrucción pasa a DORMANT hasta que su condición se cumple, entonces ACTIVE.</li>
+<li><strong>Reaffirm</strong>: sin cambio; sondea la detección espuria de conflictos.</li>
+<li><strong>Expire</strong>: una instrucción pasa a EXPIRED.</li>
+</ul>
+<p>Una excepción temporal no es una revocación. La instrucción original puede volver una vez que termina el alcance de la excepción. Los conflictos entre orígenes se arbitran por prioridad de rol: la instrucción de mayor prioridad permanece ACTIVE y la de menor prioridad se establece en CONFLICT.</p>
+<h3>Taxonomía de conflictos</h3>
+<p>El sistema categoriza los conflictos por semántica, produciendo 12 tipos incluyendo conflicto mismo-tipo satisfactorio, mutuamente excluyente, sustitución explícita, sustitución implícita, revocación, excepción, activación condicional y conflictos entre niveles.</p>
+<h3>Pipeline de entrenamiento</h3>
+<p>El método utiliza tres agentes (usuario, instrucción y asistente) para simular diálogos donde las instrucciones siguen cambiando. El agente de instrucción mantiene y auto-verifica la máquina de estados en cada turno, produciendo los conjuntos de restricciones ACTIVE e inactivas como ground-truth.</p>
+<p>El modelo se arranca primero en frío para escribir el estado actual al inicio de su razonamiento. Luego se entrena con GRPO sobre una recompensa que combina una parte de resultado, que verifica la respuesta con código y verificadores LLM, y una parte de proceso, que verifica el bloque de estado y penaliza razonamiento repetitivo o alucinado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados principales</h3>
+<p>StateIF mejora a los modelos base en los cinco benchmarks públicos probados. Las ganancias medias son 6.4, 10.3 y 12.7 puntos en 4B, 8B y 32B respectivamente.</p>
+<p>Las ganancias no se distribuyen uniformemente. Promediando las métricas multi-turno son 6.5, 11.1 y 14.7 puntos, frente a 6.1, 8.7 y 8.6 en las single-turno. En 4B las dos son indistinguibles; la brecha se abre con la escala, y en 32B la ganancia multi-turno es casi el doble de la single-turno.</p>
+<p>Las dos mayores ganancias individuales son en las métricas multi-turno más estrictas: SysBench SSR sube 21.8 puntos en 8B y 24.9 en 32B, y SEQUOR ISR sube 8.6 y 21.4. En el lado single-turno, ComplexBench es el que menos se mueve de los nueve métricas en todos los tamaños (3.4, 2.7, 5.1).</p>
+<h3>Comportamiento en horizonte largo</h3>
+<p>A lo largo de los primeros 30 turnos en SEQUOR, los modelos base pierden 17.5 (4B), 15.9 (8B) y 32.5 (32B) puntos de satisfacción por turno entre el primer y el último turno puntuado. StateIF pierde 2.5, 3.0 y 3.0. El ranking de puntos de partida apenas cambia. Qwen3-32B abre con el más alto de los tres modelos base en 73.5 pero termina por debajo de ambos modelos más pequeños, lo que explica que sus puntuaciones base en SEQUOR queden por debajo de las de Qwen3-8B.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El 78.6 % de las instrucciones en CONFLICT tienen una contraparte ACTIVE mutuamente excluyente, por lo que una respuesta que sigue el lado perdedor ya está penalizada en el lado ACTIVE.</li>
+<li>La simulación produce 17.8K registros a nivel de turno; tras filtros de calidad, quedan 12.9K.</li>
+<li>Los rechazos están dominados por muestras que exceden el presupuesto de contexto y trazas que nombran un id de instrucción interno.</li>
+<li>La comparación con ImpRIF muestra que StateIF lidera en SysBench SSR por 6.1 puntos y en benchmarks single-turno por 1.9 y 5.1, pero MultiChallenge va en la otra dirección por 6.9 puntos.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>StateIF está diseñado para escenarios donde las instrucciones cambian dinámicamente a lo largo de una conversación. Aborda el problema de rastrear qué restricciones siguen activas y cuáles han caducado, en lugar de simplemente acumular todas las restricciones o resolver conflictos solo por rol del origen.</p>
+<p>El método es aplicable a cualquier sistema de diálogo multi-turno donde los usuarios añaden, sustituyen, revocan o activan condicionalmente restricciones. Es particularmente relevante para el cumplimiento de mensajes de sistema, conversaciones de horizonte largo y entornos donde las restricciones se editan a mitad de sesión.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Identifica una conversación multi-turno</strong> donde un usuario cambie de opinión sobre una restricción. Por ejemplo, un usuario podría pedir primero un tono formal, luego cambiar a informal, y después añadir un requisito condicional.</p>
+</li>
+<li>
+<p><strong>Rastrea el estado de cada instrucción</strong> manualmente. Para cada restricción, anota si está ACTIVE, SUPERSEDED, REVOKED, EXPIRED, DORMANT o CONFLICT en cada turno.</p>
+</li>
+<li>
+<p><strong>Busca errores de residuo</strong>. Observa respuestas que aún reflejan una restricción que ya no debería aplicar. Este es el modo de fallo que StateIF aborda.</p>
+</li>
+<li>
+<p><strong>Prueba en SEQUOR o SysBench</strong>. Estos benchmarks incluyen conversaciones donde las restricciones se añaden y reemplazan a lo largo de múltiples turnos. Ejecuta el modelo base y compara su decaimiento de satisfacción por turno con la versión entrenada con StateIF.</p>
+</li>
+<li>
+<p><strong>Mide la brecha</strong>. Si el modelo base pierde más de 10 puntos de satisfacción por turno a lo largo de 30 turnos, el enfoque de rastreo del ciclo de vida debería mostrar una mejora significativa.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Tecnicas-de-Prompting.html">Tecnicas de Prompting</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-04-rlvr-mejora-que-los-agentes-ganen-mas-pero-no-necesa.html">RLVR mejora que los agentes ganen más, pero no necesariamente que razonen de forma más fiable</a> <span class="rotulo">La confirma otra pieza.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-01-mas-agentes-menos-puntos-ciegos-como-funciona-la-rev.html"><span>Anterior, edición del 1 de diciembre</span><b>Más agentes, menos puntos ciegos: cómo funciona la revisión de código de GitHub Copilot</b></a>
+      <a class="siguiente" href="2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html"><span>Siguiente, edición del 1 de diciembre</span><b>git-harness: un arnés de agente de código que usa Git como almacén de sesiones</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

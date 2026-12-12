@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DeepCrossAttention de Google: misma calidad hasta 3 veces más rápido. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 28 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-28" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="77ab3d65a278" data-version="2" data-id="77ab3d65a278" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 28 de noviembre de 2026</span><span>Pieza 3 de 4</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">DeepCrossAttention de Google: misma calidad hasta 3 veces más rápido</h1>
+      <p class="titulo-original" lang="en">Google&#x27;s DeepCrossAttention achieves comparable model quality up to 3x faster</p>
+      <div class="acciones">
+  <a class="boton" href="https://research.google/blog/supercharging-transformer-residual-connections/">Original en research.google</a>
+  <button type="button" class="boton" data-fav="77ab3d65a278" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="77ab3d65a278" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="77ab3d65a278" data-titulo="DeepCrossAttention de Google: misma calidad hasta 3 veces más rápido" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-28-deepcrossattention-de-google-misma-calidad-hasta-3-v">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Dieciséis cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>En transformers profundos con decenas o cientos de capas, la señal de aprendizaje original se degrada a medida que se propaga a través de capas sucesivas. Esto se conoce como el problema del gradiente que se desvanece.</p>
+<p>Los transformers se apoyan en conexiones residuales — también llamadas conexiones "skip" — para mitigarlo. Una conexión residual duplica la entrada de una capa y la suma directamente a la salida de la capa, garantizando que la señal original esté siempre disponible.</p>
+<p>Sin embargo, la conexión residual estándar usa una suma punto a punto. Esto trata todas las representaciones previas con el mismo peso. A medida que las características pasan por muchas capas, los detalles específicos de alta resolución de capas anteriores se promedian o se distorsionan. La red no puede recuperarlos selectivamente y se ve forzada a recalcularlos, reduciendo la eficiencia de aprendizaje. Este es el problema de la dilución de información.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>DCA reformula el aprendizaje residual como un problema de enrutamiento dinámico. En lugar de propagar hacia adelante todas las capas anteriores con el mismo peso, DCA introduce un módulo ligero por capa que decide cómo combinar mejor los <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> previos a nivel de cada <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button>.</p>
+<p>La arquitectura introduce dos mecanismos principales:</p>
+<p><strong>Enrutamiento dinámico de capas.</strong> Para cada token, DCA calcula un conjunto único de pesos de mezcla usando una base estática y aprendible combinada con una proyección dependiente de la entrada. La red puede adaptar su estructura de procesamiento — desde puramente secuencial hasta totalmente paralela — según el contexto del token.</p>
+<p><strong>Atención cruzada en profundidad (Q/K/V dividido).</strong> La atención estándar del transformer opera entre tokens de una secuencia. DCA aplica en cambio la atención entre capas en profundidad. Cada token consulta una mezcla ponderada dinámicamente de todos los embeddings de capas anteriores, desbloqueando el contexto histórico completo del modelo sin la penalización computacional de escalar la atención tradicional.</p>
+<p>Al permitir que la red seleccione y recupere dinámicamente características de alta resolución de capas anteriores, DCA elimina la dilución de información inherente a las conexiones residuales clásicas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>DCA fue evaluado en configuraciones sintéticas controladas, benchmarks de modelado de lenguaje a gran escala y tareas de clasificación de imágenes.</p>
+<p>En los datasets C4 (colossal, Common Crawl limpio) y LM1B, DCA alcanzó el rendimiento de los transformers estándar en hasta cinco veces menos pasos de entrenamiento. Cuando se entrenó con el mismo número de pasos, DCA logró consistentemente una menor perplejidad que las conexiones residuales estándar.</p>
+<p>Para alcanzar una perplejidad de &lt;14 en LM1B, un transformer estándar de ancho fijo requería 42 capas. El modelo DCA logró una menor perplejidad con solo 30 capas — una reducción del 29 % en profundidad y número de parámetros.</p>
+<p>DCA añade menos del 0,2 % del tamaño total del modelo en parámetros extra, haciendo que la sobrecarga sea despreciable en cómputo y huella de memoria. Sí aumenta el ancho de banda de memoria, ya que las representaciones de diferentes capas se presentan intactas en lugar de combinarse entre sí.</p>
+<p>DCA puede inicializarse para comportarse de forma idéntica a una red residual estándar. Adaptar DCA sobre un transformer ya preentrenado y continuar brevemente el entrenamiento redujo la perplejidad en 0,19 en LM1B, frente a solo 0,02 con entrenamiento estándar continuado.</p>
+<p>El enfoque generaliza las conexiones residuales, reduciendo el número de parámetros necesarios en un 30–40 % mientras logra un aprendizaje comparable o mejorado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>DCA está dirigido a arquitecturas de transformers profundos donde la dilución de información degrada la eficiencia de entrenamiento. Es relevante para el modelado de lenguaje, la clasificación de imágenes y cualquier dominio donde las redes profundas deban retener y recuperar selectivamente características a través de muchas capas.</p>
+<p>Enfoques relacionados comparten los principios centrales de DCA. Los attention residuals de Moonshot AI sustituyen la suma fija por un mecanismo de atención softmax aprendible emparejado con una pseudo-query específica de capa. El modelo Inkling 2 de Thinking Machines adoptó tanto este diseño como el mecanismo de atención cruzada de DCA (Q/K/V dividido). Las hyper-connections expanden el flujo residual en múltiples canales paralelos, aunque la mezcla sin restricciones puede causar inestabilidad en el entrenamiento a gran escala. Las hyper-connections con restricción de manifold abordan esto restringiendo las matrices de mezcla a ser doblemente estocásticas usando el algoritmo de Sinkhorn-Knopp.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un transformer pequeño</strong> con una conexión residual estándar (suma punto a punto) en una tarea de secuencia simple, como el modelado de lenguaje a nivel de caracteres en un dataset pequeño.</li>
+<li><strong>Implementa el módulo DCA.</strong> Para cada capa, calcula un vector de peso base estático y aprendible junto con una proyección dependiente de la entrada. Combínalos para producir pesos de mezcla por token a través de todos los embeddings de capas anteriores.</li>
+<li><strong>Aplica la atención cruzada en profundidad.</strong> Usa los pesos calculados para formar una mezcla ponderada dinámicamente de las salidas de capas anteriores. Las proyecciones Q/K/V divididas operan entre capas en lugar de entre tokens.</li>
+<li><strong>Inicializa DCA para que coincida con las residuales estándar.</strong> Configura los pesos de enrutamiento dinámico de modo que el módulo se comporte de forma idéntica a la suma punto a punto en la inicialización.</li>
+<li><strong>Compara la convergencia.</strong> Entrena ambos modelos con el mismo número de pasos. Dibuja las curvas de perplejidad. Espera que DCA alcance una menor perplejidad más rápidamente, reflejando los resultados reportados en LM1B donde DCA logró una reducción de perplejidad de 0,19 con un breve entrenamiento continuado frente a 0,02 con entrenamiento estándar.</li>
+<li><strong>Mide la sobrecarga de parámetros.</strong> Confirma que el módulo DCA añade menos del 0,2 % al total de parámetros del modelo.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-28-que-los-modelos-gestionen-su-propio-contexto-estado.html"><span>Anterior, edición del 28 de noviembre</span><b>Que los modelos gestionen su propio contexto: estado de la cuestión</b></a>
+      <a class="siguiente" href="2026-11-28-gemma-4-e4b-en-una-tarjeta-de-4-gb-las-mismas-respue.html"><span>Siguiente, edición del 28 de noviembre</span><b>Gemma 4 E4B en una tarjeta de 4 GB: las mismas respuestas que en 8 GB, a cambio de tiempo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

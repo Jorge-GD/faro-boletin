@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Remit: modelado de reglas que gobiernan las acciones de los Agent Skills. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d3ec03a526db" data-version="1" data-id="d3ec03a526db" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">24</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 24 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Remit: modelado de reglas que gobiernan las acciones de los Agent Skills</h1>
+      <p class="titulo-original" lang="en">Which Rules Govern Which Actions: Specification Modeling of Agent Skills</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.14628">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="d3ec03a526db" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d3ec03a526db" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d3ec03a526db" data-titulo="Remit: modelado de reglas que gobiernan las acciones de los Agent Skills" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-remit-modelado-de-reglas-que-gobiernan-las-acciones">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>538 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las Skills de los agentes empaquetan instrucciones, scripts y configuración que dirigen las acciones externas de un agente. Estos paquetes pueden especificar con precisión cómo realizar una operación mientras dejan los requisitos que la gobiernan dispersos entre texto, ejemplos y código. Un revisor debe determinar qué disposiciones son reglas, qué acciones gobiernan y bajo qué condiciones.</p>
+<p>Si se omite una regla o se asigna a la acción equivocada, una comprobación de cumplimiento posterior puede superar con éxito mientras deja sin verificar un requisito aplicable. Distinguir reglas declaradas de instrucciones procedimentales y prerrequisitos técnicos no es trivial. Un revisor también necesita determinar si no aplica ninguna regla declarada, si se pasó por alto una regla aplicable o si la fuente deja la aplicabilidad sin resolver.</p>
+<p>Estudios recientes han documentado riesgos de seguridad introducidos a través de las instrucciones y el código distribuido en repositorios públicos de Skills. Los análisis existentes incluyen escáneres que señalan patrones de riesgo seleccionados y métodos como Semia y SkillSpec que construyen representaciones conductuales y especificaciones para comprobaciones de seguridad y consistencia. Sin embargo, estas representaciones estáticas se organizan en torno a consultas de riesgo y comprobación de consistencia, en lugar de hacer explícitas para revisión las interacciones externas de una Skill, sus reglas declaradas y sus juicios de aplicabilidad con ámbito definido.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Remit construye un modelo de especificación S = (I, R, J) que contiene interacciones I, reglas declaradas R y juicios de aplicabilidad J. Cada campo registrado cita las líneas de la fuente que lo respaldan. El método combina tres componentes: análisis estático de código, análisis mediante LLM y revisión humana.</p>
+<p><strong>Etapas del pipeline:</strong></p>
+<ol class="lista">
+<li>
+<p><strong>Modelado de interacciones externas.</strong> Los LLMs leen el paquete para proponer interacciones, registrando cada una una acción externa, su ejecutante y su contraparte. Los analizadores estáticos aportan evidencia de los scripts. El revisor comprueba las propuestas frente a las fuentes citadas.</p>
+</li>
+<li>
+<p><strong>Identificación de reglas declaradas.</strong> Los LLMs proponen reglas declaradas en un paso separado, de modo que el descubrimiento de reglas no depende de qué acciones se hayan encontrado ya. Las reglas de atribución y una comprobación de inclusión de reglas proporcionan sugerencias predeterminadas para revisión.</p>
+</li>
+<li>
+<p><strong>Modelado de la aplicabilidad de las reglas.</strong> Usando los resultados revisados, los LLMs proponen juicios de aplicabilidad para cada par regla-acción. Una acción se registra como no gobernada solo cuando todas las reglas declaradas del modelo revisado se juzgan como no aplicables.</p>
+</li>
+</ol>
+<p>En cada etapa, el revisor inspecciona las propuestas frente al código fuente del paquete para aceptar, rechazar o confirmar el valor predeterminado. El revisor conserva plena autoridad para editar campos, dividir o fusionar candidatos y añadir omisiones. Solo el contenido explícitamente aceptado por el revisor entra en el modelo de especificación. Las ambigüedades irresolubles se conservan como tales.</p>
+<p>El modelo describe lo que el paquete declara; no predice cómo se comportará un agente en tiempo de ejecución.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Configuración de la evaluación.</strong> Los autores evaluaron instantáneas fijas del código fuente de 20 paquetes de Skills, seleccionando 10 del dataset GitSkills y 10 de ClawHub, un registro público de Skills. Estos paquetes contienen entre 1 y 5 archivos y entre 2 y 19 KB de código fuente cada uno, escritos en inglés, en inglés y chino mezclados, en alemán y en vietnamita.</p>
+<p><strong>Precisión de las respuestas (RQ1).</strong> En 20 paquetes y 594 preguntas, dos LLMs respondedores usando los modelos Remit revisados lograron precisiones promediadas macro del 86,4 % y 87,3 %. Los mismos LLMs lograron 69,2 % y 72,5 % al responder directamente desde el código fuente. Usar los modelos revisados produjo precisiones 17,2 y 14,9 puntos porcentuales más altas (p corregida por Holm &lt; 0,001 en ambos casos).</p>
+<p><strong>Comparación con otras herramientas estáticas.</strong> En ámbitos equivalentes, Remit superó tanto a Semia como a SkillSpec. Para las 335 preguntas cubiertas por Semia, Remit logró 67,42 %/68,09 % automáticamente y 82,35 %/82,56 % tras la revisión humana. En las 422 preguntas de SkillSpec, las precisiones correspondientes fueron 72,43 %/74,09 % y 82,41 %/83,87 %.</p>
+<p><strong>Respuestas sobre reglas gobernantes.</strong> Para acciones sin ninguna regla aplicable, Remit respondió correctamente 60 de 66 con cada LLM respondedor, frente a 13 con Respuesta Directa de LLM. Para acciones con reglas aplicables, el conjunto completo de reglas fue correcto en 20 y 17 de 40 acciones, frente a 13 con respuesta directa. La mayor parte del aumento en respuestas correctas sobre reglas gobernantes proviene de identificar acciones sin regla aplicable.</p>
+<p><strong>Letra pequeña y amenazas a la validez:</strong></p>
+<ul class="lista">
+<li>El modelado y la evaluación comparten definiciones y criterios de decisión, lo que puede favorecer interpretaciones incorporadas en las reglas de atribución de Remit.</li>
+<li>Las afirmaciones aceptadas y las respuestas de referencia unánimes recibieron verificación por muestreo en lugar de revisión exhaustiva; las auditorías encontraron tasas de error residuales del 5,0 % y 2,5 %.</li>
+<li>La construcción de especificaciones se evaluó únicamente con GPT-5.6 Sol, por lo que el rendimiento del modelado puede variar con otros LLMs base.</li>
+<li>La muestra de 20 paquetes limita la generalización al ecosistema más amplio de Skills.</li>
+<li>Semia generó representaciones que superaron sus comprobaciones nativas para solo 14 de 20 paquetes; los fallos de generación se excluyeron del denominador en lugar de asignarse puntuaciones cero.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Remit sirve a revisores que necesitan establecer qué requisitos gobiernan las acciones externas de una Skill antes de su adopción. Las interacciones registradas, los juicios de aplicabilidad, los ámbitos y las acciones no gobernadas proporcionan entradas estructuradas para la evaluación de adecuación frente a criterios de política organizacional. En un estudio de caso, las reglas identificadas y disposiciones adicionales del código fuente guiaron el modelado manual en TLA+ de un script; la comprobación de modelos encontró rutas a través del modelo que violaban los requisitos seleccionados.</p>
+<p>El enfoque de evaluación —evaluación anclada al propósito mediante preguntas de competencia y comprobación de afirmaciones atómicas— puede aplicarse a otras tareas de modelado en las que los modelos conceptuales admiten múltiples estructuras válidas y están disponibles artefactos de la fuente.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Selecciona un paquete de Skill.</strong> Elige cualquier Skill pública con un documento de instrucciones (SKILL.md) y al menos un script o ejemplo de comando.</p>
+</li>
+<li>
+<p><strong>Lista las interacciones externas manualmente.</strong> Lee el paquete y registra cada acción externa, anotando el ejecutante (el agente) y la contraparte (el servicio externo o el destinatario).</p>
+</li>
+<li>
+<p><strong>Identifica reglas candidatas.</strong> Escanea el texto y el código buscando disposiciones que permitan, prohíban o condicionen acciones. Sepáralas de las instrucciones procedimentales que simplemente describen cómo hacer algo.</p>
+</li>
+<li>
+<p><strong>Mapea la aplicabilidad.</strong> Para cada par regla-acción, decide si la regla aplica, no aplica o queda sin resolver. Registra explícitamente las acciones no gobernadas.</p>
+</li>
+<li>
+<p><strong>Compara con una lectura directa.</strong> Pide a un LLM que responda «¿Qué reglas gobiernan la acción X?» directamente desde el código fuente. Luego pídeselo de nuevo usando tu modelo estructurado como contexto. Observa si el modelo estructurado produce respuestas más precisas o completas, especialmente para acciones sin regla aplicable.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-anthropic-los-datos-de-preentrenamiento-pueden-provo.html"><span>Anterior, edición del 10 de diciembre</span><b>Anthropic: los datos de preentrenamiento pueden provocar desalineación aunque haya post-entrenamiento</b></a>
+      <a class="siguiente" href="2026-12-10-pueden-los-modelos-de-lenguaje-aprender-solo-de-sus.html"><span>Siguiente, edición del 10 de diciembre</span><b>¿Pueden los modelos de lenguaje aprender solo de sus fallos en tiempo de prueba?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Que los modelos gestionen su propio contexto: estado de la cuestión. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 28 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-28" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="5ddc80c89f83" data-version="2" data-id="5ddc80c89f83" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 28 de noviembre de 2026</span><span>Pieza 2 de 4</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">Que los modelos gestionen su propio contexto: estado de la cuestión</h1>
+      <p class="titulo-original" lang="en">Letting Models Manage Their Own Context: Where We Stand</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.34147">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="5ddc80c89f83" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="5ddc80c89f83" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="5ddc80c89f83" data-titulo="Que los modelos gestionen su propio contexto: estado de la cuestión" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-28-que-los-modelos-gestionen-su-propio-contexto-estado">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>215 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>A medida que un agente trabaja en una tarea, su historial de llamadas a herramientas, salidas y turnos del modelo crece sin parar. Esto dificulta que el modelo encuentre y utilice información relevante, un problema denominado context rot. Con el tiempo, el historial excede la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button>.</p>
+<p>La mayoría de los harnesses gestionan esto automáticamente mediante gestión de contexto dirigida por el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>. Cuando el uso de contexto supera un umbral —típicamente el 80 %—, el harness pide a un modelo que resuma el historial. Las instrucciones iniciales y los 10 eventos más recientes se conservan literalmente. La política heurística del harness decide cuándo se produce la compactación y qué partes del historial cubre. El modelo solo genera el resumen.</p>
+<p>Este enfoque puede ser con pérdida. Información clave relevante para la tarea puede quedar descartada del contexto del modelo. El modelo no tiene voz en qué se resume ni qué se descarta.</p>
+<p>La alternativa es la gestión de contexto dirigida por el modelo. Aquí, el modelo decide cuándo y qué compactar. Puede inspeccionar su propio historial y elegir qué eventos reemplazar por un resumen. Los eventos compactados se archivan en lugar de eliminarse, de modo que el modelo puede recuperar los originales por etiqueta si lo necesita.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>En NOOA, el modelo recibe una API de contexto con dos operaciones principales. La primera es <code>collapse</code>, que reemplaza un rango de eventos con un resumen. La segunda es la recuperación por etiqueta, que permite al modelo acceder a los eventos archivados tras la compactación.</p>
+<p>El modelo también recibe un indicador en vivo de uso de contexto. Recibe una instrucción para considerar la compactación solo cuando el uso alcanza el 85 %. Se añade una advertencia de presión de contexto a la petición cuando el contexto se acerca a su límite.</p>
+<p>La configuración experimental compara dos estrategias en dos benchmarks. OfficeQA Pro v2 contiene 90 preguntas sobre ingresos y gastos federales de EE. UU., respondidas mediante la búsqueda en un corpus documental grande ya preprocesado. MLE-bench Lite contiene 22 competiciones de Kaggle que requieren inspección de datasets, escritura de código, depuración y envío de predicciones.</p>
+<p>Los presupuestos de contexto se barren desde 8K hasta 512K <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. Reducir el presupuesto incrementa la presión de contexto: la relación entre lo que la tarea necesita y lo que la ventana contiene. Cada presupuesto es un límite estricto del tamaño de la petición. Si una petición lo excede, un mecanismo de respaldo elimina los eventos más antiguos y reintenta. Tras tres fallos, la ejecución se cuenta como respuesta incorrecta.</p>
+<p>Se evalúan cuatro modelos: GPT-6.1 Sol, Kimi K3, DeepSeek V4 Pro y Claude Opus 5.5.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Ganancias de precisión con presupuestos ajustados.</strong> Los modelos que usan la API de contexto de forma eficaz alcanzan mayor precisión, a menudo con menos tokens de entrada. GPT 6.1 Sol casi triplica su puntuación con un presupuesto de 32K en OfficeQA Pro v2 (21 % → 56 %). Kimi mejora con hasta un 41 % menos de tokens de entrada. Las mayores ganancias se producen con presupuestos ajustados, donde el agente debe gestionar su historial repetidamente. Las ganancias se reducen a medida que crece el presupuesto.</p>
+<p><strong>Los modelos difieren enormemente en el uso de la API.</strong> GPT, Kimi y DeepSeek llaman a la API de contexto en el 42–53 % de las tareas. Opus edita su contexto en solo el 4 % de las tareas. Cuando GPT compacta, la petición se reduce en una mediana de 3,7×. Kimi reduce en 2,1×, DeepSeek en 1,8× y Opus en 1,5×. GPT recupera contenido archivado de nuevo tras el 19 % de sus llamadas de compactación, frente al 7 % de Kimi y el 3 % de DeepSeek.</p>
+<p><strong>Ansiedad de contexto.</strong> Incluso los modelos que usan la API pueden compactar de forma más agresiva de lo necesario. Eliminar la instrucción de temporización del 85 % cambia sustancialmente el comportamiento. La mediana de la primera compactación de Kimi cae de aproximadamente el 84 % del presupuesto al 29 % con 128K. La de DeepSeek cae del 83 % al 40 % con 256K. GPT es menos sensible a este cambio. Con presupuestos de 128K y superiores, las variantes sin la instrucción de temporización puntuan unos 8 puntos por debajo de la línea base del harness para Kimi y DeepSeek.</p>
+<p><strong>Inferencia más barata mediante reutilización de KV de sufijo.</strong> El prefix caching estándar reutiliza estados cacheados solo para un prefijo coincidente. Editar el contexto invalida todo lo posterior a la edición, incluso el texto no modificado. Un prototipo de reutilización de KV de sufijo en el motor de serving SGLang, usando Qwen3.6-27B, recortó el cómputo de prefill entre un 4 % y un 15 % por petición sin impacto medible en la precisión de las tareas. Los ahorros son mayores en OfficeQA Pro porque el texto de sufijo superviviente promedia unos 10K tokens, aproximadamente el 60 % del prompt.</p>
+<p><strong>Limitaciones.</strong> OfficeQA Pro v2 tiene 90 preguntas y MLE-bench Lite tiene 22 competiciones, por lo que diferencias pequeñas pueden no ser significativas. Reducir el presupuesto de contexto es un proxy para tareas más largas y no captura todas las propiedades del trabajo genuinamente de largo horizonte. Solo se evalúan cuatro modelos con detalles de entrenamiento desconocidos. El prototipo de reutilización de KV de sufijo se probó con un único modelo abierto en un único motor de serving.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este trabajo señala una nueva frontera de co-diseño para los sistemas agénticos. Materializar su pleno potencial requiere modelos entrenados para gestionar su propio contexto y motores de inferencia diseñados para servir ediciones de contexto de forma eficiente a escala. Los resultados sugieren que la gestión de contexto dirigida por el modelo se convertirá en una capacidad estándar de los modelos de frontera.</p>
+<p>Se derivan dos direcciones. Primera: entrenar modelos para usar las API de contexto de forma correcta y eficaz hará que la capacidad sea fiable entre modelos. Segunda: la infraestructura de serving debería diseñarse de modo que las ediciones de contexto preserven el cómputo reutilizable y liberen las entradas de <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button> que ya no son necesarias.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Configura NOOA, el harness de agentes de código abierto de NVIDIA, con un modelo que soporte uso de herramientas.</li>
+<li>Activa la API de contexto dando al modelo acceso a la operación <code>collapse</code> y a la recuperación por etiqueta.</li>
+<li>Proporciona un indicador en vivo de uso de contexto y una instrucción para considerar la compactación al 85 % de uso.</li>
+<li>Ejecuta una tarea intensiva en documentos —como buscar y leer un corpus— para llenar la ventana de contexto.</li>
+<li>Compara el comportamiento del modelo con y sin la instrucción de temporización del 85 %. Observa cuándo se produce la primera llamada de compactación en relación con el presupuesto.</li>
+<li>Mide los tokens de entrada acumulados y la precisión de la tarea. Comprueba si el modelo recupera eventos archivados tras compactar.</li>
+<li>Si usas SGLang, activa la reutilización de KV de sufijo y mide el cómputo de prefill por petición antes y después de las ediciones de contexto.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-07-31-la-compactacion-de-contexto-silencia-restricciones-l.html">La compactación de contexto silencia restricciones laterales: el benchmark CONPACT</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html"><span>Anterior, edición del 28 de noviembre</span><b>¿Tu tarea más barata de IA corre en tu modelo más caro?</b></a>
+      <a class="siguiente" href="2026-11-28-deepcrossattention-de-google-misma-calidad-hasta-3-v.html"><span>Siguiente, edición del 28 de noviembre</span><b>DeepCrossAttention de Google: misma calidad hasta 3 veces más rápido</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

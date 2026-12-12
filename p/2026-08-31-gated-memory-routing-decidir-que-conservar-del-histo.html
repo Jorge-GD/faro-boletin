@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gated-Memory Routing: decidir qué conservar del historial para coordinar agentes sin inflar el coste. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 31 de agosto de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-08-31" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="1ad1f7c0c9ba" data-version="2" data-id="1ad1f7c0c9ba" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 31 de agosto de 2026</span><span>Pieza 1 de 3</span><span>Vigencia vencida en noviembre de 2026</span></p>
+      <h1 id="titulo-pieza">Gated-Memory Routing: decidir qué conservar del historial para coordinar agentes sin inflar el coste</h1>
+      <p class="titulo-original" lang="en">Learning What to Retain: Gated-Memory Routing for Efficient Collaboration in Multi-Agent LLM Systems</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2609.00237">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="1ad1f7c0c9ba" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="1ad1f7c0c9ba" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="1ad1f7c0c9ba" data-titulo="Gated-Memory Routing: decidir qué conservar del historial para coordinar agentes sin inflar el coste" data-version="2" data-receta="en-es-3923a684" data-slug="2026-08-31-gated-memory-routing-decidir-que-conservar-del-histo">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>372 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los sistemas multi-agente basados en LLM descomponen problemas complejos entre agentes que se especializan, critican o amplían el razonamiento de los demás. Su eficacia depende de la orquestación: cuántos agentes invocar, qué roles asignar, qué backbone impulsa a cada agente y qué contexto ve cada agente.</p>
+<p>Los routers de solo consulta (query-only) toman cada decisión de enrutamiento antes de que ningún agente produzca razonamiento. No pueden adaptarse al progreso intermedio ni a los errores, lo que perjudica la precisión. El enrutamiento con historial completo aporta el contexto faltante alimentando cada decisión con toda la trayectoria de ejecución. Sin embargo, esto obliga a las decisiones posteriores a procesar cada paso anterior, incluidos los redundantes o de baja utilidad. Esto genera una sobrecarga de historial de ejecución que infla el coste.</p>
+<p>Una orquestación eficaz requiere un estado compacto que capture el progreso útil sin acumular contexto redundante.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Gated-Memory Routing formaliza la orquestación como un proceso de decisión secuencial. En cada paso <em>t</em>, el sistema construye un estado a partir de la consulta y la memoria de ejecución actual. A continuación, selecciona una especialización de rol y un backbone LLM, recupera un subconjunto de contexto relevante, genera un paso de razonamiento y decide si ese paso se compromete en la memoria.</p>
+<p>El framework tiene cuatro componentes clave:</p>
+<ul class="lista">
+<li><strong>Memory Write Gate.</strong> Una puerta aprendida decide si cada nuevo registro de ejecución entra en la memoria. Solo se comprometen los pasos de razonamiento no redundantes, manteniendo la memoria compacta.</li>
+<li><strong>Retrieval Gate.</strong> Una puerta aprendida suministra a cada agente un subconjunto compacto y relevante de la memoria. Esto garantiza que cada decisión se condicione sobre un estado limpio e informativo en lugar del historial completo.</li>
+<li><strong>Role Allocator y LLM Router.</strong> En cada paso, el sistema selecciona el siguiente rol de agente y backbone de un pool heterogéneo. El router elige entre cinco LLM de pesos abiertos que van de 3B a 32B parámetros, equilibrando capacidad y coste de inferencia.</li>
+<li><strong>Adaptive Halting Controller.</strong> El controlador utiliza la misma memoria para decidir cuándo detenerse. La ejecución se detiene cuando la memoria contiene evidencia suficiente para responder, adaptando la profundidad del razonamiento y el coste a cada consulta.</li>
+</ul>
+<p>Una vez que se activa el parada, un Aggregator LLM produce la respuesta final a partir de los registros de ejecución retenidos. El aggregator se instancia con el backbone que el router seleccionó con mayor frecuencia durante la trayectoria.</p>
+<p>Todo el texto se incrusta mediante un encoder de frases congelado que produce vectores de 384 dimensiones. Las descripciones de rol y backbone se mapean a latentes continuos mediante un encoder variacional con un espacio latente de 128 dimensiones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Benchmarks y líneas base.</strong> El método se evaluó en cinco benchmarks: GSM-Hard, MATH, HumanEval, MBPP y MMLU-Pro. Las líneas base abarcan inferencia de modelo único, razonamiento de agente único (CoT, Complex-CoT), colaboración multi-agente con topología fija (variantes de MacNet), optimización adaptativa de flujo de trabajo (AFlow), orquestación evolutiva (Puppeteer) y enrutamiento de solo consulta (MASRouter).</p>
+<p><strong>Resultados principales.</strong> Gated-Memory Routing alcanza la mejor precisión media y el mejor resultado en cuatro de los cinco benchmarks, mejorando a la línea base más fuerte en 2.44 puntos de media. Reduce el coste de inferencia en HumanEval un 31.9 % respecto a esa línea base.</p>
+<p><strong>Comparación con enrutamiento de solo consulta.</strong> MASRouter enruta solo a partir de la consulta y queda por detrás en 3.46 puntos. Gated-Memory Routing condiciona cada decisión sobre un estado filtrado, y es el más preciso en todos los benchmarks.</p>
+<p><strong>Comparación con orquestación evolutiva.</strong> Puppeteer orquesta agentes sobre el estado de ejecución evolutivo, pero no enruta sobre el pool, ejecutando cada paso con el backbone más grande. Queda por detrás en 2.44 puntos.</p>
+<p><strong>Excepción en MBPP.</strong> En MBPP, una topología de cadena multi-agente fija impulsada por qwen-2.5-14B se adelanta en pass@1. Los problemas cortos y relativamente uniformes de MBPP parecen beneficiarse de un pipeline fijo, dejando menos margen para la orquestación adaptativa.</p>
+<p><strong>Estabilidad por semilla.</strong> El reentrenamiento con tres semillas independientes confirma que el ranking es idéntico bajo cada semilla. La puntuación global más baja entre las semillas del método (76.62) supera a la más alta entre las de Puppeteer (75.79) y MASRouter (74.27).</p>
+<p><strong>Comportamiento de las puertas.</strong> Las tasas de escritura se sitúan estrictamente en el intervalo (0, 1) en todos los benchmarks. La Retrieval Gate se vuelve más selectiva a medida que la memoria crece, en lugar de exponer toda la memoria o ninguna.</p>
+<p><strong>Eficiencia del parada.</strong> El Adaptive Halting Controller reduce la computación durante el entrenamiento. En GSM-Hard, la profundidad media baja de 6.0 a 3.4, recortando los pasos de rollout en un factor de 1.81×. En HumanEval, la profundidad baja de 6.0 a 3.3, recortando los pasos de rollout en un factor de 1.83×.</p>
+<p><strong>Limitaciones.</strong> La evaluación utiliza tareas de dominio cerrado con respuestas verificables. La generación abierta requeriría modelos de recompensa o evaluación humana. El coste se mide mediante un proxy basado en el número de parámetros, no en tiempo real ni en precio en dólares. Solo se probaron backbones de pesos abiertos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Gated-Memory Routing está orientado a escenarios donde la colaboración multi-agente debe adaptarse dinámicamente a la calidad del razonamiento intermedio. Es adecuado para razonamiento matemático, síntesis de programas y respuesta a preguntas intensivo en conocimiento. La memoria selectiva y el Adaptive Halting Controller del framework lo hacen más preciso y más eficiente en coste que los enfoques de enrutamiento de solo consulta o de historial completo.</p>
+<p>El método enruta sobre un pool heterogéneo de LLM de pesos abiertos, lo que permite a los profesionales equilibrar capacidad y coste. El catálogo de roles puede muestrearse sin una pérdida significativa de precisión, lo que sugiere que el enfoque no depende de un conjunto grande de roles.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio</strong> desde el enlace de GitHub proporcionado.</li>
+<li><strong>Selecciona un benchmark</strong> como GSM-Hard o HumanEval.</li>
+<li><strong>Configura el pool de backbones</strong> con los cinco modelos de pesos abiertos (llama-3.2-3B hasta qwen-2.5-32B) o un subconjunto.</li>
+<li><strong>Establece la profundidad máxima</strong> en ϕ = 6 y activa el Adaptive Halting Controller.</li>
+<li><strong>Ejecuta la inferencia</strong> sobre un lote pequeño de consultas e inspecciona la memoria de ejecución en cada paso.</li>
+<li><strong>Compara</strong> la tasa de escritura y la fracción recuperada frente a una línea base de historial completo para observar cómo las puertas filtran los pasos redundantes.</li>
+<li><strong>Mide el coste</strong> usando el proxy basado en el número de parámetros y compara la precisión frente a un router de solo consulta sobre las mismas consultas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html"><span>Anterior, edición del 31 de julio</span><b>AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente</b></a>
+      <a class="siguiente" href="2026-08-31-que-sobrevive-al-siguiente-modelo-35-tecnicas-llm-de.html"><span>Siguiente, edición del 31 de agosto</span><b>¿Qué sobrevive al siguiente modelo? 35 técnicas LLM de ICSE 2026 frente a un único prompt automático</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

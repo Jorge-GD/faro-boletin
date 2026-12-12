@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Qué hace efectiva una skill de agente? Un estudio de ablación controlada. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 9 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-09" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="15e412b14e68" data-version="2" data-id="15e412b14e68" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 9 de diciembre de 2026</span><span>Pieza 1 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">¿Qué hace efectiva una skill de agente? Un estudio de ablación controlada</h1>
+      <p class="titulo-original" lang="en">What Makes an Agent Skill Effective?</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.12725v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="15e412b14e68" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="15e412b14e68" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="15e412b14e68" data-titulo="¿Qué hace efectiva una skill de agente? Un estudio de ablación controlada" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-09-que-hace-efectiva-una-skill-de-agente-un-estudio-de">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>735 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las skills de agente se distribuyen ahora públicamente en gran número. Se redactan típicamente por intuición. Hay poca evidencia sobre cuáles de sus componentes mejoran el rendimiento, cuáles son redundantes y cuáles pueden ser contraproducentes.</p>
+<p>Cada <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> de una skill se paga cada vez que el agente la lee. Una skill mal diseñada puede degradar en lugar de mejorar el comportamiento de un agente. La longitud mediana de las skills públicas es de 1.414 tokens, lo que significa que cada sección conlleva un coste recurrente.</p>
+<p>Ningún estudio existente manipula los componentes de una única skill de forma controlada, dentro de la misma skill, para aislar sus contribuciones individuales. Los trabajos previos agrupan skills redactadas de forma independiente a posteriori, lo que no permite separar el contenido de la redacción.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El estudio utiliza una ablación controlada leave-one-out. Para cada tarea, se escribe una skill en el formato Agent Skills de Anthropic con cuatro secciones: procedimiento, ejemplos, validación y consejo de recuperación. Un script analiza las cabeceras de sección y produce seis condiciones de forma mecánica: la skill completa, cuatro variantes que eliminan exactamente una sección cada una, y una línea base sin skill.</p>
+<p>Dado que cada variante se deriva mecánicamente de un único archivo canónico, dos condiciones cualesquiera difieren en exactamente una sección. Una diferencia en el resultado puede atribuirse a esa sección y no a diferencias de redacción.</p>
+<p>La evaluación cubre dos conjuntos de tareas. SWE-bench Lite aporta 12 issues reales de GitHub de proyectos de código abierto (seaborn, requests y sympy). QuixBugs Repository-Level Tasks aporta 12 repositorios creados ad hoc con defectos inyectados. Se prueban dos modelos de capacidades diferentes: Claude Haiku 4.5 y Claude Sonnet 5. Cada configuración se ejecuta seis veces, produciendo 1.728 ejecuciones completamente registradas. Los resultados se verifican ejecutando las pruebas de cada proyecto. Cada acción del agente queda registrada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Eficacia en issues reales.</strong> En SWE-bench Lite, una skill eleva la tasa de resolución del 30,6 % al 88,9 % para Haiku 4.5 y del 80,6 % al 100 % para Sonnet 5. Haiku 4.5 con skill superó a Sonnet 5 sin skill. La ganancia se descompone en dos etapas: llegar a realizar una edición (sin skill, Haiku 4.5 envía un parche solo en el 50 % de las ejecuciones, frente al 85–92 % con skill) y la corrección de la edición una vez realizada (el 61 % de los parches sin skill resuelven el issue, frente al 95–98 % con skill).</p>
+<p><strong>Sin efecto cuando la ubicación ya se conoce.</strong> En QuixBugs, cuyos issues ya nombran el paquete afectado, una skill no tiene efecto medible sobre el éxito. Haiku 4.5 obtiene un 91,7 % con la skill completa y un 90,3 % sin ella. Sonnet 5 pasa todas las ejecuciones en ambas condiciones.</p>
+<p><strong>Ranking de componentes mediante medidas de trayectoria.</strong> Eliminar una sola sección cambia la tasa de aprobación como máximo en 6,9 puntos, demasiado poco para resolverse con 12 tareas. Sin embargo, las medidas de trayectoria separan las secciones. Eliminar el procedimiento retrasa la primera edición al archivo objetivo más que eliminar cualquier otra sección (p &lt; 0,001). El procedimiento es lo que convierte un defecto localizado en una reparación. El consejo de recuperación ayuda a los modelos más débiles a comprometerse con una edición. La validación solo ayuda allí donde sus comprobaciones pueden ejecutarse. Los ejemplos aportan lo mínimo por token.</p>
+<p><strong>Letra pequeña y limitaciones.</strong> Diez de las 12 skills de SWE-bench Lite indican el cambio requerido, una forma de filtración de la solución. Las skills, el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> y el análisis fueron escritos por el mismo equipo. Con 12 tareas por conjunto de datos, el poder estadístico está limitado por el número de tareas y no por el número de ejecuciones. El ranking de secciones se basa en una métrica de trayectoria seleccionada tras inspeccionar los datos. Se evaluaron dos modelos de una misma familia en un único harness. El sandbox de QuixBugs carecía de pruebas visibles y de un binario de python.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Los hallazgos aportan orientación para autores de skills, equipos que configuran agentes y evaluadores de skills.</p>
+<p><strong>Para autores de skills:</strong> Invierte más en el procedimiento, como pasos ordenados. Incluye solo comprobaciones de validación que puedan ejecutarse realmente en el entorno del agente. Redacta el consejo de recuperación para inducir el compromiso con una edición. Recorta los ejemplos primero. Indica la ubicación en cada sección y mantén la skill compacta.</p>
+<p><strong>Para equipos que configuran agentes:</strong> Apunta a tareas que requieran localización para obtener la mayor ganancia. Espera la mayor ganancia en las tareas más difíciles. Una skill puede sustituir a un modelo más grande. Evita skills donde no haya nada que buscar. Haz que cada comando prescrito sea ejecutable. Devuelve al agente la salida de las comprobaciones fallidas. Fija el presupuesto de pasos más allá de la última primera edición.</p>
+<p><strong>Para evaluadores:</strong> Evalúa mediante ejecuciones repetidas, trayectorias y muchas tareas. Tres ejecuciones en lugar de seis movieron una condición hasta 16,7 puntos. Se necesitan aproximadamente 37 tareas para resolver el efecto del procedimiento sobre la tasa de aprobación por sí sola.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Escribe una skill canónica</strong> para una tarea de código específica. Incluye cuatro secciones: un procedimiento paso a paso, ejemplos resueltos, comprobaciones de validación y consejo de recuperación. Indica la ubicación del archivo objetivo en cada sección.</li>
+<li><strong>Genera variantes de ablación.</strong> Elimina una sección cada vez para crear cuatro variantes. Mantén una línea base sin skill. Usa un script o una copia manual para asegurarte de que cada variante difiere en exactamente una sección.</li>
+<li><strong>Ejecuta cada condición sobre la misma tarea</strong> con el mismo modelo y el mismo presupuesto de pasos. Ejecuta al menos tres pruebas por condición. Registra cada llamada a herramienta y cada edición de archivo.</li>
+<li><strong>Compara trayectorias, no solo resultados.</strong> Registra el número de paso de la primera edición al archivo objetivo. Comprueba si el agente envía un parche en absoluto. Mide si el parche resuelve el issue.</li>
+<li><strong>Interpreta los resultados.</strong> Si eliminar el procedimiento retrasa la primera edición, el procedimiento es el que se encarga de convertir la información en acción. Si eliminar la validación hace que el agente se atasque, las comprobaciones son esenciales. Si eliminar los ejemplos no cambia nada, recórtalos para reducir el coste en tokens.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-07-deje-que-un-agente-de-ia-arreglara-mi-pipeline-de-da.html"><span>Anterior, edición del 7 de diciembre</span><b>Dejé que un agente de IA arreglara mi pipeline de datos y en silencio perdió el 38 % de las filas</b></a>
+      <a class="siguiente" href="2026-12-09-copilot-fusion-agentes-de-codigo-a-un-tercio-del-cos.html"><span>Siguiente, edición del 9 de diciembre</span><b>Copilot Fusion: agentes de código a un tercio del coste</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

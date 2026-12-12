@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TDD y mutation testing cuando los agentes escriben los tests. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 6 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-06" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2468df1b3387" data-version="2" data-id="2468df1b3387" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 6 de diciembre de 2026</span><span>Pieza 1 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">TDD y mutation testing cuando los agentes escriben los tests</h1>
+      <p class="titulo-original" lang="en">TDD and mutation testing when coding agents write the tests</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/puritanic/tdd-and-mutation-testing-when-coding-agents-write-the-tests-2f12">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="2468df1b3387" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2468df1b3387" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2468df1b3387" data-titulo="TDD y mutation testing cuando los agentes escriben los tests" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-06-tdd-y-mutation-testing-cuando-los-agentes-escriben-l">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>27 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de código producen código en un volumen que hace irreal la lectura línea por línea. La mayoría de las veces, los desarrolladores o bien no leen el código o bien revisan el diff de pasada para buscar errores evidentes. Los tests eran históricamente una segunda línea de defensa detrás de una persona que escribía y leía el código. Ahora suelen ser lo único que ha mirado el comportamiento de cerca.</p>
+<p>Cuando un agente dice que ha terminado, señala una suite de tests que pasa con la misma confianza, independientemente de que esos tests puedan llegar a fallar o no. Un test que el agente escribe después del código tiende a describir lo que el código hace, bugs incluidos. Se pone verde en la primera ejecución y sigue poniéndose verde. Un test con una aserción débil o ausente se ve exactamente igual que uno bueno en la salida. Como los tests también los escribió el agente y se revisaron de la misma manera, nadie ha comprobado la pieza en la que estamos apoyados.</p>
+<p>La pregunta clave sobre cualquier test que un agente nos entrega es: «¿Alguien ha visto fallar esto cuando el código estaba mal?».</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Tests primero, porque el agente lo paga</h3>
+<p>El viejo argumento en contra del desarrollo guiado por tests era su coste. Una persona tenía que escribir el test, verlo fallar y solo entonces escribir el código. Con un agente, teclear es gratis. Lo que queda es la parte útil: los tests salen de la spec antes de que exista ningún código que puedan reflejar, y el paso rojo demuestra que cada uno puede fallar.</p>
+<p>En el flujo de trabajo del ejemplo, cada tarea de feature se escribió test-first. Los tests para parsear «4.35» se escribieron antes que el parser. La primera implementación usaba floats — <code>Math.trunc(Number(major) * 10 ** exponent)</code> — y convertir sin error de float falló con <code>expected 434 to be 435</code>, porque 4.35 * 100 es 434.99999999999994 en JavaScript. El agente reescribió el parser para unir cadenas de dígitos en lugar de multiplicar. Este es el tipo de bug que un test escrito después del código habría fijado con toda probabilidad, ya que 434 es lo que devolvía el código.</p>
+<h3>El paso rojo solo cuenta en la aserción</h3>
+<p>Un paso rojo puede ser rojo por la razón equivocada. Si el plan dice que se ejecuten los tests y se espere <code>fromMajor is not a function</code>, ese error se lanza cuando el test llama a la función, antes de que el runner de tests llegue ni cerca de la aserción. Todos los tests que llaman a la función directamente fallan igual, incluido un test sin ninguna aserción. Los tests que comprueban un error lanzado son peor: un <code>.toThrow()</code> a secas pasa, porque un TypeError también es un error.</p>
+<p>Un paso rojo solo cuenta cuando el test falla en su propia aserción, por el motivo por el que ese test existe.</p>
+<p>La solución barata es crear un stub de cada nueva exportación antes de la primera ejecución, de modo que las funciones existan y devuelvan algo incorrecto:</p>
+<pre><code>export function fromMajor(major: string, currency: Currency): Money {
+  return money(0, currency);
+}
+</code></pre>
+<p>Ahora «pads short fractions» falla con <code>expected +0 to be 1050</code>, un test con un <code>expect</code> olvidado pasa (que es exactamente lo que quieres ver), y el test de SyntaxError falla porque nada lanza un error. Un test que sigue verde bajo el stub, porque su valor esperado resulta ser cero, tampoco queda probado en ningún sentido y necesita un segundo valor de stub o un mutante más adelante.</p>
+<h3>Mutation testing para todo lo demás</h3>
+<p>Hay montones de tests que nunca tienen un paso rojo real: tests modificados después de que el código existe, tests añadidos durante la revisión y tests cuyo paso rojo era del tipo «is not a function». El mutation testing cubre esos casos. Un mutante es un cambio de una línea en el código, como pasar de <code>&gt;=</code> a <code>&gt;</code> o quitar un <code>$</code> de una regex. Se mata cuando algún test se pone rojo por su causa. Si ningún test lo nota, o falta un test o los existentes no afirman lo que dicen.</p>
+<p>En la feature de pricing, el log del agente tenía kills para 9 de los 21 tests que añadió o modificó, mientras que la revisión final decía que cada uno de ellos tenía un kill registrado. Los 12 restantes se comprobaron a mano: un mutante por test, copiando el archivo a un lado, cambiando una línea, marcándola con un comentario <code>MUTATION PROBE</code>, ejecutando ese test, comprobando que falla en su propia aserción, y luego restaurando el archivo y viendo que pasa.</p>
+<p>Ejemplos de mutantes que aguantaron:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Mutante</th>
+<th>Test</th>
+<th>Fallo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>return rate.amount</code> → <code>return base</code></td>
+<td>'charges the selected rate'</td>
+<td><code>expected +0 to be 599</code></td>
+</tr>
+<tr>
+<td>Se quitó el ancla <code>$</code> del patrón de <code>fromMajor</code></td>
+<td>'rejects input that is not a decimal amount'</td>
+<td>se esperaba que la función lanzara un error, pero no lo hizo</td>
+</tr>
+<tr>
+<td><code>padStart(exponent + 1)</code> → <code>padStart(exponent)</code></td>
+<td>'formats each exponent'</td>
+<td><code>expected '.05' to be '0.05'</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Los 12 aguantaron. Un mutante hizo que el aviso de envío gratuito comparara el subtotal con el umbral. Con todo el archivo en ejecución, solo falló el test del carrito vacío, mientras los otros seis se mantuvieron verdes, así que ese único test es lo que sostiene la regla del carrito vacío. Otro eliminó la comprobación de precisión del parser de la librería y, además del test propio de la librería, también falló un test de un storefront en el otro repositorio: una comprobación entre límites que de otro modo la revisión tendría que aceptar por fe.</p>
+<p>A mano esto es lento y consume muchos <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> con un agente. Para cualquier cosa más grande, es mejor una herramienta en la puerta de calidad. StrykerJS con el runner de Vitest, con <code>mutate</code> apuntando a los archivos modificados, genera los mutantes y registra qué tests mataron cada uno. Cuenta cualquier test que falle como un kill, así que los mensajes de fallo siguen mereciendo una mirada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El flujo de trabajo convirtió ambas prácticas en evidencia de que algo comprueba:</p>
+<ul class="lista">
+<li>Las reglas compartidas del agente dicen que los tests van primero y que cada test nuevo o modificado se prueba como capaz de fallar antes de hacer commit.</li>
+<li>Cada mutante entra en el log del plan con su mensaje de fallo, no solo con un tick. El mensaje de fallo de un paso rojo cuenta como evidencia de la misma manera.</li>
+<li>El paso de checkpoint lista cada test que aún no tiene evidencia. La revisión previa al PR trata cualquier test aún no probado como un hallazgo P1, lo que bloquea el PR.</li>
+</ul>
+<p>El recuento es lo que más importa. La revisión de esa feature dijo que cada test tenía un kill registrado, mientras que el log tenía 9 de 21. Solo una comprobación que cuente habría detectado la diferencia.</p>
+<p>Reservas clave:</p>
+<ul class="lista">
+<li>Un stub que devuelve cero puede dejar verde un test si el valor esperado resulta ser cero. Ese test necesita un segundo valor de stub o un mutante más adelante.</li>
+<li>Las herramientas de mutation testing cuentan cualquier test que falle como un kill, incluidos TypeErrors sin relación con el mutante. Los mensajes de fallo siguen necesitando revisión humana o del agente.</li>
+<li>El mutation testing a mano sigue siendo útil para casos que una herramienta no puede expresar, como un cambio en una librería que debería romper un test en un repositorio separado.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este enfoque es para cualquier equipo que use agentes de código que escriben tanto el código como los tests. Se aplica a proyectos donde el volumen de salida del agente hace inviable la revisión manual del código. El objetivo es confiar en una suite verde que tú no has escrito exigiendo evidencia de que cada test puede fallar.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Elige una función pequeña</strong> que tu agente haya escrito recientemente. Escoge algo con entradas y salidas claras, como un parser de divisas o un formateador de strings.</p>
+</li>
+<li>
+<p><strong>Escribe un test a partir de la spec</strong> antes de mirar la implementación. Indica lo que la función debería devolver para una entrada dada.</p>
+</li>
+<li>
+<p><strong>Crea un stub de la función</strong> para que exista pero devuelva un valor incorrecto (p. ej., devuelve <code>0</code> o una cadena vacía). Ejecuta el test. Confirma que falla en la aserción, no en un error de función inexistente.</p>
+</li>
+<li>
+<p><strong>Crea un mutante</strong>: cambia un operador o un carácter en la implementación real (p. ej., <code>&gt;=</code> a <code>&gt;</code>, quita un <code>$</code> de una regex). Ejecuta el test. Confirma que falla.</p>
+</li>
+<li>
+<p><strong>Restaura el archivo</strong>. Ejecuta el test de nuevo. Confirma que pasa.</p>
+</li>
+</ol>
+<p>Si el test sobrevivió al mutante, has encontrado un hueco. Si el stub no hizo que el test fallara, el test no está probado. En cualquier caso, ahora tienes evidencia sobre un test en menos de 15 minutos.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-02-ci-en-verde-errores-silenciados-los-agentes-quitan-e.html">CI en verde, errores silenciados: los agentes quitan el aviso y dejan el bug</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec.html">Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-05-make-me-a-million-bench-un-benchmark-donde-las-ias-m.html"><span>Anterior, edición del 5 de diciembre</span><b>Make Me a Million-Bench: un benchmark donde las IAs montan empresas de verdad</b></a>
+      <a class="siguiente" href="2026-12-06-mistral-vibe-agente-de-programacion-para-bases-de-co.html"><span>Siguiente, edición del 6 de diciembre</span><b>Mistral Vibe: agente de programación para bases de código enormes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

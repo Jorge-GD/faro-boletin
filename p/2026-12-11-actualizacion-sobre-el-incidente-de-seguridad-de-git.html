@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Actualización sobre el incidente de seguridad de GitHub de mayo de 2026. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="8c1be17c4ba0" data-version="1" data-id="8c1be17c4ba0" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">12</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 12 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Actualización sobre el incidente de seguridad de GitHub de mayo de 2026</h1>
+      <p class="titulo-original" lang="en">Update on the May 2026 GitHub security incident</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="8c1be17c4ba0" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="8c1be17c4ba0" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="8c1be17c4ba0" data-titulo="Actualización sobre el incidente de seguridad de GitHub de mayo de 2026" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-actualizacion-sobre-el-incidente-de-seguridad-de-git">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>75 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los entornos de desarrollo constituyen una superficie de ataque de alto valor. El 18 de mayo de 2026, un ataque a la cadena de suministro contra el ecosistema Nx introdujo una versión maliciosa de la extensión Nx Console para VS Code (nrwl.angular-console v18.95.0) en el Visual Studio Marketplace. El equipo de un empleado de GitHub se actualizó automáticamente a esta versión. A las 15:21 UTC, la extensión robó el <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> OAuth de GitHub CLI del empleado y lo transmitió a infraestructura controlada por el atacante.</p>
+<p>En cuestión de minutos, el atacante publicó workflows de GitHub Actions en repositorios internos. Estos workflows imprimieron secretos de repositorios y organizaciones, y después eliminaron las ejecuciones de workflow para borrar los registros. El atacante repitió esta técnica utilizando credenciales de cuentas de bot obtenidas de los primeros workflows, afectando finalmente a 11 repositorios internos.</p>
+<p>Entre las 16:48 y las 17:47 UTC, el atacante descargó 3.566 repositorios internos privados como archivos y clonó adicionales utilizando credenciales de bot comprometidas. El total alcanzó aproximadamente 4.300 repositorios internos privados, una cifra superior a los aproximadamente 3.800 informados inicialmente en mayo.</p>
+<p>El 19 y 20 de mayo, el atacante utilizó credenciales expuestas —incluido un token de una cuenta interna de automatización y varios tokens de bots de Slack— para consultar la API interna de GitHub y el espacio de trabajo de Slack con el fin de obtener secretos adicionales. Los tokens canario activaron alertas, lo que permitió a GitHub revocar credenciales y eliminar las apps de Slack afectadas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El ataque siguió una cadena multietapa:</p>
+<p><strong>Acceso inicial mediante cadena de suministro.</strong> La versión maliciosa Nx Console v18.95.0 se publicó como parte de un ataque más amplio a la cadena de suministro contra el ecosistema Nx. Estaba diseñada para robar credenciales de entornos de desarrollo. La actualización automática la entregó al equipo de un empleado de GitHub sin intervención manual.</p>
+<p><strong>Robo de credenciales y movimiento lateral.</strong> El token OAuth de GitHub CLI robado otorgó acceso a repositorios internos. El atacante publicó workflows de GitHub Actions que volcaron secretos. Las credenciales de bot extraídas de esos workflows permitieron un acceso adicional. El atacante eliminó las ejecuciones de workflow para destruir los registros forenses.</p>
+<p><strong>Exfiltración masiva.</strong> Utilizando el token robado, el atacante descargó 3.566 repositorios como archivos. Las credenciales de bot comprometidas se usaron para clonar repositorios adicionales, elevando el total a aproximadamente 4.300.</p>
+<p><strong>Detección.</strong> Detecciones automatizadas señalaron la combinación de eliminaciones de ejecuciones de workflow y descargas masivas de archivos a las 16:45 UTC, aproximadamente 85 minutos después del compromiso inicial. El equipo de respuesta a incidentes intervino a las 17:58 UTC. Detecciones posteriores identificaron credenciales de bot comprometidas, el token interno de automatización y activaciones de tokens canario de Slack, lo que ayudó a delimitar el alcance del incidente.</p>
+<p><strong>Contención.</strong> GitHub revocó el token OAuth comprometido a las 19:58 UTC del 18 de mayo. Los despliegues en producción se pausaron durante aproximadamente ocho horas el 20 y 21 de mayo mientras se rotaban las credenciales de alto riesgo. El incidente se confirmó contenido el 23 de mayo de 2026.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Alcance del impacto.</strong> La actividad se limitó a repositorios internos de GitHub, credenciales internas y el espacio de trabajo interno de Slack. No se vieron afectados datos alojados dentro de empresas, organizaciones o repositorios de clientes. La investigación no encontró pruebas de que el atacante accediera a datos de clientes.</p>
+<p><strong>Información proporcionada por clientes.</strong> Una firma externa completó una revisión exhaustiva del contenido de los repositorios exfiltrados. Algunos repositorios internos de GitHub contenían una cantidad limitada de información proporcionada por clientes, principalmente datos operativos y administrativos como configuración de cuentas, soporte y detalles de configuración. En algunos casos, esto incluía información personal como nombres y datos de contacto profesional. Los clientes empresariales afectados fueron notificados directamente el 10 de diciembre de 2026.</p>
+<p><strong>Vulnerabilidades de código.</strong> El código fuente copiado se escaneó con escaneo de código asistido por IA. Se encontró y corrigió un número limitado de vulnerabilidades. Ninguna se determinó como alcanzable o expuesta externamente. Ninguna proporcionó a un atacante no autenticado una ruta directa hacia un servicio de producción de GitHub.</p>
+<p><strong>Clave de firma de GitHub Enterprise Server.</strong> Un repositorio copiado contenía la clave privada utilizada para firmar los paquetes de actualización de GHES. Esta clave se rotó fuera de ciclo, antes del ciclo de parches normal. Las directrices para que los administradores de GHES rotaran las claves públicas GPG se publicaron el 26 de mayo de 2026.</p>
+<p><strong>Medidas de remediación.</strong> GitHub está aplicando una lista de permitidos y controles de actualización automática para extensiones de VS Code en dispositivos de empleados. Está desarrollando la revocación automática de tokens que presenten comportamiento anómalo. Los registros de workflow se volverán a prueba de manipulación, haciendo imposible borrar registros forenses eliminando ejecuciones. Las Actions de terceros se han fijado a SHAs completos de commit en aproximadamente 1.950 repositorios internos, aplicado por política desde el 10 de junio. Las apps de Slack propiedad de GitHub están restringidas a redes de confianza.</p>
+<p><strong>Lecciones clave.</strong> Las herramientas de desarrollo y las extensiones del editor se ejecutan con los mismos accesos que el desarrollador y deben tratarse como dependencias de la cadena de suministro. Desactivar una app de Slack o usar "reinstalar" en su configuración no cambia su token OAuth; se requiere la desinstalación y reinstalación completa para rotarlo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este incidente demuestra que las extensiones del editor son un vector viable para el robo de credenciales y la exfiltración masiva de datos. La cadena de ataque —desde la extensión actualizada automáticamente hasta el robo del token OAuth hasta la descarga masiva de repositorios— se completó en menos de dos horas. La detección se basó en analítica de comportamiento (eliminaciones de workflows combinadas con descargas masivas) y tokens canario.</p>
+<p>Para las organizaciones, la conclusión principal es que las cadenas de herramientas de desarrollo deben tratarse como dependencias de la cadena de suministro. Los mecanismos de actualización automática pueden entregar código malicioso sin que el usuario sea consciente. El acotamiento de credenciales, la detección de anomalías y los tokens canario son capas de defensa esenciales.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Audita tus extensiones de VS Code.</strong> Lista todas las extensiones instaladas y revisa los ajustes de actualización automática. Identifica las que soliciten acceso a credenciales, tokens o variables de entorno.</li>
+<li><strong>Revisa tus workflows de GitHub Actions.</strong> Busca workflows que impriman o muestren secretos con echo. Asegúrate de que los registros de workflow no puedan ser eliminados por usuarios no administradores.</li>
+<li><strong>Prueba la rotación del token de tu app de Slack.</strong> Para cualquier app de Slack integrada con tu organización, verifica que la desactivación por sí sola no rote el token. Desinstala y reinstala para confirmar la rotación del token.</li>
+<li><strong>Comprueba si tienes tokens canario.</strong> Despliega tokens canario en tus repositorios y API internas. Verifica que el acceso active una alerta en cuestión de minutos.</li>
+<li><strong>Fija las Actions de terceros.</strong> Revisa tus workflows para identificar Actions referenciadas por etiqueta. Fíjalas a SHAs completos de commit para prevenir ataques de mutación de etiquetas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-stextgrad-textgrad-estable-para-generacion-abierta-c.html"><span>Anterior, edición del 11 de diciembre</span><b>STextGrad: TextGrad estable para generación abierta con magnitudes de gradiente textual</b></a>
+      <a class="siguiente" href="2026-12-11-mcp-ya-gano-y-ahora-que-disenar-servidores-mcp-en-20.html"><span>Siguiente, edición del 11 de diciembre</span><b>MCP ya ganó: ¿y ahora qué? Diseñar servidores MCP en 2026 (parte 2)</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

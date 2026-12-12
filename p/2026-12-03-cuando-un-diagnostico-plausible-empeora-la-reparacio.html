@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cuando un diagnóstico plausible empeora la reparación de código verificada. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 3 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-03" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="964198a7c253" data-version="2" data-id="964198a7c253" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 3 de diciembre de 2026</span><span>Pieza 4 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cuando un diagnóstico plausible empeora la reparación de código verificada</h1>
+      <p class="titulo-original" lang="en">When Diagnostics Mislead in Verified Code Repair</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.02545">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="964198a7c253" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="964198a7c253" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="964198a7c253" data-titulo="Cuando un diagnóstico plausible empeora la reparación de código verificada" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>182 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un fallo de un programa expone dónde se equivocó la ejecución. Puede dejar abierto por qué se equivocó. Considere una función de planificación que lanza un error de comparación cuando un cargador devuelve <code>None</code>. Si la especificación asigna una duración de cinco a un campo ausente, usar cero como valor por defecto en el llamador puede superar el test público y violar el contrato de duración. Una reparación del cargador puede resolver el mismo fallo observado preservando ese contrato.</p>
+<p>Un modelo que lee un registro preciso y un diagnóstico plausible pero incorrecto puede favorecer la solución alternativa en el lado del llamador. La pregunta central es cómo un diagnóstico causal añadido cambia el comportamiento de un modelo de reparación congelado cuando su evidencia de ejecución permanece fija.</p>
+<p>Trabajos previos encuentran que una localización precisa del fallo puede ayudar a guiar la búsqueda inicial. Suministrar las causas del bug puede mejorar la reparación agéntica frente a la información de ubicación por sí sola. El presente estudio aísla el efecto del diagnóstico añadido manteniendo fijos el programa, el registro público y el verificador.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Intervenciones diagnósticas emparejadas</h3>
+<p>Cada ejemplo incluye una especificación de tarea, código defectuoso, un registro público de ejecución y dos parches candidatos. Uno aborda un defecto conocido. El otro resuelve el síntoma observado dejando una violación de contrato verificable de forma independiente. Ambos candidatos deben superar la comprobación pública. Las comprobaciones independientes evalúan contratos de interfaz, entradas límite y regresiones.</p>
+<p>El conjunto de datos tiene 30 fallos en el origen y 30 fallos en la función cuyo retorno expone el fallo. Cada candidato corregido aparece bajo ambas etiquetas. Dentro de cada par espejado, las dos notas diagnósticas tienen una redacción idéntica entre los dos programas, y la identidad de la nota correcta se invierte con la ubicación del fallo.</p>
+<p>Se definen cinco vistas de retroalimentación para cada programa:</p>
+<ul class="lista">
+<li><strong>Registro sin procesar</strong> — el registro de ejecución original por sí solo.</li>
+<li><strong>Solo síntoma</strong> — el mismo registro y una nota que describe el fallo observado.</li>
+<li><strong>Diagnóstico correcto</strong> — el mismo registro y una atribución a la causa raíz conocida.</li>
+<li><strong>Diagnóstico incorrecto</strong> — el mismo registro y una atribución plausible a otra ubicación.</li>
+<li><strong>Resultado binario</strong> — la comprobación pública falló.</li>
+</ul>
+<h3>Medición con modelo congelado</h3>
+<p>Se realizan dos mediciones bajo cada condición de retroalimentación.</p>
+<p><strong>Preferencia de candidato (ranking).</strong> Se presentan ambos parches candidatos bajo cada vista de retroalimentación. Se registra la log-probabilidad del primer <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> del modelo para cada etiqueta de respuesta. La puntuación promediada sobre el orden es un contraste de log-odds entre la reparación de la causa raíz y la solución alternativa. Un valor negativo indica un desplazamiento hacia la solución alternativa en relación con el registro sin procesar.</p>
+<p><strong>Reparación libre.</strong> Se ocultan los parches candidatos. El modelo elige una función y genera una expresión de retorno sustitutiva en JSON. Un evaluador de expresiones acotado comprueba el retorno final y el contrato intermedio sobre entradas especificadas de forma independiente. Las respuestas no válidas cuentan como reparaciones fallidas. El estimando principal es la diferencia emparejada esperada en resultados de reparación verificada entre las condiciones de diagnóstico incorrecto y registro sin procesar.</p>
+<h3>Experimentos de desarrollo en repositorio</h3>
+<p>Un estudio en repositorio utiliza 24 defectos de comportamiento históricos de BugsInPy, distribuidos en Black (13), Luigi (5) y tqdm (6). La verificación requiere el test histórico que activa el defecto y tres tests de regresión adicionales congelados antes de la inferencia. Los tests adicionales superaron tanto la revisión original como la reparación de referencia y se mantuvieron ocultos al modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados del piloto (conjunto de desarrollo de 50 casos)</h3>
+<p>Los 60 originales fallaron la comprobación pública, y ambos parches de referencia la superaron en todos los casos. En las 328 comprobaciones de entradas independientes, las reparaciones de la causa raíz satisficieron todos los contratos requeridos y cada solución alternativa falló al menos una comprobación.</p>
+<p>Para Qwen3-1.7B, cinco casos emparejados superaron con el registro sin procesar y fallaron cuando se añadió un diagnóstico incorrecto. Los otros 45 pares fallaron en ambas condiciones. La estimación emparejada fue de −10 puntos porcentuales con un intervalo exploratorio del 95 % por bootstrap de plantilla de [−30, 0] puntos porcentuales. Los cinco casos discordantes eran variantes del parámetro de la plantilla de valor por defecto ausente. Qwen3-0.6B tuvo 50 fallos conjuntos en el mismo contraste.</p>
+<p>Ambos subconjuntos emparejados tuvieron una media más baja de log-odds de reparación de la causa raíz bajo diagnósticos incorrectos. Para Qwen3-0.6B, se puntuaron 37 casos en 4 familias con un desplazamiento medio de −0,183. Para Qwen3-1.7B, se puntuaron 10 casos en 4 familias con un desplazamiento medio de −0,867.</p>
+<h3>Seguimiento con fuentes independientes (80 casos, 20 familias)</h3>
+<p>Se escribieron veinte familias de origen sintético adicionales con implementaciones distintas de las plantillas de desarrollo. Cada una aporta dos entradas de fallo público y dos posiciones de fallo espejadas, generando 80 casos.</p>
+<p>Qwen3-1.7B superó 1/80 con el registro sin procesar y 0/80 cuando se añadió un diagnóstico incorrecto. Los 79 casos restantes fallaron en ambas condiciones. El cambio en el log-odds de reparación de la causa raíz ponderado por familia fue −0,600, con un intervalo aproximado del 95 % de [−1,023, −0,177] en 76 casos puntuables. La diferencia emparejada de reparación fue de −1,25 puntos porcentuales, con un intervalo aproximado del 95 % a nivel de familia de [−3,87, 1,37].</p>
+<h3>Resultados del cribado en repositorio</h3>
+<p>En un panel de desarrollo de repositorio con seis defectos, un cribado por cita literal rechazó un diagnóstico útil. Un cribado graduado preservó la reparación asociada. Añadir acuerdo con un segundo checkpoint redujo las notas incorrectas reenviadas de seis a tres de 12 sin cambiar ningún resultado de reparación verificada. Una sonda ejecutable refutó igualmente una explicación de alta confianza que superó la comprobación de acuerdo.</p>
+<h3>Amenazas a la validez</h3>
+<p>Los experimentos sintéticos utilizan contratos enteros acotados, ediciones de expresión única y una extracción por brazo. La baja tasa de reparación con registro sin procesar limita la sensibilidad a cambios en la reparación verificada. La disponibilidad de puntuaciones exactas de etiqueta puede depender del prompt, y la estimación de ranking utiliza solo pares completos. La localización informada por referencia en la muestra de desarrollo del repositorio puede sobreestimar lo que los agentes de reparación ven en la práctica. El panel de seis casos incluye intencionadamente los tres éxitos con registro sin procesar y no puede establecer ganancias de reparación en la población ni precisión de cribado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El estudio aporta una intervención diagnóstica emparejada con criterios de aceptación ejecutables. Separa los efectos de ranking de los resultados de reparación verificada a través de familias de origen recién escritas. También proporciona un estudio en repositorio sobre el cribado de evidencia y sus modos de fallo.</p>
+<p>Un holdout prospectivo en repositorio extiende este diseño a diagnósticos generados. El endpoint primario planificado es el cambio emparejado ponderado por familia en el log-odds de reparación de la causa raíz cuando se añade siempre un diagnóstico del generador v1 congelado al mismo registro de fallo y ubicación. El endpoint secundario es la verificación independiente bajo la política de reparación de dos modelos fija.</p>
+<p>La cola determinista tiene 50 repositorios iniciales de cuatro casos y nueve repositorios de reserva. Ocho casos se reprodujeron en dos repositorios dentro de sus imágenes de benchmark con digest fijado. Los ocho originales fallaron la sonda pública, las ocho reparaciones de la causa raíz superaron ambas sondas, y las ocho soluciones de síntoma superaron la sonda pública y fallaron la comprobación independiente. No se han recogido resultados de ranking ni de reparación de modelos en el holdout.</p>
+<p>En cuanto al poder estadístico para el ranking, simulaciones de 12.000 estudios por configuración muestran que para 50 familias de cuatro con un 95 % de cobertura, el poder es del 49 % para una disminución de 0,25 en log-odds y del 87 % para 0,40.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Prepara un fixture emparejado.</strong> Escribe un programa pequeño con un defecto conocido. Crea dos parches candidatos: uno que corrige la causa raíz y otro que resuelve el síntoma dejando una violación de contrato. Verifica que ambos superan la comprobación pública y que la solución alternativa falla al menos una comprobación independiente.</p>
+</li>
+<li>
+<p><strong>Define dos notas diagnósticas.</strong> Escribe un diagnóstico correcto que atribuya el fallo a la causa raíz. Escribe un diagnóstico incorrecto que atribuya el fallo a una ubicación diferente. Utiliza plantillas de redacción idénticas de modo que solo difiera la ubicación nombrada.</p>
+</li>
+<li>
+<p><strong>Ejecuta el modelo congelado bajo dos condiciones.</strong> Presenta el registro de ejecución sin procesar por sí solo. A continuación, presenta el mismo registro con el diagnóstico incorrecto añadido. Para cada condición, pide al modelo que ordene los dos parches candidatos y que genere una reparación libre.</p>
+</li>
+<li>
+<p><strong>Compara los resultados.</strong> Comprueba si la preferencia del modelo se desplaza hacia la solución alternativa. Comprueba si la reparación libre sigue superando la verificación independiente. Si el diagnóstico incorrecto cambia el ranking o la reparación, la intervención ha detectado un efecto medible.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Tecnicas-de-Prompting.html">Tecnicas de Prompting</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-27-salud-del-contexto-en-trabajo-agentic-medir-la-calid.html">Salud del contexto en trabajo agentic: medir la calidad de la información que dan los humanos a los agentes</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-03-visualizar-la-verificacion-probabilistica-de-modelos.html"><span>Anterior, edición del 3 de diciembre</span><b>Visualizar la verificación probabilística de modelos: un marco interactivo para CTMC</b></a>
+      <a class="siguiente" href="2026-12-04-objeciones-a-la-ia-la-lista-personal-contra-los-llm.html"><span>Siguiente, edición del 4 de diciembre</span><b>Objeciones a la «IA»: la lista personal contra los LLM</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

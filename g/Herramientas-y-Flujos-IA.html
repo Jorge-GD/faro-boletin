@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Herramientas y Flujos IA. Faro de Alejandría</title>
+<meta name="description" content="Guía de Herramientas y Flujos IA: lo demostrado y las piezas que la sostienen.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html" aria-current="page">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina rejilla" aria-labelledby="g-nombre">
+  <div>
+    <p class="rastro"><a href="../biblioteca.html?entrada=concepto">Biblioteca, por concepto</a><span>Herramientas y Día a Día</span></p>
+    <h1 id="g-nombre">Herramientas y Flujos IA</h1>
+    <p class="rotulo">17 piezas</p>
+  </div>
+</section>
+
+<div class="con-lateral">
+<div>
+<section class="rejilla" aria-labelledby="gs1">
+  <div>
+    <h2 id="gs1" class="apartado"><span class="num">1</span>Lo demostrado hoy</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Atribuir cambios a su autor ayuda a revisar, pero sigue siendo preliminar:</strong> un plugin de IntelliJ separa los cambios del agente, los tuyos y los mixtos, y acertó 8 de 12 escenarios sintéticos. Sirve como pista para empezar la revisión, no como garantía. (<a href="../p/2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e.html" rel="noopener noreferrer">SmartLens: atribución de cambios</a>)</li>
+<li><strong>Una regla de permisos puede acabar publicando credenciales:</strong> «no volver a preguntar» guarda el comando completo en <code>.claude/settings.local.json</code>, y ese fichero no lo cubre el <code>.gitignore</code>. Apiiro contó 1.122 secretos en ese fichero. (<a href="../p/2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html" rel="noopener noreferrer">Claude Code y secretos en texto plano</a>)</li>
+<li><strong>Los escáneres no lo cazan todo:</strong> según el estudio citado, alrededor del 20 % de esos secretos pasó por alto gitleaks y TruffleHog. (<a href="../p/2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html" rel="noopener noreferrer">Claude Code y secretos en texto plano</a>)</li>
+<li><strong>Un <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagente</button> sin modelo fijado hereda el modelo caro:</strong> en el caso del equipo, el informe original situaba el 9 % del trabajo en modelo caro, aunque solo contaba subagentes. Es una anécdota de un solo equipo. (<a href="../p/2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html" rel="noopener noreferrer">Tarea barata en modelo caro</a>)</li>
+<li><strong>El coste de contexto de <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> varía mucho:</strong> la mediana por servidor es de 4.971 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, pero hay servidores que superan los 200.000. La medición solo cuenta la definición de herramientas, no las llamadas. (<a href="../p/2026-11-29-medi-el-coste-de-contexto-de-13-658-servidores-mcp-l.html" rel="noopener noreferrer">Coste de contexto de servidores MCP</a>)</li>
+<li><strong>Los refactors mecánicos se pueden verificar:</strong> Athena encontró tests impactados con un 60.75 % en el top-20, y sus rollbacks fueron 100 % (18/18, 34/34 y 92/92). La reparación con IA cae a 8.0 % Pass@3 en commits sin filtrar, así que el núcleo determinista aporta más que la IA. (<a href="../p/2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi.html" rel="noopener noreferrer">Athena v1.4.0</a>)</li>
+<li><strong>Validar el contrato de una herramienta antes de que la use un modelo:</strong> la demo de WebMCP pasa 4 de 4 tests headless, y 20 de 20 conversaciones hacen todas las llamadas esperadas con los permisos concedidos. (<a href="../p/2026-11-30-demo-minima-de-webmcp-en-chrome-herramientas-tipadas.html" rel="noopener noreferrer">Demo de WebMCP en Chrome</a>)</li>
+<li><strong>La cuota puede gastarse más rápido sin que cambien los tokens:</strong> en una medición de usuario, el agente personalizado consume 4,00× frente a 1,00× del agente por defecto. Otro usuario con plan empresarial no lo reprodujo. (<a href="../p/2026-11-30-google-antigravity-el-agente-personalizado-consume-4.html" rel="noopener noreferrer">Antigravity y la cuota</a>)</li>
+<li><strong>Code Mode mantiene fijo el contexto de herramientas:</strong> en el caso de Cloudflare, las definiciones ocupan unos 1.000 tokens frente a unos 1,17 millones del servidor equivalente, con una reducción del 99,9 % en tokens de entrada. No mide tasa de éxito ni latencia. (<a href="../p/2026-12-02-code-mode-dar-a-un-agente-una-api-entera-en-unos-1-0.html" rel="noopener noreferrer">Code Mode y su API</a>)</li>
+<li><strong>Cada petición concurrente puede llevar su propia identidad en Node:</strong> en NestJS, dos peticiones locales conservan cada una su <code>operationId</code>, pero el test usa un gate sintético y no un proveedor real. (<a href="../p/2026-12-06-aislar-peticiones-de-ia-concurrentes-en-nestjs-con-a.html" rel="noopener noreferrer">NestJS con AsyncLocalStorage</a>)</li>
+<li><strong>Medir antes de cambiar de modelo:</strong> TreeRing registra cada llamada de herramienta. Sus umbrales (3 fallos seguidos, 50 KB de salida o 40 llamadas por petición) son reglas heurísticas del autor, no resultados medidos. (<a href="../p/2026-12-07-que-hacia-realmente-mi-agente-de-codigo-y-por-que-un.html" rel="noopener noreferrer">TreeRing y trazas de agentes</a>)</li>
+<li><strong>Copilot en VS Code pide Node.js 22 para Browser Use, que sigue en preview:</strong> el anuncio es de producto y no trae comparativas. (<a href="../p/2026-12-05-novedades-de-github-copilot-en-vs-code-versiones-de.html" rel="noopener noreferrer">Novedades de Copilot en VS Code</a>)</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs2">
+  <div>
+    <h2 id="gs2" class="apartado"><span class="num">2</span>Cómo ha evolucionado</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>2026-11:</strong> empezamos con herramientas para atribuir y revisar cambios de agentes en el IDE (<a href="../p/2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e.html" rel="noopener noreferrer">SmartLens</a>), y enseguida aparecen los riesgos de seguridad de esa misma operativa (<a href="../p/2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html" rel="noopener noreferrer">Claude Code y secretos</a>) y los de coste, tanto por modelo (<a href="../p/2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html" rel="noopener noreferrer">Tarea barata en modelo caro</a>) como por contexto de MCP (<a href="../p/2026-11-29-medi-el-coste-de-contexto-de-13-658-servidores-mcp-l.html" rel="noopener noreferrer">Coste de contexto de servidores MCP</a>).</li>
+<li><strong>2026-11:</strong> la conversación se desplaza a la verificación: Athena comprueba llamadores y deshace cambios (<a href="../p/2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi.html" rel="noopener noreferrer">Athena v1.4.0</a>), y WebMCP valida contratos de herramientas antes de la invocación (<a href="../p/2026-11-30-demo-minima-de-webmcp-en-chrome-herramientas-tipadas.html" rel="noopener noreferrer">Demo de WebMCP</a>).</li>
+<li><strong>2026-12:</strong> el foco pasa a la arquitectura: Code Mode frente a exponer endpoints uno a uno (<a href="../p/2026-12-02-code-mode-dar-a-un-agente-una-api-entera-en-unos-1-0.html" rel="noopener noreferrer">Code Mode</a>), la discusión sobre si MCP sigue siendo útil (<a href="../p/2026-12-02-esta-muerto-mcp-en-2026-por-que-las-empresas-siguen.html" rel="noopener noreferrer">¿Está muerto MCP en 2026?</a>) y los agentes tipados para Spring (<a href="../p/2026-12-04-spring-ai-agent-fundamentos-de-agentes-tipados-para.html" rel="noopener noreferrer">Spring AI Agent</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs3">
+  <div>
+    <h2 id="gs3" class="apartado"><span class="num">3</span>Qué quedó antiguo o superado</h2>
+    <div class="cuerpo-guia">
+<p>Todas las hojas están en estado <code>activo</code>, así que no hay nada que sustituir. Varias siguen en fase de prueba: Spring AI Agent es experimental y en incubación (<a href="../p/2026-12-04-spring-ai-agent-fundamentos-de-agentes-tipados-para.html" rel="noopener noreferrer">Spring AI Agent</a>), y las ventanas de chat y el Inbox mode de Copilot están en preview o experimentales (<a href="../p/2026-12-05-novedades-de-github-copilot-en-vs-code-versiones-de.html" rel="noopener noreferrer">Novedades de Copilot</a>). Conviene tratarlas como vigentes pero no estables.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs4">
+  <div>
+    <h2 id="gs4" class="apartado"><span class="num">4</span>Qué falta por confirmar</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Coste de MCP en dinero:</strong> la cifra en dólares depende de la caché y de si las definiciones se reenvían en cada turno. No hay facturación real publicada.</li>
+<li><strong>Antigravity:</strong> no está claro si un prompt añadido por ACP entra en el multiplicador, y la explicación oficial fue un único comentario que luego se revirtió (<a href="../p/2026-11-30-google-antigravity-el-agente-personalizado-consume-4.html" rel="noopener noreferrer">Antigravity y la cuota</a>).</li>
+<li><strong>Límites de Mistral Vibe:</strong> la página no publica límites de tokens, sesiones ni tamaño de repositorio, así que no se puede estimar el coste de una tarea grande (<a href="../p/2026-12-06-mistral-vibe-agente-de-programacion-para-bases-de-co.html" rel="noopener noreferrer">Mistral Vibe</a>).</li>
+<li><strong>Calidad del trabajo de agentes:</strong> casi ninguna hoja mide si el código generado funciona tras el merge. La medida de producción sigue pendiente.</li>
+</ul>
+    </div>
+  </div>
+</section>
+</div>
+<section class="lateral lateral-guia" aria-labelledby="gs5">
+  <h2 id="gs5" class="apartado"><span class="num">5</span>Las piezas, de la más reciente a la más antigua</h2>
+  <ul class="entradas">
+        <li class="entrada" data-id="124f5a14f5e6" data-buscar="¿que hacia realmente mi agente de codigo? (y por que un modelo mas barato solia bastar) what was my coding agent actually doing? (and why a cheaper model was often enough) dev.to eficiencia y costes arneses y orquestacion evaluacion y benchmarks herramientas y flujos ia verificacion ejecutable claude code" data-temas="eficiencia-y-costes coding-y-devtools" data-herramientas="claude"><span class="fecha">7-12-26</span><span><a href="../p/2026-12-07-que-hacia-realmente-mi-agente-de-codigo-y-por-que-un.html">¿Qué hacía realmente mi agente de código? (y por qué un modelo más barato solía bastar)</a></span><span class="pie">dev.to, 5 min</span></li>
+        <li class="entrada" data-id="ac451e83741b" data-buscar="aislar peticiones de ia concurrentes en nestjs con asynclocalstorage keep concurrent ai requests separate in nestjs with asynclocalstorage dev.to agentes y orquestadores arneses y orquestacion herramientas y flujos ia" data-temas="agentes-y-orquestadores" data-herramientas=""><span class="fecha">6-12-26</span><span><a href="../p/2026-12-06-aislar-peticiones-de-ia-concurrentes-en-nestjs-con-a.html">Aislar peticiones de IA concurrentes en NestJS con AsyncLocalStorage</a></span><span class="pie">dev.to, 7 min</span></li>
+        <li class="entrada" data-id="5e0b8e738453" data-buscar="mistral vibe: agente de programacion para bases de codigo enormes mistral vibe: the coding agent for chonky codebases mistral.ai coding y devtools arneses y orquestacion github copilot herramientas y flujos ia" data-temas="coding-y-devtools agentes-y-orquestadores" data-herramientas=""><span class="fecha">6-12-26</span><span><a href="../p/2026-12-06-mistral-vibe-agente-de-programacion-para-bases-de-co.html">Mistral Vibe: agente de programación para bases de código enormes</a></span><span class="pie">mistral.ai, 6 min</span></li>
+        <li class="entrada" data-id="9d249009f4cc" data-buscar="novedades de github copilot en vs code: versiones de noviembre de 2026 github copilot in vs code, november 2026 releases blog.github.com coding y devtools arneses y orquestacion github copilot herramientas y flujos ia github copilot" data-temas="coding-y-devtools agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas="copilot"><span class="fecha">5-12-26</span><span><a href="../p/2026-12-05-novedades-de-github-copilot-en-vs-code-versiones-de.html">Novedades de GitHub Copilot en VS Code: versiones de noviembre de 2026</a></span><span class="pie">blog.github.com, 6 min</span></li>
+        <li class="entrada" data-id="1cf085d0bfaa" data-buscar="spring ai agent: fundamentos de agentes tipados para java y kotlin introducing spring ai agent: type-safe agentic foundations for java and kotlin spring.io agentes y orquestadores arneses y orquestacion herramientas y flujos ia memoria de agentes" data-temas="agentes-y-orquestadores coding-y-devtools" data-herramientas=""><span class="fecha">4-12-26</span><span><a href="../p/2026-12-04-spring-ai-agent-fundamentos-de-agentes-tipados-para.html">Spring AI Agent: fundamentos de agentes tipados para Java y Kotlin</a></span><span class="pie">spring.io, 6 min</span></li>
+        <li class="entrada" data-id="13a779a92103" data-buscar="objeciones a la «ia»: la lista personal contra los llm objections to &quot;ai&quot; eugenrochko.com evaluacion, fiabilidad y seguridad evaluacion y benchmarks herramientas y flujos ia" data-temas="evaluacion-y-seguridad herramientas-y-dia-a-dia" data-herramientas=""><span class="fecha">4-12-26</span><span><a href="../p/2026-12-04-objeciones-a-la-ia-la-lista-personal-contra-los-llm.html">Objeciones a la «IA»: la lista personal contra los LLM</a></span><span class="pie">eugenrochko.com, 6 min</span></li>
+        <li class="entrada" data-id="e76a035dd753" data-buscar="code mode: dar a un agente una api entera en unos 1.000 tokens code mode: give agents an entire api in 1,000 tokens blog.cloudflare.com agentes y orquestadores arneses y orquestacion herramientas y flujos ia ingenieria de contexto" data-temas="agentes-y-orquestadores eficiencia-y-costes prompting-y-contexto" data-herramientas=""><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-code-mode-dar-a-un-agente-una-api-entera-en-unos-1-0.html">Code Mode: dar a un agente una API entera en unos 1.000 tokens</a></span><span class="pie">blog.cloudflare.com, 8 min</span></li>
+        <li class="entrada" data-id="519d209c1782" data-buscar="¿esta muerto mcp en 2026? por que las empresas siguen necesitandolo is mcp dead in 2026? why enterprises still need mcp tyk.io agentes y orquestadores arneses y orquestacion herramientas y flujos ia ingenieria de contexto" data-temas="agentes-y-orquestadores eficiencia-y-costes evaluacion-y-seguridad" data-herramientas=""><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-esta-muerto-mcp-en-2026-por-que-las-empresas-siguen.html">¿Está muerto MCP en 2026? Por qué las empresas siguen necesitándolo</a></span><span class="pie">tyk.io, 11 min</span></li>
+        <li class="entrada" data-id="4f6cf3977322" data-buscar="de una sesion de claude code a un equipo de agentes from one claude code session to a team of agents rjcorwin.github.io agentes y orquestadores arneses y orquestacion herramientas y flujos ia memoria de agentes verificacion ejecutable claude code" data-temas="agentes-y-orquestadores coding-y-devtools" data-herramientas="claude"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-de-una-sesion-de-claude-code-a-un-equipo-de-agentes.html">De una sesión de Claude Code a un equipo de agentes</a></span><span class="pie">rjcorwin.github.io, 6 min</span></li>
+        <li class="entrada" data-id="bac68c4c09ff" data-buscar="lenny&#x27;s podcast: «la programacion ya esta resuelta, ¿y ahora que hacemos?» lenny&#x27;s podcast: coding is solved—now what do we do? - simon willison simonwillison.net prompting y contexto arneses y orquestacion herramientas y flujos ia ingenieria de contexto" data-temas="prompting-y-contexto coding-y-devtools" data-herramientas=""><span class="fecha">30-11-26</span><span><a href="../p/2026-11-30-lenny-s-podcast-la-programacion-ya-esta-resuelta-y-a.html">Lenny&#x27;s Podcast: «La programación ya está resuelta, ¿y ahora qué hacemos?»</a></span><span class="pie">simonwillison.net, 4 min</span></li>
+        <li class="entrada" data-id="319c1a171324" data-buscar="google antigravity: el agente personalizado consume 4 veces mas cuota por token google antigravity acp using &quot;custom-agent&quot; consumes 4x quota per token github.com eficiencia y costes arneses y orquestacion herramientas y flujos ia antigravity cli" data-temas="eficiencia-y-costes coding-y-devtools agentes-y-orquestadores" data-herramientas="antigravity"><span class="fecha">30-11-26</span><span><a href="../p/2026-11-30-google-antigravity-el-agente-personalizado-consume-4.html">Google Antigravity: el agente personalizado consume 4 veces más cuota por token</a></span><span class="pie">github.com, 5 min</span></li>
+        <li class="entrada" data-id="2c36f104db50" data-buscar="athena v1.4.0: comprobar los llamadores, verificar ediciones de ia y deshacer fallos bit a bit your git diff says it is safe. why i built athena v1.4.0 to check the callers, verify ai edits, and roll back failures bit-for-bit dev.to coding y devtools herramientas y flujos ia ingenieria de contexto verificacion ejecutable claude code codex" data-temas="coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude codex"><span class="fecha">30-11-26</span><span><a href="../p/2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi.html">Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit</a></span><span class="pie">dev.to, 6 min</span></li>
+        <li class="entrada" data-id="2aa2ed0a1705" data-buscar="demo minima de webmcp en chrome: herramientas tipadas, probadas en headless y usadas por un agente a minimal webmcp demo in chrome: typed, tested headless, and driven by an agent dev.to agentes y orquestadores evaluacion y benchmarks herramientas y flujos ia verificacion ejecutable" data-temas="agentes-y-orquestadores coding-y-devtools evaluacion-y-seguridad" data-herramientas=""><span class="fecha">30-11-26</span><span><a href="../p/2026-11-30-demo-minima-de-webmcp-en-chrome-herramientas-tipadas.html">Demo mínima de WebMCP en Chrome: herramientas tipadas, probadas en headless y usadas por un agente</a></span><span class="pie">dev.to, 7 min</span></li>
+        <li class="entrada" data-id="a2562fd8830a" data-buscar="medi el coste de contexto de 13.658 servidores mcp: la mayoria son baratos, unos pocos se comen toda la ventana i measured the context cost of 13,658 live mcp servers — most are cheap, a few eat your whole window dev.to prompting y contexto arneses y orquestacion herramientas y flujos ia ingenieria de contexto" data-temas="prompting-y-contexto eficiencia-y-costes agentes-y-orquestadores" data-herramientas=""><span class="fecha">29-11-26</span><span><a href="../p/2026-11-29-medi-el-coste-de-contexto-de-13-658-servidores-mcp-l.html">Medí el coste de contexto de 13.658 servidores MCP: la mayoría son baratos, unos pocos se comen toda la ventana</a></span><span class="pie">dev.to, 6 min</span></li>
+        <li class="entrada" data-id="2edd112e3eb3" data-buscar="¿tu tarea mas barata de ia corre en tu modelo mas caro? is your cheapest ai task running on your most expensive model? dev.to eficiencia y costes arneses y orquestacion herramientas y flujos ia scaffolding modelos debiles" data-temas="eficiencia-y-costes agentes-y-orquestadores coding-y-devtools" data-herramientas=""><span class="fecha">28-11-26</span><span><a href="../p/2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html">¿Tu tarea más barata de IA corre en tu modelo más caro?</a></span><span class="pie">dev.to, 5 min</span></li>
+        <li class="entrada" data-id="52bee24c1293" data-buscar="la opcion «no volver a preguntar» de claude code guarda secretos en texto plano claude code&#x27;s &quot;don&#x27;t ask again&quot; option saves secrets to a file that ends up on github daily.dev coding y devtools arneses y orquestacion github copilot herramientas y flujos ia claude code" data-temas="coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude"><span class="fecha">27-11-26</span><span><a href="../p/2026-11-27-la-opcion-no-volver-a-preguntar-de-claude-code-guard.html">La opción «no volver a preguntar» de Claude Code guarda secretos en texto plano</a></span><span class="pie">daily.dev, 5 min</span></li>
+        <li class="entrada" data-id="b2da78e39db7" data-buscar="smartlens: atribuir los cambios de agentes de ia en el ide para revisar, aprender y medir riesgo smartlens: turning ai agent changes into learning, review, and risk signals in the ide arxiv.org coding y devtools github copilot herramientas y flujos ia verificacion ejecutable" data-temas="coding-y-devtools agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas=""><span class="fecha">25-11-26</span><span><a href="../p/2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e.html">SmartLens: atribuir los cambios de agentes de IA en el IDE para revisar, aprender y medir riesgo</a></span><span class="pie">arxiv.org, 11 min</span></li>
+      </ul>
+</section>
+</div>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Guía">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

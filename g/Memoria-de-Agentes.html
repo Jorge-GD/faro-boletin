@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Memoria de Agentes. Faro de Alejandría</title>
+<meta name="description" content="Guía de Memoria de Agentes: lo demostrado y las piezas que la sostienen.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html" aria-current="page">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina rejilla" aria-labelledby="g-nombre">
+  <div>
+    <p class="rastro"><a href="../biblioteca.html?entrada=concepto">Biblioteca, por concepto</a><span>Agentes y Orquestadores</span></p>
+    <h1 id="g-nombre">Memoria de Agentes</h1>
+    <p class="rotulo">17 piezas</p>
+  </div>
+</section>
+
+<div class="con-lateral">
+<div>
+<section class="rejilla" aria-labelledby="gs1">
+  <div>
+    <h2 id="gs1" class="apartado"><span class="num">1</span>Lo demostrado hoy</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>El progreso lo mide un verificador externo:</strong> AutoFyn reinicia la sesión en cada ronda y solo reintroduce memoria persistente, informes y estado del repositorio. En IMO 2026, GLM 5.2 pasó de 20,7 a 32,0 sin cambiar de modelo, aunque la fuente no aísla si el bucle produce la mejora por sí solo (<a href="../p/2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html" rel="noopener noreferrer">AutoFyn</a>).</li>
+<li><strong>La compactación de contexto borra las restricciones laterales:</strong> los compactadores evaluados retienen solo el 17 % de las restricciones inyectadas de media. Un extractor separado, que las mantiene fuera del resumen, logra &gt;90 % de retención sin tocar el compactador (<a href="../p/2026-07-31-la-compactacion-de-contexto-silencia-restricciones-l.html" rel="noopener noreferrer">CONPACT</a>).</li>
+<li><strong>Las reglas en prosa se pudren, y las que se convierten en código aguantan:</strong> en un registro de 375 tickets de producción, los fallos repetidos por reflejos de herramientas suman 9,87 % (37/375). La fuente recomienda pasar a test o lint las reglas que se repiten (<a href="../p/2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu.html" rel="noopener noreferrer">AGENTS.md</a>).</li>
+<li><strong>Los checkpoints atómicos evitan ediciones inventadas:</strong> git-<button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> guarda cada turno y cada snapshot como objetos de Git. Frente a Pi resuelve 79/89 tareas contra 76/89, pero con p = 0,549 no es una diferencia demostrada (<a href="../p/2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html" rel="noopener noreferrer">git-harness</a>).</li>
+<li><strong>Las reglas evolucionadas ahorran código sin perder aciertos:</strong> con GPT-5.3-codex en BigCodeBench, RuleEvolve sube los aciertos de 0,47 a 0,49 y baja las líneas de 35,7 a 12,6 (<a href="../p/2026-09-30-ruleevolve-reglas-de-codigo-que-evolucionan-solas-pa.html" rel="noopener noreferrer">RuleEvolve</a>).</li>
+<li><strong>Separar hechos antes de recuperar funciona mejor que el top-k por similitud:</strong> con Qwen3-8B en LoCoMo, xMemory marca BLEU 34,48 frente a 27,95 del <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> vectorial, usando 4.711 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> por consulta frente a 8.633 (<a href="../p/2026-12-02-mas-alla-de-rag-para-la-memoria-de-agentes-recuperac.html" rel="noopener noreferrer">xMemory</a>).</li>
+<li><strong>Un arnés complejo no gana a una sesión mínima:</strong> en ingeniería de ML autónoma, con el mismo modelo base y el mismo tiempo, los arneses abiertos no superan a la sesión de código mínima. Según el paper, el modelo base y el entorno explican el resultado (<a href="../p/2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html" rel="noopener noreferrer">arnés MLE</a>).</li>
+<li><strong>Una nota de memoria se corrige contrastándola con el original:</strong> en el diseño del fabricante, la nota es una predicción y la corrige el contraste con la transcripción, no escribir más. En su corpus interno, el rendimiento sube de 13 % a 48 % de criterios tras 128 sesiones de dreaming, con evaluación interna (<a href="../p/2026-11-06-los-componentes-de-la-memoria-de-un-agente-como-deci.html" rel="noopener noreferrer">memoria de agentes</a>).</li>
+<li><strong>Gobernar por el canal de mensajes reduce fallos, pero sin significancia corregida:</strong> yoars baja el fallo total de coordinación de 42 % a 13 %, aunque con la corrección por nueve pruebas el p ajustado es .057 (<a href="../p/2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html" rel="noopener noreferrer">yoars</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs2">
+  <div>
+    <h2 id="gs2" class="apartado"><span class="num">2</span>Cómo ha evolucionado</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>2026-07:</strong> AutoFyn traslada la mejora del peso del modelo al andamiaje (<a href="../p/2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html" rel="noopener noreferrer">AutoFyn</a>). CONPACT mide qué restricciones sobreviven a la compactación (<a href="../p/2026-07-31-la-compactacion-de-contexto-silencia-restricciones-l.html" rel="noopener noreferrer">CONPACT</a>).</li>
+<li><strong>2026-08:</strong> Dr. Claw envuelve CLI existentes con estado persistente y skills. Con gpt-5.4 vía codex, la completitud de research sube de 0,873 a 0,952 (<a href="../p/2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar.html" rel="noopener noreferrer">Dr. Claw</a>). Gated-Memory Routing propone guardar solo los pasos del historial que aportan algo (<a href="../p/2026-08-31-gated-memory-routing-decidir-que-conservar-del-histo.html" rel="noopener noreferrer">Gated-Memory Routing</a>).</li>
+<li><strong>2026-09:</strong> Llega el estudio de arneses de MLE (<a href="../p/2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html" rel="noopener noreferrer">arnés MLE</a>) y RuleEvolve, con el patrón de pool, mutación y selección con tests (<a href="../p/2026-09-30-ruleevolve-reglas-de-codigo-que-evolucionan-solas-pa.html" rel="noopener noreferrer">RuleEvolve</a>).</li>
+<li><strong>2026-10:</strong> yoars convierte las reglas en propiedades del canal de comunicación y no en instrucciones del prompt (<a href="../p/2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html" rel="noopener noreferrer">yoars</a>).</li>
+<li><strong>2026-11:</strong> Un diseño de memoria separa la captura en sesión de la reorganización offline (<a href="../p/2026-11-06-los-componentes-de-la-memoria-de-un-agente-como-deci.html" rel="noopener noreferrer">memoria de agentes</a>). Spring AI 2.1 introduce la pausa para aprobación humana que sobrevive a un reinicio (<a href="../p/2026-11-24-humano-en-el-bucle-con-spring-ai-2-1-llamadas-a-herr.html" rel="noopener noreferrer">Spring AI 2.1</a>). EvoLink-Bench evalúa agentes que deben reutilizar lo aprendido entre tareas dependientes (<a href="../p/2026-11-25-evolink-bench-evaluar-agentes-que-evolucionan-en-sec.html" rel="noopener noreferrer">EvoLink-Bench</a>).</li>
+<li><strong>2026-12:</strong> Un desarrollador relata pasar de una sesión de Claude Code a un equipo de agentes, donde el cuello de botella pasa a ser repartir y revisar el trabajo (<a href="../p/2026-12-02-de-una-sesion-de-claude-code-a-un-equipo-de-agentes.html" rel="noopener noreferrer">equipo de agentes</a>). Spring AI Agent aparece en su versión 0.8.0, todavía experimental (<a href="../p/2026-12-04-spring-ai-agent-fundamentos-de-agentes-tipados-para.html" rel="noopener noreferrer">Spring AI Agent</a>). Un servidor <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> con permisos por persona muestra límites de diseño como el tope de instrucciones (<a href="../p/2026-12-07-una-base-de-conocimiento-para-claude-chatgpt-y-codex.html" rel="noopener noreferrer">CoDNA</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs3">
+  <div>
+    <h2 id="gs3" class="apartado"><span class="num">3</span>Qué quedó antiguo o superado</h2>
+    <div class="cuerpo-guia">
+<p>Ninguna hoja aparece como <code>superado</code>. Gated-Memory Routing está <code>enfriandose</code>: su idea de filtrar el historial sigue siendo válida, pero el método completo exige entrenar un router y no mide latencia ni memoria. Para aplicar esa idea hoy, las hojas activas de xMemory y git-harness dan pistas más prácticas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs4">
+  <div>
+    <h2 id="gs4" class="apartado"><span class="num">4</span>Qué falta por confirmar</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Ablaciones:</strong> AutoFyn y Dr. Claw no aíslan qué componente produce la mejora, así que no sabemos si el bucle o el andamiaje explican el resultado.</li>
+<li><strong>Diferencias pequeñas:</strong> git-harness usa un solo seed, con segunda pasada de ajuste sobre el mismo benchmark. El 91,0 % de aciertos de caché y el 100 % de recall salen de escenarios sintéticos.</li>
+<li><strong>Modelos pequeños:</strong> ninguna hoja mide Haiku ni Luna. RuleEvolve lo advierte expresamente, así que los números no se pueden trasladar.</li>
+<li><strong>Evidencia propia de autor:</strong> el registro de 375 tickets y el corpus de Stainless son datos internos sin grupo de control. El estudio de yoars lo construyeron sus propios autores.</li>
+<li><strong>Coste y calidad:</strong> el ensayo de RAG y la experiencia del equipo de agentes no publican métricas de calidad ni coste medido.</li>
+<li><strong>Restricciones con estructura:</strong> en SWE-Natural ningún compactador retiene más del 28,6 %. Falta comprobar si el extractor se sostiene fuera de los escenarios controlados.</li>
+</ul>
+    </div>
+  </div>
+</section>
+</div>
+<section class="lateral lateral-guia" aria-labelledby="gs5">
+  <h2 id="gs5" class="apartado"><span class="num">5</span>Las piezas, de la más reciente a la más antigua</h2>
+  <ul class="entradas">
+        <li class="entrada" data-id="b800bcc8a02d" data-buscar="una base de conocimiento para claude, chatgpt y codex: cinco lecciones de un servidor mcp con permisos por persona one knowledge base under claude, chatgpt and codex: what building an mcp server with per-person permissions taught us dev.to agentes y orquestadores arneses y orquestacion ingenieria de contexto memoria de agentes claude code codex" data-temas="agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas="claude codex"><span class="fecha">7-12-26</span><span><a href="../p/2026-12-07-una-base-de-conocimiento-para-claude-chatgpt-y-codex.html">Una base de conocimiento para Claude, ChatGPT y Codex: cinco lecciones de un servidor MCP con permisos por persona</a></span><span class="pie">dev.to, 11 min</span></li>
+        <li class="entrada" data-id="f141579e806b" data-buscar="por que tu agents.md se pudre: el techo del 9,87% y cuando convertir una regla en codigo why your agents.md rots: the 9.87% reflex ceiling, the d &lt; n * c law, and keeping agent guardrails fresh after compaction dev.to prompting y contexto deriva de contexto ingenieria de contexto memoria de agentes verificacion ejecutable" data-temas="prompting-y-contexto agentes-y-orquestadores coding-y-devtools" data-herramientas=""><span class="fecha">6-12-26</span><span><a href="../p/2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu.html">Por qué tu AGENTS.md se pudre: el techo del 9,87 % y cuándo convertir una regla en código</a></span><span class="pie">dev.to, 11 min</span></li>
+        <li class="entrada" data-id="1cf085d0bfaa" data-buscar="spring ai agent: fundamentos de agentes tipados para java y kotlin introducing spring ai agent: type-safe agentic foundations for java and kotlin spring.io agentes y orquestadores arneses y orquestacion herramientas y flujos ia memoria de agentes" data-temas="agentes-y-orquestadores coding-y-devtools" data-herramientas=""><span class="fecha">4-12-26</span><span><a href="../p/2026-12-04-spring-ai-agent-fundamentos-de-agentes-tipados-para.html">Spring AI Agent: fundamentos de agentes tipados para Java y Kotlin</a></span><span class="pie">spring.io, 6 min</span></li>
+        <li class="entrada" data-id="8f30e0c977dd" data-buscar="mas alla de rag para la memoria de agentes: recuperacion por desacoplamiento y agregacion beyond rag for agent memory: retrieval by decoupling and aggregation arxiv.org agentes y orquestadores evaluacion y benchmarks ingenieria de contexto memoria de agentes" data-temas="agentes-y-orquestadores prompting-y-contexto" data-herramientas=""><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-mas-alla-de-rag-para-la-memoria-de-agentes-recuperac.html">Más allá de RAG para la memoria de agentes: recuperación por desacoplamiento y agregación</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="4f6cf3977322" data-buscar="de una sesion de claude code a un equipo de agentes from one claude code session to a team of agents rjcorwin.github.io agentes y orquestadores arneses y orquestacion herramientas y flujos ia memoria de agentes verificacion ejecutable claude code" data-temas="agentes-y-orquestadores coding-y-devtools" data-herramientas="claude"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-de-una-sesion-de-claude-code-a-un-equipo-de-agentes.html">De una sesión de Claude Code a un equipo de agentes</a></span><span class="pie">rjcorwin.github.io, 6 min</span></li>
+        <li class="entrada" data-id="3dd5a7c6e099" data-buscar="¿ha muerto rag? contexto largo, grep y el fin de la base de datos vectorial obligatoria is rag dead? long context, grep, and the end of the mandatory vector db akitaonrails.com prompting y contexto evaluacion y benchmarks ingenieria de contexto memoria de agentes claude code" data-temas="prompting-y-contexto eficiencia-y-costes" data-herramientas="claude"><span class="fecha">2-12-26</span><span><a href="../p/2026-12-02-ha-muerto-rag-contexto-largo-grep-y-el-fin-de-la-bas.html">¿Ha muerto RAG? Contexto largo, grep y el fin de la base de datos vectorial obligatoria</a></span><span class="pie">akitaonrails.com, 10 min</span></li>
+        <li class="entrada" data-id="e21b7466a8f4" data-buscar="git-harness: un arnes de agente de codigo que usa git como almacen de sesiones everything is a commit: git-harness, a git-native coding agent harness arxiv.org agentes y orquestadores arneses y orquestacion deriva de contexto ingenieria de contexto memoria de agentes claude code" data-temas="agentes-y-orquestadores prompting-y-contexto eficiencia-y-costes" data-herramientas="claude"><span class="fecha">1-12-26</span><span><a href="../p/2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html">git-harness: un arnés de agente de código que usa Git como almacén de sesiones</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="7e489d2c9489" data-buscar="evolink-bench: evaluar agentes que evolucionan en secuencias de tareas largas y dependientes evolink-bench: a benchmark for evaluating self-evolving agents in long-horizon interdependent task streams arxiv.org agentes y orquestadores arneses y orquestacion evaluacion y benchmarks memoria de agentes" data-temas="agentes-y-orquestadores modelos-y-benchmarks" data-herramientas=""><span class="fecha">25-11-26</span><span><a href="../p/2026-11-25-evolink-bench-evaluar-agentes-que-evolucionan-en-sec.html">EvoLink-Bench: evaluar agentes que evolucionan en secuencias de tareas largas y dependientes</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="a283193da833" data-buscar="humano en el bucle con spring ai 2.1: llamadas a herramientas que sobreviven a un reinicio human in the loop with spring ai 2.1: tool calls that survive a restart spring.io agentes y orquestadores arneses y orquestacion memoria de agentes verificacion ejecutable" data-temas="agentes-y-orquestadores evaluacion-y-seguridad" data-herramientas=""><span class="fecha">24-11-26</span><span><a href="../p/2026-11-24-humano-en-el-bucle-con-spring-ai-2-1-llamadas-a-herr.html">Humano en el bucle con Spring AI 2.1: llamadas a herramientas que sobreviven a un reinicio</a></span><span class="pie">spring.io, 9 min</span></li>
+        <li class="entrada" data-id="d8887a09bc5e" data-buscar="los componentes de la memoria de un agente: como decidir que recordar y como «sonar» para corregir errores the components of agent memory anthropic.com prompting y contexto deriva de contexto ingenieria de contexto memoria de agentes verificacion ejecutable" data-temas="prompting-y-contexto agentes-y-orquestadores" data-herramientas=""><span class="fecha">6-11-26</span><span><a href="../p/2026-11-06-los-componentes-de-la-memoria-de-un-agente-como-deci.html">Los componentes de la memoria de un agente: cómo decidir qué recordar y cómo «soñar» para corregir errores</a></span><span class="pie">anthropic.com, 14 min</span></li>
+        <li class="entrada" data-id="5cd49ccf7451" data-buscar="yoars: gobernar equipos humano-agente mediante el protocolo de mensajes getting a grip: operating human-agent software teams through governed messages arxiv.org eficiencia y costes github copilot memoria de agentes scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores" data-herramientas=""><span class="fecha">31-10-26</span><span><a href="../p/2026-10-31-yoars-gobernar-equipos-humano-agente-mediante-el-pro.html">yoars: gobernar equipos humano-agente mediante el protocolo de mensajes</a></span><span class="pie">arxiv.org, 10 min</span></li>
+        <li class="entrada" data-id="d4e1acbd4cf5" data-buscar="ruleevolve: reglas de codigo que evolucionan solas para agentes de programacion self-evolving coding rules for ai coding agents arxiv.org agentes y orquestadores evaluacion y benchmarks ingenieria de contexto memoria de agentes verificacion ejecutable" data-temas="agentes-y-orquestadores prompting-y-contexto" data-herramientas=""><span class="fecha">30-9-26</span><span><a href="../p/2026-09-30-ruleevolve-reglas-de-codigo-que-evolucionan-solas-pa.html">RuleEvolve: reglas de código que evolucionan solas para agentes de programación</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="cffce8d944db" data-buscar="¿cuanto arnes necesita un agente fuerte para ingenieria de ml autonoma? how much of a harness does a strong agent need for autonomous ml engineering? arxiv.org eficiencia y costes evaluacion y benchmarks memoria de agentes scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores" data-herramientas=""><span class="fecha">30-9-26</span><span><a href="../p/2026-09-30-cuanto-arnes-necesita-un-agente-fuerte-para-ingenier.html">¿Cuánto arnés necesita un agente fuerte para ingeniería de ML autónoma?</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="ce355ed725f8" data-buscar="dr. claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills dr. claw: an ai scientist workspace for vibe research arxiv.org agentes y orquestadores ingenieria de contexto memoria de agentes scaffolding modelos debiles verificacion ejecutable claude code codex" data-temas="agentes-y-orquestadores eficiencia-y-costes" data-herramientas="claude codex"><span class="fecha">31-8-26</span><span><a href="../p/2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar.html">Dr. Claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada es-caducada" data-id="1ad1f7c0c9ba" data-buscar="gated-memory routing: decidir que conservar del historial para coordinar agentes sin inflar el coste learning what to retain: gated-memory routing for efficient collaboration in multi-agent llm systems arxiv.org agentes y orquestadores arneses y orquestacion evaluacion y benchmarks ingenieria de contexto memoria de agentes" data-temas="agentes-y-orquestadores eficiencia-y-costes prompting-y-contexto" data-herramientas=""><span class="fecha">31-8-26</span><span><a href="../p/2026-08-31-gated-memory-routing-decidir-que-conservar-del-histo.html">Gated-Memory Routing: decidir qué conservar del historial para coordinar agentes sin inflar el coste</a></span><span class="pie"><span class="estado-caducada">caducada</span>, arxiv.org, 7 min</span></li>
+        <li class="entrada" data-id="e81f855b1df1" data-buscar="autofyn: iteracion experta no parametrica para agentes de largo horizonte con memoria persistente autofyn technical report: non-parametric expert iteration for long-horizon agents arxiv.org eficiencia y costes deriva de contexto memoria de agentes scaffolding modelos debiles verificacion ejecutable" data-temas="eficiencia-y-costes agentes-y-orquestadores prompting-y-contexto" data-herramientas=""><span class="fecha">31-7-26</span><span><a href="../p/2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html">AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="c36c2f41b178" data-buscar="la compactacion de contexto silencia restricciones laterales: el benchmark conpact lost in context compaction: when llm systems drop side constraints arxiv.org prompting y contexto deriva de contexto ingenieria de contexto memoria de agentes verificacion ejecutable" data-temas="prompting-y-contexto eficiencia-y-costes" data-herramientas=""><span class="fecha">31-7-26</span><span><a href="../p/2026-07-31-la-compactacion-de-contexto-silencia-restricciones-l.html">La compactación de contexto silencia restricciones laterales: el benchmark CONPACT</a></span><span class="pie">arxiv.org, 8 min</span></li>
+      </ul>
+</section>
+</div>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Guía">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caché de prompts de Claude (5 min) frente a la de GPT (30 min): el coste de las pausas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="61444d911f5b" data-version="2" data-id="61444d911f5b" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">5</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 2 de diciembre de 2026</span><span>Pieza 5 de 8</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">Caché de prompts de Claude (5 min) frente a la de GPT (30 min): el coste de las pausas</h1>
+      <p class="titulo-original" lang="en">Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache">Original en requesty.ai</a>
+  <button type="button" class="boton" data-fav="61444d911f5b" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="61444d911f5b" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="61444d911f5b" data-titulo="Caché de prompts de Claude (5 min) frente a la de GPT (30 min): el coste de las pausas" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-02-cache-de-prompts-de-claude-5-min-frente-a-la-de-gpt">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>507 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un agente de codificación envía un prefijo de conversación creciente en cada turno. El <button type="button" class="glosario-termino" data-termino="prompt-caching" aria-expanded="false">prompt caching</button> hace que esto sea asumible al almacenar el prefijo y cobrar 0.05x el precio de entrada en las lecturas en lugar del precio completo. En producción, el caching reduce las facturas de codificación de Claude al 16.7 % del precio de lista, un ahorro del 83 %.</p>
+<p>La caché funciona mientras las solicitudes sigan llegando. Mientras el agente hace bucles por su cuenta, cada lectura de caché reinicia el temporizador y el prefijo se mantiene caliente. La factura se dispara cuando el agente se detiene y espera al desarrollador.</p>
+<p>Si un desarrollador lee un diff o va por un café durante 8 minutos, el TTL de 5 minutos de Claude expira. El siguiente turno paga 1.25x sobre todo el prefijo de la conversación. Eso equivale a 25x lo que habría costado una lectura en caliente. En una sesión de Claude Opus 5.5 de 210.000 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, una pausa de 8 minutos convierte una lectura de caché de $0.04 en una escritura de caché de $1.05. Esto ocurre en el 81 % de las pausas de Opus 5.5 en la ventana medida.</p>
+<p>GPT-6.1 Sol todavía tiene 22 minutos restantes en su reloj tras la misma pausa de 8 minutos. Sirve la lectura a 0.05x.</p>
+<p>A lo largo de 30 días de tráfico de agentes de codificación (del 24 de octubre al 22 de noviembre de 2026), el 23.1 % de la factura total de Claude en Claude Code, OpenCode, Codex, Pi y Kilo se fue a reconstruir cachés expiradas. En los modelos GPT en las mismas herramientas y la misma ventana, la cifra fue del 9.3 %.</p>
+<p>La diferencia no está causada por un comportamiento distinto de los desarrolladores. Las pausas de más de 5 minutos ocurren a la misma tasa en función de la duración de la sesión en ambas familias. Restringiendo a una única herramienta con identificadores de conversación persistentes en ambas familias (OpenCode), las reconstrucciones tras pausa representaron el 30.6 % de la factura de Claude frente al 11.3 % en GPT. En pausas de más de 30 minutos, OpenCode perdió exactamente la misma proporción en ambos modelos (3.7 % para 30 a 60 minutos, 6.7 % por encima de una hora). La diferencia provino enteramente de las pausas de 5 a 30 minutos: 20.2 % en Claude, 0.9 % en GPT.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>El precio es idéntico; el reloj no</h3>
+<p>Ambos laboratorios cobran los mismos multiplicadores de caché por token en sus modelos actuales. La diferencia viene del TTL por defecto.</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th></th>
+<th>Claude Opus 5.5 / Sonnet 5.5</th>
+<th>GPT-6.1 Sol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lectura de caché</td>
+<td>0.05x entrada</td>
+<td>0.05x entrada</td>
+</tr>
+<tr>
+<td>Escritura de caché (por defecto)</td>
+<td>1.25x entrada</td>
+<td>1.25x entrada</td>
+</tr>
+<tr>
+<td>TTL por defecto</td>
+<td>5 minutos</td>
+<td>30 minutos (mínimo)</td>
+</tr>
+<tr>
+<td>Opción de TTL más largo</td>
+<td>1 hora a 2.0x escritura</td>
+<td>12 horas a 2.5x escritura (Responses API)</td>
+</tr>
+<tr>
+<td>La lectura refresca el temporizador</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<h3>El precipicio a los 5 minutos frente al precipicio a los 30</h3>
+<p>Medir con qué frecuencia un turno continuado lee al menos el 90 % del prompt anterior desde la caché, graficado frente al tiempo transcurrido desde la última solicitud, revela dos precipicios distintos.</p>
+<p>En la API de Anthropic, la tasa de acierto completo se sitúa en el 98.4 % entre 4:45 y 5:00, y luego cae de un precipicio al 6.5 % entre 5:15 y 5:30. Vertex lo replica (del 92.2 % al 5.0 %). GPT-6.1 Sol en Azure mantiene el 95.8 % hasta los 27 a 29 minutos, alcanza el 52.5 % entre los minutos 29 y 31, y cae al 1.9 % entre los minutos 31 y 33.</p>
+<p>Bedrock ejecuta el mismo TTL de 5 minutos con un reloj ligeramente más indulgente. Medido de inicio a inicio, la tasa de acierto de Bedrock solo cae al 54.6 % en el minuto cinco. Anthropic y Vertex arrancan el reloj cuando comienza una solicitud, por lo que los turnos de razonamiento lento se comen los 5 minutos. Los turnos que se extienden más de 5 minutos expiran su propia caché, lo que representa el 0.19 % del gasto en entrada hoy.</p>
+<h3>Dónde se concentra el desperdicio</h3>
+<p>La mayoría de los ingenieros asumen que los grandes fallos de caché ocurren durante la noche. Los datos de producción dicen lo contrario. En Claude, las pausas entre 5 y 10 minutos se comen el 8.0 % de toda la factura de codificación. Ese único tramo de cinco minutos cuesta más que todas las pausas de más de una hora combinadas (5.3 %). Casi la mitad de todas las pérdidas por pausa en Claude ocurren dentro de los 15 minutos posteriores al último mensaje. Dos tercios ocurren dentro de los 30 minutos (15.2 % de la factura, frente al 0.8 % en GPT).</p>
+<p>Una vez que una pausa supera los 30 minutos, ambas cachés han desaparecido y las dos curvas convergen: 7.8 % en Claude, 8.5 % en GPT.</p>
+<h3>El coste por pausa</h3>
+<p>En Claude Opus 5.5, una única pausa de 5 a 30 minutos falla el 81 % de las veces sobre un prompt mediano de 207.000 tokens. Un fallo añade $1.06 en coste de escritura ($3.09 en p90), lo que hace que el coste esperado de cada pausa de 5 a 30 minutos sea de $0.86.</p>
+<p>Para comparar a precios equivalentes, Claude Sonnet 5.5 y GPT-6.1 Sol ambos tienen un precio de lista de $2 por millón de tokens de entrada y $10 por millón de tokens de salida. Cuando ocurre un fallo, el daño en dólares es prácticamente idéntico ($0.35 en Sonnet 5.5, $0.37 en GPT-6.1 Sol). La diferencia es la frecuencia: Sonnet 5.5 falla el 81.2 % de las pausas de 5 a 30 minutos, mientras que GPT-6.1 Sol falla el 2.3 %. Eso convierte una hoja de precios idéntica en $0.28 por pausa frente a $0.008, una diferencia de 34x.</p>
+<p>En un mes de 20 días laborables con cuatro pausas cortas al día, eso añade ~$23 al mes por puesto en Sonnet 5.5 frente a ~$0.66 en GPT-6.1 Sol. En Opus 5.5, el mismo patrón cuesta ~$69 al mes por desarrollador, o ~$1.380 al mes en un equipo de ingeniería de 20 personas.</p>
+<h3>La reproducción confirma que el TTL es el único factor</h3>
+<p>Reproducir las sesiones reales de cada familia bajo diferentes duraciones de caché (manteniendo fijos los prompts, los huecos y los multiplicadores de lectura) colapsa las dos familias sobre la misma línea. Con un valor por defecto de 30 minutos, las sesiones de Claude pierden un 8.7 %, idéntico al 8.7 % de GPT (y aproximadamente un 14 % por debajo del 23.1 % medido de Claude). Poner GPT en una caché de 5 minutos hace que su pérdida salte al 35.6 %.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Qué se midió</h3>
+<p>El análisis cubrió 30 días (del 24 de octubre al 22 de noviembre de 2026) de tráfico de codificación en producción en Claude Code, OpenCode, Codex, Pi y Kilo sobre Anthropic API, Bedrock, Vertex, OpenAI y Azure. Solo se utilizaron contadores de tokens y facturación, sin texto de prompt. Un fallo por pausa se define como un turno continuado tras un hueco de más de 5 minutos que lee menos del 10 % del prompt anterior desde la caché, con un precio calculado estrictamente como el coste evitable de escritura menos lectura.</p>
+<h3>El patrón se mantiene entre equipos</h3>
+<p>Entre las organizaciones de codificación activas (gasto mensual de $100+), el equipo mediano de Claude pierde el 23.3 % de su factura por pausas (IQR 11.1 % a 29.4 %, p90 34.7 %), frente al 7.8 % en GPT (IQR 3.1 % a 14.2 %). Restringiendo a pausas de 5 a 30 minutos, ~85 % de los equipos de Claude pierden más del 5 % de su factura, mientras que el 0 % de los equipos de GPT lo hacen.</p>
+<h3>Soluciones probadas y sus compromisos</h3>
+<p>Se probaron cinco soluciones en endpoints de Claude en vivo y se reprodujeron a lo largo de 30 días de tráfico de codificación:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Solución</th>
+<th>Ahorro neto en la factura de codificación de Claude</th>
+<th>Principal inconveniente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pings de keep-alive adaptativos (max_tokens: 0)</td>
+<td>~8 % a 9 % neto (12 % a 14 % bruto)</td>
+<td>Mantiene la última solicitud en memoria; límites de la API con max_tokens: 0</td>
+</tr>
+<tr>
+<td>2 pings fijos en cada turno principal inactivo</td>
+<td>~7 % a 9 % neto</td>
+<td>Desperdicia pings en hilos cortos</td>
+</tr>
+<tr>
+<td>Cambio en frío a 1h tras la primera pausa (turno ≥ 10)</td>
+<td>~5 % a 7 % neto</td>
+<td>Espera a que ocurra un fallo primero</td>
+</tr>
+<tr>
+<td>1h general desde el turno 1</td>
+<td>+1 % a +10 % (dependiente del modelo)</td>
+<td>El 87 % al 89 % de las sesiones pagan más</td>
+</tr>
+<tr>
+<td>Cambio a 1h a mitad de sesión con caché caliente</td>
+<td>~0 % (Anthropic API y Vertex)</td>
+<td>Reescribe todo el prompt a 2.0x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los pings de keep-alive adaptativos superan a cualquier opción de 1 hora. Tras 4.5 minutos de inactividad, se reenvía el cuerpo exacto de la última solicitud con max_tokens: 0 (eliminando stream: true) al mismo proveedor, región y credenciales. Las ejecuciones en vivo confirmaron 0 tokens de salida, 100 % de lecturas de prefijo y supervivencia en caliente más allá de los 13.5 minutos. Un ping resulta rentable siempre que las probabilidades de retorno superen lectura / (escritura - lectura), lo que equivale al 4.2 % en Opus 5.5 y Sonnet 5.5.</p>
+<p>Limitar los pings por profundidad de turno (0 en los primeros, 2 a 6 en hilos más profundos) recorta ~8 % a 9 % neto de la factura de codificación de Claude, cerrando más de la mitad de la diferencia de 14 puntos con GPT.</p>
+<h3>Tres límites de los pings de keep-alive</h3>
+<p>Anthropic documenta que max_tokens: 0 es rechazado con thinking.type: "enabled", <button type="button" class="glosario-termino" data-termino="structured-outputs" aria-expanded="false">structured outputs</button>, tool_choice forzado y Message Batches. Alterar los ajustes de thinking cambia la clave de caché, por lo que esas solicitudes necesitan cambio en frío o caché de 1 hora desde el turno 1. El <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> debe almacenar el cuerpo de la última solicitud durante hasta ~30 minutos. Los pings terminales después de que un desarrollador deja de trabajar no se aprovechan: el 43 % al 52 % de las sesiones largas gastaron más en pings de lo que ahorraron individualmente, incluso mientras el gasto agregado de codificación caía un 8 % a 9 %.</p>
+<h3>La trampa de la caché de 1 hora</h3>
+<p>Activar la caché de 1 hora desde el turno 1 cobra 2.0x en cada escritura, por lo que el 87 % al 89 % de las sesiones terminan pagando más. Cambiar una conversación caliente de 5 minutos a 1 hora a mitad de sesión sale mal: en ejecuciones en vivo, enviar un nuevo turno con marcadores de 1 hora contra una caché caliente de 5 minutos leyó 0 tokens y reescribió todo el prompt a 2.0x. En Anthropic API y Vertex, una escritura de 1 hora solo puede extender una entrada de 1 hora. AWS Bedrock fue una excepción no documentada en 4 de 4 ejecuciones, leyendo el prefijo de 5m y sobreviviendo 12 minutos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Para equipos que evalúan modelos</h3>
+<p>Deja de hacer benchmarks de modelos de codificación basándote solo en hojas de precio por token. Pruébalos a lo largo de jornadas reales de varias horas con pausas humanas, porque un reloj de 5 minutos convierte precios de etiqueta iguales en facturas mensuales muy diferentes. Expresado frente a una caché caliente perfecta que nunca expira, la pérdida del 23.1 % de Claude significa que pagas 1.30x la factura de caché caliente en tráfico de codificación, mientras que la pérdida del 9.3 % de GPT lo sitúa en 1.10x.</p>
+<h3>Para creadores de agentes de codificación</h3>
+<p>Deja las ejecuciones cortas y los <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> en 5 minutos. Añade un esquema de keep-alive con max_tokens: 0 limitado por profundidad de turno en los hilos principales a partir del turno 5. Donde max_tokens: 0 no esté soportado o no se pueda mantener el estado, cambia en frío a 1 hora en el primer turno tras un fallo de 5 minutos. Nunca actualices una caché caliente de 5 minutos a mitad de sesión en Anthropic API o Vertex.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Saca tus propios registros de uso y cuenta cada turno continuado después de 300 segundos donde cache_read_input_tokens cae cerca de cero y cache_creation_input_tokens se dispara al tamaño completo del prompt. Ese número es tu factura por pausas.</li>
+<li>Calcula la proporción: divide el coste total de esos picos de creación de caché entre tu gasto total de codificación del período.</li>
+<li>Si estás por encima del 10 %, prueba los pings de keep-alive adaptativos. Tras 4.5 minutos de inactividad en un hilo principal después del turno 5, reenvía el cuerpo de la última solicitud con max_tokens: 0 y stream eliminado. Confirma que la respuesta devuelve 0 tokens de salida y que el siguiente turno real lee desde la caché.</li>
+<li>Si max_tokens: 0 es rechazado para tu configuración (thinking activado, structured outputs, tool_choice forzado o batches), cambia en frío a caché de 1 hora en el primer turno tras una pausa de 5 minutos, cuando la caché ya ha desaparecido de todas formas. No cambies a mitad de sesión con una caché caliente.</li>
+<li>Haz seguimiento del resultado durante una semana. El objetivo es reducir tu proporción de factura por pausas entre 8 y 9 puntos porcentuales, que es lo que los datos de reproducción muestran que logran los pings adaptativos.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html">¿Tu tarea más barata de IA corre en tu modelo más caro?</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-02-esta-muerto-mcp-en-2026-por-que-las-empresas-siguen.html"><span>Anterior, edición del 2 de diciembre</span><b>¿Está muerto MCP en 2026? Por qué las empresas siguen necesitándolo</b></a>
+      <a class="siguiente" href="2026-12-02-mas-alla-de-rag-para-la-memoria-de-agentes-recuperac.html"><span>Siguiente, edición del 2 de diciembre</span><b>Más allá de RAG para la memoria de agentes: recuperación por desacoplamiento y agregación</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

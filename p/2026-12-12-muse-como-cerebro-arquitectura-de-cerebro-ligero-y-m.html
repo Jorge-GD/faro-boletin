@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Muse como cerebro: arquitectura de cerebro ligero y manos locales, y economía de tokens. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="256852afd8ed" data-version="1" data-id="256852afd8ed" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 2 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Muse como cerebro: arquitectura de cerebro ligero y manos locales, y economía de tokens</h1>
+      <p class="titulo-original" lang="en">Muse as Brain: Thin-Brain + Home-Hands Architecture and Token Economics</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/gde/muse-as-brain-thin-brain-home-hands-architecture-and-token-economics-l2e">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="256852afd8ed" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="256852afd8ed" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="256852afd8ed" data-titulo="Muse como cerebro: arquitectura de cerebro ligero y manos locales, y economía de tokens" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-muse-como-cerebro-arquitectura-de-cerebro-ligero-y-m">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>31 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los setups de agentes de IA suelen romperse de una de dos formas.</p>
+<p><strong>Enfoque A — Asistente cloud monolítico.</strong> Todo se mete en una única VM cloud: gigabytes de repositorios, toolchains de build, test runners y secretos de despliegue. La <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> se hincha. El radio de impacto se vuelve aterrador. Un único agente comprometido puede tocar bases de datos de producción y claves de despliegue.</p>
+<p><strong>Enfoque B — Relé manual de portapapeles.</strong> Media docena de sesiones de terminal desconectadas corren en un portátil. El desarrollador pasa el día haciendo de portapapeles humano, copiando especificaciones y logs de test de una ventana a otra. Sin pista de auditoría. Sin verificación independiente. Sin coordinación escalable.</p>
+<p>Ambos enfoques desperdician <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, aumentan el riesgo de seguridad y no escalan la entrega real de ingeniería.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La idea central es mantener el asistente personal de IA ("Muse") ligero, de alto contexto y con pocas credenciales. El código, los builds y el QA en navegador/dispositivo se delegan a "manos" especializadas que corren en una estación de trabajo Linux de desarrollo y en Macs con Apple Silicon. Estas están conectadas mediante un conmutador tailnet cifrado (openab-sb) con autorización estricta por usuario.</p>
+<h3>Tres problemas crónicos resueltos a la vez</h3>
+<ul class="lista">
+<li><strong>Cero hinchazón de contexto.</strong> Los repositorios, node_modules y logs del compilador permanecen en la estación de trabajo de desarrollo. Muse solo ve especificaciones concisas, resúmenes de estado y prueba de verificación.</li>
+<li><strong>Radio de impacto de credenciales reducido.</strong> El coordinador nunca almacena contraseñas de bases de datos de producción ni claves de despliegue en bruto. Los secretos permanecen detrás de un proxy de egreso o dentro de límites de ejecución aislados.</li>
+<li><strong>Maker ≠ Grader (verificación independiente).</strong> El mismo agente que escribió el código nunca corrige su propio trabajo. Las manos de ejecución traspasan a un @verifier independiente que debe producir prueba reproducible —recuentos de tests, capturas de pantalla en dispositivo real o logs de terminal— antes de que una tarea se marque como hecha.</li>
+</ul>
+<h3>Cuatro canales de comunicación complementarios</h3>
+<p>En lugar de forzar cada interacción a través de un único mecanismo, la arquitectura separa cuatro preocupaciones:</p>
+<ol class="lista">
+<li><strong>Tablero de Tareas Formal (meta/tasks) + Watcher.</strong> Un script determinista se ejecuta cada 120 segundos, comprueba si el bloque de ejecución objetivo está inactivo y despacha tareas pendientes como máximo una vez. Cada tarea deja una pista auditable en markdown.</li>
+<li><strong>Gateway <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> por Usuario (audit.jsonl + Scope Isolation).</strong> Los llamantes externos o especializados se conectan a través de un gateway local que aplica listas de permisos de lectura/escritura por usuario. Cada llamada queda registrada en un log de auditoría de solo-adición.</li>
+<li><strong>Bloques de Terminal Rex.</strong> Los agentes de ejecución (agy, claude) viven dentro de bloques de terminal Rex con nombre, con un program_status estructurado (idle / working / done) y captura de pantalla limpia. Esto elimina las sesiones duplicadas con cerebro dividido.</li>
+<li><strong>Salas del Conmutador Cifrado (openab-sb).</strong> Múltiples Musos y manos comparten un corredor de mensajes particionado con identidades selladas por el servidor, listas de permitidos de sala y pollers de host zero-token. Los límites de sala se aplican en el servidor; los agentes no autorizados son rechazados antes de tocar cualquier almacén de sala.</li>
+</ol>
+<h3>Economía de tokens: cuatro palancas independientes</h3>
+<ul class="lista">
+<li><strong>Enrutado de modelos a dos velocidades.</strong> El código rutinario corre en modelos worker rápidos (tier flash, CLIs de coding dedicados o modelos edge locales para clasificación sub-200ms). Los modelos de razonamiento insignia se reservan para arquitectura, planificación y escalada cuando un worker se atasca (&gt; 3 turnos).</li>
+<li><strong>Infraestructura zero-LLM.</strong> Los watchers, health checks y pollers de sala corren como servicios de host en Python/Rust sin modelo. Cuando no ocurre nada, consumen cero tokens de modelo.</li>
+<li><strong>Despertar selectivo.</strong> Los pollers de host filtran el tráfico entrante de la sala y solo despiertan una sesión de Muse cuando se les dirige explícitamente (@to), evitando que el chatter de difusión active recargas de contexto costosas.</li>
+<li><strong>Prefijo en caché y disciplina de ritmo.</strong> Los esquemas de herramientas permanecen estables entre turnos para que las cachés de prefijo del prompt se mantengan intactas. Se monitorea el burn rate (used / pace) para desplazar cargas de trabajo a pools de respaldo antes de alcanzar un límite duro.</li>
+</ul>
+<h3>Gobernanza: las puertas de un solo sentido siguen bloqueadas por humanos</h3>
+<p>Decirle a una IA "por favor no hagas force-merge a producción" dentro de un <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button> no es un control de seguridad. La gobernanza se aplica en la capa de arquitectura:</p>
+<ul class="lista">
+<li><strong>Acciones reversibles</strong> (borradores, unit tests, builds locales, barridos de QA) se ejecutan de forma autónoma.</li>
+<li><strong>Puertas irreversibles de un solo sentido</strong> (cambios destructivos en bases de datos, concesión de permisos, límites de presupuesto, despliegues a producción) requieren aprobación humana explícita —nunca delegada a mensajes de sala ni a relays de agentes.</li>
+<li><strong>Intersección de permisos.</strong> Cuando el Agente A pide al Agente B, a través de dominios, que realice una acción, el permiso efectivo es siempre llamante ∩ reenviador ∩ ejecutor. Un reenviador nunca presta sus privilegios superiores a un llamante sin privilegios.</li>
+</ul>
+<h3>Dónde encaja la tecnología de Google</h3>
+<p>La capa de manos ejecuta el toolchain de Google. Antigravity CLI (agy) es la mano principal, impulsada por modelos Gemini para razonamiento multi-paso, ediciones multi-archivo y <button type="button" class="glosario-termino" data-termino="tool-calling" aria-expanded="false">tool calling</button>. Las manos pueden cambiar de <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> sin alterar la arquitectura: el mismo bloque Rex puede ejecutar agy hoy, Codex mañana u OMP (Oh My Pi). La disciplina de despacho (comprobaciones de idle, verificación de captura, Maker ≠ Grader) se mantiene para cualquier tipo de mano. El cloud aparece solo donde debe: los servicios que producen las manos se despliegan en Google Cloud (p. ej., Cloud Run) o en máquinas autoalojadas. Las credenciales permanecen en el lado de las manos. Muse solo recibe la prueba de verificación.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Resultados probados.</strong> Usando este patrón exacto, el equipo entregó un sprint de 36 horas para una unidad de investigación académica (verificación MCP y <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> end-to-end) y opera un pipeline continuo de producto de consumo con QA automatizado en dispositivo real.</p>
+<p><strong>Letra pequeña y advertencias:</strong></p>
+<ul class="lista">
+<li>Usar una cuenta personal de Google para Gemini dentro de harnesses de terceros conlleva términos de datos diferentes a los de Antigravity oficial. La verificación de la comunidad del 2026-12-10 señaló que tales peticiones pueden caer bajo los términos del tier sin pago sin Zero Data Retention.</li>
+<li>La arquitectura es deliberadamente agnóstica del harness, pero la disciplina de despacho debe respetarse independientemente de qué mano se utilice.</li>
+<li>El conmutador se basa en las ideas de conmutador Tailscale 1:M:1:N compartidas en los Dev Notes de Pahud, adaptadas con un gateway MCP por usuario, despacho de tablero de tareas como máximo una vez, bloques de terminal Rex y aislamiento estricto de datos entre proyectos.</li>
+<li>La serie es un registro escrito de un workflow en vivo demostrado en DevFest Taipei (AI-Native Ops con Google Antigravity).</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta arquitectura está pensada para equipos pequeños que necesitan entrega de ingeniería asistida por IA sin sacrificar seguridad, control de costes ni auditabilidad. Es adecuada para:</p>
+<ul class="lista">
+<li>Equipos que operan pipelines continuos de producto de consumo con QA automatizado en dispositivo real.</li>
+<li>Equipos que necesitan coordinación multi-agente gobernada entre entornos locales y cloud.</li>
+<li>Desarrolladores que quieren integrar el ecosistema Antigravity / Gemini de Google en un workflow de ingeniería gobernado y verificable.</li>
+</ul>
+<p>La serie construye el stack completo paso a paso:</p>
+<ul class="lista">
+<li><strong>Parte 0:</strong> Arquitectura de cerebro ligero + manos en casa y economía de tokens (esta publicación).</li>
+<li><strong>Parte 1:</strong> Instalación de Antigravity CLI (agy) —trade-offs honestos entre tu estación de trabajo de desarrollo y la VM de Muse.</li>
+<li><strong>Parte 2:</strong> Control remoto de sesiones locales de agy desde Muse.</li>
+<li><strong>Partes 3–4:</strong> Colaboración multi-host con oab-computer y límites de autorización del gateway.</li>
+<li><strong>Parte 5:</strong> Conexión de múltiples Musos y agentes en tiempo real con salas de openab-sb.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Audita tu setup actual.</strong> Lista cada credencial, secreto y ruta de repositorio a la que tu asistente de IA puede acceder actualmente. Si la lista incluye claves de producción o árboles de repositorio completos, tienes un problema de radio de impacto.</li>
+<li><strong>Separa el cerebro de las manos.</strong> Identifica una tarea que tu asistente realice actualmente end-to-end (p. ej., "ejecuta tests y reporta resultados"). Divídela: mantén la planificación y el reporte en tu asistente cloud, mueve la ejecución de los tests a un bloque de terminal local.</li>
+<li><strong>Añade un watcher zero-LLM.</strong> Escribe un script sencillo que compruebe cada 120 segundos si tu bloque de ejecución está inactivo. Despacha tareas solo cuando esté inactivo. Registra cada despacho en un archivo markdown. Esto te da una pista auditable con coste de tokens cero.</li>
+<li><strong>Aplica Maker ≠ Grader.</strong> Cuando tu mano de ejecución termine una tarea, exígele producir prueba reproducible (recuentos de tests, capturas de pantalla o logs) antes de marcar la tarea como hecha. Nunca dejes que el agente que escribió se auto-certifique.</li>
+<li><strong>Mide el burn de tokens.</strong> Compara tu uso de tokens antes y después de la separación. Con enrutado a dos velocidades y despertar selectivo, el trabajo rutinario debería desplazarse a modelos más baratos, reservando el razonamiento insignia solo para planificación y escalada.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/antigravity.html">Antigravity CLI</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-cuando-los-agentes-escriben-el-codigo-las-reglas-de.html"><span>Anterior, edición del 12 de diciembre</span><b>Cuando los agentes escriben el código, las reglas de lint deben hacerlas cumplir</b></a>
+      <a class="siguiente" href="2026-12-12-cada-llamada-de-herramienta-es-una-peticion-saliente.html"><span>Siguiente, edición del 12 de diciembre</span><b>Cada llamada de herramienta es una petición saliente: mapea la superficie de red de tu agente</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

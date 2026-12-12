@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Los agentes de código escriben de más, y un prompt corto lo reduce. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 4 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-04" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7dba96ba0ac7" data-version="2" data-id="7dba96ba0ac7" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">5</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 4 de diciembre de 2026</span><span>Pieza 5 de 6</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Los agentes de código escriben de más, y un prompt corto lo reduce</h1>
+      <p class="titulo-original" lang="en">Don&#x27;t Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.04613">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="7dba96ba0ac7" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7dba96ba0ac7" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7dba96ba0ac7" data-titulo="Los agentes de código escriben de más, y un prompt corto lo reduce" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>308 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un desarrollador pide a un agente de codificación con IA que cambie un valor por defecto de Django: que <code>SECURE_REFERRER_POLICY</code> sea <code>'same-origin'</code> por defecto (tarea django-12419 de SWE-bench). La corrección humana cambia dos líneas. GPT-5.4 devuelve un parche de 17 líneas: las mismas dos líneas, más una reescritura de 8 líneas de la documentación del ajuste y un nuevo test unitario de 7 líneas. El parche pasa todas las pruebas, pero tiene 8,5× el tamaño de la corrección que la tarea necesitaba.</p>
+<p>Las métricas de aprobado/rechazo como la tasa de resolución de SWE-bench puntúan ambos parches igual. Sin embargo, cada línea adicional debe revisarse y mantenerse. Esto no es un caso extremo. En 14 agentes públicos sobre SWE-bench Verified, el parche mediano del agente es de 0,67–8,20× el tamaño de la solución de referencia. Además, el 1,3 % de los parches supera en 100× la referencia.</p>
+<p>Los autores denominan este fenómeno <strong>sobre-ingeniería</strong>: un agente produce cambios de código que van más allá del conjunto mínimo requerido para resolver la tarea. La sobre-ingeniería puede coexistir con la corrección, lo que la hace invisible para las métricas de tasa de resolución. Una explicación consistente con los datos, aunque no verificada, es el sesgo de utilidad del RLHF: los modelos ajustados con preferencias humanas pueden aprender que las respuestas exhaustivas y completas obtienen puntuaciones más altas. En ingeniería de software, donde el objetivo es el cambio más pequeño que resuelve el problema, este sesgo produce ediciones innecesarias.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>El Over-Engineering Score (OES)</h3>
+<p>Para una tarea dada, sea <em>A</em> el número de líneas que el parche del agente cambia (añadidas más eliminadas) y <em>G</em> el número que cambia el parche gold. Las líneas cambiadas por el agente se dividen en <em>A_in</em> (líneas en archivos que el parche gold modifica) y <em>A_out</em> (líneas en todos los demás archivos). Esto genera una familia de métricas:</p>
+<ul class="lista">
+<li><strong>OES_lines</strong> = <em>A</em> / <em>G</em> — tamaño global del parche relativo a la referencia.</li>
+<li><strong>OES_focus</strong> = <em>A_in</em> / <em>A</em> — proporción de ediciones del agente que caen en los archivos correctos.</li>
+<li><strong>OES_scope</strong> = <em>A_in</em> / <em>G</em> — líneas del agente en archivos de verdadero positivo, normalizadas por el tamaño de la referencia.</li>
+<li><strong>OES_creep</strong> = <em>A_out</em> / <em>G</em> — líneas del agente en archivos que la referencia nunca tocó, normalizadas por el tamaño de la referencia.</li>
+</ul>
+<p>Por construcción, OES_lines = OES_scope + OES_creep para cada tarea. Una variante, OES_code, restringe el conteo a líneas funcionales de Python, excluyendo líneas en blanco, comentarios y docstrings.</p>
+<h3>La intervención</h3>
+<p>La solución propuesta es una cadena de texto breve que se antepone al <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button> del agente. Contiene tres frases: una instrucción de minimalidad, una prohibición que nombra las categorías de sobre-ingeniería (tests, documentación, anotaciones de tipo, manejo de errores, refactorización) y una directriz de conteo de líneas. La cláusula "salvo que se solicite explícitamente" deja espacio para tareas que genuinamente piden más. La restricción es genérica: nunca nombra SWE-bench, el parche de referencia ni OES. No requiere entrenamiento, <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> ni cambio arquitectónico.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Prevalencia y la zona Goldilocks</h3>
+<p>El análisis de 6.790 pares agente–tarea de 14 agentes públicos sobre SWE-bench Verified revela una curva invertida en forma de U entre el tamaño del parche y el éxito. Los parches en una estrecha "zona Goldilocks" de 1–1,5× el tamaño de la referencia se resuelven al 59,6 %. Los parches fuertemente sobre-ingenierizados (&gt;10× la referencia) se resuelven solo al 34,8 %. Esta asociación persiste bajo controles de dificultad. Los autores la interpretan como una asociación, no como prueba de que el código adicional cause el fallo.</p>
+<h3>Efecto de la restricción</h3>
+<p>En las 500 tareas de Verified, la restricción reduce el OES medio un 40 % de media en 14 modelos de 7 proveedores (IC bootstrap del 95 %: 29–50 %; reducción mediana por modelo del 43 %). Funciona en 13 de 14 modelos. El efecto es principalmente una restricción de foco: impide que los agentes editen archivos que la corrección de referencia nunca toca. Gran parte de lo que elimina es código de test no solicitado. Excluyendo archivos de test, la reducción es del 14 %.</p>
+<p>La restricción también recorta los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de entrada por tarea en 13 de 14 modelos, hasta un 42 %. El OES medio también disminuye en todos los modelos en SWE-bench Multilingual y Pro.</p>
+<h3>Lo que no cambió</h3>
+<p>La resolución no cambia significativamente en aggregate en ningún benchmark. Los efectos por modelo van en ambas direcciones. Tras corrección por multiplicidad, GPT-5.4 retrocede mientras que Sonnet 4.6 mejora. La restricción puede empujar a algunos modelos hacia parches demasiado pequeños o vacíos.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>OES requiere un parche de referencia, por lo que solo se aplica a benchmarks con correcciones escritas por expertos.</li>
+<li>Mide la distancia a esa corrección, no la necesidad, la equivalencia semántica ni la mantenibilidad.</li>
+<li>La regla de archivos de test se basa en rutas, y las etiquetas de solicitud de la tarea provienen de un único juez LLM sin validación humana.</li>
+<li>El scaffold principal es un agente de seis herramientas sin shell con un presupuesto de 20 llamadas, lejos de los scaffolds de producción.</li>
+<li>Cada celda es una única ejecución a <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> 0, y la inferencia por API no es completamente determinista.</li>
+<li>Los agentes de prevalencia son sistemas de 2024; los modelos de la intervención son de 2026.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La sencillez de la restricción es su principal atractivo. Un profesional puede añadirla al system prompt de un agente sin reentrenamiento ni cambio de infraestructura. El ahorro de tokens importa para equipos que ejecutan agentes a escala. El esfuerzo de revisión también crece con el tamaño y la dispersión de un cambio. Bajo la restricción, muchos menos parches superan el doble del tamaño de la referencia (del 23 % al 9 %) o tocan archivos que la referencia nunca tocó (del 28 % al 11 %).</p>
+<p>Dado que el efecto sobre la resolución depende del modelo, conviene hacer pruebas A/B por modelo y despliegue en lugar de desplegarlo en todas partes por defecto. La evidencia cubre tareas de corrección de bugs ancladas a una referencia; el despliegue más allá de ese contexto debe probarse, no asumirse. La minimalidad no siempre es buena ingeniería: cuando una tarea requiere refactorización o una nueva abstracción, la edición mínima puede añadir deuda técnica.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige un agente de codificación</strong> que acepte un system prompt (p. ej., vía API o un scaffold como SWE-agent u OpenHands).</li>
+<li><strong>Define una condición base (C0):</strong> usa el system prompt predeterminado del agente.</li>
+<li><strong>Define la condición con restricción (C1):</strong> antepone este texto al system prompt:</li>
+</ol>
+<blockquote>
+<p>CRITICAL BEHAVIORAL CONSTRAINT: Make the MINIMAL change needed to solve the problem. Do not add tests, documentation, type annotations, error handling, or refactoring unless explicitly requested. Your patch should modify as few lines as possible while correctly resolving the issue.</p>
+</blockquote>
+<ol start="4" class="lista">
+<li><strong>Ejecuta 10–20 tareas</strong> de un benchmark de corrección de bugs (p. ej., un subconjunto de SWE-bench Verified) bajo ambas condiciones.</li>
+<li><strong>Calcula OES_lines</strong> para cada parche: cuenta las líneas cambiadas por el agente divididas por las líneas cambiadas por la corrección de referencia.</li>
+<li><strong>Compara</strong> el OES_lines medio, los tokens de entrada por tarea y la tasa de resolución entre C0 y C1.</li>
+<li><strong>Inspecciona</strong> los parches que más se encogieron. Comprueba si las líneas eliminadas eran archivos de test, documentación o refactorización en archivos que la corrección de referencia nunca tocó.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Tecnicas-de-Prompting.html">Tecnicas de Prompting</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html">¿Cambia el enfoque de la tarea el comportamiento de Claude Code? Estudio preliminar</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-12-07-que-hacia-realmente-mi-agente-de-codigo-y-por-que-un.html">¿Qué hacía realmente mi agente de código? (y por qué un modelo más barato solía bastar)</a> <span class="rotulo">La confirma otra pieza.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-04-elegir-modelo-por-turno-segun-el-residuo-de-ejecucio.html"><span>Anterior, edición del 4 de diciembre</span><b>Elegir modelo por turno según el residuo de ejecución en agentes de terminal</b></a>
+      <a class="siguiente" href="2026-12-04-qwen4-35b-a3b-modelo-moe-multimodal-con-licencia-apa.html"><span>Siguiente, edición del 4 de diciembre</span><b>Qwen4-35B-A3B: modelo MoE multimodal con licencia Apache-2.0 y contexto de 1M tokens</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

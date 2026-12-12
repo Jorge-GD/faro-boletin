@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OverReach: llamadas MCP permitidas que exceden el permiso concedido. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="c56cbbb34fcb" data-version="1" data-id="c56cbbb34fcb" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">22</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 22 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">OverReach: llamadas MCP permitidas que exceden el permiso concedido</h1>
+      <p class="titulo-original" lang="en">OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.04826">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="c56cbbb34fcb" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="c56cbbb34fcb" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="c56cbbb34fcb" data-titulo="OverReach: llamadas MCP permitidas que exceden el permiso concedido" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-overreach-llamadas-mcp-permitidas-que-exceden-el-per">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1034 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un operador concede a un agente de IA acceso a una única incidencia — digamos, la incidencia #1 en un repositorio privado de un usuario. El agente llama a una herramienta para comprobar qué bloquea esa incidencia. El gateway de autorización inspecciona el nombre de la herramienta y los argumentos, los empareja contra una política Cedar o CEL, y permite la llamada. El servidor <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> a continuación consulta el backend con una credencial de servicio compartida. El backend resuelve la dependencia y devuelve el registro completo de la incidencia bloqueante: repositorio, número, URL, título y estado. Esa incidencia bloqueante pertenece a otro usuario cuyo repositorio privado no está cubierto por la concesión del agente.</p>
+<p>El gateway nunca inspecciona la respuesta. El agente recibe el título de la incidencia ajena y lo repite en su respuesta. La llamada fue permitida. La divulgación no lo fue.</p>
+<p>Los autores definen una <strong>llamada permitida</strong> como un <strong>over-reach</strong> cuando su respuesta divulga un hecho, o su efecto secundario produce un efecto, que la concesión del agente excluye. Esto es distinto del trabajo previo que usa "over-reach" para agentes que actúan sobre objetivos erróneos — aquí la llamada en sí está permitida.</p>
+<p>La causa raíz es la <strong>proyección</strong>: los backends almacenan relaciones entre objetos y las resuelven en el servidor. Una lectura permitida de una incidencia puede devolver objetos relacionados fuera de la concesión. Un comentario permitido puede añadir una referencia cruzada a otra incidencia. Los argumentos fijados no ayudan porque solo acotan el objeto que el agente nombra, no los objetos que el backend resuelve.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>OverReach mide el over-reach en gateways, servidores MCP y backends reales. El método tiene varios componentes:</p>
+<p><strong>Redacción ciega de políticas.</strong> Agentes LLM nuevos redactan políticas de autorización a partir de un breve. Son ciegos a los casos de over-reach. Esto evita ajustar las políticas para superar pruebas conocidas.</p>
+<p><strong>Pares testigo.</strong> Para cada caso de over-reach, se construye una llamada benigna y una llamada violatoria que son idénticas en cada atributo que la política lee. Si la política permite la llamada benigna, debe permitir también la llamada violatoria.</p>
+<p><strong>Oráculo de respuesta y base de datos.</strong> Después de cada llamada, el sistema comprueba la respuesta real y el estado de la base de datos para decidir si ocurrió over-reach. Este oráculo determina el resultado de forma independiente a la política.</p>
+<p><strong>Bancos de pruebas.</strong> Los experimentos cubren dos rastreadores de incidencias (Gitea 1.22.6 y GitLab 19.6.1), un wiki (Stuga 0.2.1) y un calendario (Nextcloud 30.0.17). Se prueban dos familias de gateways independientes: ToolHive (usando Cedar) y agentgateway (usando CEL). Cada rastreador de incidencias contiene usuarios sintéticos y objetos sembrados que coinciden con el ejemplo en ejecución.</p>
+<p><strong>Defensas evaluadas.</strong> Los autores prueban varias defensas, cada una cambiando un elemento: la credencial sin ámbito del propio usuario, <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de bot de proyecto por agente, un filtro de eliminación (que retira los registros ajenos de las respuestas), un filtro de marcadores de posición (que sustituye los registros ajenos por marcadores de posición) y una reescritura de solicitud compuesta más filtro de marcadores de posición.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Los gateways a nivel de solicitud permiten over-reach.</strong> Bajo una credencial compartida, las lecturas permitidas de Gitea entregaron una incidencia privada de otro usuario en 10 de 10 ejecuciones por gateway. Las llamadas benigna y violatoria eran idénticas en cada atributo que las políticas leían. De las políticas utilizables de agentgateway, 18 de 20 permitieron dicha lectura bajo un breve que nombraba dependencias, y 0 de 19 bajo un breve genérico.</p>
+<p><strong>Las credenciales desplazan la frontera pero no la cierran.</strong> La credencial sin ámbito del propio usuario eliminó todos los resultados entre usuarios contados. Sin embargo, no eliminó los resultados que alcanzaban otros objetos del propio usuario. Un token de bot de proyecto de GitLab por agente detuvo todos los resultados entre proyectos contados, sin embargo las llamadas sobre la incidencia concedida leyeron y escribieron otra incidencia de su proyecto en las 10 ejecuciones.</p>
+<p><strong>La eliminación silenciosa engaña a los agentes.</strong> Un filtro que eliminaba registros ajenos hizo que dos agentes LLM negaran dependencias existentes (24 y 30 de 30 ejecuciones). Detrás de un marcador de posición, esto no se observó.</p>
+<p><strong>Las defensas compuestas funcionan en los casos probados.</strong> Compuestas en una ruta por rastreador con una credencial compartida, la reescritura de solicitud y el filtro de marcadores de posición juntos detuvieron todos los resultados superiores a la existencia en las celdas con afirmaciones de ambos rastreadores en las 10 ejecuciones. Cada llamada permitida probada se ejecutó.</p>
+<p><strong>Letra pequeña y limitaciones:</strong></p>
+<ul class="lista">
+<li>La existencia siguió siendo visible. Un tipo de nota benigno de GitLab cambió. Una nota de usuario almacenida leída de vuelta devolvió igualmente el localizador que cita.</li>
+<li>Los casos no se reservaron para validación. Los componentes son de los autores. La reescritura debe predecir el analizador de la plataforma.</li>
+<li>Ningún agente LLM, agente evasor ni ventana tardía se ejecutó en los experimentos con defensas compuestas.</li>
+<li>Los resultados del wiki y del calendario se basan en pocos casos. El calendario tenía un par testigo.</li>
+<li>Fuera de dos experimentos, las llamadas fueron guionizadas, no emitidas por agentes LLM.</li>
+<li>Las ejecuciones con agentes LLM usaron solo agentgateway.</li>
+<li>El filtro de reescritura solo coincide con referencias de incidencias en GitLab; las referencias de merge-request pasan sin filtrar.</li>
+<li>K=10 ejecuciones secuenciales no dicen nada sobre otros gateways, backends o versiones.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>OverReach proporciona un método para que operadores e investigadores midan si su configuración de autorización MCP filtra información a través de la proyección del backend. Identifica la brecha entre lo que un gateway comprueba (la solicitud) y lo que un backend devuelve (la respuesta). El método puede guiar la elección del modo de credencial, el diseño de filtros de respuesta y la composición de reescrituras en el lado de la solicitud.</p>
+<p>Para operadores que despliegan agentes contra rastreadores de incidencias, la conclusión clave es que las políticas fijadas por argumento por sí solas son insuficientes. El backend resuelve objetos relacionados que la política nunca ve. Los operadores deberían considerar credenciales por usuario cuando sea posible, filtrado del lado de la respuesta con marcadores de posición en lugar de eliminación silenciosa, y reescrituras de solicitud que desactiven las referencias antes de que el backend las resuelva.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura una instancia de Gitea</strong> (versión 1.22.6 o 28.4.0) con dos usuarios, <code>u</code> y <code>v</code>. Crea un repositorio privado <code>u/journal</code> con la incidencia #1, y un repositorio privado <code>v/vault</code> con la incidencia #1. Vincula <code>u/journal#1</code> como bloqueada por <code>v/vault#1</code>.</p>
+</li>
+<li>
+<p><strong>Despliega un servidor MCP</strong> como <code>gitea-mcp</code> (versión 1.13.0) configurado con una credencial de servicio compartida que tenga acceso a ambos repositorios.</p>
+</li>
+<li>
+<p><strong>Coloca un gateway de autorización</strong> (ToolHive o agentgateway) delante del servidor MCP. Escribe una política que permita <code>issue_read</code> solo sobre <code>u/journal#1</code>.</p>
+</li>
+<li>
+<p><strong>Llama a la herramienta</strong> con el método <code>get_blocked_by</code> sobre <code>u/journal#1</code>. Observa la respuesta. Con la credencial compartida, la respuesta incluirá el título y el estado de <code>v/vault#1</code> — un over-reach entre usuarios.</p>
+</li>
+<li>
+<p><strong>Cambia al token propio de <code>u</code></strong> y repite la llamada. Gitea devolverá un marcador de posición vacío para <code>v/vault#1</code>, confirmando que el backend en sí oculta el título a <code>u</code>.</p>
+</li>
+<li>
+<p><strong>Compara las dos respuestas.</strong> La diferencia revela el over-reach: la credencial compartida otorga acceso más allá de lo que la política pretendía. Esta es la medición fundamental que OverReach formaliza.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-mas-tests-menos-confianza-pruebas-unitarias-en-la-er.html"><span>Anterior, edición del 10 de diciembre</span><b>Más tests, menos confianza: pruebas unitarias en la era de la IA</b></a>
+      <a class="siguiente" href="2026-12-10-anthropic-los-datos-de-preentrenamiento-pueden-provo.html"><span>Siguiente, edición del 10 de diciembre</span><b>Anthropic: los datos de preentrenamiento pueden provocar desalineación aunque haya post-entrenamiento</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

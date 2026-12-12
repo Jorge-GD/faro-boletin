@@ -1,0 +1,1615 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Herramientas. Faro de Alejandría</title>
+<meta name="description" content="El recorrido de un encargo con un agente de código, cuatro ideas para hacerlo mejor y las órdenes de Claude Code, Codex, GitHub Copilot y Antigravity CLI.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/faro.css">
+</head>
+<body class="pagina-herramientas" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="index.html">Hoy</a></li><li><a href="biblioteca.html">Biblioteca</a></li><li><a href="criba.html">Criba</a></li><li><a href="herramientas.html" aria-current="page">Herramientas</a></li><li><a href="modelos.html">Modelos</a></li><li><a href="como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina" aria-labelledby="t-herr">
+  <div class="cabeza-texto">
+    <h1 id="t-herr">Herramientas</h1>
+    <p class="sumario">Trabajar con un agente de código tiene siete pasos. Te los enseñamos de uno en uno, después cuatro ideas para hacerlos mejor y, al final, la orden exacta de tu herramienta.</p>
+    <p class="sello"><b>Verificado el 11-12-2026</b> contra la documentación oficial de cada herramienta.</p>
+  </div>
+  <aside class="al-margen" aria-label="Notas de la página">
+    <p class="nota"><span class="rotulo">Cada dato dice de dónde sale</span><span class="marca-fuente">Doc. oficial</span> una página de la propia herramienta. <span class="marca-fuente">Estudio</span> un artículo con medidas. <span class="marca-fuente">Criterio</span> lectura de Faro.</p>
+    <p class="nota" id="nota-gemini"><span class="rotulo">Gemini CLI no está</span>No entra en la matriz. Sigue con Code Assist Standard y Enterprise y con clave de API de pago. Las cuentas gratis y Google AI Pro y Ultra pasaron a Antigravity CLI. <a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+  </aside>
+</section>
+
+<nav class="partes" aria-label="Las cuatro partes de la página">
+  <ol>
+    <li><a href="#recorrido"><b>1</b><span>El recorrido</span><small>el mapa entero</small></a></li>
+    <li><a href="#conceptos"><b>2</b><span>Cuatro ideas</span><small>para hacerlo mejor</small></a></li>
+    <li><a href="#elige"><b>3</b><span>Tu herramienta</span><small>las órdenes</small></a></li>
+    <li><a href="#fichas"><b>4</b><span>Las fichas</span><small>una por herramienta</small></a></li>
+  </ol>
+</nav>
+
+<div class="viaje" id="viaje">
+  <aside class="metro" aria-labelledby="t-metro">
+    <p class="rotulo metro-rotulo" id="t-metro">El plano de un encargo</p>
+    <ol class="metro-lista">
+      <li class="metro-item"><a class="metro-btn" href="#est-memoria" aria-label="Estación 1: Memoria del proyecto"><span class="metro-nodo" aria-hidden="true">1</span><span class="metro-ico" data-icono="memoria"></span><span class="metro-tx"><span class="metro-nombre">Memoria del proyecto</span><span class="metro-corto">Lee lo que el proyecto sabe de sí</span><span class="metro-toca">Esta idea la mejora</span></span></a></li>
+      <li class="metro-item"><a class="metro-btn" href="#est-plan" aria-label="Estación 2: Plan"><span class="metro-nodo" aria-hidden="true">2</span><span class="metro-ico" data-icono="plan"></span><span class="metro-tx"><span class="metro-nombre">Plan</span><span class="metro-corto">Propone antes de tocar nada</span><span class="metro-toca">Esta idea la mejora</span></span></a></li>
+      <li class="metro-item"><a class="metro-btn" href="#est-objetivo" aria-label="Estación 3: Objetivo largo"><span class="metro-nodo" aria-hidden="true">3</span><span class="metro-ico" data-icono="objetivo"></span><span class="metro-tx"><span class="metro-nombre">Objetivo largo</span><span class="metro-corto">Sigue hasta cumplir una condición</span><span class="metro-toca">Esta idea la mejora</span></span></a></li>
+      <li class="metro-item"><a class="metro-btn" href="#est-agentes" aria-label="Estación 4: Varios agentes"><span class="metro-nodo" aria-hidden="true">4</span><span class="metro-ico" data-icono="agentes"></span><span class="metro-tx"><span class="metro-nombre">Varios agentes</span><span class="metro-corto">Trabajo en paralelo sin chocar</span><span class="metro-toca">Esta idea la mejora</span></span></a></li>
+      <li class="metro-item"><a class="metro-btn" href="#est-ganchos" aria-label="Estación 5: Ganchos"><span class="metro-nodo" aria-hidden="true">5</span><span class="metro-ico" data-icono="ganchos"></span><span class="metro-tx"><span class="metro-nombre">Ganchos</span><span class="metro-corto">Un comando tuyo en cada edición</span><span class="metro-toca">Esta idea la mejora</span></span></a></li>
+      <li class="metro-item"><a class="metro-btn" href="#est-revision" aria-label="Estación 6: Revisión"><span class="metro-nodo" aria-hidden="true">6</span><span class="metro-ico" data-icono="revision"></span><span class="metro-tx"><span class="metro-nombre">Revisión</span><span class="metro-corto">Otro lee el cambio antes de darlo por bueno</span><span class="metro-toca">Esta idea la mejora</span></span></a></li>
+      <li class="metro-item"><a class="metro-btn" href="#est-sin_interfaz" aria-label="Estación 7: Sin interfaz o CI"><span class="metro-nodo" aria-hidden="true">7</span><span class="metro-ico" data-icono="sin_interfaz"></span><span class="metro-tx"><span class="metro-nombre">Sin interfaz o CI</span><span class="metro-corto">Sin pantalla: scripts y CI</span><span class="metro-toca">Esta idea la mejora</span></span></a></li>
+      <li class="metro-item lateral"><a class="metro-btn" href="#est-mcp" aria-label="Conexión lateral: Conectar herramientas (MCP)"><span class="metro-nodo" aria-hidden="true"></span><span class="metro-ico" data-icono="mcp"></span><span class="metro-tx"><span class="metro-nombre">Conectar herramientas (MCP)</span><span class="metro-corto">Se enchufa a varias estaciones</span><span class="metro-toca">Esta idea la mejora</span></span></a></li>
+    </ol>
+    <p class="metro-pie rotulo">La línea discontinua de la derecha es el ramal MCP.</p>
+    <p class="metro-actual" id="metro-actual" aria-live="polite"></p>
+  </aside>
+
+  <div class="viaje-cuerpo">
+    <section id="recorrido" class="parte" aria-labelledby="t-rec">
+      <p class="rotulo parte-num">Parte 1 de 4 · El mapa</p>
+      <h2 id="t-rec">El recorrido de un encargo</h2>
+      <div class="estaciones" id="estaciones">
+    <article class="estacion" id="est-memoria" data-estacion data-icono="memoria" aria-labelledby="t-est-memoria">
+  <div class="est-cuerpo">
+    <p class="rotulo">Estación 1 de 7</p>
+    <h3 id="t-est-memoria">Memoria del proyecto</h3>
+    <p class="est-texto">Antes de empezar, el agente lee un fichero donde el proyecto cuenta cómo se trabaja en él. Como no recuerda nada de ayer, lo que no está escrito ahí, no lo sabe.</p>
+    <p class="rotulo est-criterio"><span class="etiqueta etiqueta-criterio">Criterio</span> Explicación de Faro. Las órdenes, con su fuente, están en la parte 3.</p>
+    <p class="rotulo est-ideas-rot">Las ideas de la parte 2 que la mejoran</p>
+    <p class="chips">
+      <a class="boton" href="#idea-harness">Harness engineering</a>
+      <a class="boton" href="#idea-loop">Loop engineering</a>
+      <a class="boton" href="#idea-context">Context engineering</a>
+    </p>
+    <p class="est-orden"><a class="boton" href="#p-claude-memoria_proyecto" data-patron="memoria_proyecto">Ver las órdenes de esta estación</a></p>
+  </div>
+</article>
+    <article class="estacion" id="est-plan" data-estacion data-icono="plan" aria-labelledby="t-est-plan">
+  <div class="est-cuerpo">
+    <p class="rotulo">Estación 2 de 7</p>
+    <h3 id="t-est-plan">Plan</h3>
+    <p class="est-texto">El agente explora el código y propone un plan, sin editar nada hasta que lo apruebes. Corregir un plan cuesta una frase; deshacer un cambio ya hecho cuesta mucho más.</p>
+    <p class="rotulo est-criterio"><span class="etiqueta etiqueta-criterio">Criterio</span> Explicación de Faro. Las órdenes, con su fuente, están en la parte 3.</p>
+    <p class="rotulo est-ideas-rot">Las ideas de la parte 2 que la mejoran</p>
+    <p class="chips">
+      <a class="boton" href="#idea-orquestacion">Orquestación con modelo fuerte y débil</a>
+    </p>
+    <p class="est-orden"><a class="boton" href="#p-claude-plan_antes" data-patron="plan_antes">Ver las órdenes de esta estación</a></p>
+  </div>
+</article>
+    <article class="estacion" id="est-objetivo" data-estacion data-icono="objetivo" aria-labelledby="t-est-objetivo">
+  <div class="est-cuerpo">
+    <p class="rotulo">Estación 3 de 7</p>
+    <h3 id="t-est-objetivo">Objetivo largo</h3>
+    <p class="est-texto">Le das una condición de fin, por ejemplo «todos los tests pasan», y el agente sigue hasta cumplirla, sin que tengas que empujarlo turno a turno.</p>
+    <p class="rotulo est-criterio"><span class="etiqueta etiqueta-criterio">Criterio</span> Explicación de Faro. Las órdenes, con su fuente, están en la parte 3.</p>
+    <p class="rotulo est-ideas-rot">Las ideas de la parte 2 que la mejoran</p>
+    <p class="chips">
+      <a class="boton" href="#idea-harness">Harness engineering</a>
+      <a class="boton" href="#idea-loop">Loop engineering</a>
+    </p>
+    <p class="est-orden"><a class="boton" href="#p-claude-objetivo_largo" data-patron="objetivo_largo">Ver las órdenes de esta estación</a></p>
+  </div>
+</article>
+    <article class="estacion" id="est-agentes" data-estacion data-icono="agentes" aria-labelledby="t-est-agentes">
+  <div class="est-cuerpo">
+    <p class="rotulo">Estación 4 de 7</p>
+    <h3 id="t-est-agentes">Varios agentes</h3>
+    <p class="est-texto">El trabajo se reparte entre varios agentes que trabajan a la vez, cada uno en su propia copia del código. Así los cambios de uno no pisan los del otro, y ninguno llena su memoria con el trabajo de los demás.</p>
+    <p class="rotulo est-criterio"><span class="etiqueta etiqueta-criterio">Criterio</span> Explicación de Faro. Las órdenes, con su fuente, están en la parte 3.</p>
+    <p class="rotulo est-ideas-rot">Las ideas de la parte 2 que la mejoran</p>
+    <p class="chips">
+      <a class="boton" href="#idea-loop">Loop engineering</a>
+      <a class="boton" href="#idea-context">Context engineering</a>
+      <a class="boton" href="#idea-orquestacion">Orquestación con modelo fuerte y débil</a>
+    </p>
+    <p class="est-orden"><a class="boton" href="#p-claude-varios_agentes" data-patron="varios_agentes">Ver las órdenes de esta estación</a></p>
+  </div>
+</article>
+    <article class="estacion" id="est-ganchos" data-estacion data-icono="ganchos" aria-labelledby="t-est-ganchos">
+  <div class="est-cuerpo">
+    <p class="rotulo">Estación 5 de 7</p>
+    <h3 id="t-est-ganchos">Ganchos</h3>
+    <p class="est-texto">Un comando tuyo, como el formato, el lint o los tests, se ejecuta solo en cada edición. Así la comprobación ocurre siempre, aunque el modelo no se acuerde de hacerla.</p>
+    <p class="rotulo est-criterio"><span class="etiqueta etiqueta-criterio">Criterio</span> Explicación de Faro. Las órdenes, con su fuente, están en la parte 3.</p>
+    <p class="rotulo est-ideas-rot">Las ideas de la parte 2 que la mejoran</p>
+    <p class="chips">
+      <a class="boton" href="#idea-harness">Harness engineering</a>
+    </p>
+    <p class="est-orden"><a class="boton" href="#p-claude-ganchos" data-patron="ganchos">Ver las órdenes de esta estación</a></p>
+  </div>
+</article>
+    <article class="estacion" id="est-revision" data-estacion data-icono="revision" aria-labelledby="t-est-revision">
+  <div class="est-cuerpo">
+    <p class="rotulo">Estación 6 de 7</p>
+    <h3 id="t-est-revision">Revisión</h3>
+    <p class="est-texto">Otro agente, con la cabeza limpia, lee el cambio antes de darlo por bueno. Quien escribió el código es el peor para juzgarlo.</p>
+    <p class="rotulo est-criterio"><span class="etiqueta etiqueta-criterio">Criterio</span> Explicación de Faro. Las órdenes, con su fuente, están en la parte 3.</p>
+    <p class="rotulo est-ideas-rot">Las ideas de la parte 2 que la mejoran</p>
+    <p class="chips">
+      <a class="boton" href="#idea-harness">Harness engineering</a>
+      <a class="boton" href="#idea-loop">Loop engineering</a>
+    </p>
+    <p class="est-orden"><a class="boton" href="#p-claude-revision_codigo" data-patron="revision_codigo">Ver las órdenes de esta estación</a></p>
+  </div>
+</article>
+    <article class="estacion" id="est-sin_interfaz" data-estacion data-icono="sin_interfaz" aria-labelledby="t-est-sin_interfaz">
+  <div class="est-cuerpo">
+    <p class="rotulo">Estación 7 de 7</p>
+    <h3 id="t-est-sin_interfaz">Sin interfaz o CI</h3>
+    <p class="est-texto">El mismo encargo, sin pantalla: un script o un trabajo de CI (el sistema que prueba tu código en cada cambio) lo lanza y recoge el resultado. Así el agente puede trabajar sin que tú estés delante.</p>
+    <p class="rotulo est-criterio"><span class="etiqueta etiqueta-criterio">Criterio</span> Explicación de Faro. Las órdenes, con su fuente, están en la parte 3.</p>
+    <p class="rotulo est-ideas-rot">Las ideas de la parte 2 que la mejoran</p>
+    <p class="chips">
+      <a class="boton" href="#idea-loop">Loop engineering</a>
+    </p>
+    <p class="est-orden"><a class="boton" href="#p-claude-sin_interfaz" data-patron="sin_interfaz">Ver las órdenes de esta estación</a></p>
+  </div>
+</article>
+    <article class="estacion" id="est-mcp" data-estacion data-icono="mcp" aria-labelledby="t-est-mcp">
+  <div class="est-cuerpo">
+    <p class="rotulo">Conexión lateral</p>
+    <h3 id="t-est-mcp">Conectar herramientas (MCP)</h3>
+    <p class="est-texto">No es un paso más: es una conexión lateral. Los servidores MCP (un estándar para enchufar herramientas externas) conectan al agente a la documentación, a los tickets o a los datos, y sirven a varias estaciones a la vez. Ojo: cada herramienta que conectas ocupa sitio en la memoria del agente.</p>
+    <p class="rotulo est-criterio"><span class="etiqueta etiqueta-criterio">Criterio</span> Explicación de Faro. Las órdenes, con su fuente, están en la parte 3.</p>
+    <p class="rotulo est-ideas-rot">Las ideas de la parte 2 que la mejoran</p>
+    <p class="chips">
+      <a class="boton" href="#idea-context">Context engineering</a>
+    </p>
+    <p class="est-orden"><a class="boton" href="#p-claude-conectar_mcp" data-patron="conectar_mcp">Ver las órdenes de esta estación</a></p>
+  </div>
+</article>
+      </div>
+    </section>
+
+    <section id="conceptos" class="parte" aria-labelledby="t-con">
+      <p class="rotulo parte-num">Parte 2 de 4 · Las ideas</p>
+      <h2 id="t-con">Cuatro ideas para hacerlo mejor</h2>
+      <p class="parte-entrada">Cada idea mejora varias estaciones del plano. Las que mejora la idea que miras se marcan en él.</p>
+      <div class="con-tabs" role="group" aria-label="Elegir idea">
+      <a class="con-tab" href="#idea-harness" data-concepto="harness"><span class="con-tab-num">1</span><span>Harness engineering</span></a>
+      <a class="con-tab" href="#idea-loop" data-concepto="loop"><span class="con-tab-num">2</span><span>Loop engineering</span></a>
+      <a class="con-tab" href="#idea-context" data-concepto="context"><span class="con-tab-num">3</span><span>Context engineering</span></a>
+      <a class="con-tab" href="#idea-orquestacion" data-concepto="orquestacion"><span class="con-tab-num">4</span><span>Orquestación con modelo fuerte y débil</span></a>
+      </div>
+<article class="idea lamina-concepto" id="idea-harness" data-concepto="harness" aria-labelledby="t-idea-harness">
+  <figure class="figura con-fig">
+    <div class="con-svg" role="img" aria-labelledby="alt-harness"></div>
+    <figcaption class="solo-lector" id="alt-harness">Un círculo central, &#x27;Modelo&#x27;, rodeado por un anillo de línea partido en cuatro tramos rotulados: &#x27;Instrucciones&#x27; (memoria), &#x27;Comprobaciones automáticas&#x27; (ganchos y revisión), &#x27;Estado del trabajo&#x27; (objetivo) y &#x27;Herramientas&#x27;. Una flecha de fuera hacia dentro dice &#x27;el agente se equivoca&#x27; y otra, discontinua, devuelve al anillo con el rótulo &#x27;arreglas el anillo, no solo el fallo&#x27;. El acento marca el tramo del anillo que se ha reforzado, de uno en uno con cada clic.</figcaption>
+  </figure>
+  <div class="con-texto">
+    <p class="rotulo">Idea 1 de 4</p>
+    <h3 id="t-idea-harness">Harness engineering</h3>
+    <p class="def">El harness (arnés) es todo lo que rodea al modelo para que trabaje bien: las instrucciones del proyecto, las herramientas y las comprobaciones automáticas. Harness engineering es mejorar ese entorno cada vez que el agente se equivoca, para que no repita el error.</p>
+    <div class="toca-fila">
+      <span class="rotulo">Mejora estas estaciones:</span>
+      <a class="boton" href="#est-memoria" aria-label="Ir a la estación Memoria del proyecto">1 Memoria</a>
+      <a class="boton" href="#est-objetivo" aria-label="Ir a la estación Objetivo largo">3 Objetivo</a>
+      <a class="boton" href="#est-ganchos" aria-label="Ir a la estación Ganchos">5 Ganchos</a>
+      <a class="boton" href="#est-revision" aria-label="Ir a la estación Revisión">6 Revisión</a>
+    </div>
+    <ol class="pasos-lista">
+      <li data-paso="1"><p class="paso-texto">El agente se equivoca. En lugar de repetirle la orden, arreglas lo que lo rodea. Primero, las instrucciones: un fichero corto que dice cómo se trabaja aquí.</p></li>
+      <li data-paso="2"><p class="paso-texto">Después, comprobaciones que se ejecutan solas, como los linters (revisores automáticos de estilo) y los tests. Sus mensajes de error dicen cómo arreglar el fallo. <a href="https://openai.com/index/harness-engineering/">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+      <li data-paso="3"><p class="paso-texto">Después, el estado del trabajo escrito fuera de la conversación: qué está hecho y qué falta, para que la sesión siguiente sepa dónde se quedó. <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+      <li data-paso="4"><p class="paso-texto">Y las herramientas que tiene a mano. Cada fallo deja el anillo un poco más fuerte: arreglas el entorno, no solo el error.</p></li>
+    </ol>
+  </div>
+  <div class="con-detalles">
+    <details class="detalle">
+          <summary>De dónde viene el término</summary>
+          <p>Quién: Mitchell Hashimoto lo nombró en su blog; OpenAI (Ryan Lopopolo) lo popularizó con un caso real de un producto escrito casi entero por agentes.</p>
+          <p>Cuándo: 5-02-2026 (nombre) y 11-02-2026 (OpenAI).</p>
+          <blockquote class="cita">I don&#x27;t know if there is a broad industry-accepted term for this yet, but I&#x27;ve grown to calling this &quot;harness engineering.&quot; It is the idea that anytime you find an agent makes a mistake, you take the time to engineer a solution such that the agent never makes that mistake again.</blockquote>
+          <p class="fuente-linea"><a href="https://mitchellh.com/writing/my-ai-adoption-journey">mitchellh.com</a> <span class="etiqueta etiqueta-criterio">Criterio</span></p>
+          <p class="nota-fina">Lo popularizó: we needed to understand what changes when a software engineering team’s primary job is no longer to write code, but to design environments, specify intent, and build feedback loops that allow Codex agents to do reliable work.</p>
+          <p class="fuente-linea"><a href="https://openai.com/index/harness-engineering/">openai.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+          <p class="nota-fina">Cómo de establecido está: Tiene unos 10 meses. Lo nombró un desarrollador en un blog (5-02-2026) y OpenAI lo popularizó seis días después. La palabra &#x27;harness&#x27; sola es anterior (Anthropic ya hablaba de &#x27;agent harness&#x27; en nov-2025).</p>
+        </details>
+    <details class="detalle">
+      <summary>Cuatro prácticas, con su fuente</summary>
+      <ul class="practicas">
+          <li>
+            <p>Un fichero de instrucciones corto que sirve de mapa. Apunta a documentos más detallados en lugar de contarlo todo. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">So instead of treating AGENTS.md as the encyclopedia, we treat it as the table of contents.</blockquote>
+            <p class="fuente-linea"><a href="https://openai.com/index/harness-engineering/">openai.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+          </li>
+          <li>
+            <p>Reglas que se comprueban solas (linters y tests) y cuyos mensajes de error dicen cómo arreglarlo. Es el mismo propósito que un gancho: una comprobación que se ejecuta siempre, sin depender de que el modelo se acuerde. Lo que no admite excepciones pasa de la instrucción escrita a la configuración. Y se escribe primero un test que falle: un test que nunca ha fallado no demuestra nada. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">In practice, we enforce these rules with custom linters and structural tests, plus a small set of “taste invariants.” ... Because the lints are custom, we write the error messages to inject remediation instructions into agent context.</blockquote>
+            <p class="fuente-linea"><a href="https://openai.com/index/harness-engineering/">openai.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">OpenAI habla de linters y CI, no de ganchos. El enlace con la estación &#x27;ganchos&#x27; es nuestro: en Claude Code, la documentación de ganchos dice &#x27;deterministic control: certain actions always happen rather than relying on the LLM to choose to run them&#x27; (https://code.claude.com/docs/en/hooks-guide.md).</p></details>
+            <details class="sub-detalle"><summary>Otras fuentes que dicen lo mismo</summary>
+            <ul class="practicas-otras">
+              <li><blockquote class="cita">For the few where &quot;almost&quot; isn&#x27;t good enough, move them out of `CLAUDE.md` and into configuration that Claude Code (the harness) applies itself.</blockquote>
+              <p class="fuente-linea"><a href="https://code.claude.com/docs/en/best-practices">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+              <li><blockquote class="cita">write a failing test that reproduces it, then fix it</blockquote>
+              <p class="fuente-linea"><a href="https://code.claude.com/docs/en/best-practices">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+              <li><blockquote class="cita">Write failing tests for the user registration flow</blockquote>
+              <p class="fuente-linea"><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices">docs.github.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+              <li><blockquote class="cita">Plain CI accepted 85.8 % of these wrong repairs</blockquote>
+              <p class="fuente-linea"><a href="https://arxiv.org/abs/2612.02421">arxiv.org</a> <span class="etiqueta etiqueta-estudio">Estudio</span></p></li>
+            </ul></details>
+          </li>
+          <li>
+            <p>Dejar el estado del trabajo escrito fuera de la conversación: una lista de tareas con su estado y un registro de avance, para que la sesión siguiente sepa dónde se quedó la anterior. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">The key insight here was finding a way for agents to quickly understand the state of work when starting with a fresh context window, which is accomplished with the claude-progress.txt file alongside the git history.</blockquote>
+            <p class="fuente-linea"><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">www.anthropic.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+          </li>
+          <li>
+            <p>Da al agente solo los permisos que la tarea necesita y deja el modo sin límites para entornos aislados. Un permiso amplio le da el mismo acceso que tienes tú. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">Keep approval and sandboxing tight by default, then loosen permissions only for trusted repos or specific workflows once the need is clear.</blockquote>
+            <p class="fuente-linea"><a href="https://learn.chatgpt.com/guides/best-practices">learn.chatgpt.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">Desde Claude Code 2.1.323, una regla de «no volver a preguntar» que parece llevar un secreto, o que se guardaría en un fichero que git sigue, vale solo para la sesión y no se guarda.</p></details>
+            <details class="sub-detalle"><summary>Otras fuentes que dicen lo mismo</summary>
+            <ul class="practicas-otras">
+              <li><blockquote class="cita">Changed &quot;don&#x27;t ask again&quot; so an allow rule that looks like it holds a secret, or would be saved to a `settings.local.json` that git tracks, lasts for the session only and isn&#x27;t saved</blockquote>
+              <p class="fuente-linea"><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">github.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+            </ul></details>
+          </li>
+      </ul>
+    </details>
+  </div>
+</article>
+
+<article class="idea lamina-concepto" id="idea-loop" data-concepto="loop" aria-labelledby="t-idea-loop">
+  <figure class="figura con-fig">
+    <div class="con-svg" role="img" aria-labelledby="alt-loop"></div>
+    <figcaption class="solo-lector" id="alt-loop">Un círculo de flechas con cuatro nodos rotulados &#x27;Encuentra el trabajo&#x27;, &#x27;El agente lo hace&#x27;, &#x27;Otro lo comprueba&#x27; y &#x27;Anota el estado&#x27;, y una puerta de salida &#x27;Condición cumplida: para&#x27;. Cada clic enciende un nodo y su flecha. Dentro del círculo, un cuaderno &#x27;estado en disco&#x27; conecta con los cuatro nodos. Fuera, un rótulo &#x27;tú diseñas el círculo, no cada vuelta&#x27;. Una barra de &#x27;tope de turnos&#x27; bajo el círculo se llena con las vueltas.</figcaption>
+  </figure>
+  <div class="con-texto">
+    <p class="rotulo">Idea 2 de 4</p>
+    <h3 id="t-idea-loop">Loop engineering</h3>
+    <p class="def">Un bucle es un sistema que le pide trabajo al agente por ti, comprueba el resultado y decide el siguiente paso, sin que escribas cada orden. Loop engineering es diseñar ese sistema: cuándo arranca, cómo se sabe que ha terminado y cuándo debe parar.</p>
+    <p class="aviso-caja">Es un término muy joven (junio de 2026) y, por ahora, ningún estudio ha medido que mejore los resultados. <span class="etiqueta etiqueta-estudio">Estudio</span> <a href="https://arxiv.org/abs/2608.21884">arXiv 2608.21884</a></p>
+    <div class="toca-fila">
+      <span class="rotulo">Mejora estas estaciones:</span>
+      <a class="boton" href="#est-memoria" aria-label="Ir a la estación Memoria del proyecto">1 Memoria</a>
+      <a class="boton" href="#est-objetivo" aria-label="Ir a la estación Objetivo largo">3 Objetivo</a>
+      <a class="boton" href="#est-agentes" aria-label="Ir a la estación Varios agentes">4 Agentes</a>
+      <a class="boton" href="#est-revision" aria-label="Ir a la estación Revisión">6 Revisión</a>
+      <a class="boton" href="#est-sin_interfaz" aria-label="Ir a la estación Sin interfaz o CI">7 Sin interfaz</a>
+    </div>
+    <ol class="pasos-lista">
+      <li data-paso="1"><p class="paso-texto">El bucle encuentra trabajo solo: arranca por un horario o por un evento del repositorio, sin que le escribas la orden.</p></li>
+      <li data-paso="2"><p class="paso-texto">El agente hace ese trabajo.</p></li>
+      <li data-paso="3"><p class="paso-texto">Otro agente lo comprueba. El que escribió el código se da por bueno con demasiada facilidad. <a href="https://addyosmani.com/blog/loop-engineering/">Fuente</a> <span class="etiqueta etiqueta-criterio">Criterio</span></p></li>
+      <li data-paso="4"><p class="paso-texto">Se anota el estado en disco y se decide: si la condición se cumple, para; si no, otra vuelta. Un tope de turnos evita que gire sin fin. <a href="https://arxiv.org/abs/2608.21884">Fuente</a> <span class="etiqueta etiqueta-estudio">Estudio</span></p></li>
+    </ol>
+  </div>
+  <div class="con-detalles">
+    <details class="detalle">
+          <summary>De dónde viene el término</summary>
+          <p>Quién: Peter Steinberger lo lanzó en X; Addy Osmani publicó el ensayo que lo definió con sus piezas.</p>
+          <p>Cuándo: principios de junio de 2026 (el ensayo de Osmani lleva fecha 7-06-2026).</p>
+          <blockquote class="cita">Peter Steinberger recently said: “You shouldn’t be prompting coding agents anymore. You should be designing loops that prompt your agents.”</blockquote>
+          <p class="fuente-linea"><a href="https://addyosmani.com/blog/loop-engineering/">addyosmani.com</a> <span class="etiqueta etiqueta-criterio">Criterio</span></p>
+          <p class="nota-fina">La frase es de Steinberger y la recogemos tal cual del ensayo de Osmani. No hemos podido ver el mensaje original.</p>
+          <p class="nota-fina">Precedente: Geoffrey Huntley, la técnica &#x27;Ralph Wiggum&#x27;, 14-07-2025. Ralph is a technique. In its purest form, Ralph is a Bash loop.</p>
+          <p class="fuente-linea"><a href="https://ghuntley.com/ralph/">ghuntley.com</a> <span class="etiqueta etiqueta-criterio">Criterio</span></p>
+          <p class="nota-fina">Cómo de establecido está: Es un término muy joven, el más reciente de los cuatro: nació en junio de 2026 y ya lo usan IBM, LangChain y un artículo en arXiv, pero no aparece como disciplina en la documentación de Claude Code ni de Codex (allí se llaman /goal, /loop y ganchos de parada). Los textos revisados coinciden en qué lleva un bucle bien hecho, pero no hay evidencia sistemática de que mejore los resultados. Un artículo divulgativo lo describe como &#x27;a product name and a rallying phrase&#x27;.</p>
+        </details>
+    <details class="detalle">
+      <summary>Tres prácticas, con su fuente</summary>
+      <ul class="practicas">
+          <li>
+            <p>Fija una condición de fin que se pueda comprobar y deja que otro modelo la evalúe tras cada turno. En Claude Code es /goal. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">`/goal` adds a separate evaluator that checks your condition after every turn, so completion is decided by a fresh model rather than the one doing the work.</blockquote>
+            <p class="fuente-linea"><a href="https://code.claude.com/docs/en/goal.md">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <details class="sub-detalle"><summary>Otras fuentes que dicen lo mismo</summary>
+            <ul class="practicas-otras">
+              <li><blockquote class="cita">What should be true before the task is complete, such as tests passing, behavior changing, or a bug no longer reproducing?</blockquote>
+              <p class="fuente-linea"><a href="https://learn.chatgpt.com/guides/best-practices">learn.chatgpt.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+            </ul></details>
+          </li>
+          <li>
+            <p>Separa al que escribe del que comprueba. Un segundo agente, con otras instrucciones y a veces otro modelo, atrapa lo que el primero se dio por bueno. <span class="etiqueta etiqueta-criterio">Criterio</span></p>
+            <blockquote class="cita">The model that wrote the code is way too nice grading its own homework. A second agent with different instructions and sometimes a different model catches the stuff the first one talked itself into.</blockquote>
+            <p class="fuente-linea"><a href="https://addyosmani.com/blog/loop-engineering/">addyosmani.com</a> <span class="etiqueta etiqueta-criterio">Criterio</span></p>
+            <details class="sub-detalle"><summary>Otras fuentes que dicen lo mismo</summary>
+            <ul class="practicas-otras">
+              <li><blockquote class="cita">A fresh reviewer does help, because it hasn&#x27;t seen your reasoning</blockquote>
+              <p class="fuente-linea"><a href="https://code.claude.com/docs/en/best-practices">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+              <li><blockquote class="cita">A second session is also the easiest independent reviewer you can get.</blockquote>
+              <p class="fuente-linea"><a href="https://code.claude.com/docs/en/best-practices">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+            </ul></details>
+          </li>
+          <li>
+            <p>Un bucle bien hecho lleva tope y deja rastro: arranca por horario o por un evento, se para con una condición comprobable, guarda su estado en ficheros, tiene un presupuesto de tokens y sabe cuándo avisar a una persona. <span class="etiqueta etiqueta-estudio">Estudio</span></p>
+            <blockquote class="cita">Our literature review found broad agreement on what a well-engineered loop contains: agent loops started on a schedule or by repository events and bounded by machine-checkable stop conditions, persistent state files, verifier subagents, token budgets, and defined points of escalation to humans. These sources provide no systematic evidence of the claimed benefits.</blockquote>
+            <p class="fuente-linea"><a href="https://arxiv.org/abs/2608.21884">arxiv.org</a> <span class="etiqueta etiqueta-estudio">Estudio</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">Es una revisión de literatura gris con minería de 36.710 repositorios (se hallaron bucles autónomos en 217). El propio artículo avisa de que no hay evidencia sistemática de los beneficios.</p></details>
+          </li>
+      </ul>
+    </details>
+  </div>
+</article>
+
+<article class="idea lamina-concepto" id="idea-context" data-concepto="context" aria-labelledby="t-idea-context">
+  <figure class="figura con-fig">
+    <div class="con-svg" role="img" aria-labelledby="alt-context"></div>
+    <figcaption class="solo-lector" id="alt-context">Una ventana rectangular rotulada &#x27;Contexto del modelo&#x27; con un nivel que se llena de piezas: instrucciones, ficheros, herramientas y resultados. Una línea de &#x27;se pierde el foco&#x27; marca el borde de arriba. Cada clic mete una pieza; tres flechas de salida llevan piezas fuera de la ventana: &#x27;notas en un fichero&#x27; (memoria), &#x27;un subagente lo busca y resume&#x27; (agentes) y &#x27;menos herramientas&#x27; (mcp).</figcaption>
+  </figure>
+  <div class="con-texto">
+    <p class="rotulo">Idea 3 de 4</p>
+    <h3 id="t-idea-context">Context engineering</h3>
+    <p class="def">El contexto es todo lo que el modelo tiene delante en cada paso: las instrucciones, los ficheros leídos y los resultados de las herramientas. Context engineering es elegir qué entra ahí y qué se queda fuera, porque cuanto más se llena, peor lo aprovecha el modelo.</p>
+    <div class="toca-fila">
+      <span class="rotulo">Mejora estas estaciones:</span>
+      <a class="boton" href="#est-memoria" aria-label="Ir a la estación Memoria del proyecto">1 Memoria</a>
+      <a class="boton" href="#est-agentes" aria-label="Ir a la estación Varios agentes">4 Agentes</a>
+      <a class="boton" href="#est-mcp" aria-label="Ir a la estación Conectar herramientas (MCP)">MCP</a>
+    </div>
+    <ol class="pasos-lista">
+      <li data-paso="1"><p class="paso-texto">El modelo solo trabaja con lo que cabe en su ventana, su contexto. Primero entran las instrucciones y los ficheros que lee.</p></li>
+      <li data-paso="2"><p class="paso-texto">Después entran las herramientas conectadas y los resultados de cada búsqueda o de cada prueba. Todo ocupa sitio.</p></li>
+      <li data-paso="3"><p class="paso-texto">Cuando la ventana se llena, el modelo aprovecha peor lo que tiene delante: se pierde el foco. <a href="https://code.claude.com/docs/en/memory.md">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+      <li data-paso="4"><p class="paso-texto">Por eso sacas piezas de la ventana: notas en un fichero, un subagente que busca y devuelve solo un resumen, y menos herramientas. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+    </ol>
+  </div>
+  <div class="con-detalles">
+    <details class="detalle">
+          <summary>De dónde viene el término</summary>
+          <p>Quién: Tobi Lütke (Shopify) lo propuso en un mensaje y Andrej Karpathy lo apoyó. Simon Willison lo recogió; LangChain y Anthropic lo definieron en sus blogs.</p>
+          <p>Cuándo: junio de 2025 (Willison, 27-06-2025; LangChain, 23-06-2025); Anthropic, 29-09-2025.</p>
+          <blockquote class="cita">I really like the term “context engineering” over prompt engineering. It describes the core skill better: the art of providing all the context for the task to be plausibly solvable by the LLM.</blockquote>
+          <p class="fuente-linea"><a href="https://simonwillison.net/2025/Jun/27/context-engineering/">simonwillison.net</a> <span class="etiqueta etiqueta-criterio">Criterio</span></p>
+          <p class="nota-fina">El mensaje es de Lütke y lo recogemos tal cual de la entrada de Simon Willison. No hemos podido ver el mensaje original ni fijar su fecha exacta.</p>
+          <p class="nota-fina">Definición de Anthropic: Anthropic, &#x27;Effective context engineering for AI agents&#x27;, 29-09-2025. Context engineering refers to the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference, including all the other information that may land there outside of the prompts.</p>
+          <p class="fuente-linea"><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">www.anthropic.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+          <p class="nota-fina">Cómo de establecido está: Establecido desde mediados de 2025. Anthropic lo trata como la evolución natural del &#x27;prompt engineering&#x27;.</p>
+        </details>
+    <details class="detalle">
+      <summary>Cuatro prácticas, con su fuente</summary>
+      <ul class="practicas">
+          <li>
+            <p>Un fichero de memoria corto, que se carga siempre. Escribe solo lo que el agente no deduce del código; lo que solo importa en una parte del proyecto se carga solo cuando se trabaja en ella. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence.</blockquote>
+            <p class="fuente-linea"><a href="https://code.claude.com/docs/en/memory.md">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">Si conviven ficheros de varias herramientas y se contradicen, cada una da consejos distintos sobre el mismo proyecto; el estudio mide esos conflictos.</p></details>
+            <details class="sub-detalle"><summary>Otras fuentes que dicen lo mismo</summary>
+            <ul class="practicas-otras">
+              <li><blockquote class="cita">the file works best when it only holds what Claude couldn&#x27;t work out from the code itself</blockquote>
+              <p class="fuente-linea"><a href="https://code.claude.com/docs/en/best-practices">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+              <li><blockquote class="cita">A short, accurate AGENTS.md is more useful than a long file full of vague rules.</blockquote>
+              <p class="fuente-linea"><a href="https://learn.chatgpt.com/guides/best-practices">learn.chatgpt.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+              <li><blockquote class="cita">Conflicts affect roughly one in five eligible repositories</blockquote>
+              <p class="fuente-linea"><a href="https://arxiv.org/abs/2612.00485">arxiv.org</a> <span class="etiqueta etiqueta-estudio">Estudio</span></p></li>
+            </ul></details>
+          </li>
+          <li>
+            <p>Subagentes con contexto limpio. Cada uno explora a fondo y devuelve solo un resumen, así que el agente principal no se llena de búsquedas. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">Each subagent might explore extensively, using tens of thousands of tokens or more, but returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens).</blockquote>
+            <p class="fuente-linea"><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">www.anthropic.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+          </li>
+          <li>
+            <p>Pocas herramientas conectadas y bien separadas. Si una persona no sabría decir cuál usar, el agente tampoco. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">One of the most common failure modes we see is bloated tool sets that cover too much functionality or lead to ambiguous decision points about which tool to use. If a human engineer can’t definitively say which tool should be used in a given situation, an AI agent can’t be expected to do better.</blockquote>
+            <p class="fuente-linea"><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">www.anthropic.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">En Claude Code, con la búsqueda de herramientas activa, al empezar solo se cargan los nombres; sin ella, entra la lista completa de cada servidor.</p></details>
+            <details class="sub-detalle"><summary>Otras fuentes que dicen lo mismo</summary>
+            <ul class="practicas-otras">
+              <li><blockquote class="cita">Add tools only when they unlock a real workflow.</blockquote>
+              <p class="fuente-linea"><a href="https://learn.chatgpt.com/guides/best-practices">learn.chatgpt.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+              <li><blockquote class="cita">Only tool names and server instructions load at session start, so adding more MCP servers has minimal impact on your context window.</blockquote>
+              <p class="fuente-linea"><a href="https://code.claude.com/docs/en/mcp">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+            </ul></details>
+          </li>
+          <li>
+            <p>Corrige una vez y, tras dos intentos fallidos, abre una sesión limpia con un encargo mejor. Cada intento fallido queda en la conversación y el agente lo sigue leyendo. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">after two failed corrections run `/clear` and write a better prompt instead of a third.</blockquote>
+            <p class="fuente-linea"><a href="https://code.claude.com/docs/en/best-practices">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">Solo lo dice la documentación de Claude Code. Codex dice casi lo contrario si el trabajo es el mismo.</p></details>
+            <details class="sub-detalle"><summary>Otras fuentes que dicen lo mismo</summary>
+            <ul class="practicas-otras">
+              <li><blockquote class="cita">staying in the same chat is often better because it preserves the reasoning trail</blockquote>
+              <p class="fuente-linea"><a href="https://learn.chatgpt.com/guides/best-practices">learn.chatgpt.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+            </ul></details>
+          </li>
+      </ul>
+    </details>
+  </div>
+</article>
+
+<article class="idea lamina-concepto" id="idea-orquestacion" data-concepto="orquestacion" aria-labelledby="t-idea-orquestacion">
+  <figure class="figura con-fig">
+    <div class="con-svg" role="img" aria-labelledby="alt-orquestacion"></div>
+    <figcaption class="solo-lector" id="alt-orquestacion">Dos filas de piezas. Arriba, el orquestador (una figura grande, rotulada &#x27;planifica y reparte&#x27;). Abajo, tres ejecutores pequeños unidos por flechas. Un conmutador de dos posiciones, &#x27;fuerte arriba&#x27; y &#x27;débil arriba&#x27;, cambia el color del orquestador y de las flechas: con &#x27;débil arriba&#x27;, las flechas salen torcidas hacia los ejecutores y una barra pequeña de &#x27;acierto&#x27; baja. Un recuadro fijo dice &#x27;coste total con el débil al mando: sin dato publicado&#x27;.</figcaption>
+  </figure>
+  <div class="con-texto">
+    <p class="rotulo">Idea 4 de 4</p>
+    <h3 id="t-idea-orquestacion">Orquestación con modelo fuerte y débil</h3>
+    <p class="def">Un modelo orquestador reparte el trabajo y otros modelos lo ejecutan: el fuerte es el más listo y caro, el débil el rápido y barato. Lo medido hasta hoy es que el que planifica pesa más que el que ejecuta.</p>
+    <div class="toca-fila">
+      <span class="rotulo">Mejora estas estaciones:</span>
+      <a class="boton" href="#est-plan" aria-label="Ir a la estación Plan">2 Plan</a>
+      <a class="boton" href="#est-agentes" aria-label="Ir a la estación Varios agentes">4 Agentes</a>
+    </div>
+    <ol class="pasos-lista">
+      <li data-paso="1"><p class="paso-texto">Un modelo orquestador planifica y reparte el trabajo; otros modelos lo ejecutan. El fuerte es el más listo y caro; el débil, el rápido y barato.</p></li>
+      <li data-paso="2"><p class="paso-texto">Con el fuerte al mando, en trabajo que se reparte bien como investigar, mejoró casi el doble frente al fuerte solo. A cambio, gasta unas 4 veces más tokens (texto procesado) que un agente solo (15 veces más que un chat). <a href="https://www.anthropic.com/engineering/multi-agent-research-system">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+      <li data-paso="3"><p class="paso-texto">Con el débil al mando, en los estudios el conjunto acierta mucho menos: un planificador débil hunde más que un ejecutor débil. Ningún estudio lo mide con agentes de código reales. <a href="https://arxiv.org/abs/2510.07505">Fuente</a> <span class="etiqueta etiqueta-estudio">Estudio</span></p></li>
+      <li data-paso="4"><p class="paso-texto">Delegar en modelos baratos solo compensa en dos casos: trabajo rutinario con muchas repeticiones y trabajo mayor que una ventana de contexto. Del coste total con el débil al mando no hay dato publicado. <a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence.md">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+    </ol>
+  </div>
+  <div class="con-detalles">
+    <details class="detalle">
+          <summary>De dónde viene el término</summary>
+          <p>Quién: Anthropic, &#x27;Building effective agents&#x27;; la prueba más citada del reparto fuerte/barato es su sistema multiagente de investigación (13-06-2025).</p>
+          <p>Cuándo: 19-12-2024 (patrón) y 13-06-2025 (cifras).</p>
+          <blockquote class="cita">In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.</blockquote>
+          <p class="fuente-linea"><a href="https://www.anthropic.com/engineering/building-effective-agents">www.anthropic.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+          <p class="nota-fina">Las cifras: We found that a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus 4 by 90.2 % on our internal research eval.</p>
+          <p class="fuente-linea"><a href="https://www.anthropic.com/engineering/multi-agent-research-system">www.anthropic.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+          <p class="nota-fina">Cómo de establecido está: El patrón &#x27;orquestador-trabajadores&#x27; sí es un término establecido (Anthropic, dic-2024). La etiqueta &#x27;fuerte y débil&#x27; es descriptiva, no un nombre de la disciplina. No hay cifra publicada del coste total cuando el débil lleva el mando.</p>
+        </details>
+    <details class="detalle">
+      <summary>Cuatro prácticas, con su fuente</summary>
+      <ul class="practicas">
+          <li>
+            <p>No pongas al modelo débil a planificar. En los estudios, un planificador débil hunde al conjunto más que un ejecutor débil. Ningún estudio lo mide con agentes de código reales. <span class="etiqueta etiqueta-estudio">Estudio</span></p>
+            <blockquote class="cita">(1) a weak planner degrades overall clean task performance more severely than a weak executor</blockquote>
+            <p class="fuente-linea"><a href="https://arxiv.org/abs/2510.07505">arxiv.org</a> <span class="etiqueta etiqueta-estudio">Estudio</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">PEAR: con Gemini-2.0-flash de planificador y 2.5-flash de ejecutor, 33,81 % frente a 64,37 % con 2.5-flash en los dos puestos (AgentDojo, no código). Lo apoyan COPE (https://arxiv.org/abs/2506.11578: &#x27;Smaller planners degrade larger executors.&#x27;) y Small Agents (https://arxiv.org/abs/2601.11327: &#x27;Overall system performance is driven primarily by orchestrator capacity rather than sub-agent capacity.&#x27;). En la familia Claude de PEAR no se probó un planificador débil.</p></details>
+          </li>
+          <li>
+            <p>Fuerte al mando, barato ejecutando, en trabajo que se reparte bien, como investigar. Mejoró un 90,2 % frente al fuerte solo, a cambio de gastar unas 4 veces más tokens que un agente solo (15 veces más que un chat). <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats.</blockquote>
+            <p class="fuente-linea"><a href="https://www.anthropic.com/engineering/multi-agent-research-system">www.anthropic.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">Evaluación interna de investigación, sin tamaño de muestra publicado. Compara multiagente frente a un solo agente, no un líder débil frente a uno fuerte. Para código, la misma fuente dice: &#x27;most coding tasks involve fewer truly parallelizable tasks than research&#x27;. Configuración de producto: opusplan en Claude Code usa Opus al planificar y Sonnet al ejecutar (&#x27;In plan mode: uses `opus` for complex reasoning and architecture decisions&#x27;, https://code.claude.com/docs/en/model-config.md); la página no da cifras.</p></details>
+          </li>
+          <li>
+            <p>Delegar en modelos baratos solo compensa en dos casos. Con subagentes Haiku en código, el coste bajó un 32 % y el acierto unos 4 puntos: es una alternativa a bajar el esfuerzo, no una mejora. Fija el modelo de cada subagente: sin fijarlo, hereda el del principal y su precio. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">In Anthropic’s measurements, delegation came out ahead in only two situations: Routine work with a long cost tail ... Work larger than one context window</blockquote>
+            <p class="fuente-linea"><a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence.md">platform.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">Medidas internas de Anthropic, &#x27;directional&#x27;, sin replicar. Subagentes Haiku 5.5 sobre Opus 5.5 en medium: &#x27;cut cost per attempt by 32 % and the pass rate by about 4 percentage points (95 % interval 1.3 to 7.1)&#x27;.</p></details>
+            <details class="sub-detalle"><summary>Otras fuentes que dicen lo mismo</summary>
+            <ul class="practicas-otras">
+              <li><blockquote class="cita">By default, a subagent you define runs on the same model as the conversation that starts it.</blockquote>
+              <p class="fuente-linea"><a href="https://code.claude.com/docs/en/sub-agents">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+              <li><blockquote class="cita">Haiku is a good fit for subagents doing simple jobs.</blockquote>
+              <p class="fuente-linea"><a href="https://code.claude.com/docs/en/best-practices">code.claude.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+            </ul></details>
+          </li>
+          <li>
+            <p>Antes de editar, acota el alcance del encargo y pide un plan si la tarea es grande o confusa. Di qué ficheros tocar, qué dejar igual y cuándo está hecho: un plan deja corregir un malentendido antes de que haya cambios que deshacer. <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <blockquote class="cita">If the task is complex, ambiguous, or hard to describe well, ask Codex to plan before it starts coding.</blockquote>
+            <p class="fuente-linea"><a href="https://learn.chatgpt.com/guides/best-practices">learn.chatgpt.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+            <details class="sub-detalle"><summary>Ver el matiz</summary><p class="nota-fina">Los parches de los agentes tocan más líneas que los de las personas, y entre el 11 % y el 20 % del código añadido no hacía falta. Cada cambio de más es trabajo extra de revisión.</p></details>
+            <details class="sub-detalle"><summary>Otras fuentes que dicen lo mismo</summary>
+            <ul class="practicas-otras">
+              <li><blockquote class="cita">Constraints: What standards, architecture, safety requirements, or conventions should Codex follow?</blockquote>
+              <p class="fuente-linea"><a href="https://learn.chatgpt.com/guides/best-practices">learn.chatgpt.com</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p></li>
+              <li><blockquote class="cita">Agent patches do change more lines than developers&#x27;</blockquote>
+              <p class="fuente-linea"><a href="https://arxiv.org/abs/2611.34875">arxiv.org</a> <span class="etiqueta etiqueta-estudio">Estudio</span></p></li>
+            </ul></details>
+          </li>
+      </ul>
+    </details>
+  </div>
+</article>
+    </section>
+  </div>
+</div>
+
+<section id="elige" class="parte parte-ancha" aria-labelledby="t-elige">
+  <p class="rotulo parte-num">Parte 3 de 4 · Tu herramienta</p>
+  <h2 id="t-elige">Elige tu herramienta</h2>
+  <p class="parte-entrada">Los mismos ocho patrones en las cuatro. Elige una y verás, para cada uno, dónde se escribe, qué pasa y la orden lista para copiar.</p>
+  <div class="herr-botones" role="group" aria-label="Herramienta">
+    <a class="herr-btn" href="#herr-claude" data-herr="claude"><span class="herr-nombre">Claude Code</span><span class="herr-version">versión 2.1.345</span></a>
+    <a class="herr-btn" href="#herr-codex" data-herr="codex"><span class="herr-nombre">Codex</span><span class="herr-version">versión 0.176.0</span></a>
+    <a class="herr-btn" href="#herr-copilot" data-herr="copilot"><span class="herr-nombre">GitHub Copilot</span><span class="herr-version">versión 1.0.124</span></a>
+    <a class="herr-btn" href="#herr-antigravity" data-herr="antigravity"><span class="herr-nombre">Antigravity CLI</span><span class="herr-version">versión 1.5.16</span></a>
+  </div>
+<div class="herr-col" id="herr-claude">
+  <div class="col-cab">
+    <h3>Claude Code</h3>
+    <p class="rotulo">Versión 2.1.345, del 10-12-2026</p>
+  </div>
+  <article class="patron" id="p-claude-memoria_proyecto">
+    <div class="patron-a">
+      <h4><span class="fila-num">1</span>Memoria del proyecto</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Claude Code la cubre.</p>
+      <p class="patron-frase">Lee CLAUDE.md (usuario, proyecto, local, política) y .claude/rules; todo se concatena de lo amplio a lo específico.</p>
+      <p class="cambio"><b>Cambió con la v2.1.277: </b>antes Claude Code solo leía CLAUDE.md y había que importar AGENTS.md con @AGENTS.md. Ahora lee AGENTS.md directamente si no hay ningún CLAUDE.md. Si hay los dos, manda CLAUDE.md. <a href="https://code.claude.com/docs/en/memory.md">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </div>
+    <div class="patron-esc" data-marco="fichero" data-escena="memoria" data-orden="@AGENTS.md" data-ruta="CLAUDE.md" data-contenido="@AGENTS.md
+## Claude Code
+Use plan mode for changes under `src/billing/`.">
+      <p class="escena-cab"><span class="escena-lugar">En un fichero del repositorio</span></p>
+      <ol class="escena-pasos"><li>Creas el fichero en el repositorio, en esta ruta.</li><li>Escribes dentro las reglas del proyecto, en texto normal.</li><li>El agente lo lee al empezar cada sesión, sin que se lo pidas.</li></ol>
+      <p class="escena-frase">Es un fichero de texto del repositorio, no una orden. El agente lo lee solo al empezar cada sesión.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">CLAUDE.md, en la raíz del proyecto</p></div>
+        <pre class="orden-pre" tabindex="0"><code>@AGENTS.md
+
+## Claude Code
+
+Use plan mode for changes under `src/billing/`.</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Claude Code can read AGENTS.md as your project instructions, so a repository already set up for other coding agents works without adding a CLAUDE.md, an import, or a setting. ... Unlike CLAUDE.md content, a skill&#x27;s body loads only when it&#x27;s used</blockquote>
+      <p class="fuente-linea"><a href="https://code.claude.com/docs/en/memory.md">code.claude.com/docs/en/memory.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-claude-plan_antes">
+    <div class="patron-a">
+      <h4><span class="fila-num">2</span>Planificar antes</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Claude Code la cubre.</p>
+      <p class="patron-frase">Arranca en modo plan: Claude lee, explora y propone un plan sin editar hasta que se apruebe.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="plan" data-orden="claude --permission-mode plan">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>El agente lee el código y prepara un plan. No edita nada.</li><li>Te enseña el plan y espera tu visto bueno.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal y abre el agente ya en modo plan. Lee, propone y espera tu visto bueno antes de tocar nada.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>claude --permission-mode plan</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Plan mode tells Claude to research and propose changes before starting the work. ... Enter plan mode by pressing Shift+Tab or prefixing a single prompt with /plan. You can also start in plan mode from the CLI:</blockquote>
+      <p class="fuente-linea"><a href="https://code.claude.com/docs/en/permission-modes.md">code.claude.com/docs/en/permission-modes.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-claude-objetivo_largo">
+    <div class="patron-a">
+      <h4><span class="fila-num">3</span>Objetivo largo</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Claude Code la cubre.</p>
+      <p class="patron-frase">/goal fija una condición de fin y un modelo evaluador la comprueba tras cada turno; si no se cumple, Claude sigue.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="bucle" data-orden="/goal all tests in test/auth pass and the lint step is clean">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>El agente trabaja solo y, al acabar cada vuelta, comprueba si ya se cumple lo que pediste.</li><li>Cuando se cumple, para. Si no, da otra vuelta.</li></ol>
+      <p class="escena-frase">Se escribe dentro de la sesión del agente, no en la terminal. Desde ahí trabaja solo hasta cumplir la condición.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>/goal all tests in test/auth pass and the lint step is clean</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">The /goal command sets a completion condition and Claude keeps working toward it without you prompting each step. After each turn, a model checks whether the condition holds. If the model judges it not yet met, Claude starts another turn instead of returning control to you.</blockquote>
+      <p class="fuente-linea"><a href="https://code.claude.com/docs/en/goal.md">code.claude.com/docs/en/goal.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-claude-varios_agentes">
+    <div class="patron-a">
+      <h4><span class="fila-num">4</span>Varios agentes a la vez</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Claude Code la cubre.</p>
+      <p class="patron-frase">Abre una sesión en un worktree propio (.claude/worktrees/&lt;nombre&gt;, rama worktree-&lt;nombre&gt;) para que las sesiones en paralelo no choquen.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="copias" data-orden="claude --worktree feature-auth">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>El trabajo se reparte: cada agente trabaja en su propia copia del código, así no se pisan.</li><li>Cada uno termina en su copia y tú juntas los resultados.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal. Cada agente trabaja en su propia copia del código, así que no se pisan, y luego juntas el resultado.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>claude --worktree feature-auth</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Pass --worktree or -w with a name to create a worktree and start Claude in it. By default, the worktree is created under .claude/worktrees/&lt;name&gt;/ at your repository root, on a new branch named worktree-&lt;name&gt;</blockquote>
+      <p class="fuente-linea"><a href="https://code.claude.com/docs/en/worktrees.md">code.claude.com/docs/en/worktrees.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-claude-ganchos">
+    <div class="patron-a">
+      <h4><span class="fila-num">5</span>Ganchos</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Claude Code la cubre.</p>
+      <p class="patron-frase">Ejecuta un comando de shell tras cada edición de fichero (cambiar prettier por el linter propio).</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="fichero" data-escena="gancho" data-orden="{" data-ruta=".claude/settings.json" data-contenido="&quot;PostToolUse&quot;: [
+&quot;matcher&quot;: &quot;Edit|Write&quot;,
+&quot;command&quot;: &quot;f=$(jq -r &#x27;.tool_input.file_path&#x27;) &amp;&amp; npx prettier --write --ignore-unknown \&quot;$f\&quot;&quot;">
+      <p class="escena-cab"><span class="escena-lugar">En un fichero del repositorio</span></p>
+      <ol class="escena-pasos"><li>Creas el fichero de configuración, en esta ruta.</li><li>Escribes la regla: qué comando correr y después de qué evento.</li><li>El agente edita un fichero.</li><li>Tu comando corre solo justo después, sin que nadie se lo pida.</li></ol>
+      <p class="escena-frase">Es un fichero de configuración del repositorio. Cuando el agente edita algo, tu comando corre solo, sin que nadie se lo pida.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">.claude/settings.json</p></div>
+        <pre class="orden-pre" tabindex="0"><code>{
+  &quot;hooks&quot;: {
+    &quot;PostToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;f=$(jq -r &#x27;.tool_input.file_path&#x27;) &amp;&amp; npx prettier --write --ignore-unknown \&quot;$f\&quot;&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle, which gives you deterministic control: certain actions always happen rather than relying on the LLM to choose to run them.</blockquote>
+      <p class="fuente-linea"><a href="https://code.claude.com/docs/en/hooks-guide.md">code.claude.com/docs/en/hooks-guide.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-claude-revision_codigo">
+    <div class="patron-a">
+      <h4><span class="fila-num">6</span>Revisión de código</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Claude Code la cubre.</p>
+      <p class="patron-frase">Revisa los cambios de la rama actual en busca de bugs de corrección (/review es alias).</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="comentarios" data-orden="/code-review">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>Un revisor lee los cambios y busca fallos. Nadie le contesta.</li><li>Te deja una lista de comentarios sobre lo que vio.</li></ol>
+      <p class="escena-frase">Se escribe dentro de la sesión del agente, donde ya estás trabajando. Un revisor lee los cambios y te deja una lista de comentarios.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">Dentro de la sesión (/review es alias)</p></div>
+        <pre class="orden-pre" tabindex="0"><code>/code-review</code></pre>
+      </div>
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">Sin interfaz</p></div>
+        <pre class="orden-pre" tabindex="0"><code>claude -p &quot;/code-review&quot;</code></pre>
+        <p class="nota-fina">Combinación deducida de la documentación, sin ejemplo literal.</p>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">/code-review is a command you type at the Claude Code prompt, in the session where you&#x27;re working. Claude reviews the changes on your branch, looks for correctness bugs, and reports what it found in your conversation. ... /review is an alias of /code-review.</blockquote>
+      <p class="fuente-linea"><a href="https://code.claude.com/docs/en/code-review-local.md">code.claude.com/docs/en/code-review-local.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-claude-sin_interfaz">
+    <div class="patron-a">
+      <h4><span class="fila-num">7</span>Sin interfaz</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Claude Code la cubre.</p>
+      <p class="patron-frase">Ejecuta una sola vez sin interfaz y sale con código 0 si acaba bien.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="json" data-orden="claude -p &quot;Summarize this project&quot; --output-format json">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>Claude trabaja solo: lee ficheros y ejecuta lo que haga falta. Nadie le contesta.</li><li>Termina y deja el resultado en JSON, listo para que lo use otro programa.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal, no dentro del agente. Claude trabaja solo y termina; nadie le contesta.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>claude -p &quot;Summarize this project&quot; --output-format json</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">To run Claude Code in non-interactive mode, pass -p with your prompt and the CLI options you need: ... json: structured JSON with result, session ID, and metadata</blockquote>
+      <p class="fuente-linea"><a href="https://code.claude.com/docs/en/headless.md">code.claude.com/docs/en/headless.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-claude-conectar_mcp">
+    <div class="patron-a">
+      <h4><span class="fila-num">8</span>Conectar herramientas</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Claude Code la cubre.</p>
+      <p class="patron-frase">Registra un servidor MCP remoto (se ejecuta en el terminal, no dentro de la sesión).</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="mcp" data-orden="claude mcp add --transport http claude-code-docs https://code.claude.com/docs/mcp">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>Se anota una línea en la configuración del agente.</li><li>Desde entonces, el agente puede usar ese servidor.</li></ol>
+      <p class="escena-frase">Se escribe una sola vez en la terminal. Queda guardado en la configuración y, desde entonces, el agente puede usar ese servidor.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>claude mcp add --transport http claude-code-docs https://code.claude.com/docs/mcp</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">claude mcp add: registers a server with Claude Code. --transport http: the server is hosted at a URL rather than run as a local process.</blockquote>
+      <p class="fuente-linea"><a href="https://code.claude.com/docs/en/mcp-quickstart.md">code.claude.com/docs/en/mcp-quickstart.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+</div>
+<div class="herr-col" id="herr-codex">
+  <div class="col-cab">
+    <h3>Codex</h3>
+    <p class="rotulo">Versión 0.176.0, del 10-12-2026</p>
+  </div>
+  <article class="patron" id="p-codex-memoria_proyecto">
+    <div class="patron-a">
+      <h4><span class="fila-num">1</span>Memoria del proyecto</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Codex la cubre.</p>
+      <p class="patron-frase">Codex lee AGENTS.md: primero el global (~/.codex, AGENTS.override.md o AGENTS.md), luego uno por carpeta desde la raíz hasta el directorio actual; manda el más cercano.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="fichero" data-escena="memoria" data-orden="# AGENTS.md" data-ruta="AGENTS.md" data-contenido="# AGENTS.md
+## Repository expectations
+- Run `npm run lint` before opening a pull request.
+- Document public utilities in `docs/` when you change behavior.">
+      <p class="escena-cab"><span class="escena-lugar">En un fichero del repositorio</span></p>
+      <ol class="escena-pasos"><li>Creas el fichero en el repositorio, en esta ruta.</li><li>Escribes dentro las reglas del proyecto, en texto normal.</li><li>El agente lo lee al empezar cada sesión, sin que se lo pidas.</li></ol>
+      <p class="escena-frase">Es un fichero de texto del repositorio, no una orden. El agente lo lee solo al empezar cada sesión.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">AGENTS.md, en la raíz del repo</p></div>
+        <pre class="orden-pre" tabindex="0"><code># AGENTS.md
+
+## Repository expectations
+
+- Run `npm run lint` before opening a pull request.
+- Document public utilities in `docs/` when you change behavior.</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">&quot;Codex reads AGENTS.md files before doing any work.&quot; / &quot;Codex concatenates files from the root down, joining them with blank lines. Files closer to your current directory override earlier guidance because they appear later in the combined prompt.&quot; / &quot;Skills use progressive disclosure to manage context efficiently.&quot;</blockquote>
+      <p class="fuente-linea"><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md.md">learn.chatgpt.com/docs/agent-configuration/agents-md.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-codex-plan_antes">
+    <div class="patron-a">
+      <h4><span class="fila-num">2</span>Planificar antes</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Codex la cubre.</p>
+      <p class="patron-frase">Cambia el chat a modo plan.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="plan" data-orden="/plan Proponer un plan de migración para este servicio">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>El agente lee el código y prepara un plan. No edita nada.</li><li>Te enseña el plan y espera tu visto bueno.</li></ol>
+      <p class="escena-frase">Se escribe dentro de la sesión del agente, que es donde van los comandos con «/». Lee y propone; no cambia nada hasta que le des el visto bueno.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>/plan Proponer un plan de migración para este servicio</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">&quot;Type /plan and press Enter to switch the active chat into plan mode.&quot; / &quot;Choose Yes, clear context and implement to start a fresh chat with the complete plan.&quot;</blockquote>
+      <p class="fuente-linea"><a href="https://learn.chatgpt.com/docs/developer-commands.md?surface=cli">learn.chatgpt.com/docs/developer-commands.md?surface=cli</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-codex-objetivo_largo">
+    <div class="patron-a">
+      <h4><span class="fila-num">3</span>Objetivo largo</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Codex la cubre.</p>
+      <p class="patron-frase">Fija un objetivo persistente en el chat.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="bucle" data-orden="/goal Migrar el módulo a TypeScript estricto y dejar la suite de tests en verde">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>El agente trabaja solo y, al acabar cada vuelta, comprueba si ya se cumple lo que pediste.</li><li>Cuando se cumple, para. Si no, da otra vuelta.</li></ol>
+      <p class="escena-frase">Se escribe dentro de la sesión del agente, no en la terminal. Desde ahí trabaja solo hasta cumplir la condición.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>/goal Migrar el módulo a TypeScript estricto y dejar la suite de tests en verde</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">&quot;Type /goal in the ChatGPT desktop app, Codex CLI, or the IDE extension. The goal text becomes both the first prompt and the completion criteria for the task.&quot; / &quot;features.goals: Enable persisted goals and automatic continuation (stable; on by default).&quot;</blockquote>
+      <p class="fuente-linea"><a href="https://learn.chatgpt.com/docs/long-running-work.md">learn.chatgpt.com/docs/long-running-work.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-codex-varios_agentes">
+    <div class="patron-a">
+      <h4><span class="fila-num">4</span>Varios agentes a la vez</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-parcial" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" class="m-relleno"/></svg> Codex la cubre en parte.</p>
+      <p class="patron-frase">Subagentes en paralelo (activos por defecto; /subagents para verlos), agentes propios en .codex/agents/*.toml y worktrees gestionados con --worktree o /worktree.</p>
+      <p class="aviso-caja">Parcial: los subagentes y los worktrees funcionan en la CLI. La nube está documentada para web y app; en la CLI solo aparece --cloud en el código fuente y un modo experimental en la TUI.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="subagentes" data-orden="Review this branch with parallel subagents. Spawn one subagent for security risks, one for test gaps, and one for maintainability. Wait for all three, then summarize the findings by category with file references.">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>El agente reparte el trabajo entre subagentes que van a la vez.</li><li>Cada uno devuelve lo suyo y el agente te da un solo resumen.</li></ol>
+      <p class="escena-frase">Se pide dentro de la sesión, con tus palabras. El agente reparte el trabajo entre subagentes y te devuelve un solo resumen.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">Como encargo, dentro de la sesión</p></div>
+        <pre class="orden-pre" tabindex="0"><code>Review this branch with parallel subagents. Spawn one subagent for security risks, one for test gaps, and one for maintainability. Wait for all three, then summarize the findings by category with file references.</code></pre>
+      </div>
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">Un worktree propio por ejecución</p></div>
+        <pre class="orden-pre" tabindex="0"><code>codex exec --worktree &quot;implement the next step&quot;</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">&quot;Current Codex releases enable subagent workflows by default.&quot; / &quot;Add --worktree to a new or forked run to create a managed Git worktree&quot; / &quot;Each task has its own workspace and can keep working while your computer is asleep.&quot;</blockquote>
+      <p class="fuente-linea"><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents.md">learn.chatgpt.com/docs/agent-configuration/subagents.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-codex-ganchos">
+    <div class="patron-a">
+      <h4><span class="fila-num">5</span>Ganchos</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Codex la cubre.</p>
+      <p class="patron-frase">Ejecuta un script o herramienta MCP en eventos del ciclo de vida (PreToolUse, PostToolUse, Stop, SessionStart...).</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="fichero" data-escena="gancho" data-orden="{" data-ruta=".codex/hooks.json" data-contenido="&quot;PostToolUse&quot;: [
+&quot;matcher&quot;: &quot;Bash&quot;,
+&quot;command&quot;: &quot;python3 \&quot;$(git rev-parse --show-toplevel)/.codex/hooks/post_tool_use_review.py\&quot;&quot;,">
+      <p class="escena-cab"><span class="escena-lugar">En un fichero del repositorio</span></p>
+      <ol class="escena-pasos"><li>Creas el fichero de configuración, en esta ruta.</li><li>Escribes la regla: qué comando correr y después de qué evento.</li><li>El agente edita un fichero.</li><li>Tu comando corre solo justo después, sin que nadie se lo pida.</li></ol>
+      <p class="escena-frase">Es un fichero de configuración del repositorio. Cuando el agente edita algo, tu comando corre solo, sin que nadie se lo pida.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">.codex/hooks.json</p></div>
+        <pre class="orden-pre" tabindex="0"><code>{
+  &quot;hooks&quot;: {
+    &quot;PostToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Bash&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;python3 \&quot;$(git rev-parse --show-toplevel)/.codex/hooks/post_tool_use_review.py\&quot;&quot;,
+            &quot;statusMessage&quot;: &quot;Reviewing Bash output&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+        <p class="nota-fina">El script .py hay que escribirlo tú; la documentación usa /usr/bin/python3.</p>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">&quot;Hooks are an extensibility framework for Codex. They let you run scripts or MCP tools during the agentic loop&quot; / &quot;Before a non-managed hook can run, Codex requires you to review and trust the exact hook definition.&quot;</blockquote>
+      <p class="fuente-linea"><a href="https://learn.chatgpt.com/docs/hooks.md">learn.chatgpt.com/docs/hooks.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-codex-revision_codigo">
+    <div class="patron-a">
+      <h4><span class="fila-num">6</span>Revisión de código</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Codex la cubre.</p>
+      <p class="patron-frase">Lanza un revisor que lee el diff y da hallazgos priorizados sin tocar el árbol.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="comentarios" data-orden="codex review --base main">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>Un revisor lee los cambios y busca fallos. Nadie le contesta.</li><li>Te deja una lista de comentarios sobre lo que vio.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal, sin abrir el agente. Codex lee los cambios y te devuelve sus comentarios.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>codex review --base main</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">&quot;Type /review to open the CLI review presets. Codex starts a dedicated reviewer that reads the selected diff and reports prioritized, actionable findings without changing your working tree.&quot; / &quot;### codex review Run a code review non-interactively.&quot;</blockquote>
+      <p class="fuente-linea"><a href="https://learn.chatgpt.com/docs/code-review.md">learn.chatgpt.com/docs/code-review.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-codex-sin_interfaz">
+    <div class="patron-a">
+      <h4><span class="fila-num">7</span>Sin interfaz</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Codex la cubre.</p>
+      <p class="patron-frase">Ejecuta una tarea sin pantalla interactiva y termina solo.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="json" data-orden="codex exec --json &quot;resume la estructura del repo&quot; &gt; salida.jsonl">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>Codex trabaja solo: lee ficheros y ejecuta lo que haga falta. Nadie le contesta.</li><li>Termina y deja el resultado en JSON, listo para que lo use otro programa.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal, no dentro del agente. Codex trabaja solo y termina; nadie le contesta.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>codex exec --json &quot;resume la estructura del repo&quot; &gt; salida.jsonl</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">&quot;Non-interactive mode lets you run Codex from scripts (for example, continuous integration (CI) jobs) without opening the interactive TUI. You invoke it with codex exec.&quot; / &quot;By default, codex exec runs in a read-only sandbox.&quot; / &quot;When you enable --json, stdout becomes a JSON Lines (JSONL) stream&quot;</blockquote>
+      <p class="fuente-linea"><a href="https://learn.chatgpt.com/docs/non-interactive-mode.md">learn.chatgpt.com/docs/non-interactive-mode.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-codex-conectar_mcp">
+    <div class="patron-a">
+      <h4><span class="fila-num">8</span>Conectar herramientas</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Codex la cubre.</p>
+      <p class="patron-frase">Registra un servidor MCP (stdio o HTTP) en ~/.codex/config.toml.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="mcp" data-orden="codex mcp add context7 -- npx -y @upstash/context7-mcp">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>Se anota una línea en la configuración del agente.</li><li>Desde entonces, el agente puede usar ese servidor.</li></ol>
+      <p class="escena-frase">Se escribe una sola vez en la terminal. Queda guardado en la configuración y, desde entonces, el agente puede usar ese servidor.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>codex mcp add context7 -- npx -y @upstash/context7-mcp</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">&quot;codex mcp add &lt;server-name&gt; --env VAR1=VALUE1 --env VAR2=VALUE2 -- &lt;stdio server-command&gt;&quot; / &quot;Configure each MCP server with a [mcp_servers.&lt;server-name&gt;] table in the configuration file.&quot;</blockquote>
+      <p class="fuente-linea"><a href="https://learn.chatgpt.com/docs/extend/mcp.md">learn.chatgpt.com/docs/extend/mcp.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+</div>
+<div class="herr-col" id="herr-copilot">
+  <div class="col-cab">
+    <h3>GitHub Copilot</h3>
+    <p class="rotulo">Versión 1.0.124, del 09-12-2026</p>
+  </div>
+  <article class="patron" id="p-copilot-memoria_proyecto">
+    <div class="patron-a">
+      <h4><span class="fila-num">1</span>Memoria del proyecto</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> GitHub Copilot la cubre.</p>
+      <p class="patron-frase">El CLI lee .github/copilot-instructions.md, .github/instructions/**/*.instructions.md, AGENTS.md, CLAUDE.md y GEMINI.md, y combina todo sin orden de precedencia.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="fichero" data-escena="memoria" data-orden="# Project rules" data-ruta=".github/copilot-instructions.md" data-contenido="# Project rules
+- Build: `npm run build`. Test: `npm test`.
+- Use TypeScript strict mode.">
+      <p class="escena-cab"><span class="escena-lugar">En un fichero del repositorio</span></p>
+      <ol class="escena-pasos"><li>Creas el fichero en el repositorio, en esta ruta.</li><li>Escribes dentro las reglas del proyecto, en texto normal.</li><li>El agente lo lee al empezar cada sesión, sin que se lo pidas.</li></ol>
+      <p class="escena-frase">Es un fichero de texto del repositorio, no una orden. El agente lo lee solo al empezar cada sesión.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">.github/copilot-instructions.md</p></div>
+        <pre class="orden-pre" tabindex="0"><code># Project rules
+- Build: `npm run build`. Test: `npm test`.
+- Use TypeScript strict mode.</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">AGENTS.md | Agent instructions, discovered in the standard locations. CLAUDE.md | Agent instructions [...] GitHub Copilot CLI also uses .claude/CLAUDE.md. GEMINI.md | Agent instructions [...] does not define a general precedence order between these files. Avoid conflicting instructions.</blockquote>
+      <p class="fuente-linea"><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions">docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-copilot-plan_antes">
+    <div class="patron-a">
+      <h4><span class="fila-num">2</span>Planificar antes</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> GitHub Copilot la cubre.</p>
+      <p class="patron-frase">El modo plan explora el código y redacta un plan sin editar ficheros del proyecto.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="plan" data-orden="/plan Add OAuth2 authentication with Google and GitHub providers">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>El agente lee el código y prepara un plan. No edita nada.</li><li>Te enseña el plan y espera tu visto bueno.</li></ol>
+      <p class="escena-frase">Se escribe dentro de la sesión del agente, que es donde van los comandos con «/». Lee y propone; no cambia nada hasta que le des el visto bueno.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>/plan Add OAuth2 authentication with Google and GitHub providers</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">/plan starts a planning session where GitHub Copilot CLI can explore and analyze your codebase but is blocked from editing your project files. [...] Once you&#x27;re happy with the plan, approve it to exit plan mode and let GitHub Copilot make the actual changes.</blockquote>
+      <p class="fuente-linea"><a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#plan-mode">docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#plan-mode</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-copilot-objetivo_largo">
+    <div class="patron-a">
+      <h4><span class="fila-num">3</span>Objetivo largo</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> GitHub Copilot la cubre.</p>
+      <p class="patron-frase">Autopilot deja que el agente siga por varios pasos hasta dar la tarea por hecha.</p>
+      <p class="cambio"><b>Cambió el 1-6-2026: </b>antes se cobraba por peticiones premium. Ahora se cobra por tokens, en créditos de IA (1 crédito = 0,01 $). Solo siguen con peticiones los planes anuales antiguos. Más razonamiento y más subagentes gastan más créditos. <a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="bucle" data-orden="copilot --autopilot --yolo --max-autopilot-continues 10 -p &quot;YOUR PROMPT HERE&quot;">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>El agente trabaja solo y, al acabar cada vuelta, comprueba si ya se cumple lo que pediste.</li><li>Cuando se cumple, para. Si no, da otra vuelta.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal. Copilot sigue solo, vuelta tras vuelta, hasta cumplir lo que pediste o llegar al tope.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>copilot --autopilot --yolo --max-autopilot-continues 10 -p &quot;YOUR PROMPT HERE&quot;</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Autopilot mode allows GitHub Copilot to work through a task without waiting for your input after each step. [...] /autopilot [OBJECTIVE], /goal [OBJECTIVE] | Start or refocus autopilot mode, optionally with an explicit objective (for example, /goal Refactor the auth module).</blockquote>
+      <p class="fuente-linea"><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode">docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-copilot-varios_agentes">
+    <div class="patron-a">
+      <h4><span class="fila-num">4</span>Varios agentes a la vez</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> GitHub Copilot la cubre.</p>
+      <p class="patron-frase">/fleet reparte partes del trabajo a subagentes que corren en paralelo, cada uno con su propio contexto.</p>
+      <p class="aviso-caja">Con -p, --fleet necesita --allow-tool o --yolo; sin ellos no implementa nada.</p>
+      <p class="cambio"><b>Cambió el 1-6-2026: </b>antes se cobraba por peticiones premium. Ahora se cobra por tokens, en créditos de IA (1 crédito = 0,01 $). Solo siguen con peticiones los planes anuales antiguos. Más razonamiento y más subagentes gastan más créditos. <a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="copias" data-orden="copilot --fleet -p &quot;Implement the plan in plan.md. Use parallel subagents for independent parts.&quot;">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>El trabajo se reparte: cada agente trabaja en su propia copia del código, así no se pisan.</li><li>Cada uno termina en su copia y tú juntas los resultados.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal. Cada agente trabaja en su propia copia del código, así que no se pisan, y luego juntas el resultado.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>copilot --fleet -p &quot;Implement the plan in plan.md. Use parallel subagents for independent parts.&quot;</code></pre>
+        <p class="nota-fina">Con -p, cualquier acción sin permiso previo se deniega sola. Añade --allow-tool o --yolo, o usa /fleet en la sesión interactiva.</p>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Where a task involves multiple operations, some or all of which can be worked on in parallel, the /fleet slash command can speed up task completion. When you use this command, GitHub Copilot assigns separate parts of the work to subagents.</blockquote>
+      <p class="fuente-linea"><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion">docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-copilot-ganchos">
+    <div class="patron-a">
+      <h4><span class="fila-num">5</span>Ganchos</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> GitHub Copilot la cubre.</p>
+      <p class="patron-frase">Ejecuta un comando de shell en eventos del agente (sessionStart, preToolUse, postToolUse, agentStop...).</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="fichero" data-escena="gancho" data-orden="{" data-ruta=".github/hooks/lint.json" data-contenido="&quot;postToolUse&quot;: [
+&quot;matcher&quot;: &quot;edit|create&quot;,
+&quot;bash&quot;: &quot;npm run lint --silent&quot;,">
+      <p class="escena-cab"><span class="escena-lugar">En un fichero del repositorio</span></p>
+      <ol class="escena-pasos"><li>Creas el fichero de configuración, en esta ruta.</li><li>Escribes la regla: qué comando correr y después de qué evento.</li><li>El agente edita un fichero.</li><li>Tu comando corre solo justo después, sin que nadie se lo pida.</li></ol>
+      <p class="escena-frase">Es un fichero de configuración del repositorio. Cuando el agente edita algo, tu comando corre solo, sin que nadie se lo pida.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">.github/hooks/lint.json</p></div>
+        <pre class="orden-pre" tabindex="0"><code>{
+  &quot;version&quot;: 1,
+  &quot;hooks&quot;: {
+    &quot;postToolUse&quot;: [
+      {
+        &quot;type&quot;: &quot;command&quot;,
+        &quot;matcher&quot;: &quot;edit|create&quot;,
+        &quot;bash&quot;: &quot;npm run lint --silent&quot;,
+        &quot;timeoutSec&quot;: 30
+      }
+    ]
+  }
+}</code></pre>
+        <p class="nota-fina">Ejemplo adaptado de los campos documentados.</p>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Hooks allow you to extend and customize the behavior of GitHub Copilot agents by executing custom shell commands at key points during agent execution. [...] you can define repository hooks in .github/hooks/.json. GitHub Copilot CLI also supports personal hooks in ~/.copilot/hooks/.json.</blockquote>
+      <p class="fuente-linea"><a href="https://docs.github.com/en/copilot/concepts/customizations/hooks">docs.github.com/en/copilot/concepts/customizations/hooks</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-copilot-revision_codigo">
+    <div class="patron-a">
+      <h4><span class="fila-num">6</span>Revisión de código</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> GitHub Copilot la cubre.</p>
+      <p class="patron-frase">/review lanza el agente code-review sobre los cambios locales o de la rama y no modifica código.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="comentarios" data-orden="/review">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>Un revisor lee los cambios y busca fallos. Nadie le contesta.</li><li>Te deja una lista de comentarios sobre lo que vio.</li></ol>
+      <p class="escena-frase">Se escribe dentro de la sesión del agente, donde ya estás trabajando. Un revisor lee los cambios y te deja una lista de comentarios.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">Dentro de la sesión</p></div>
+        <pre class="orden-pre" tabindex="0"><code>/review</code></pre>
+      </div>
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">Sin interfaz</p></div>
+        <pre class="orden-pre" tabindex="0"><code>copilot -p &#x27;/review the changes on this branch compared to main. Focus on bugs and security issues.&#x27; -s --allow-tool=&#x27;shell(git:*)&#x27;</code></pre>
+      </div>
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">En un PR de GitHub</p></div>
+        <pre class="orden-pre" tabindex="0"><code>gh pr edit PR-NUMBER --add-reviewer @copilot</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">You can use the /review slash command to have GitHub Copilot analyze code changes without leaving the CLI. This lets you get quick feedback on your changes prior to committing.</blockquote>
+      <p class="fuente-linea"><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/agentic-code-review">docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/agentic-code-review</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-copilot-sin_interfaz">
+    <div class="patron-a">
+      <h4><span class="fila-num">7</span>Sin interfaz</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> GitHub Copilot la cubre.</p>
+      <p class="patron-frase">Ejecuta un prompt y sale al acabar.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="json" data-orden="copilot -p &quot;Run the test suite and summarize failures&quot; -s --allow-tool=&#x27;shell(npm:*)&#x27; --no-ask-user --output-format json">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>Copilot trabaja solo: lee ficheros y ejecuta lo que haga falta. Nadie le contesta.</li><li>Termina y deja el resultado en JSON, listo para que lo use otro programa.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal, no dentro del agente. Copilot trabaja solo y termina; nadie le contesta.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>copilot -p &quot;Run the test suite and summarize failures&quot; -s --allow-tool=&#x27;shell(npm:*)&#x27; --no-ask-user --output-format json</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">You can pass a prompt directly to GitHub Copilot CLI in a single command, without entering an interactive session. [...] --output-format=FORMAT | FORMAT can be text (default) or json (outputs JSONL: one JSON object per line). [...] Non-interactive (-p) runs can&#x27;t display an interactive approval prompt, so any action that isn&#x27;t pre-approved is denied automatically.</blockquote>
+      <p class="fuente-linea"><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically">docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-copilot-conectar_mcp">
+    <div class="patron-a">
+      <h4><span class="fila-num">8</span>Conectar herramientas</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> GitHub Copilot la cubre.</p>
+      <p class="patron-frase">Añade un servidor MCP local (stdio) o remoto (HTTP/SSE) a ~/.copilot/mcp-config.json.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="mcp" data-orden="copilot mcp add context7 -- npx -y @upstash/context7-mcp">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>Se anota una línea en la configuración del agente.</li><li>Desde entonces, el agente puede usar ese servidor.</li></ol>
+      <p class="escena-frase">Se escribe una sola vez en la terminal. Queda guardado en la configuración y, desde entonces, el agente puede usar ese servidor.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>copilot mcp add context7 -- npx -y @upstash/context7-mcp</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">You can add MCP servers from the terminal using the copilot mcp add subcommand, without entering interactive mode. The server is added to the user configuration at ~/.copilot/mcp-config.json. copilot mcp add SERVER-NAME -- COMMAND [ARGS...]</blockquote>
+      <p class="fuente-linea"><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers">docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+</div>
+<div class="herr-col" id="herr-antigravity">
+  <div class="col-cab">
+    <h3>Antigravity CLI</h3>
+    <p class="rotulo">Versión 1.5.16, del 24-11-2026</p>
+  </div>
+  <article class="patron" id="p-antigravity-memoria_proyecto">
+    <div class="patron-a">
+      <h4><span class="fila-num">1</span>Memoria del proyecto</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Antigravity CLI la cubre.</p>
+      <p class="patron-frase">Lee AGENTS.md y GEMINI.md (ambos) de la carpeta de trabajo y de cada padre hasta la raíz del repo, más .agents/rules/*.md y los globales en ~/.gemini/.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="fichero" data-escena="memoria" data-orden="# Reglas del proyecto" data-ruta="AGENTS.md" data-contenido="# Reglas del proyecto
+- Usar zod para validar toda entrada.
+- Tests: `npm test`.">
+      <p class="escena-cab"><span class="escena-lugar">En un fichero del repositorio</span></p>
+      <ol class="escena-pasos"><li>Creas el fichero en el repositorio, en esta ruta.</li><li>Escribes dentro las reglas del proyecto, en texto normal.</li><li>El agente lo lee al empezar cada sesión, sin que se lo pidas.</li></ol>
+      <p class="escena-frase">Es un fichero de texto del repositorio, no una orden. El agente lo lee solo al empezar cada sesión.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">AGENTS.md (o GEMINI.md), en la raíz del repo, sin frontmatter</p></div>
+        <pre class="orden-pre" tabindex="0"><code># Reglas del proyecto
+- Usar zod para validar toda entrada.
+- Tests: `npm test`.</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Write a rule for constraints and invariants (for example, &quot;Always use zod for validation&quot; or &quot;Never import internal/ across packages&quot;). Write a skill for multi-step workflows (for example, &quot;How to run database migrations&quot;).</blockquote>
+      <p class="fuente-linea"><a href="https://antigravity.google/docs/rules">antigravity.google/docs/rules</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-antigravity-plan_antes">
+    <div class="patron-a">
+      <h4><span class="fila-num">2</span>Planificar antes</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Antigravity CLI la cubre.</p>
+      <p class="patron-frase">Arranca en modo plan.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="plan" data-orden="agy --mode=plan">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>El agente lee el código y prepara un plan. No edita nada.</li><li>Te enseña el plan y espera tu visto bueno.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal y abre el agente ya en modo plan. Lee, propone y espera tu visto bueno antes de tocar nada.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>agy --mode=plan</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">The agent investigates relevant files using read-only search and file-viewing tools and presents a structured execution outline for your approval before writing code.</blockquote>
+      <p class="fuente-linea"><a href="https://antigravity.google/docs/cli/modes">antigravity.google/docs/cli/modes</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-antigravity-objetivo_largo">
+    <div class="patron-a">
+      <h4><span class="fila-num">3</span>Objetivo largo</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Antigravity CLI la cubre.</p>
+      <p class="patron-frase">Orden de sesión interactiva.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="bucle" data-orden="/goal Migrar el paquete auth a OAuth2 y dejar en verde todos los tests unitarios y de integración">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>El agente trabaja solo y, al acabar cada vuelta, comprueba si ya se cumple lo que pediste.</li><li>Cuando se cumple, para. Si no, da otra vuelta.</li></ol>
+      <p class="escena-frase">Se escribe dentro de la sesión del agente, no en la terminal. Desde ahí trabaja solo hasta cumplir la condición.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>/goal Migrar el paquete auth a OAuth2 y dejar en verde todos los tests unitarios y de integración</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">The agent keeps working, verifying, and fixing until it&#x27;s confident the goal is completely fulfilled, instead of yielding back to you after each intermediate step.</blockquote>
+      <p class="fuente-linea"><a href="https://antigravity.google/docs/commands/goal">antigravity.google/docs/commands/goal</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-antigravity-varios_agentes">
+    <div class="patron-a">
+      <h4><span class="fila-num">4</span>Varios agentes a la vez</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-vista_previa" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea m-punteada"/><circle cx="12" cy="12" r="2.8" class="m-relleno"/></svg> Antigravity CLI la cubre en vista previa.</p>
+      <p class="patron-frase">El enjambre (vista previa) divide la tarea entre trabajadores con nombre y un verificador que coordinan en un tablero común (/swarm board).</p>
+      <p class="aviso-caja">Vista previa: la documentación marca el enjambre (/swarm) como preview.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="subagentes" data-orden="/swarm Añadir tests a src/utils/date.ts y src/utils/currency.ts y ejecutar npm test">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>El agente reparte el trabajo entre subagentes que van a la vez.</li><li>Cada uno devuelve lo suyo y el agente te da un solo resumen.</li></ol>
+      <p class="escena-frase">Se pide dentro de la sesión, con tus palabras. El agente reparte el trabajo entre subagentes y te devuelve un solo resumen.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>/swarm Añadir tests a src/utils/date.ts y src/utils/currency.ts y ejecutar npm test</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Unlike subagents, which report privately to the agent that started them, swarm workers coordinate on one shared message board with @mentions, and idle workers wait without using tokens until someone mentions them.</blockquote>
+      <p class="fuente-linea"><a href="https://antigravity.google/docs/swarm">antigravity.google/docs/swarm</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-antigravity-ganchos">
+    <div class="patron-a">
+      <h4><span class="fila-num">5</span>Ganchos</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Antigravity CLI la cubre.</p>
+      <p class="patron-frase">Ejecuta un script en eventos (SessionStart, PreToolUse, PostToolUse, PreInvocation, PostInvocation, Stop).</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="fichero" data-escena="gancho" data-orden="{" data-ruta=".agents/hooks.json" data-contenido="&quot;PostToolUse&quot;: [
+&quot;matcher&quot;: &quot;write_file|edit_file&quot;,
+&quot;hooks&quot;: [ { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;./scripts/lint.sh&quot;, &quot;timeout&quot;: 10 } ]">
+      <p class="escena-cab"><span class="escena-lugar">En un fichero del repositorio</span></p>
+      <ol class="escena-pasos"><li>Creas el fichero de configuración, en esta ruta.</li><li>Escribes la regla: qué comando correr y después de qué evento.</li><li>El agente edita un fichero.</li><li>Tu comando corre solo justo después, sin que nadie se lo pida.</li></ol>
+      <p class="escena-frase">Es un fichero de configuración del repositorio. Cuando el agente edita algo, tu comando corre solo, sin que nadie se lo pida.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">.agents/hooks.json</p></div>
+        <pre class="orden-pre" tabindex="0"><code>{
+  &quot;lint-tras-editar&quot;: {
+    &quot;PostToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;write_file|edit_file&quot;,
+        &quot;hooks&quot;: [ { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;./scripts/lint.sh&quot;, &quot;timeout&quot;: 10 } ]
+      }
+    ]
+  }
+}</code></pre>
+        <p class="nota-fina">Ejemplo adaptado del oficial: el matcher es write_file|edit_file.</p>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Hooks allow you to run custom scripts or shell commands at specific points during Antigravity&#x27;s execution loop to enforce rules, execute linters, or capture diagnostics.</blockquote>
+      <p class="fuente-linea"><a href="https://antigravity.google/docs/hooks">antigravity.google/docs/hooks</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-antigravity-revision_codigo">
+    <div class="patron-a">
+      <h4><span class="fila-num">6</span>Revisión de código</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-parcial" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" class="m-relleno"/></svg> Antigravity CLI la cubre en parte.</p>
+      <p class="patron-frase">No existe un comando /review ni revisión de PR documentada en el CLI.</p>
+      <p class="aviso-caja">Parcial: la CLI no tiene /review ni revisión de PR documentada. /diff es un visor para la persona; la revisión por el agente es un prompt libre.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="sesion" data-escena="visor" data-orden="/diff">
+      <p class="escena-cab"><span class="escena-lugar">Dentro de la sesión del agente</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la caja de texto del agente, con la sesión ya abierta.</li><li>Se abre un visor con los cambios que hizo el agente.</li><li>Tú comentas ahí lo que no te convence.</li></ol>
+      <p class="escena-frase">Se escribe dentro de la sesión. Abre un visor con lo que cambió el agente y tú comentas lo que no te convence.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">Visor para revisar y comentar lo que hizo el agente</p></div>
+        <pre class="orden-pre" tabindex="0"><code>/diff</code></pre>
+        <p class="nota-fina">Es lo que documenta la CLI.</p>
+      </div>
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">Sin interfaz</p></div>
+        <pre class="orden-pre" tabindex="0"><code>agy -p &quot;Revisa los cambios sin confirmar de este repositorio. Lista fallos por fichero y línea.&quot; --mode=plan</code></pre>
+        <p class="nota-fina">Prompt libre: no es una función oficial.</p>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">It has three views (All Changes, Per Turn, and Commit Tree) and provides an interactive review workflow where you can add line-by-line comments to steer the agent&#x27;s next steps.</blockquote>
+      <p class="fuente-linea"><a href="https://antigravity.google/docs/cli/commands/diff">antigravity.google/docs/cli/commands/diff</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-antigravity-sin_interfaz">
+    <div class="patron-a">
+      <h4><span class="fila-num">7</span>Sin interfaz</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Antigravity CLI la cubre.</p>
+      <p class="patron-frase">Ejecuta un solo prompt y sale.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="json" data-orden="agy -p &quot;Resume los cambios pendientes&quot; --output-format json | jq -r &#x27;.response&#x27;">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>Agy trabaja solo: lee ficheros y ejecuta lo que haga falta. Nadie le contesta.</li><li>Termina y deja el resultado en JSON, listo para que lo use otro programa.</li></ol>
+      <p class="escena-frase">Se escribe en la terminal, no dentro del agente. Agy trabaja solo y termina; nadie le contesta.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>agy -p &quot;Resume los cambios pendientes&quot; --output-format json | jq -r &#x27;.response&#x27;</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Pass a prompt with -p (or its aliases --print and --prompt) to run once and exit</blockquote>
+      <p class="fuente-linea"><a href="https://antigravity.google/docs/cli/headless">antigravity.google/docs/cli/headless</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+  <article class="patron" id="p-antigravity-conectar_mcp">
+    <div class="patron-a">
+      <h4><span class="fila-num">8</span>Conectar herramientas</h4>
+      <p class="rotulo patron-estado"><svg viewBox="0 0 24 24" width="16" height="16" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg> Antigravity CLI la cubre.</p>
+      <p class="patron-frase">Registra un servidor MCP remoto (Streamable HTTP) en ~/.gemini/config/mcp_config.json.</p>
+      
+    </div>
+    <div class="patron-esc" data-marco="terminal" data-escena="mcp" data-orden="agy mcp add --type http -H &quot;Authorization: Bearer TU_TOKEN&quot; mi-servidor https://api.ejemplo.com/mcp/">
+      <p class="escena-cab"><span class="escena-lugar">En tu terminal</span></p>
+      <ol class="escena-pasos"><li>Lo escribes en la terminal y pulsas Intro.</li><li>Se anota una línea en la configuración del agente.</li><li>Desde entonces, el agente puede usar ese servidor.</li></ol>
+      <p class="escena-frase">Se escribe una sola vez en la terminal. Queda guardado en la configuración y, desde entonces, el agente puede usar ese servidor.</p>
+    </div>
+    <div class="patron-b">
+      <div class="orden-bloque">
+        <div class="orden-fila"><p class="rotulo">La orden</p></div>
+        <pre class="orden-pre" tabindex="0"><code>agy mcp add --type http -H &quot;Authorization: Bearer TU_TOKEN&quot; mi-servidor https://api.ejemplo.com/mcp/</code></pre>
+      </div>
+    </div>
+    <details class="patron-c">
+      <summary>Ver la cita</summary>
+      <p class="rotulo"><span class="etiqueta etiqueta-oficial">Doc. oficial</span> La documentación dice:</p>
+      <blockquote class="cita">Remote MCP servers must use the Streamable HTTP transport. Set the server&#x27;s endpoint in serverUrl (url also works). The legacy HTTP+SSE transport and the httpUrl and sseUrl fields aren&#x27;t supported.</blockquote>
+      <p class="fuente-linea"><a href="https://antigravity.google/docs/mcp">antigravity.google/docs/mcp</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+    </details>
+  </article>
+</div>
+  <div class="comparar" hidden>
+    <button type="button" class="boton-marco" id="comparar-btn" aria-expanded="true" aria-controls="comparar-zona">Ocultar la comparación</button>
+    <p class="rotulo">La matriz de las cuatro, para ver de un vistazo quién cubre qué.</p>
+  </div>
+  <div id="comparar-zona" class="comparar-zona">
+    <div class="matriz-cabeza">
+      <h3>Quién cubre qué</h3>
+      <ul class="leyenda" aria-label="Qué significa cada marca">
+        <li><svg viewBox="0 0 24 24" width="20" height="20" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><b>sí</b><span class="leyenda-n">29 celdas</span></li>
+        <li><svg viewBox="0 0 24 24" width="20" height="20" class="marca-est marca-parcial" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" class="m-relleno"/></svg><b>parcial</b><span class="leyenda-n">2 celdas</span></li>
+        <li><svg viewBox="0 0 24 24" width="20" height="20" class="marca-est marca-vista_previa" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea m-punteada"/><circle cx="12" cy="12" r="2.8" class="m-relleno"/></svg><b>vista previa</b><span class="leyenda-n">1 celda</span></li>
+        <li><svg viewBox="0 0 24 24" width="20" height="20" class="marca-est marca-no" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea"/><path d="M5.3 18.7L18.7 5.3" class="m-linea"/></svg><b>no</b><span class="leyenda-n">ninguna celda</span></li>
+      </ul>
+    </div>
+    <div class="matriz-marco"><table class="matriz" id="matriz-tabla">
+      <caption class="solo-lector">Matriz de ocho patrones por cuatro herramientas. Cada celda lleva a esa orden.</caption>
+      <thead><tr><th class="esquina" scope="col"><span class="rotulo">Patrón</span></th><th class="col-herr" scope="col"><a class="col-btn" href="#herr-claude" data-herr="claude" aria-label="Claude Code, versión 2.1.345. Ver sus órdenes."><span class="col-nombre largo">Claude Code</span><span class="col-nombre corto">Claude</span><span class="col-version">v2.1.345</span></a></th><th class="col-herr" scope="col"><a class="col-btn" href="#herr-codex" data-herr="codex" aria-label="Codex, versión 0.176.0. Ver sus órdenes."><span class="col-nombre largo">Codex</span><span class="col-nombre corto">Codex</span><span class="col-version">v0.176.0</span></a></th><th class="col-herr" scope="col"><a class="col-btn" href="#herr-copilot" data-herr="copilot" aria-label="GitHub Copilot, versión 1.0.124. Ver sus órdenes."><span class="col-nombre largo">GitHub Copilot</span><span class="col-nombre corto">Copilot</span><span class="col-version">v1.0.124</span></a></th><th class="col-herr" scope="col"><a class="col-btn" href="#herr-antigravity" data-herr="antigravity" aria-label="Antigravity CLI, versión 1.5.16. Ver sus órdenes."><span class="col-nombre largo">Antigravity CLI</span><span class="col-nombre corto">Agy</span><span class="col-version">v1.5.16</span></a></th></tr></thead>
+      <tbody>
+        <tr><th class="fila-cab" scope="row"><span class="fila-btn"><span class="fila-num">1</span><span class="fila-tx"><span class="fila-nom">Memoria del proyecto</span><span class="fila-glosa">Qué fichero lee cada una</span></span></span></th><td class="celda-td"><a class="celda" href="#p-claude-memoria_proyecto" data-patron="memoria_proyecto" data-herr="claude" aria-label="Claude Code, Memoria del proyecto: sí. CLAUDE.md"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">CLAUDE.md</code></span></a></td><td class="celda-td"><a class="celda" href="#p-codex-memoria_proyecto" data-patron="memoria_proyecto" data-herr="codex" aria-label="Codex, Memoria del proyecto: sí. AGENTS.md"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">AGENTS.md</code></span></a></td><td class="celda-td"><a class="celda" href="#p-copilot-memoria_proyecto" data-patron="memoria_proyecto" data-herr="copilot" aria-label="GitHub Copilot, Memoria del proyecto: sí. copilot-instructions.md"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">copilot-instructions.md</code></span></a></td><td class="celda-td"><a class="celda" href="#p-antigravity-memoria_proyecto" data-patron="memoria_proyecto" data-herr="antigravity" aria-label="Antigravity CLI, Memoria del proyecto: sí. AGENTS.md"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">AGENTS.md</code></span></a></td></tr>
+        <tr><th class="fila-cab" scope="row"><span class="fila-btn"><span class="fila-num">2</span><span class="fila-tx"><span class="fila-nom">Planificar antes</span><span class="fila-glosa">Leer y proponer, sin tocar</span></span></span></th><td class="celda-td"><a class="celda" href="#p-claude-plan_antes" data-patron="plan_antes" data-herr="claude" aria-label="Claude Code, Planificar antes: sí. --permission-mode plan"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">--permission-mode plan</code></span></a></td><td class="celda-td"><a class="celda" href="#p-codex-plan_antes" data-patron="plan_antes" data-herr="codex" aria-label="Codex, Planificar antes: sí. /plan"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">/plan</code></span></a></td><td class="celda-td"><a class="celda" href="#p-copilot-plan_antes" data-patron="plan_antes" data-herr="copilot" aria-label="GitHub Copilot, Planificar antes: sí. /plan"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">/plan</code></span></a></td><td class="celda-td"><a class="celda" href="#p-antigravity-plan_antes" data-patron="plan_antes" data-herr="antigravity" aria-label="Antigravity CLI, Planificar antes: sí. --mode=plan"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">--mode=plan</code></span></a></td></tr>
+        <tr><th class="fila-cab" scope="row"><span class="fila-btn"><span class="fila-num">3</span><span class="fila-tx"><span class="fila-nom">Objetivo largo</span><span class="fila-glosa">Sigue hasta cumplir una condición</span></span></span></th><td class="celda-td"><a class="celda" href="#p-claude-objetivo_largo" data-patron="objetivo_largo" data-herr="claude" aria-label="Claude Code, Objetivo largo: sí. /goal"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">/goal</code></span></a></td><td class="celda-td"><a class="celda" href="#p-codex-objetivo_largo" data-patron="objetivo_largo" data-herr="codex" aria-label="Codex, Objetivo largo: sí. /goal"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">/goal</code></span></a></td><td class="celda-td"><a class="celda" href="#p-copilot-objetivo_largo" data-patron="objetivo_largo" data-herr="copilot" aria-label="GitHub Copilot, Objetivo largo: sí. --autopilot"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">--autopilot</code></span></a></td><td class="celda-td"><a class="celda" href="#p-antigravity-objetivo_largo" data-patron="objetivo_largo" data-herr="antigravity" aria-label="Antigravity CLI, Objetivo largo: sí. /goal"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">/goal</code></span></a></td></tr>
+        <tr><th class="fila-cab" scope="row"><span class="fila-btn"><span class="fila-num">4</span><span class="fila-tx"><span class="fila-nom">Varios agentes a la vez</span><span class="fila-glosa">Trabajo en paralelo sin chocar</span></span></span></th><td class="celda-td"><a class="celda" href="#p-claude-varios_agentes" data-patron="varios_agentes" data-herr="claude" aria-label="Claude Code, Varios agentes a la vez: sí. --worktree"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">--worktree</code></span></a></td><td class="celda-td"><a class="celda" href="#p-codex-varios_agentes" data-patron="varios_agentes" data-herr="codex" aria-label="Codex, Varios agentes a la vez: parcial. subagentes"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-parcial" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" class="m-relleno"/></svg><span class="celda-txt"><span class="celda-estado">parcial</span><code class="celda-stem">subagentes</code></span></a></td><td class="celda-td"><a class="celda" href="#p-copilot-varios_agentes" data-patron="varios_agentes" data-herr="copilot" aria-label="GitHub Copilot, Varios agentes a la vez: sí. /fleet"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">/fleet</code></span></a></td><td class="celda-td"><a class="celda" href="#p-antigravity-varios_agentes" data-patron="varios_agentes" data-herr="antigravity" aria-label="Antigravity CLI, Varios agentes a la vez: vista previa. /swarm"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-vista_previa" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea m-punteada"/><circle cx="12" cy="12" r="2.8" class="m-relleno"/></svg><span class="celda-txt"><span class="celda-estado">vista previa</span><code class="celda-stem">/swarm</code></span></a></td></tr>
+        <tr><th class="fila-cab" scope="row"><span class="fila-btn"><span class="fila-num">5</span><span class="fila-tx"><span class="fila-nom">Ganchos</span><span class="fila-glosa">Un comando tuyo en cada evento</span></span></span></th><td class="celda-td"><a class="celda" href="#p-claude-ganchos" data-patron="ganchos" data-herr="claude" aria-label="Claude Code, Ganchos: sí. settings.json"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">settings.json</code></span></a></td><td class="celda-td"><a class="celda" href="#p-codex-ganchos" data-patron="ganchos" data-herr="codex" aria-label="Codex, Ganchos: sí. .codex/hooks.json"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">.codex/hooks.json</code></span></a></td><td class="celda-td"><a class="celda" href="#p-copilot-ganchos" data-patron="ganchos" data-herr="copilot" aria-label="GitHub Copilot, Ganchos: sí. .github/hooks"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">.github/hooks</code></span></a></td><td class="celda-td"><a class="celda" href="#p-antigravity-ganchos" data-patron="ganchos" data-herr="antigravity" aria-label="Antigravity CLI, Ganchos: sí. .agents/hooks.json"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">.agents/hooks.json</code></span></a></td></tr>
+        <tr><th class="fila-cab" scope="row"><span class="fila-btn"><span class="fila-num">6</span><span class="fila-tx"><span class="fila-nom">Revisión de código</span><span class="fila-glosa">Un revisor aparte lee el diff</span></span></span></th><td class="celda-td"><a class="celda" href="#p-claude-revision_codigo" data-patron="revision_codigo" data-herr="claude" aria-label="Claude Code, Revisión de código: sí. /code-review"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">/code-review</code></span></a></td><td class="celda-td"><a class="celda" href="#p-codex-revision_codigo" data-patron="revision_codigo" data-herr="codex" aria-label="Codex, Revisión de código: sí. codex review"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">codex review</code></span></a></td><td class="celda-td"><a class="celda" href="#p-copilot-revision_codigo" data-patron="revision_codigo" data-herr="copilot" aria-label="GitHub Copilot, Revisión de código: sí. /review"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">/review</code></span></a></td><td class="celda-td"><a class="celda" href="#p-antigravity-revision_codigo" data-patron="revision_codigo" data-herr="antigravity" aria-label="Antigravity CLI, Revisión de código: parcial. /diff"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-parcial" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" class="m-relleno"/></svg><span class="celda-txt"><span class="celda-estado">parcial</span><code class="celda-stem">/diff</code></span></a></td></tr>
+        <tr><th class="fila-cab" scope="row"><span class="fila-btn"><span class="fila-num">7</span><span class="fila-tx"><span class="fila-nom">Sin interfaz</span><span class="fila-glosa">Scripts y CI, sin pantalla</span></span></span></th><td class="celda-td"><a class="celda" href="#p-claude-sin_interfaz" data-patron="sin_interfaz" data-herr="claude" aria-label="Claude Code, Sin interfaz: sí. claude -p"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">claude -p</code></span></a></td><td class="celda-td"><a class="celda" href="#p-codex-sin_interfaz" data-patron="sin_interfaz" data-herr="codex" aria-label="Codex, Sin interfaz: sí. codex exec"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">codex exec</code></span></a></td><td class="celda-td"><a class="celda" href="#p-copilot-sin_interfaz" data-patron="sin_interfaz" data-herr="copilot" aria-label="GitHub Copilot, Sin interfaz: sí. copilot -p"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">copilot -p</code></span></a></td><td class="celda-td"><a class="celda" href="#p-antigravity-sin_interfaz" data-patron="sin_interfaz" data-herr="antigravity" aria-label="Antigravity CLI, Sin interfaz: sí. agy -p"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">agy -p</code></span></a></td></tr>
+        <tr><th class="fila-cab" scope="row"><span class="fila-btn"><span class="fila-num">8</span><span class="fila-tx"><span class="fila-nom">Conectar herramientas</span><span class="fila-glosa">Servidores MCP</span></span></span></th><td class="celda-td"><a class="celda" href="#p-claude-conectar_mcp" data-patron="conectar_mcp" data-herr="claude" aria-label="Claude Code, Conectar herramientas: sí. claude mcp add"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">claude mcp add</code></span></a></td><td class="celda-td"><a class="celda" href="#p-codex-conectar_mcp" data-patron="conectar_mcp" data-herr="codex" aria-label="Codex, Conectar herramientas: sí. codex mcp add"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">codex mcp add</code></span></a></td><td class="celda-td"><a class="celda" href="#p-copilot-conectar_mcp" data-patron="conectar_mcp" data-herr="copilot" aria-label="GitHub Copilot, Conectar herramientas: sí. copilot mcp add"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">copilot mcp add</code></span></a></td><td class="celda-td"><a class="celda" href="#p-antigravity-conectar_mcp" data-patron="conectar_mcp" data-herr="antigravity" aria-label="Antigravity CLI, Conectar herramientas: sí. agy mcp add"><svg viewBox="0 0 24 24" width="24" height="24" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg><span class="celda-txt"><span class="celda-estado">sí</span><code class="celda-stem">agy mcp add</code></span></a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="matriz-pie rotulo">Cada celda te lleva a esa orden, arriba.</p>
+  </div>
+</section>
+
+<section id="fichas" class="parte parte-ancha" aria-labelledby="t-fichas">
+  <p class="rotulo parte-num">Parte 4 de 4 · Las fichas</p>
+  <h2 id="t-fichas">Una ficha por herramienta</h2>
+  <div class="fichas-rejilla">
+    <article class="ficha-corta" id="ficha-claude" aria-labelledby="t-ficha-claude">
+      <header class="ficha-corta-cab">
+        <h3 id="t-ficha-claude">Claude Code</h3>
+        <p class="rotulo">Versión 2.1.345, del 10-12-2026</p>
+      </header>
+      <div class="orden-fila"><p class="rotulo">Instalar</p></div>
+      <pre class="orden-pre" tabindex="0"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+      <p class="nota-fina">macOS, Linux y WSL. Con Homebrew, claude-code va el canal estable, una semana por detrás de claude-code@latest.</p>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://code.claude.com/docs/en/setup.md">Claude Code, instalación</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Lo que la hace distinta</p>
+      <p>Un modelo evaluador comprueba el objetivo de /goal tras cada turno. Lee CLAUDE.md, y AGENTS.md solo si no hay ninguno. Los ganchos admiten un tipo agent.</p>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://code.claude.com/docs/en/goal.md">Claude Code, objetivo largo (/goal)</a>, <a href="https://code.claude.com/docs/en/memory.md">Claude Code, memoria del proyecto (CLAUDE.md)</a>, <a href="https://code.claude.com/docs/en/hooks-guide.md">Claude Code, guía de ganchos</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Novedades</p>
+      <ul class="ficha-lista">
+        <li>El modo plan decide por sí mismo si usa los agentes Explore y Plan (2.1.345, 10-12).</li>
+        <li>Fable y el modo rápido se cobran con créditos de uso en muchos planes.</li>
+      </ul>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://code.claude.com/docs/en/changelog.md">Claude Code, registro de cambios</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="cambio"><b>Cambió el 10-12-2026: </b>antes la orden se llamaba /release-notes. Ahora se llama /changelog, muestra lo nuevo desde tu última actualización y admite búsqueda. El nombre viejo sigue valiendo. <a href="https://code.claude.com/docs/en/changelog.md">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p><p class="cambio"><b>Cambió con la v2.1.277: </b>antes Claude Code solo leía CLAUDE.md y había que importar AGENTS.md con @AGENTS.md. Ahora lee AGENTS.md directamente si no hay ningún CLAUDE.md. Si hay los dos, manda CLAUDE.md. <a href="https://code.claude.com/docs/en/memory.md">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Sus patrones</p>
+      <ul class="ficha-patrones">
+        <li><a class="boton" href="#p-claude-memoria_proyecto" data-patron="memoria_proyecto" data-herr="claude">Memoria del proyecto <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg></a></li>
+        <li><a class="boton" href="#p-claude-objetivo_largo" data-patron="objetivo_largo" data-herr="claude">Objetivo largo <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg></a></li>
+        <li><a class="boton" href="#p-claude-ganchos" data-patron="ganchos" data-herr="claude">Ganchos <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg></a></li>
+      </ul>
+      <p class="nota-fina"><a href="herramientas/claude.html">Leer la ficha completa de Claude Code</a></p>
+    </article>
+    <article class="ficha-corta" id="ficha-codex" aria-labelledby="t-ficha-codex">
+      <header class="ficha-corta-cab">
+        <h3 id="t-ficha-codex">Codex</h3>
+        <p class="rotulo">Versión 0.176.0, del 10-12-2026</p>
+      </header>
+      <div class="orden-fila"><p class="rotulo">Instalar</p></div>
+      <pre class="orden-pre" tabindex="0"><code>npm install -g @openai/codex</code></pre>
+      <p class="nota-fina">También con curl desde chatgpt.com/codex/install.sh o con brew install --cask codex. La documentación vive ahora en learn.chatgpt.com.</p>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://developers.openai.com/codex/cli.md">Codex, instalar la CLI</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Lo que la hace distinta</p>
+      <p>Subagentes en paralelo activos por defecto y codex review con alcance a elegir. Solo lee AGENTS.md: ni CLAUDE.md ni GEMINI.md.</p>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents.md">Codex, agentes en paralelo</a>, <a href="https://learn.chatgpt.com/docs/code-review.md">Codex, revisión de código</a>, <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md.md">Codex, ficheros AGENTS.md</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Novedades</p>
+      <ul class="ficha-lista">
+        <li>codex exec --cloud y codex resume --cloud sacan tareas a la nube desde la terminal (0.175.0, 09-12).</li>
+        <li>La revisión automática de aprobaciones (--approve-for-me) gasta llamadas extra al modelo.</li>
+      </ul>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://developers.openai.com/codex/changelog">Codex, registro de cambios</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="cambio"><b>Cambió el 2-12-2026: </b>antes el selector ofrecía GPT-5.6 Sol y GPT-5.6 Terra. Ahora Codex los quitó para la mayoría de usuarios y, desde el 23-12, cambiará solo los hilos afectados a GPT-6.2 Sol y GPT-6.1 Terra. <a href="https://developers.openai.com/codex/models.md">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Sus patrones</p>
+      <ul class="ficha-patrones">
+        <li><a class="boton" href="#p-codex-memoria_proyecto" data-patron="memoria_proyecto" data-herr="codex">Memoria del proyecto <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg></a></li>
+        <li><a class="boton" href="#p-codex-varios_agentes" data-patron="varios_agentes" data-herr="codex">Varios agentes a la vez <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-parcial" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" class="m-relleno"/></svg></a></li>
+        <li><a class="boton" href="#p-codex-revision_codigo" data-patron="revision_codigo" data-herr="codex">Revisión de código <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg></a></li>
+      </ul>
+      <p class="nota-fina"><a href="herramientas/codex.html">Leer la ficha completa de Codex</a></p>
+    </article>
+    <article class="ficha-corta" id="ficha-copilot" aria-labelledby="t-ficha-copilot">
+      <header class="ficha-corta-cab">
+        <h3 id="t-ficha-copilot">GitHub Copilot</h3>
+        <p class="rotulo">Versión 1.0.124, del 09-12-2026</p>
+      </header>
+      <div class="orden-fila"><p class="rotulo">Instalar</p></div>
+      <pre class="orden-pre" tabindex="0"><code>curl -fsSL https://gh.io/copilot-install | bash</code></pre>
+      <p class="nota-fina">También con brew install copilot-cli o npm install -g @github/copilot. Pide una suscripción activa de Copilot.</p>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli">Copilot, instalar la CLI</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Lo que la hace distinta</p>
+      <p>Es la que más ficheros de instrucciones lee: los suyos, AGENTS.md, CLAUDE.md y GEMINI.md. Todo gasta créditos, y /fleet más.</p>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions">Copilot, instrucciones propias</a>, <a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals">Copilot, facturación por uso</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Novedades</p>
+      <ul class="ficha-lista">
+        <li>Límite de créditos por sesión con --max-ai-credits (vista previa pública).</li>
+        <li>Con Copilot Fusion, 30 % de descuento en el coste de los modelos hasta el 31-12-2026.</li>
+      </ul>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit">Copilot, límite de sesión</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="cambio"><b>Cambió el 1-6-2026: </b>antes se cobraba por peticiones premium. Ahora se cobra por tokens, en créditos de IA (1 crédito = 0,01 $). Solo siguen con peticiones los planes anuales antiguos. Más razonamiento y más subagentes gastan más créditos. <a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Sus patrones</p>
+      <ul class="ficha-patrones">
+        <li><a class="boton" href="#p-copilot-memoria_proyecto" data-patron="memoria_proyecto" data-herr="copilot">Memoria del proyecto <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg></a></li>
+        <li><a class="boton" href="#p-copilot-objetivo_largo" data-patron="objetivo_largo" data-herr="copilot">Objetivo largo <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg></a></li>
+        <li><a class="boton" href="#p-copilot-varios_agentes" data-patron="varios_agentes" data-herr="copilot">Varios agentes a la vez <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg></a></li>
+      </ul>
+      <p class="nota-fina"><a href="herramientas/copilot.html">Leer la ficha completa de GitHub Copilot</a></p>
+    </article>
+    <article class="ficha-corta" id="ficha-antigravity" aria-labelledby="t-ficha-antigravity">
+      <header class="ficha-corta-cab">
+        <h3 id="t-ficha-antigravity">Antigravity CLI</h3>
+        <p class="rotulo">Versión 1.5.16, del 24-11-2026</p>
+      </header>
+      <div class="orden-fila"><p class="rotulo">Instalar</p></div>
+      <pre class="orden-pre" tabindex="0"><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre>
+      <p class="nota-fina">El binario se llama agy y se actualiza solo. En Windows, irm https://antigravity.google/cli/install.ps1 | iex.</p>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://antigravity.google/docs/install">Antigravity CLI, instalación</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Lo que la hace distinta</p>
+      <p>Un enjambre (/swarm, en vista previa) con verificador y tablero común. No tiene /review: la revisión es un prompt libre o /diff.</p>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://antigravity.google/docs/swarm">Antigravity CLI, enjambre de agentes</a>, <a href="https://antigravity.google/docs/cli/commands/diff">Antigravity CLI, revisión de cambios (diff)</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Novedades</p>
+      <ul class="ficha-lista">
+        <li>La documentación de referencia ya cita funciones de la 1.5.19 a la 1.5.23, por delante de la última versión publicada.</li>
+        <li>Sustituye a Gemini CLI para cuentas gratis y Google AI Pro y Ultra.</li>
+      </ul>
+      <p class="fuente-linea"><span class="rotulo">Fuente</span> <a href="https://antigravity.google/docs/changelog/">Antigravity CLI, registro de cambios</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="cambio"><b>Cambió el 18-6-2026: </b>antes Gemini CLI servía a cuentas gratis y a Google AI Pro y Ultra. Ahora esas cuentas pasaron a Antigravity CLI. Gemini CLI sigue con Code Assist Standard y Enterprise y con clave de API de pago. <a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="rotulo ficha-rot">Sus patrones</p>
+      <ul class="ficha-patrones">
+        <li><a class="boton" href="#p-antigravity-varios_agentes" data-patron="varios_agentes" data-herr="antigravity">Varios agentes a la vez <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-vista_previa" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea m-punteada"/><circle cx="12" cy="12" r="2.8" class="m-relleno"/></svg></a></li>
+        <li><a class="boton" href="#p-antigravity-revision_codigo" data-patron="revision_codigo" data-herr="antigravity">Revisión de código <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-parcial" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-linea"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" class="m-relleno"/></svg></a></li>
+        <li><a class="boton" href="#p-antigravity-conectar_mcp" data-patron="conectar_mcp" data-herr="antigravity">Conectar herramientas <svg viewBox="0 0 24 24" width="14" height="14" class="marca-est marca-si" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" class="m-relleno"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" class="m-corte"/></svg></a></li>
+      </ul>
+      <p class="nota-fina"><a href="herramientas/antigravity.html">Leer la ficha completa de Antigravity CLI</a></p>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Herramientas">Informar de un problema</button></p>
+</footer>
+<script src="assets/glosario.js"></script>
+<script src="assets/escenas.js"></script>
+<script src="assets/herramientas.js"></script>
+<script src="assets/faro.js"></script>
+</body>
+</html>

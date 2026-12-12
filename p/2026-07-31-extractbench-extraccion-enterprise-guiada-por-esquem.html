@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ExtractBench: extracción enterprise guiada por esquema, con evidencia y coste medidos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 31 de julio de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-07-31" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="13975f139e69" data-version="2" data-id="13975f139e69" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 31 de julio de 2026</span><span>Pieza 1 de 3</span><span>Vigencia vencida en octubre de 2026</span></p>
+      <h1 id="titulo-pieza">ExtractBench: extracción enterprise guiada por esquema, con evidencia y coste medidos</h1>
+      <p class="titulo-original" lang="en">ExtractBench: A Benchmark for Schema-Guided Enterprise Document Extraction</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2607.29677">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="13975f139e69" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="13975f139e69" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="13975f139e69" data-titulo="ExtractBench: extracción enterprise guiada por esquema, con evidencia y coste medidos" data-version="2" data-receta="en-es-3923a684" data-slug="2026-07-31-extractbench-extraccion-enterprise-guiada-por-esquem">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>183 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las empresas extraen datos estructurados de documentos de negocio —declaraciones financieras, reclamaciones de seguros, órdenes de compra, formularios gubernamentales— trabajo que históricamente realizaban trabajadores del conocimiento humanos. Este trabajo es muy manual y repetitivo, y los errores pueden resultar costosos.</p>
+<p>Con el auge de los grandes modelos de lenguaje y los agentes autónomos, las empresas exigen ahora agentes que completen flujos de trabajo centrados en la extracción. Un esquema define una tarea de extracción compartida por todos los documentos del mismo tipo. Dado que las empresas escriben un nuevo esquema para casi cada nuevo flujo de trabajo, un sistema no puede ajustarse a una única plantilla fija.</p>
+<p>La extracción en el mundo real enfrenta múltiples modos de fallo: filas faltantes en listas largas, selección de la ocurrencia equivocada de un dato escaso, relleno excesivo de formularios densos y confusión entre fechas, identificadores o importes similares. Los desafíos de percepción incluyen ruido de escaneo, escritura a mano, encabezados jerárquicos, continuación entre páginas y tablas grandes o irregulares. La longitud crea un problema aparte: un sistema puede leer correctamente valores locales pero aun así truncar un anexo largo.</p>
+<p>El grounding visual y la trazabilidad son críticos para la fiabilidad en producción. Cuando ocurren fallos, un humano en el circuito necesita señales de grounding visual para identificar y corregir rápidamente los problemas. El coste por página también importa a volumen de producción: con un millón de páginas, cada céntimo por página suma $10.000.</p>
+<p>Los benchmarks existentes tienen limitaciones críticas. Los benchmarks fijos de KIE como SROIE y DocILE no gestionan esquemas especificados por el usuario. Los benchmarks guiados por esquema como ExtractBench de Contextual AI, LongArray-Extract y LongExtract-50 cubren cada uno solo una dimensión estrecha. Ninguno de los tres benchmarks más cercanos mide el coste, puntúa el grounding ni contiene un documento escaneado o manuscrito.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>ExtractBench define la extracción guiada por esquema como una tarea formal: dado un documento y un esquema, un sistema devuelve datos estructurados con evidencia. La entrada es un documento completo —nativo digital o escaneado— más un JSON Schema escrito por el usuario que lista campos con nombres, tipos y descripciones en lenguaje natural. El esquema puede contener campos escalares, objetos anidados, arrays de registros, campos anulables y restricciones de valor. La salida es un objeto JSON válido según el esquema con la página de origen y el bounding box de cada valor como evidencia.</p>
+<p>Cada documento está etiquetado a lo largo de cinco ejes independientes: desafío de tarea, desafío de percepción, estructura de tabla, longitud y dominio de negocio. El panel de tarea reporta tres desafíos de tarea: completitud de listas largas (T1), needle-in-haystack (T2) y documentos densos (T3). Las etiquetas pueden solaparse entre paneles.</p>
+<p>El benchmark contiene 370 documentos, 67 esquemas y 8 dominios de negocio. Es el único benchmark que evalúa conjuntamente la completitud de registros largos, los escaneos reales y la escritura a mano, el grounding a nivel de palabra y de página, y el coste medido.</p>
+<p>Se evalúan tres familias de sistemas:</p>
+<ul class="lista">
+<li><strong>VLMs</strong> tratan la extracción como generación multimodal directa en una única llamada al modelo. Los sistemas evaluados incluyen GPT-5.4 Nano, Gemini 3.5 Flash, Lift 9B, NuExtract3, Qwen3.6 35B-A3B y Gemma4 26B.</li>
+<li><strong>Agentes de programación</strong> extraen mediante un bucle iterativo de uso de herramientas con acceso al sistema de archivos y a herramientas. Los sistemas evaluados incluyen Claude Code Opus 4.8 y Codex GPT-5.5.</li>
+<li><strong>APIs especializadas</strong> proporcionan un flujo de trabajo documental gestionado que gestiona el preprocesamiento, el análisis y la extracción guiada por esquema. Los sistemas evaluados incluyen Reducto Deep Extract, Extend Max Context, Datalab Accurate Parse + Balanced Extract y tres niveles de LlamaExtract.</li>
+</ul>
+<p>Todos los sistemas reciben los mismos pares documento–esquema sin ajuste específico para el benchmark. Las métricas incluyen medias no ponderadas a nivel de documento para el F1 de valores, el F1 de grounding a nivel de palabra y de página, y el coste por página.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Frontera calidad–coste.</strong> Los VLMs con costes reportados ocupan la región de bajo coste (≤1,0¢/página), pero ninguno supera el 80 % de F1. Los agentes de programación alcanzan un 87,1 % y un 93,6 % de F1, pero cuestan 16,2 y 27,8¢/página. LlamaExtract traza la frontera calidad–coste: Cost-Effective alcanza un 86,8 % de F1 a 1,0¢/página, Agentic alcanza un 89,5 % a 3,1¢/página y Agentic Plus alcanza un 95,6 % a 8,1¢/página. Agentic Plus supera a ambos agentes de programación con un coste que no llega a la mitad.</p>
+<p><strong>Longitud del documento.</strong> La mayoría de los sistemas rinden bien en documentos cortos, con más de la mitad puntuando por encima del 90 %. En documentos largos, los VLMs comerciales caen por debajo del 40 %, mientras que Claude Code Opus 4.8 (88,1 %) y Reducto Deep Extract (92,0 %) se mantienen cerca de sus puntuaciones en documentos cortos. LlamaExtract Agentic Plus nunca baja del 90 % en las tres longitudes (96,6/93,3/94,4). El fallo en documentos largos se concentra en el recall: registros enteros se descartan en lugar de leerse mal, lo que se atribuye a límites de contexto.</p>
+<p><strong>Desafío de tarea.</strong> LlamaExtract Agentic Plus y Reducto Deep Extract son los dos mejores sistemas en completitud de listas largas y needle-in-haystack. Los documentos densos reordenan la clasificación: Reducto Deep Extract cae al 87,5 %, Claude Code Opus 4.8 al 82,4 % y Datalab Accurate Parse + Balanced Extract al 54,4 %. LlamaExtract Agentic Plus (95,5 %) y Codex GPT-5.5 (95,4 %) lideran en documentos densos.</p>
+<p><strong>Grounding.</strong> El grounding sigue siendo el área más clara de mejora. Los VLMs y los agentes de programación no devuelven evidencia de origen por defecto. El F1 de grounding a nivel de palabra se mantiene en un 46,4 % incluso para sistemas especializados que devuelven cajas.</p>
+<p><strong>Letra pequeña.</strong> Los cuatro VLMs autoalojados no tienen un precio de API directamente comparable y se excluyen de las comparaciones de coste. Los modelos y precios reflejan los disponibles a fecha de 1 de julio de 2026. Todas las ejecuciones tuvieron lugar en junio–julio de 2026. El benchmark académico no relacionado de Contextual AI comparte el nombre ExtractBench pero difiere en alcance.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>ExtractBench está diseñado para empresas que evalúan sistemas de extracción para flujos de trabajo documentales en producción. Revela no solo qué sistemas rinden bien, sino dónde y por qué fallan en documentos largos, esquemas densos, escaneos, escritura a mano y tablas enormes. El benchmark establece un listón claro para la extracción fiable: salidas completas, evidencia trazable y coste sostenible a escala.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Selecciona un par documento–esquema</strong> del corpus ExtractBench. Elige un documento largo con registros repetidos y un formulario denso con un esquema complejo.</li>
+<li><strong>Ejecuta un VLM</strong> (p. ej., GPT-5.4 Nano o Gemini 3.5 Flash) mediante una API de salida estructurada restringida. Registra la salida, el tiempo y el consumo de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>.</li>
+<li><strong>Ejecuta un agente de programación</strong> (p. ej., Claude Code Opus 4.8) con acceso al sistema de archivos y a herramientas. Registra la salida y el coste.</li>
+<li><strong>Compara la completitud.</strong> Cuenta cuántos registros extrajo el sistema frente a la ground truth. Comprueba si las salidas de documentos largos están truncadas.</li>
+<li><strong>Comprueba el grounding.</strong> Verifica si el sistema devolvió números de página de origen y bounding boxes para cada valor extraído.</li>
+<li><strong>Calcula el coste por página.</strong> Divide el coste total entre el número de páginas. Con un millón de páginas, multiplica cada céntimo por página por 10.000 para estimar el impacto anual en coste.</li>
+<li><strong>Diagnostica los modos de fallo.</strong> Identifica si los errores provienen del recall (registros descartados), la precisión (valores mal leídos) o el grounding (evidencia faltante). Usa las etiquetas de desafío para aislar si los fallos se correlacionan con la longitud, la densidad o la dificultad de percepción.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-06-30-scarfbench-evaluando-agentes-de-ia-en-la-migracion-d.html">ScarfBench: evaluando agentes de IA en la migración de frameworks Java empresariales</a> <span class="rotulo">Esta pieza la mejora.</span></li>
+          <li><a href="2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html">«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-06-30-scarfbench-evaluando-agentes-de-ia-en-la-migracion-d.html"><span>Anterior, edición del 30 de junio</span><b>ScarfBench: evaluando agentes de IA en la migración de frameworks Java empresariales</b></a>
+      <a class="siguiente" href="2026-07-31-la-compactacion-de-contexto-silencia-restricciones-l.html"><span>Siguiente, edición del 31 de julio</span><b>La compactación de contexto silencia restricciones laterales: el benchmark CONPACT</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

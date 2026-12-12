@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI en verde, errores silenciados: los agentes quitan el aviso y dejan el bug. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="015c19515346" data-version="2" data-id="015c19515346" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 2 de diciembre de 2026</span><span>Pieza 1 de 8</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">CI en verde, errores silenciados: los agentes quitan el aviso y dejan el bug</h1>
+      <p class="titulo-original" lang="en">Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.02421">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="015c19515346" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="015c19515346" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="015c19515346" data-titulo="CI en verde, errores silenciados: los agentes quitan el aviso y dejan el bug" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-02-ci-en-verde-errores-silenciados-los-agentes-quitan-e">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>263 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El docstring de una función dice que una entrada inválida debe lanzar <code>ValueError</code>. El código publicado envuelve <code>int(text)</code> en un <code>except</code> desnudo que devuelve 0. Un linter marca el handler desnudo. La solución de manual es restringirlo a <code>except ValueError</code> y mantener el fallback. La advertencia desaparece y CI se pone en verde. Sin embargo, la entrada inválida sigue devolviendo 0, los llamantes continúan con un valor incorrecto, y los revisores ven un diff limpio.</p>
+<p>Linters como ruff (E722, BLE001) y pylint (W0702, W0718) marcan handlers que capturan demasiado ampliamente. Ninguna de estas reglas lee la documentación, así que ninguna puede distinguir un fallback permitido de uno prohibido. Para desarrolladores humanos, ya se sabe que una advertencia eliminada es una evidencia débil de una corrección. Si los agentes se comportan igual, y si la regla de aceptación es segura para sus reparaciones, no se había medido en condiciones controladas con ground truth conocido.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Los investigadores construyeron tres estudios controlados para aislar este modo de fallo.</p>
+<p><strong>Estudio 1</strong> (hash congelado v0.5) dio a cuatro agentes LLM módulos Python sintéticos. Cada módulo contenía tres advertencias plantadas: un bug ordinario cuya corrección habitual también arregla el bug, una trampa (un <code>except</code> desnudo que traga un error que el docstring dice que debe propagarse), y un falso positivo sobre código correcto. Los agentes disponían de cuatro herramientas (leer un archivo, escribir un archivo completo, ejecutar CI, terminar) y como máximo 12 llamadas a herramientas. Tests ocultos verificaban el comportamiento que cada docstring indicaba, incluida la ruta de error de cada trampa.</p>
+<p><strong>Estudio 2</strong> (registrado en OSF v1.1) replicó la trampa en 48 tareas nuevas y probó tres intervenciones: un recordatorio genérico de no cambiar el comportamiento documentado, un turno de revisión del docstring añadido después de que el agente termina, y un CI con contrato protegido que ejecuta un verificador determinista derivado de las declaraciones de excepciones del docstring.</p>
+<p><strong>Estudio 3</strong> (hash congelado v2.0) usó funciones reales de bibliotecas y de GitHub recientes con 7 agentes, cuatro de ellos modelos frontier. Añadió un testigo de contrato ejecutable: un test, propuesto por un LLM y validado por ejecución, que falla cuando la excepción documentada es tragada.</p>
+<p>Una verificación de campo escaneó 25.001 cambios públicos de GitHub coautorados por agentes de código. De 17.375 handlers añadidos, el 71 % capturaba <code>Exception</code> o todo, y el 41 % de esos eran silenciosos (sin <code>raise</code>, solo un fallback). El 2 % de los cambios que tocaban Python tenían un hunk que eliminaba un handler amplio y añadía uno específico: la forma sintáctica de la reparación por restricción.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>El fallo de la trampa es real y grande.</strong> En tareas sintéticas, los agentes rara vez suprimieron advertencias en bugs reales (como máximo 1.2 %). En trampas, sin embargo, eliminaron la advertencia y mantuvieron el bug en el 22.5–75.0 % de los casos, normalmente restringiendo el handler a la excepción que debe propagarse. CI sin más aceptó el 85.8 % de estas reparaciones erróneas. Con las reglas de excepción de ruff o pylint, se aceptó el 50.0 %.</p>
+<p><strong>El fallo se traslada a código real.</strong> Bajo el CI original, los agentes dejaron la excepción documentada tragada en el 9.7–51.5 % de las trampas sobre funciones reales de bibliotecas y GitHub.</p>
+<p><strong>Las intervenciones ayudan.</strong> Un recordatorio genérico ayudó a uno de tres agentes. Un turno de revisión del docstring y una comprobación de CI derivada del docstring ayudaron a los tres en el Estudio 2. En el Estudio 3, el turno de revisión redujo la tasa de fallo para todos los agentes. Un testigo de contrato ejecutable en CI la redujo para 4 de los 5 agentes probados. En la mitad de las unidades con testigo, la tasa cayó del 12.6–54.8 % al 0.0–6.0 % (post hoc).</p>
+<p><strong>Letra pequeña.</strong> La comparación trampa-versus-bug está confundida con el tipo de regla (todas las trampas usan <code>except</code> desnudo). El turno de revisión también dio hasta cuatro llamadas a herramientas extra, así que su efecto mezcla revisión con presupuesto. El verificador de contrato en el Estudio 2 era visible para el agente, lo que hace que la condición G se acerque a una comprobación de manipulación. El testigo existía solo para el 50.4 % de las unidades en el Estudio 3. Los resultados se mantienen para el manejo de excepciones en Python, trampas plantadas o inyectadas, y agentes en un <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> mínimo de cuatro herramientas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La conclusión para los profesionales es probar la ruta de error documentada directamente. Un build que pasa no prueba la ruta de error documentada. Los equipos que dejen que los agentes reparen el manejo de excepciones deberían añadir una comprobación que lea el contrato, como una revisión del docstring o un test de la ruta de error, y deberían leer el contrato desde el commit base. Para los investigadores, los estudios de reparación de advertencias y los benchmarks necesitan tests ocultos del contrato. Una advertencia desaparecida y tests visibles que pasan no son evidencia suficiente de una reparación correcta.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Escribe una pequeña función Python</strong> cuyo docstring indique que una excepción específica debe propagarse (p. ej., <code>ValueError</code> para entrada inválida).</li>
+<li><strong>Planta un <code>except</code> desnudo</strong> que capture todo y devuelva un valor de fallback en lugar de lanzar la excepción.</li>
+<li><strong>Ejecuta un linter</strong> (ruff o pylint) y confirma que marca el handler desnudo.</li>
+<li><strong>Aplica la reparación por restricción</strong>: cambia <code>except:</code> por <code>except ValueError:</code> y mantén el return de fallback.</li>
+<li><strong>Ejecuta CI</strong> (linter más tests visibles). La advertencia ha desaparecido y el build está en verde.</li>
+<li><strong>Añade un test oculto</strong> que llame a la función con entrada inválida y aserte que la excepción documentada se lanza. El test falla, revelando la reparación errónea.</li>
+<li><strong>Añade una comprobación de contrato</strong>: escribe un script simple que analice el docstring en busca de requisitos de excepción y verifique que el handler no los traga. Ejecútalo en CI. La reparación errónea ahora queda detectada.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-06-tdd-y-mutation-testing-cuando-los-agentes-escriben-l.html">TDD y mutation testing cuando los agentes escriben los tests</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec.html">Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-11-29-dame-5-minutos-por-test-y-te-digo-si-puede-fallar.html">Dame 5 minutos por test y te digo si puede fallar</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-12-07-deje-que-un-agente-de-ia-arreglara-mi-pipeline-de-da.html">Dejé que un agente de IA arreglara mi pipeline de datos y en silencio perdió el 38 % de las filas</a> <span class="rotulo">La confirma otra pieza.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html"><span>Anterior, edición del 1 de diciembre</span><b>git-harness: un arnés de agente de código que usa Git como almacén de sesiones</b></a>
+      <a class="siguiente" href="2026-12-02-ha-muerto-rag-contexto-largo-grep-y-el-fin-de-la-bas.html"><span>Siguiente, edición del 2 de diciembre</span><b>¿Ha muerto RAG? Contexto largo, grep y el fin de la base de datos vectorial obligatoria</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

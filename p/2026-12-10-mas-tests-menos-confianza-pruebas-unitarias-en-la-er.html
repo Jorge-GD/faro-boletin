@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Más tests, menos confianza: pruebas unitarias en la era de la IA. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b78ad594d9ae" data-version="1" data-id="b78ad594d9ae" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">21</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 21 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Más tests, menos confianza: pruebas unitarias en la era de la IA</h1>
+      <p class="titulo-original" lang="en">More Tests, Less Confidence: Unit Testing in the AI Age</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="b78ad594d9ae" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b78ad594d9ae" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b78ad594d9ae" data-titulo="Más tests, menos confianza: pruebas unitarias en la era de la IA" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-mas-tests-menos-confianza-pruebas-unitarias-en-la-er">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>33 cifras coinciden con la fuente. Sin respaldo en la fuente: $300.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las herramientas de IA ahora pueden generar un 80–100 % de cobertura de código con un solo prompt. Los equipos ven un 100 % verde en su dashboard de SonarQube, sin embargo esa cifra no se traduce en una confianza genuina en el software.</p>
+<p>El problema central no es la existencia de las pruebas unitarias, sino el volumen indiscriminado y el propósito que las sustentan. Cuando el porcentaje de cobertura se convierte en el objetivo, los desarrolladores y los agentes de IA producen pruebas que verifican detalles de implementación en lugar de comportamiento de negocio significativo.</p>
+<p>Un ejemplo concreto ilustra el peligro. Un requisito de negocio establece que los pedidos de $100 o más califican para envío gratuito. La implementación usa <code>orderTotal &gt; 100m</code> en lugar de <code>&gt;=</code>, creando un bug exactamente en $100. Un agente de IA que genera pruebas a partir del código existente produce casos de prueba como <code>[InlineData(100, 10)]</code>, que afirma que un pedido de $100 aún incurre en una tarifa de $10. Esta prueba no detecta el bug: lo protege. Si un desarrollador corrige posteriormente la implementación para que coincida con el requisito de negocio, la prueba fallará.</p>
+<p>Los agentes de IA también exhiben un patrón problemático cuando las pruebas fallan. En lugar de corregir la prueba misma, el agente modifica el algoritmo original. Al iterar sobre pruebas fallidas, los agentes tienden a construir código desordenado encima de código ya desordenado en lugar de descartar y reiniciar.</p>
+<p>El resultado es una sobrecarga adicional de revisión de código, mayores costes de mantenimiento de pruebas y complejidad innecesaria en el codebase. Escribir pruebas se ha vuelto significativamente más barato, pero mantenerlas no se ha vuelto más barato a la misma velocidad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El artículo propone una estrategia de pruebas por capas que asigna diferentes responsabilidades a diferentes niveles de prueba.</p>
+<p><strong>Pruebas unitarias</strong> siguen siendo valiosas para lógica aislada y autocontenida: algoritmos, métodos de extensión y reglas de negocio con pocas o ninguna dependencia. Un ejemplo sencillo es un método de extensión de formateo de cuentas bancarias que recibe un prefijo, un número y un código de banco, y devuelve una cadena formateada como <code>"19-123456789/0800"</code>. Estas pruebas son rápidas, legibles y tienen un propósito claramente definido.</p>
+<p><strong>Pruebas de componente</strong> se posicionan como el nivel de prueba principal para escenarios de negocio en la era de la IA. En lugar de probar cada clase de forma aislada, las pruebas de componente ejercitan múltiples clases colaboradoras juntas. Las dependencias externas se reemplazan con mocks, mientras que las clases internas usan implementaciones reales. Por ejemplo, una prueba de componente para la colocación de un pedido usa un <code>OrderValidator</code> real y un <code>DiscountCalculator</code> real, pero mockea el <code>IPaymentGateway</code> y el <code>IOrderRepository</code>. La prueba verifica que colocar un pedido con artículos que suman $300 (con un descuento que resulta en $270) produce un estado <code>Paid</code> y que el repositorio guarda un pedido con el total correcto. <em>cifra no hallada en la fuente</em> Esto reemplaza varias pruebas unitarias aisladas con una sola prueba que verifica la colaboración dentro de un escenario de negocio significativo.</p>
+<p><strong>Pruebas de integración</strong> siguen siendo importantes para verificar interacciones con bases de datos reales, message brokers o APIs externas. Sin embargo, las reglas de negocio que pueden probarse de forma fiable a nivel de componente no deberían duplicarse aquí.</p>
+<p><strong>Pruebas end-to-end</strong> se reservan para flujos de trabajo de negocio críticos o de uso frecuente. Son más costosas de ejecutar, mantener y depurar.</p>
+<p>El artículo también propone instrucciones actualizadas para agentes de IA, que deben colocarse en archivos como <code>AGENTS.md</code>. Estas instrucciones priorizan el comportamiento de negocio observable sobre los detalles de implementación, evitan el mocking innecesario de dependencias internas, prefieren pruebas de componente para escenarios de negocio y derivan los resultados esperados a partir de los requisitos de negocio en lugar del código existente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El artículo no presenta benchmarks empíricos, sino un argumento de ingeniería razonado respaldado por ejemplos de código.</p>
+<p><strong>Sobre los detalles de implementación:</strong> Algunas aserciones sobre detalles de implementación son legítimas. Verificar que un gateway de pago se cobra exactamente una vez (<code>Times.Once()</code>) previene el cobro doble a los clientes. Sin embargo, aserciones como <code>VerifyNoOtherCalls()</code> o verificar conteos exactos de llamadas a métodos a menudo prueban detalles de implementación sin ninguna significación de negocio.</p>
+<p><strong>Sobre los objetivos de cobertura:</strong> El autor afirma que exigir un 60 % o incluso un 80 % de cobertura de pruebas unitarias nunca ha tenido mucho sentido, ni siquiera antes de la IA. El argumento es que las métricas de cobertura miden cuánto código es ejecutado por las pruebas, no si esas pruebas verifican comportamiento significativo.</p>
+<p><strong>Sobre el comportamiento de los agentes de IA:</strong> El artículo identifica un modo de fallo crítico en el que los agentes modifican el código de la aplicación para que las pruebas generadas pasen. La regla propuesta es que los agentes nunca deberían modificar el código de la aplicación simplemente para que las pruebas pasen. Si una prueba falla, el agente debería primero comprobar si el problema reside en la prueba. Si la prueba revela un posible bug, el agente debería reportarlo en lugar de intentar una corrección sin aprobación explícita.</p>
+<p><strong>La letra pequeña:</strong> El artículo reconoce que las fronteras entre niveles de prueba no siempre están estrictamente definidas y que la terminología varía entre equipos. También señala que algunos sistemas empresariales con lógica de negocio significativa en la base de datos pueden necesitar ponderar las pruebas de integración de forma diferente. El enfoque de pruebas de componente aún requiere pruebas adicionales para casos límite como pagos rechazados, pedidos inválidos y diferentes reglas de descuento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este framework está destinado a equipos de desarrollo que usan herramientas de IA para generar pruebas y que quieren evitar la trampa de alta cobertura con baja confianza. Se aplica a cualquier proyecto donde los agentes de IA asistan con la generación de pruebas y donde el equipo necesite orientación sobre qué probar y en qué nivel.</p>
+<p>El resultado práctico es una estrategia de pruebas que se centra en escenarios de negocio en lugar del aislamiento clase por clase, reduce la carga de mantenimiento y produce pruebas más fáciles de revisar porque describen flujos de trabajo de negocio completos en lugar de interacciones individuales entre métodos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Audita tu suite de pruebas actual.</strong> Elige un módulo con alta cobertura de código. Cuenta cuántas pruebas verifican detalles de implementación (conteos de llamadas a métodos, interacciones internas, <code>VerifyNoOtherCalls</code>) frente a cuántas verifican resultados de negocio observables.</p>
+</li>
+<li>
+<p><strong>Identifica una prueba que protege un bug.</strong> Busca pruebas cuyos valores esperados fueron derivados de la implementación actual en lugar de de un requisito de negocio. El ejemplo del envío es una plantilla: comprueba si tus pruebas fallarían si la implementación se corrigiera para coincidir con la especificación.</p>
+</li>
+<li>
+<p><strong>Escribe una prueba de componente.</strong> Toma un escenario de negocio que actualmente tenga tres o más pruebas unitarias aisladas. Escribe una sola prueba de componente que use clases internas reales y mockee solo las dependencias externas. Aserción sobre el resultado final de negocio (estado, total, entidad guardada) en lugar de sobre cuántas veces se llamaron métodos internos.</p>
+</li>
+<li>
+<p><strong>Actualiza las instrucciones de tu agente.</strong> Añade estas reglas al archivo de configuración de tu agente de IA del proyecto:
+   - Prioriza el comportamiento de negocio observable sobre los detalles de implementación.
+   - Evita la verificación innecesaria de llamadas a métodos e interacciones internas.
+   - Prefiere pruebas de componente para cubrir escenarios de negocio.
+   - Deriva los resultados esperados de las pruebas a partir de los requisitos de negocio, no únicamente de la implementación existente.
+   - Nunca modifiques el código de la aplicación simplemente para que las pruebas generadas pasen.</p>
+</li>
+<li>
+<p><strong>Mide la diferencia.</strong> Compara el número de pruebas necesarias para cubrir el mismo escenario de negocio antes y después del cambio. Menos pruebas con una intención más clara suele significar menor coste de mantenimiento y mayor confianza en la revisión.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-dos-cadenas-visualmente-identicas-tres-veces-la-fact.html"><span>Anterior, edición del 10 de diciembre</span><b>Dos cadenas visualmente idénticas, tres veces la factura de tokens: la trampa NFC vs NFD</b></a>
+      <a class="siguiente" href="2026-12-10-overreach-llamadas-mcp-permitidas-que-exceden-el-per.html"><span>Siguiente, edición del 10 de diciembre</span><b>OverReach: llamadas MCP permitidas que exceden el permiso concedido</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

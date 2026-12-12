@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SO-Arena: benchmark del espectro de capacidades y la fiabilidad de los modelos «System One». Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 13 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-13" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="cafe4a03e39d" data-version="2" data-id="cafe4a03e39d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 13 de noviembre de 2026</span><span>Pieza 2 de 2</span><span>Vigente hasta febrero de 2027</span></p>
+      <h1 id="titulo-pieza">SO-Arena: benchmark del espectro de capacidades y la fiabilidad de los modelos «System One»</h1>
+      <p class="titulo-original" lang="en">SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2611.15777">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="cafe4a03e39d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="cafe4a03e39d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="cafe4a03e39d" data-titulo="SO-Arena: benchmark del espectro de capacidades y la fiabilidad de los modelos «System One»" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-13-so-arena-benchmark-del-espectro-de-capacidades-y-la">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>748 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El razonamiento System Two ha avanzado sustancialmente las capacidades de los modelos de lenguaje en matemáticas, programación y ciencia. Estas mejoras conllevan un mayor coste de inferencia, ya que los modelos generan <button type="button" class="glosario-termino" data-termino="reasoning-tokens" aria-expanded="false">tokens de razonamiento</button> adicionales antes de responder. Muchas decisiones rutinarias en flujos de trabajo de software—enrutar solicitudes, seleccionar acciones de herramientas, verificar la finalización de tareas—no requieren trazas de razonamiento explícitas.</p>
+<p>Los modelos System One como Jev predicen una distribución sobre resultados predefinidos en una única pasada hacia adelante. Esto reduce sustancialmente la latencia de inferencia y proporciona <button type="button" class="glosario-termino" data-termino="structured-outputs" aria-expanded="false">salidas estructuradas</button> que el software posterior puede usar directamente. Sin embargo, las evaluaciones existentes de estos modelos suelen ofrecer una visión limitada de la amplitud de sus capacidades y de la fiabilidad de sus decisiones.</p>
+<p>Quedan dos lagunas sin resolver. Primero, las puntuaciones agregadas de benchmarks ocultan cómo varía el rendimiento del modelo según la dificultad de la tarea y el dominio. Segundo, ninguna evaluación existente comprueba sistemáticamente si las decisiones de un modelo permanecen estables cuando cambia el conjunto de opciones o si puede reconocer cuándo no existe una respuesta válida. Sin estas comprobaciones, los profesionales no pueden saber si un modelo rápido es simplemente rápido o también fiable.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>SO-Arena consta de 2.919 tareas extraídas de 40 conjuntos de datos públicos, benchmarks y entornos distintos. Las tareas abarcan 11 dominios organizados en cinco familias de capacidad: comprensión semántica, conocimiento y razonamiento, seguridad y cumplimiento de políticas, evaluación de evidencias y finalización de tareas agénticas.</p>
+<p><strong>Formulación de tareas.</strong> Cada instancia se representa como un estado, un objetivo de decisión y un conjunto de resultados admisibles. El modelo devuelve una distribución de probabilidad sobre estos resultados. Se admiten tres formatos de salida: selección categórica, juicio binario y evaluación ordinal.</p>
+<p><strong>Niveles de dificultad.</strong> Nueve de los 11 dominios se organizan en niveles de dificultad basados en criterios específicos de dominio para la complejidad de la tarea. Los dos dominios restantes no tienen niveles porque sus tareas ofrecen un margen limitado para variar sistemáticamente la complejidad de la decisión. El rendimiento se informa por niveles, y una clasificación de capacidad pondera los 11 dominios por igual con énfasis en las tareas más exigentes.</p>
+<p><strong>Entornos agénticos.</strong> El benchmark distingue entre selección de acciones—si los modelos pueden alcanzar objetivos mediante decisiones secuenciales en entornos web y de herramientas—y verificación de finalización, que evalúa si los modelos pueden juzgar correctamente ejecuciones registradas, incluidos casos donde estados finales idénticos ocultan distintos cumplimientos de requisitos intermedios.</p>
+<p><strong>Evaluación de fiabilidad.</strong> Más allá de la precisión, SO-Arena mide la fiabilidad de las decisiones mediante dos pruebas complementarias. La estabilidad de decisiones comprueba si los modelos mantienen decisiones consistentes cuando se reordenan las opciones. El reconocimiento de respuesta ausente prueba si los modelos identifican la ausencia de una opción válida cuando se elimina la correcta. Estas dos medidas se combinan en una puntuación de fiabilidad separada.</p>
+<p><strong>Control de calidad.</strong> Las etiquetas de origen se conservan como referencias. Los ítems se revisan manualmente y con LLMs, y se excluyen aquellos con referencias cuestionables. Se registra el origen, la versión y el identificador original de cada tarea.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La evaluación cubre 21 modelos: 16 modelos System One de pesos abiertos con entre 0,4B y 31B parámetros, un modelo que cambia automáticamente entre System One y Two, dos APIs de decisión cerradas y dos referencias cerradas System Two.</p>
+<p><strong>Resultados de capacidad.</strong> Las dos referencias System Two lideran la clasificación de capacidad. Entre los modelos System One, GLiDE y KnowLine-31B alcanzan las puntuaciones más altas, quedando a unos diez puntos del mejor modelo System Two. Todos los modelos System One de pesos abiertos responden en menos de 0,3 segundos por tarea en una GPU H100, decenas de veces más rápido que las referencias System Two.</p>
+<p><strong>Resultados de fiabilidad.</strong> La fiabilidad no sigue la misma clasificación que la capacidad. JevAny-27B logra la mayor fiabilidad entre los modelos System One evaluados a pesar de ocupar el undécimo puesto en capacidad. El mejor modelo System One en rendimiento solo ocupa el séptimo puesto en fiabilidad.</p>
+<p><strong>Mejoras dependientes del dominio.</strong> Los beneficios del escalado y del razonamiento adicional varían sustancialmente entre dominios. El rendimiento disminuye con el aumento de la dificultad de la tarea, especialmente en entornos agénticos. Los backbones más potentes y el razonamiento adicional ofrecen mejoras dependientes del dominio en lugar de mejoras universales.</p>
+<p><strong>Letra pequeña clave.</strong> La estabilidad ante el orden de opciones sigue en gran medida el rendimiento global. El reconocimiento de opciones correctas ausentes varía considerablemente entre modelos de capacidad similar. Esto significa que dos modelos con precisión comparable pueden diferir notablemente en su capacidad para detectar cuándo no hay una respuesta válida disponible.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>SO-Arena está diseñado para profesionales e investigadores que despliegan modelos System One en tareas repetitivas de gran volumen como clasificación, enrutamiento y respuestas en tiempo real. Ofrece una visión sistemática de fortalezas y limitaciones al tratar el espectro de capacidad y la fiabilidad de decisiones como dimensiones complementarias.</p>
+<p>El benchmark admite varios usos prácticos. Los equipos pueden identificar qué dominios maneja bien un modelo de decisión rápida y cuáles requieren razonamiento System Two. Los desarrolladores pueden comparar modelos en fiabilidad de forma independiente a la precisión bruta. Los investigadores pueden usar los niveles de dificultad para localizar dónde surgen las brechas de rendimiento a medida que aumenta la complejidad de la tarea.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Selecciona un modelo y un dominio.</strong> Elige cualquier modelo System One del conjunto evaluado y escoge uno de los 11 dominios de SO-Arena.</li>
+<li><strong>Ejecuta la evaluación estándar.</strong> Envía las predicciones del modelo sobre las tareas del dominio y registra la puntuación en la clasificación para cada nivel de dificultad.</li>
+<li><strong>Prueba la estabilidad de decisiones.</strong> Reordena el conjunto de opciones para un subconjunto de tareas y comprueba si el resultado predicho por el modelo cambia. Un modelo fiable debería producir la misma predicción independientemente del orden de las opciones.</li>
+<li><strong>Prueba el reconocimiento de respuesta ausente.</strong> Elimina la opción correcta de un subconjunto de tareas y observa si el modelo señala la ausencia de una respuesta válida o selecciona con confianza una incorrecta.</li>
+<li><strong>Compara las clasificaciones de capacidad y fiabilidad.</strong> Comprueba si el modelo que obtiene la puntuación más alta en capacidad también la obtiene en fiabilidad. En los resultados del artículo, estas clasificaciones divergen significativamente, lo que subraya la necesidad de evaluar ambas dimensiones por separado.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-13-como-construir-evaluaciones-de-seguridad-solidas.html"><span>Anterior, edición del 13 de noviembre</span><b>Cómo construir evaluaciones de seguridad sólidas</b></a>
+      <a class="siguiente" href="2026-11-15-como-las-llm-representan-la-posicion-de-los-tokens-e.html"><span>Siguiente, edición del 15 de noviembre</span><b>Cómo las LLM representan la posición de los tokens: embeddings posicionales modernos</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

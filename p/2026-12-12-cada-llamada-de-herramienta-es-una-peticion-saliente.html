@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cada llamada de herramienta es una petición saliente: mapea la superficie de red de tu agente. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="28580ebf7c9f" data-version="1" data-id="28580ebf7c9f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 3 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cada llamada de herramienta es una petición saliente: mapea la superficie de red de tu agente</h1>
+      <p class="titulo-original" lang="en">Every Tool Call Is an Outbound Request: Map Your Agent&#x27;s Network Surface</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/debashish_ghosal/every-tool-call-is-an-outbound-request-map-your-agents-network-surface-593i">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="28580ebf7c9f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="28580ebf7c9f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="28580ebf7c9f" data-titulo="Cada llamada de herramienta es una petición saliente: mapea la superficie de red de tu agente" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-cada-llamada-de-herramienta-es-una-peticion-saliente">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cero cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los equipos de seguridad escanean servicios buscando puertos abiertos y auditan APIs buscando <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> con permisos excesivos. No escanean los agentes para saber a qué pueden llegar.</p>
+<p>Cada tool call que hace un agente es una petición saliente. Lleva tus credenciales, se ejecuta a velocidad de máquina y la inicia el criterio propio del agente.</p>
+<p>El modelo clásico de seguridad se centra en lo que entra: firewalls, puertos, validación de entrada. La era del agente invierte esto. La pregunta crítica es qué sale, porque la cosa que está dentro de tu perímetro ahora holds tus credenciales y decide adónde enviarlas.</p>
+<p>Un agente con una tool de fetch es un canal de egreso con un nombre amigable. Un agente con acceso a shell es un canal de egreso que además puede abrir nuevos canales de egreso.</p>
+<p>A diferencia de un servicio cuyas llamadas de red están especificadas en código, el alcance de un agente se elige en tiempo de ejecución, por tarea, mediante un proceso que razona sobre lo que necesita. Ese alcance no está declarado en ningún sitio. Se infiere en cada ejecución. El único inventario que existe es el que tú construyas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El método tiene cuatro pasos, diseñados para completarse en una tarde.</p>
+<p><strong>Paso uno: inventariar las tools.</strong> Empieza por la capacidad, no por los servidores. Lista lo que el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> concede realmente: lectura y escritura de ficheros con sus ámbitos de directorio, ejecución de shell con su contexto de usuario, fetch de red, y cualquier extensión de tool, plugin o integración estilo <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button>. Cada integración es una puerta nueva. El inventario honesto incluye los valores por defecto — una tool de shell hereda todo el acceso de red de tu usuario.</p>
+<p><strong>Paso dos: resolver el alcance.</strong> Para cada tool, determina qué puede tocar realmente. Resuelve los endpoints a partir de configuraciones, historial y reglas DNS. Donde la respuesta sea "cualquiera", escribe "cualquiera" y resiste la tentación de suavizarla. Esto lleva unos veinte minutos para hacerse real.</p>
+<p><strong>Paso tres: rastrear las credenciales.</strong> Para cada arista del mapa, identifica qué credenciales viajan con ella. Shell hereda todo tu entorno: tokens de cloud, autenticación del gestor de paquetes, credenciales de git, todo lo que haya en tu env y keychain. Fetch hereda el contexto de sesión que exista. Cada integración lleva su propio token. La pregunta es siempre: ¿a qué está acotado ese token, y cuándo lo revisaste por última vez?</p>
+<p><strong>Paso cuatro: recortar y convertir el mapa en política.</strong> Corta cada ámbito que no puedas justificar en una frase. Reduce los permisos de directorio. Fija la lista de endpoints de la tool de fetch a lo que los workflows necesitan. Rota los tokens con ámbitos excesivos hacia ámbitos más ajustados. Donde recortar no sea posible, documenta la excepción en el propio mapa. Después convierte el mapa en política: la lista de endpoints pasa a ser la allowlist, el inventario de tools pasa a ser la revisión de permisos, y la columna de credenciales pasa a ser el calendario de rotación.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El paso de rastreo de credenciales suele revelar una de dos situaciones. O bien una credencial es mucho más amplia de lo que la tarea necesita — un token de integración con ámbito de cuenta completa haciendo un trabajo de un solo repositorio — o bien una credencial alcanza una superficie que no puedes explicar, como un token que funciona contra un endpoint que nadie recuerda haber aprovisionado.</p>
+<p>El mapa es una instantánea, no un certificado. Las tools se actualizan, las integraciones se acumulan, y el DNS cambia. El mapa debe llevar fecha y situarse en un ciclo de actualización, o se convierte en un documento que miente en silencio.</p>
+<p>La principal objeción es que una allowlist ajustada rompe la propuesta de valor del agente. Si solo puede hacer fetch a tres endpoints, has construido un script con pasos de sobra. La respuesta es la jerarquización: el trabajo rutinario y repetitivo va en la lista fijada, mientras que el trabajo exploratorio se ejecuta en un nivel diferente con alcance más amplio, un sandbox, credenciales desechables y un humano observando. El error es ejecutar todo en un único nivel con credenciales primarias. Jerarquizar cuesta una tarde y preserva tanto la flexibilidad como la capacidad de explicar, tras un incidente, exactamente qué podría haber ido adónde.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El resultado es un mapa de una página que responde, de un vistazo, la pregunta que tu equipo de seguridad hará la primera vez que algo se tuerza: ¿a qué puede llegar esta cosa, y con las claves de quién?</p>
+<p>Las sorpresas de este ejercicio siempre tienen la misma forma: una credencial más amplia que su trabajo, o un alcance que nadie recordaba haber concedido.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Lista las tools de tu agente</strong> (5 min). Abre la configuración de tu harness de agente. Anota cada tool que puede invocar: operaciones de fichero, acceso a shell, fetch de red, y cualquier plugin o integración. Incluye los valores por defecto.</p>
+</li>
+<li>
+<p><strong>Resuelve el alcance de una tool</strong> (5 min). Elige la tool de shell o de fetch. Traza su alcance de red real comprobando ficheros de configuración, logs recientes y reglas de resolución DNS. Anota cada endpoint o escribe "cualquiera".</p>
+</li>
+<li>
+<p><strong>Rastrea las credenciales de esa tool</strong> (5 min). Identifica qué credenciales hay disponibles en el entorno al que esa tool puede acceder. Comprueba el ámbito de cada token. Señala cualquier token que sea más amplio de lo que la tarea requiere o que apunte a un endpoint que no puedas explicar.</p>
+</li>
+</ol>
+<p>Ya tienes un mapa de egreso parcial. Amplíalo para cubrir todas las tools en la siguiente sesión.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-muse-como-cerebro-arquitectura-de-cerebro-ligero-y-m.html"><span>Anterior, edición del 12 de diciembre</span><b>Muse como cerebro: arquitectura de cerebro ligero y manos locales, y economía de tokens</b></a>
+      <a class="siguiente" href="2026-12-12-searchevo-evolucion-del-arnes-de-agentes-de-busqueda.html"><span>Siguiente, edición del 12 de diciembre</span><b>SearchEvo: evolución del arnés de agentes de búsqueda mediante automejora recursiva</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>dsh-superagent: un harness de super-agente que delega en subagentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="543a01f37a39" data-version="1" data-id="543a01f37a39" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">5</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 5 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">dsh-superagent: un harness de super-agente que delega en subagentes</h1>
+      <p class="titulo-original" lang="en">dsh-superagent: a super-agent harness that delegates to subagents</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/alexr/dsh-superagent-a-super-agent-harness-that-delegates-to-subagents-3g9f">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="543a01f37a39" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="543a01f37a39" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="543a01f37a39" data-titulo="dsh-superagent: un harness de super-agente que delega en subagentes" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-dsh-superagent-un-harness-de-super-agente-que-delega">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cinco cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Pedir a un único agente que use <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> cuando sea apropiado no funciona de manera fiable. En la propia prueba de DeepSeek, una única sesión hizo el trabajo ella misma en las cinco ejecuciones, ignorando la instrucción de delegar. El problema central es que las instrucciones a nivel de prompt para dividir el trabajo no se aplican a nivel de herramienta. El agente retiene el control total y por defecto hace todo él mismo.</p>
+<p>Esto crea un cuello de botella. Una única sesión debe alternar entre interactuar con humanos, planificar trabajo y ejecutar tareas. No hay aislamiento entre tareas ni mecanismo de ejecución paralela.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>dsh-superagent traslada la decisión de delegación del prompt a la lista de herramientas. La arquitectura tiene dos capas:</p>
+<ul class="lista">
+<li><strong>Sesión router</strong> — habla con las personas y distribuye el trabajo. Escucha en GitHub y opcionalmente en Feishu, actuando como el único punto de interacción humana.</li>
+<li><strong>Sesiones worker aisladas</strong> — cada una toma un issue o pull request de GitHub y reporta de vuelta. Los workers operan de forma independiente sin contexto compartido.</li>
+</ul>
+<p>Un panel web muestra qué necesita intervención humana, de modo que el agente solo habla cuando alguien debe actuar o puede usar un resultado. Esto mantiene el router centrado en la coordinación en lugar de la ejecución.</p>
+<p>El sistema está empaquetado para DeepSeek <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">Harness</button> y apunta a un único repositorio de GitHub como agente de codificación proactivo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>En la simulación reportada por DeepSeek, el tiempo de tarea p95 cayó de 29,5 a 15,7 minutos. Esta es la prueba del propio proveedor, no un benchmark independiente. No se ha publicado ninguna validación externa.</p>
+<p>Advertencias clave:</p>
+<ul class="lista">
+<li>Es un prototipo de investigación, no un producto oficial de DeepSeek.</li>
+<li>No es software listo para producción. Revísalo y adáptalo antes de usarlo en tu propio entorno.</li>
+<li>Los workers se ejecutan con acceso completo. Ejecútalo en una cuenta dedicada para limitar el radio de impacto.</li>
+<li>El proyecto tiene unos 25.375 stars desde el 31 de octubre, lo que indica interés de la comunidad pero no madurez.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>dsh-superagent está pensado para equipos que exploran flujos de trabajo de codificación multi-agente en GitHub. Resulta adecuado para repositorios pequeños donde quieras evaluar si la separación router-worker mejora el rendimiento frente a una sesión de agente monolítica.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Clona el repositorio desde <code>https://github.com/deepseek-ai/dsh-superagent-prototype</code>.</li>
+<li>Configura una cuenta dedicada con acceso completo limitado a un único repositorio de prueba.</li>
+<li>Configura la sesión router para que escuche tu repositorio de GitHub.</li>
+<li>Abre un issue de prueba y observa si el router lo delega a una sesión worker.</li>
+<li>Comprueba el panel web para confirmar que el worker reporta de vuelta y el router presenta los resultados.</li>
+<li>Compara el tiempo de finalización de la tarea con una línea base de sesión única sobre el mismo issue.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-un-check-que-valida-el-par-prompt-de-sistema-y-fine.html"><span>Anterior, edición del 11 de diciembre</span><b>Un check que valida el par prompt de sistema y fine-tune antes de entrenar, con gate en GitHub Actions</b></a>
+      <a class="siguiente" href="2026-12-11-llamadas-programaticas-a-herramientas-en-github-copi.html"><span>Siguiente, edición del 11 de diciembre</span><b>Llamadas programáticas a herramientas en GitHub Copilot</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

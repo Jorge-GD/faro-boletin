@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo las LLM representan la posición de los tokens: embeddings posicionales modernos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="950ac38f23f2" data-version="2" data-id="950ac38f23f2" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de noviembre de 2026</span><span>Pieza 1 de 1</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo las LLM representan la posición de los tokens: embeddings posicionales modernos</h1>
+      <p class="titulo-original" lang="en">Understanding Positional Embeddings in Modern LLMs</p>
+      <div class="acciones">
+  <a class="boton" href="https://magazine.sebastianraschka.com/p/understanding-positional-embeddings">Original en magazine.sebastianraschka.com</a>
+  <button type="button" class="boton" data-fav="950ac38f23f2" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="950ac38f23f2" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="950ac38f23f2" data-titulo="Cómo las LLM representan la posición de los tokens: embeddings posicionales modernos" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-15-como-las-llm-representan-la-posicion-de-los-tokens-e">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>131 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Considera dos frases: "The red fox jumps over the gray fox." y "The gray fox jumps over the red fox." Cambiar el orden de las palabras altera cuál zorro realiza el salto. Sin embargo, la capa de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embedding</button> de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> asigna a cada token ID el mismo vector independientemente de su posición. La palabra "fox" recibe el mismo embedding tanto si aparece en la posición 2 como en la posición 7.</p>
+<p>Sin información posicional, un mecanismo de self-attention produciría puntuaciones de atención idénticas para ambas frases. El modelo no podría distinguir qué zorro salta.</p>
+<p>Los modelos estilo GPT utilizan una máscara causal (autorregresiva) que restringe cada token a sí mismo y a los tokens anteriores. Esta máscara proporciona cierta información implícita de orden. No obstante, no puede distinguir una separación de una posición de una separación de diez posiciones. Los métodos posicionales explícitos siguen siendo necesarios para suministrar esa señal de distancia.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Embeddings de posición absoluta aprendidos (GPT-2)</h3>
+<p>GPT-2 aprende una tabla de vectores de posición durante el entrenamiento. Cada índice de posición m selecciona un vector Pm de esta tabla. El vector de posición se suma elemento a elemento al embedding del token antes del primer bloque transformer. La implementación original de GPT-2 contiene 1.024 vectores de posición aprendidos, lo que limita las entradas a 1.024 tokens o menos.</p>
+<h3>Codificaciones posicionales sinusoidales fijas (transformer original)</h3>
+<p>El transformer original de "Attention Is All You Need" calcula los vectores de posición mediante funciones seno y coseno fijas a diferentes frecuencias. Los embeddings de tokens se escalan por √(dmodel) antes de sumar los vectores de posición. La estructura sinusoidal posee una propiedad útil: para cualquier desplazamiento fijo k, el vector de posición en pos+k puede representarse como una función lineal del vector de posición en pos. Esto facilita que la atención aprenda relaciones relativas.</p>
+<h3>RoPE (Rotary Position Embedding)</h3>
+<p>RoPE, introducido por Su et al. en el paper RoFormer de 2021, traslada la codificación posicional al interior del mecanismo de atención. En lugar de sumar un vector de posición al embedding del token, RoPE rota los vectores query y key utilizando la posición del token antes de calcular su producto escalar. Los vectores value omiten esta rotación por completo. De este modo, la posición relativa se codifica directamente en el cálculo de la puntuación de atención. Arquitecturas modernas como MiniMax-M3 aplican RoPE dentro de cada bloque transformer en lugar de sumar vectores de posición en la capa de entrada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>Los embeddings absolutos aprendidos de GPT-2 son costosos de extender. Con 1.024 posiciones, los pesos del embedding posicional representan el 0,30 % del total de pesos de GPT-2 Medium. Con 100k posiciones, superarían el 22 % del total de pesos del modelo.</li>
+<li>Las codificaciones sinusoidales pueden teóricamente extenderse más allá de las posiciones de entrenamiento, pero el rendimiento más allá de la longitud de contexto de entrenamiento no está garantizado.</li>
+<li>RoPE sigue siendo el método posicional más común en los modelos open-weight de 2026, aunque su uso disminuyó entre 2025 y 2026.</li>
+<li>Partial RoPE (rotar solo parte de cada cabeza query y key) se convirtió en la opción mayoritaria entre los modelos con RoPE en 2026, frente a una minoría en 2025.</li>
+<li>Las arquitecturas mixtas que aplican RoPE en algunas capas y lo omiten en otras (NoPE) están en crecimiento. SmolLM3 aplica RoPE en tres capas y lo omite en la cuarta, repitiendo el patrón a lo largo de 36 capas. Los autores de SmolLM3 informaron de que este patrón mejoró el rendimiento en contextos largos.</li>
+<li>Inkling utiliza un sesgo de posición relativa aprendido que se suma a las puntuaciones de atención antes del softmax, inspirado en el enfoque de T5.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Comprender las elecciones de codificación posicional ayuda a los profesionales a evaluar y comparar arquitecturas de LLMs. El método elegido afecta a la escalabilidad de la longitud de contexto, al coste de entrenamiento y al rendimiento en contextos largos. Al construir o seleccionar modelos, saber si un modelo utiliza embeddings absolutos aprendidos, codificaciones sinusoidales, RoPE completo, partial RoPE o arquitecturas mixtas RoPE/NoPE informa las decisiones sobre la longitud de contexto máxima, los requisitos de memoria y el comportamiento esperado en secuencias largas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Carga un modelo GPT-2 pequeño e inspecciona su tabla de embedding <code>pos_emb</code>. Observa su forma: debería tener 1.024 filas coincidentes con la longitud de contexto.</li>
+<li>Imprime los vectores de embedding de posición para las posiciones 0, 1 y 2. Observa que cada fila es un vector aprendido distinto.</li>
+<li>Suma elemento a elemento un embedding de token y un embedding de posición. Verifica que el vector resultante tiene la misma dimensionalidad que cualquiera de las entradas.</li>
+<li>Implementa una codificación posicional sinusoidal simple para un vector de 8 dimensiones. Calcula el seno y el coseno en cuatro pares de frecuencias para la posición m=2. Confirma que el primer par produce aproximadamente (0,909, −0,416) y el segundo par produce aproximadamente (0,199, 0,980).</li>
+<li>Implementa una rotación RoPE mínima sobre un vector query de 4 dimensiones en la posición 3. Verifica que rotar tanto query como key por sus respectivas posiciones produce un producto escalar que depende únicamente de la distancia relativa entre ambas posiciones.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-13-so-arena-benchmark-del-espectro-de-capacidades-y-la.html"><span>Anterior, edición del 13 de noviembre</span><b>SO-Arena: benchmark del espectro de capacidades y la fiabilidad de los modelos «System One»</b></a>
+      <a class="siguiente" href="2026-11-17-pruebas-de-simulacion-determinista.html"><span>Siguiente, edición del 17 de noviembre</span><b>Pruebas de simulación determinista</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

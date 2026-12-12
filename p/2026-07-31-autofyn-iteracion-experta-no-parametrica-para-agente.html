@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 31 de julio de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-07-31" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e81f855b1df1" data-version="2" data-id="e81f855b1df1" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 31 de julio de 2026</span><span>Pieza 3 de 3</span><span>Vigente hasta diciembre de 2026</span></p>
+      <h1 id="titulo-pieza">AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente</h1>
+      <p class="titulo-original" lang="en">AutoFyn Technical Report: Non-Parametric Expert Iteration for Long-Horizon Agents</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2609.05446">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="e81f855b1df1" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e81f855b1df1" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e81f855b1df1" data-titulo="AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente" data-version="2" data-receta="en-es-3923a684" data-slug="2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>97 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los sistemas agénticos operan ahora durante horas o días, completando tareas complejas a lo largo de cientos de llamadas al modelo e interacciones con herramientas. Dos modos de fallo se repiten a medida que crece el horizonte operativo.</p>
+<p><strong>Degradación del contexto.</strong> El contexto de un único agente se acumula hasta que el modelo le presta atención de forma desigual y su uso efectivo se degrada. Cuanto más larga es la ejecución, peor se vuelve la memoria de trabajo del modelo.</p>
+<p><strong>Fallo de autoevaluación.</strong> Cuando un agente evalúa su propio trabajo, una conclusión incorrecta puede superar esa evaluación y condicionar pasos posteriores. Los modelos de lenguaje no son fiables corrigiendo su propio razonamiento sin retroalimentación externa, por lo que los errores se acumulan silenciosamente a lo largo de la ejecución.</p>
+<p>Estos dos problemas se potencian entre sí. Un contexto sobrecargado hace que la autoevaluación sea aún menos fiable, y los errores sin verificar se propagan a través de cada paso posterior. Los enfoques existentes —bucles de reflexión, plegado de historial, memoria paginada— abordan uno de los dos lados, pero no combinan ambas soluciones con límites de ronda estrictos y aceptación fundamentada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>AutoFyn estructura el trabajo en rondas discretas. Cada ronda comienza con una sesión de modelo nueva. La conversación de la ronda anterior no se recarga. La información regresa solo a través de interfaces duraderas: archivos de memoria persistente, el repositorio y sus artefactos, informes previos y el registro de actividad del usuario. El tamaño del contexto sigue por tanto el estado destilado en lugar de la ejecución transcurrida.</p>
+<p><strong>Orquestador y sub-agentes.</strong> Un orquestador dirige cada ronda. Lee el estado persistente, decide el paso de mayor valor hacia el objetivo y enruta ese paso a través de exploración, planificación, construcción y revisión, cada uno atendido por un agente especializado en un rol. El orquestador no explora el código base ni escribe código más allá de pequeñas correcciones. Múltiples agentes pueden ejecutarse en paralelo o en secuencia, generando y comparando candidatos alternativos.</p>
+<p><strong>Búsqueda sobre candidatos.</strong> En lugar de comprometerse con una única línea de ataque, el orquestador despacha agentes para producir planes o estrategias de demostración en competencia y construir uno o más candidatos. Las construcciones rechazadas se redirigen al constructor; los planes rechazados se redirigen al planificador. Esta ramificación es la mitad de búsqueda de la iteración de expertos, estructurada por rol y fase en lugar de por un árbol de búsqueda explícito.</p>
+<p><strong>Aceptación fundamentada.</strong> Una ronda se juzga por evidencia del entorno, no por la autoevaluación del modelo. El verificador asigna a un artefacto candidato un registro tipado que contiene un estado o puntuación, un paquete de evidencia, una clase de aseguramiento y una identidad del verificador. La clase de aseguramiento ordena la evidencia por fuerza, desde la autoevaluación del modelo hasta las comprobaciones ejecutables y los certificados verificados por máquina. La autoevaluación puede orientar la búsqueda dentro de una ronda, pero no puede establecer que el objetivo se haya cumplido.</p>
+<p><strong><button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">Destilación</button> en estado persistente.</strong> Después de cada ronda, el resultado se destila en el estado persistente. Este estado destilado actualiza la política efectiva para la ronda siguiente. El bucle es análogo a la Iteración de Expertos: la búsqueda propone candidatos, el verificador externo sirve como criterio experto y la destilación en estado persistente es la actualización de la política. La correspondencia es estructural y no algorítmica, ya que AutoFyn es no paramétrico y una política adaptada no es automáticamente una mejor.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Matemáticas olímpicas (IMO 2026).</strong> Los seis problemas de la Olimpiada Matemática Internacional 2026 se publicaron después del corte de entrenamiento de todos los modelos. Se ejecutaron cinco modelos en los seis problemas a través de tres harnesses: la interfaz web del proveedor, el agente de programación propio del proveedor y AutoFyn mantenido fijo en todos los modelos. Cada modelo con margen de mejora obtuvo una puntuación más alta bajo AutoFyn que en el agente de su proveedor. GPT-5.6 Sol mejoró 2,0 puntos. GLM 5.2 mejoró 11,3 puntos, pasando de 20,7 a 32,0 y cruzando una franja de medalla sin ningún cambio en el backend del modelo. Solo Claude Fable 5 no mostró margen de mejora, completando el concurso en ambos harnesses. La ganada está acotada por el modelo: el Problema 3 quedó sin resolver en las dieciocho ejecuciones sub-frontera en ambos harnesses de agentes. Los autores señalan que los harnesses varían en longitud del episodio, acceso a herramientas, recuperación y estructura multi-agente, por lo que estos totales comparan despliegues en lugar de aislar un único factor.</p>
+<p><strong>Ciencia de datos (Spider 2.0 dbt).</strong> Un agente construido y optimizado por AutoFyn sin intervención humana encabeza la tabla de clasificación pública con una puntuación de 65,60. La siguiente mejor entrada obtuvo 60,29.</p>
+<p><strong>Auditoría de seguridad.</strong> El bucle encontró más de 150 vulnerabilidades individuales en proyectos open-source de uso extendido. Los autores enviaron 43 avisos, de los cuales 16 han sido confirmados por mantenedores hasta la fecha. Los proyectos confirmados incluyen Next.js, MetaMask, pnpm, Warp, LiteLLM, Langflow y Open WebUI.</p>
+<p><strong>Letra pequeña.</strong> Las notas de la IMO se auditaron después de que los episodios se cerraran, por lo que ninguna nota llegó al bucle que produjo la demostración. Los resultados de seguridad cuentan solo los avisos confirmados por mantenedores; las más de 150 vulnerabilidades incluyen hallazgos no confirmados. Las puntuaciones de Spider 2.0 son las listadas el 31 de julio de 2026.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>AutoFyn está diseñado como infraestructura para agentes de horizonte largo. Se aplica siempre que una tarea pueda descomponerse en rondas, un verificador externo pueda puntuar artefactos candidatos y el estado persistente pueda destilarse entre rondas. Los tres dominios demostrados —matemáticas, ciencia de datos y auditoría de seguridad— solo difieren en la fuerza del verificador disponible, desde la verificación de demostraciones basada en refutación hasta los evaluadores de benchmarks hasta la reproducción de exploits.</p>
+<p>El sistema está disponible como código open-source en el repositorio de GitHub del proyecto.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio</strong> desde la página de GitHub del proyecto y revisa la estructura de directorios para identificar los archivos de memoria persistente, la configuración del orquestador y las definiciones de la interfaz del verificador.</li>
+<li><strong>Lee el bucle de rondas.</strong> Traza la ruta de código desde la creación de la sesión nueva hasta el despacho del orquestador, la ejecución del sub-agente, la puntuación del verificador y la destilación del estado. Observa dónde decide el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> —no el modelo— si comenzar otra ronda.</li>
+<li><strong>Inspecciona un registro de verificación.</strong> Examina la estructura del registro tipado (estado, paquete de evidencia, clase de aseguramiento, identidad del verificador) e identifica cómo una ronda posterior lee el motivo por el que un candidato falló en lugar de un simple aceptar o rechazar.</li>
+<li><strong>Ejecuta una tarea mínima.</strong> Configura un objetivo sencillo con un verificador disponible, establece un presupuesto pequeño de rondas y observa cómo el orquestador se ramifica en enfoques alternativos y cómo cambia el estado persistente entre rondas.</li>
+<li><strong>Compara los tamaños de contexto.</strong> Comprueba la longitud del contexto al inicio de cada ronda. Confirma que sigue el estado destilado en lugar de crecer con el número total de llamadas al modelo a lo largo del episodio.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-08-31-dr-claw-espacio-de-trabajo-auditable-para-orquestar.html">Dr. Claw: espacio de trabajo auditable para orquestar coding agents con estado persistente y biblioteca de skills</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-06-29-es-dificil-evaluarlo-es-un-olor-de-producto-disena-p.html">«Es difícil de evaluar» es mala señal en un producto: diseña primero para poder verificarlo</a> <span class="rotulo">Esta pieza la mejora.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-07-31-la-compactacion-de-contexto-silencia-restricciones-l.html"><span>Anterior, edición del 31 de julio</span><b>La compactación de contexto silencia restricciones laterales: el benchmark CONPACT</b></a>
+      <a class="siguiente" href="2026-08-31-gated-memory-routing-decidir-que-conservar-del-histo.html"><span>Siguiente, edición del 31 de agosto</span><b>Gated-Memory Routing: decidir qué conservar del historial para coordinar agentes sin inflar el coste</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

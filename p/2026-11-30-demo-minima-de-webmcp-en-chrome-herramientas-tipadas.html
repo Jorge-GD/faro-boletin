@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo mínima de WebMCP en Chrome: herramientas tipadas, probadas en headless y usadas por un agente. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-11-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2aa2ed0a1705" data-version="2" data-id="2aa2ed0a1705" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de noviembre de 2026</span><span>Pieza 1 de 5</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">Demo mínima de WebMCP en Chrome: herramientas tipadas, probadas en headless y usadas por un agente</h1>
+      <p class="titulo-original" lang="en">A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="2aa2ed0a1705" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2aa2ed0a1705" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2aa2ed0a1705" data-titulo="Demo mínima de WebMCP en Chrome: herramientas tipadas, probadas en headless y usadas por un agente" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-30-demo-minima-de-webmcp-en-chrome-herramientas-tipadas">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>148 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las páginas web necesitan exponer capacidades estructuradas a los agentes de IA. Sin un estándar, cada integración requiere un pegamento personalizado entre la página y el agente. WebMCP resuelve esto permitiendo que una página registre herramientas directamente en <code>document.modelContext</code>. Cada herramienta tiene un nombre, una descripción, un JSON Schema para su entrada y un manejador de ejecución. Un agente lee la lista de herramientas, elige la herramienta adecuada según las descripciones y la llama con argumentos que coinciden con el schema.</p>
+<p>El reto es validar que las herramientas de una página funcionan correctamente — los schemas coinciden con los manejadores, los resultados están bien formados, los errores se propagan — sin levantar un modelo. Un segundo reto es confirmar que un agente interpreta realmente las descripciones de las herramientas como pretendía el autor de la página.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Registro de herramientas</h3>
+<p>Una página registra herramientas en JavaScript mediante <code>document.modelContext.registerTool()</code>. Cada herramienta declara un <code>name</code>, una <code>description</code>, un <code>inputSchema</code> (JSON Schema), unas <code>annotations</code> opcionales (como <code>readOnlyHint: true</code>) y una función <code>execute</code>. Un cuarto tipo de herramienta es declarativo: un <code>&lt;form&gt;</code> de HTML con los atributos <code>toolname</code>, <code>tooldescription</code> y <code>toolparamdescription</code>. Cuando un agente envía el formulario, el manejador detecta <code>e.agentInvoked</code> y responde mediante <code>e.respondWith()</code>.</p>
+<h3>Canal de validación sin un modelo</h3>
+<p>Tres comprobaciones se ejecutan sin un modelo ni una clave de API:</p>
+<ol class="lista">
+<li><strong>Chequeo de tipos</strong> — <code>webmcp-types</code> (versión 0.2.1) infiere el tipo de los argumentos de cada manejador a partir de su <code>inputSchema</code> en línea. Un manejador que lee un campo no declarado en el schema falla <code>tsc</code>.</li>
+<li><strong>Pruebas sin interfaz</strong> — puppeteer-core expone <code>page.webmcp.tools()</code>, cada una con un método <code>execute()</code>. Las pruebas verifican el descubrimiento de herramientas, las anotaciones, los resultados de ida y vuelta y las rutas de error.</li>
+<li><strong>Pruebas de humo</strong> — <code>webmcp-evals</code> lee casos de prueba (un mensaje de usuario más las llamadas de herramienta esperadas) y los ejecuta en orden contra la página en vivo, saltándose el modelo por completo.</li>
+</ol>
+<h3>Pruebas dirigidas por un agente</h3>
+<p><code>webmcp-extension</code> coloca un agente en el panel lateral de Chrome. Lee las herramientas de la página, envía conversaciones a un modelo y ejecuta las herramientas que el modelo llama. <code>webmcp-evals browser --extension</code> controla este panel lateral en Chrome sin interfaz, enviando peticiones guionizadas y registrando cada llamada de herramienta.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados</h3>
+<ul class="lista">
+<li><code>tsc</code> con <code>webmcp-types</code> detectó un manejador que leía un campo que su schema no declara.</li>
+<li>La prueba sin interfaz superó las 4 pruebas. La ejecución de humo superó 5/5 pasos en 3 casos.</li>
+<li>A través de <code>webmcp-extension</code> y gemini-3.6-flash, 4 peticiones en inglés llano ejecutadas 5 veces cada una lograron cada llamada de herramienta esperada en 20 de 20 conversaciones.</li>
+<li>Las 5 respuestas a "¿cuántos elementos siguen abiertos?" citaron el recuento que devolvió <code>list_todos</code>.</li>
+<li>Con todos los avisos de permiso denegados, ninguna escritura llegó a la página. La herramienta de solo lectura <code>list_todos</code> siguió ejecutándose sin aviso.</li>
+</ul>
+<h3>Advertencias</h3>
+<ul class="lista">
+<li>Chrome informa de las herramientas de forma distinta a como las escribió la página. <code>readOnlyHint: true</code> vuelve como <code>readOnly: true</code>. Las salidas en cadena JSON llegan ya analizadas en objetos. Los errores lanzados llegan con <code>status: "Error"</code>, un <code>errorText</code> vacío y el mensaje en <code>exception.description</code>.</li>
+<li><code>webmcp-types</code> 0.2.1 tipa solo la API imperativa. El <code>SubmitEvent.agentInvoked</code> y el <code>respondWith</code> de la API declarativa de formularios necesitan un archivo de declaración de tres líneas.</li>
+<li>En 1 de 3 ejecuciones denegadas, el agente contó con <code>status: "all"</code> y llamó al resultado el recuento de abiertos. La lista estaba vacía, así que el número acertó por coincidencia.</li>
+<li>El modelo en el dispositivo de Chrome se reportó como no disponible en la máquina de pruebas, así que el agente usó Gemini a través del servidor de la extensión.</li>
+<li>El Chrome 158 con marca ignora <code>--load-extension</code>. La extensión debe cargarse mediante <code>enableExtensions</code> de puppeteer.</li>
+</ul>
+<h3>Alcance</h3>
+<p>Una máquina Linux, Chrome 158.0.8127.88 estable, Node 26.9.0, puppeteer-core 25.19.0, webmcp-types 0.2.1, webmcp-<button type="button" class="glosario-termino" data-termino="evals" aria-expanded="false">evals</button> 0.1.1 y webmcp-extension en el commit f5681de. 20 conversaciones con los avisos permitidos y 3 con los avisos denegados. Un modelo en una máquina; otros modelos pueden elegir de otra forma. WebMCP está detrás de una bandera y una prueba de origen desde Chrome 149 y sigue siendo un estándar web propuesto, así que las formas de los resultados pueden cambiar entre versiones de Chrome.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>WebMCP sirve para cualquier página web que quiera exponer capacidades estructuradas a los agentes de IA. El canal de validación permite a los desarrolladores confirmar la corrección de las herramientas antes de implicar un modelo. La prueba con agente confirma si un modelo interpreta las descripciones como se pretendía.</p>
+<p>Usa <code>make check</code> en cada cambio — ejecuta a la vez el lint, el chequeo de tipos, la prueba sin interfaz y la prueba de humo. Usa el panel WebMCP de DevTools mientras escribes una herramienta. Ejecuta <code>make agent</code> cuando la pregunta sea si un modelo lee bien tus descripciones. Deniega los avisos una vez para confirmar qué herramientas puede ejecutar un agente sin pedir.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p><strong>Requisitos:</strong> Google Chrome 155 o posterior (el artículo usó 158.0.8127.88), Node.js 22.18 o posterior (el artículo usó 26.9.0), GitHub CLI (<code>gh</code>) y una sesión de escritorio.</p>
+<pre><code># 1. Clona e instala
+gh repo clone xbill9/webmcp-mvp ~/webmcp
+cd ~/webmcp
+make install
+make extension   # clona y compila la extensión del agente
+
+# 2. Ejecuta todas las comprobaciones sin modelo
+make check       # lint + type check + headless test + smoke test
+
+# 3. Abre la ventana de demostración
+make demo        # Chrome con WebMCP, llamadas a herramientas en el dispositivo y la extensión del agente
+
+# 4. Prueba una herramienta a mano
+# En la ventana de demostración: F12 → Application → WebMCP → selecciona add_todo
+# Introduce {"title": "milk"} → haz clic en Run tool
+
+# 5. (Opcional) Prueba con un agente
+# Define GEMINI_API_KEY en ~/webmcp-extension/.env
+# cd ~/webmcp-extension &amp;&amp; npm run server
+# Después: RUNS=5 make agent
+</code></pre>
+<p>La ventana de demostración se ejecuta con su propio perfil en <code>~/.cache/webmcp-demo</code>, así que tu perfil habitual de Chrome conserva sus ajustes. El banner de la página se pone verde cuando existe <code>document.modelContext</code>.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-29-medi-el-coste-de-contexto-de-13-658-servidores-mcp-l.html"><span>Anterior, edición del 29 de noviembre</span><b>Medí el coste de contexto de 13.658 servidores MCP: la mayoría son baratos, unos pocos se comen toda la ventana</b></a>
+      <a class="siguiente" href="2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi.html"><span>Siguiente, edición del 30 de noviembre</span><b>Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

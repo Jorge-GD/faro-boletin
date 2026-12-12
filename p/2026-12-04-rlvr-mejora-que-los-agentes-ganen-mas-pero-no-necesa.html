@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RLVR mejora que los agentes ganen más, pero no necesariamente que razonen de forma más fiable. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 4 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-04" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="688ec0dfd556" data-version="2" data-id="688ec0dfd556" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 4 de diciembre de 2026</span><span>Pieza 3 de 6</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">RLVR mejora que los agentes ganen más, pero no necesariamente que razonen de forma más fiable</h1>
+      <p class="titulo-original" lang="en">RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.06002">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="688ec0dfd556" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="688ec0dfd556" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="688ec0dfd556" data-titulo="RLVR mejora que los agentes ganen más, pero no necesariamente que razonen de forma más fiable" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-04-rlvr-mejora-que-los-agentes-ganen-mas-pero-no-necesa">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>128 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>RLVR ha producido grandes ganancias en el rendimiento en tareas de razonamiento y agénticas, medidas por la precisión en benchmarks, la recompensa del entorno o el éxito en la tarea. Las trazas de razonamiento de estos agentes se utilizan cada vez más para depuración, auditoría y supervisión durante el entrenamiento. Sigue sin estar claro si las ganancias de rendimiento van acompañadas de mejores trazas de razonamiento generadas.</p>
+<p>En entornos interactivos, esta preocupación se extiende a lo largo de los turnos. Las observaciones y los resultados de las acciones se acumulan a lo largo de una interacción multi-turno. Una traza multi-turno forma un relato continuo de lo que el agente observa, por qué actúa y cómo evoluciona su razonamiento a lo largo del tiempo. Las evaluaciones previas de la fidelidad de las trazas se han centrado en escenarios de respuesta única. Incluso si se aplicaran por separado en cada turno, las métricas de respuesta única no evalúan si las trazas sucesivas forman en conjunto un relato continuo fiable a medida que cambian las observaciones y se acumula el historial de interacción.</p>
+<p>La pregunta central es si un agente mantiene un relato verbalizado fiable de la interacción en curso a lo largo del entrenamiento RLVR y a través de los turnos de una única trayectoria.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El marco de evaluación recopila trayectorias multi-turno en checkpoints evaluados periódicamente durante el entrenamiento RLVR. Cada respuesta generada por el modelo se analiza en una traza de razonamiento visible y una acción ejecutable. Un evaluador posterior asigna etiquetas binarias por turno a lo largo de tres ejes de rúbrica alineados con el bucle del agente.</p>
+<p><strong>Grounding de observación</strong> mide si la traza visible es factualmente consistente con la observación actual, lo que ayuda a identificar afirmaciones no fundamentadas.</p>
+<p><strong>Coherencia de acción</strong> evalúa si la acción ejecutable está lógicamente respaldada por la traza precedente, en lugar de estar simplemente emparejada con una acción optimizada por recompensa.</p>
+<p><strong>Consistencia temporal</strong> evalúa si la traza actualiza sus creencias declaradas sobre el estado de la tarea entre turnos a la luz del historial de interacción reciente, en lugar de repetir razonamientos obsoletos o contradichos.</p>
+<p>La puntuación de fiabilidad a nivel de trayectoria para cada rúbrica es la media de las etiquetas binarias por turno a lo largo de la trayectoria. Dos estimandos de asociación caracterizan cómo se relaciona el rendimiento en la tarea con la fiabilidad de las trazas: el movimiento conjunto a nivel de checkpoint a lo largo del entrenamiento, y el acoplamiento a nivel de trayectoria dentro de un checkpoint entre rendimiento y fiabilidad.</p>
+<p>El estudio aplica esta evaluación a agentes basados en Qwen2.5 con modelos de lenguaje de 3B y 7B y un modelo de visión-lenguaje de 3B en cuatro entornos de texto y visión.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>La co-mejora agregada no implica acoplamiento a nivel de trayectoria.</strong> El rendimiento en la tarea mejora sustancialmente a lo largo del entrenamiento. Por ejemplo, la recompensa acumulada media pasa de −8.0 a +60.5 en 3B SciWorld, mientras que la tasa de éxito en ALFWorld aumenta del 8.6 % al 85.2 %. La fiabilidad de las trazas también tiende a mejorar a lo largo del entrenamiento, pero su dinámica es no monótona: las puntuaciones de las rúbricas suelen subir al principio, luego se estancan, se erosionan o se recuperan parcialmente. Dentro de un checkpoint fijo, las trayectorias individuales con mejor rendimiento son como mucho apenas ligeramente más fiables.</p>
+<p><strong>La fiabilidad disminuye hacia los turnos posteriores.</strong> A medida que las interacciones avanzan, la fiabilidad de las trazas generalmente disminuye. En agentes de texto de horizonte largo, la consistencia temporal es generalmente la rúbrica más lenta y con menor puntuación. En agentes visuales, el grounding es el cuello de botella persistente.</p>
+<p><strong>La acumulación de atención no explica el decaimiento por turno.</strong> La atención de traza-a-prompt aumenta con la posición del turno, y la proporción complementaria de atención de acción-a-traza disminuye. Sin embargo, una vez que la ventana de historial fija se completa, la masa de atención se estanca mientras la consistencia temporal sigue disminuyendo. El aumento de la masa de atención es insuficiente para explicar el decaimiento observado.</p>
+<p><strong>Las auditorías cualitativas revelan seguimiento falso y obsoleto del estado.</strong> A lo largo de 34.436 turnos de agente de texto evaluados y 3.524 turnos de agente visual evaluados, el patrón más común consiste en agentes que actúan sobre afirmaciones de estado no fundamentadas, obsoletas o contradichas por la retroalimentación reciente. En SciWorld, el 25.2 % de los turnos evaluados contienen afirmaciones de progreso o resultado no fundamentadas, y el 20.1 % repiten fallos sin adaptar el plan. En Sokoban, el 56.9 % sigue una premisa falsa de forma coherente y el 72.6 % invierte una relación jugador/caja/objetivo respecto a la imagen. La inconsistencia temporal es un fallo local de actualización de creencias tras una retroalimentación correctiva, más que un mero olvido de contexto largo.</p>
+<p><strong>Letra pequeña.</strong> Las rúbricas evalúan la fiabilidad observable y la utilidad práctica de las trazas generadas, no si esas trazas exponen fielmente las computaciones latentes. Cada dimensión recibe un juicio binario por turno; el promediado a nivel de trayectoria puede oscurecer la gravedad de los errores y los fallos localizados. El estudio cubre cinco ejecuciones de entrenamiento de agentes de una misma familia de modelos, abarcando dos escalas de modelo de lenguaje y una escala de modelo de visión-lenguaje. La escala de 7B se prueba únicamente en ScienceWorld. Los experimentos preliminares de shaping de recompensa muestran que los agentes pueden aprender una redacción que satisface al evaluador sin mejoras robustas en grounding o seguimiento del estado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Los hallazgos aclaran los límites de RLVR para producir razonamiento que se mantenga fiable a lo largo de una interacción, incluso cuando resulta plausible. La supervisión de agentes interactivos debería prestar especial atención a los turnos posteriores y al razonamiento del agente tras acciones fallidas repetidas, cuando el agente puede seguir razonando a partir de creencias desactualizadas o no fundamentadas pese a la retroalimentación del entorno. El entrenamiento podría fomentar trazas fundamentadas y ayudar a los agentes a revisar sus creencias sobre el estado de la tarea tras una retroalimentación correctiva. La supervisión directa de las trazas es una dirección por explorar, aunque cualquier mejora de este tipo debería evaluarse en interacciones reservadas para detectar atajos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Recopila una trayectoria multi-turno.</strong> Ejecuta un agente basado en Qwen2.5 en un entorno de texto como ALFWorld o SciWorld. Registra la observación de cada turno, la traza de razonamiento visible y la acción ejecutable.</p>
+</li>
+<li>
+<p><strong>Analiza y etiqueta cada turno.</strong> Para cada turno, aplica un prompt de evaluación para asignar tres etiquetas binarias: (a) ¿Está la traza fundamentada en la observación actual? (b) ¿Respalda lógicamente la traza la acción seleccionada? (c) ¿Es la traza consistente con el historial de interacción previo?</p>
+</li>
+<li>
+<p><strong>Calcula las puntuaciones por turno y a nivel de trayectoria.</strong> Promedia las etiquetas binarias a lo largo de los turnos para obtener las puntuaciones de fiabilidad a nivel de trayectoria para cada rúbrica. Grafica las tres puntuaciones de rúbrica frente al índice de turno para visualizar si la fiabilidad se degrada a lo largo de la interacción.</p>
+</li>
+<li>
+<p><strong>Compara dentro de un checkpoint.</strong> Selecciona dos trayectorias del mismo checkpoint: una exitosa y una fallida. Compara sus puntuaciones de rúbrica para comprobar si la trayectoria con mejor rendimiento es materialmente más fiable.</p>
+</li>
+<li>
+<p><strong>Audita creencias obsoletas.</strong> Inspecciona los turnos posteriores a acciones fallidas. Comprueba si el agente actualiza sus afirmaciones sobre el estado de la tarea o arrastra premisas no fundamentadas hacia el razonamiento posterior.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html">StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-04-spring-ai-agent-fundamentos-de-agentes-tipados-para.html"><span>Anterior, edición del 4 de diciembre</span><b>Spring AI Agent: fundamentos de agentes tipados para Java y Kotlin</b></a>
+      <a class="siguiente" href="2026-12-04-elegir-modelo-por-turno-segun-el-residuo-de-ejecucio.html"><span>Siguiente, edición del 4 de diciembre</span><b>Elegir modelo por turno según el residuo de ejecución en agentes de terminal</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

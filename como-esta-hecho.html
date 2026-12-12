@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo está hecho. Faro de Alejandría</title>
+<meta name="description" content="Las piezas de Faro, lo que se ha medido, lo que se probó y se descartó, lo que falló y en qué se apoya.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="index.html">Hoy</a></li><li><a href="biblioteca.html">Biblioteca</a></li><li><a href="criba.html">Criba</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="modelos.html">Modelos</a></li><li><a href="como-esta-hecho.html" aria-current="page">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina rejilla" aria-labelledby="t-como">
+  <div>
+    <h1 id="t-como">Cómo está hecho</h1>
+    <p class="sumario">Faro es un programa que cada mañana lee sus fuentes, se queda con lo que pasa la criba, guarda el original y redacta un resumen en español. Después, otro programa coteja cifras, siglas y formato con el original. Aquí están sus piezas, lo que se ha medido para que los textos salgan bien, lo que se probó y se descartó, lo que se rompió y lo que se lee.</p>
+  </div>
+  <aside class="al-margen" aria-label="Contenido de la página">
+    <p class="nota"><span class="rotulo">En esta página</span><a href="#plano">El plano</a>, <a href="#ingenieria">Ingeniería de IA</a>, <a href="#investigacion">Investigación</a>, <a href="#problemas">Problemas encontrados</a>, <a href="#recursos">Recursos</a>.</p>
+    <ul class="panel-cifras">
+      <li><span>Piezas publicadas</span><strong>157</strong></li>
+      <li><span>Fuentes activas</span><strong>34</strong></li>
+      <li><span>Primera pieza</span><strong>27 de junio de 2026</strong></li>
+      <li><span>Última pieza</span><strong>12 de diciembre de 2026</strong></li>
+      <li><span>Segundos por pieza</span><strong>43,8</strong></li>
+    </ul>
+  </aside>
+</section>
+
+<section id="plano" data-hora="06:00" aria-labelledby="t-plano">
+  <h2 id="t-plano" class="solo-lector">El plano</h2>
+  <div class="control-plano">
+    <div class="vistas" role="group" aria-label="Vista del plano">
+      <button type="button" class="boton" data-vista="montado" aria-pressed="false">Montado</button>
+      <button type="button" class="boton" data-vista="despiece" aria-pressed="true">Despiece</button>
+    </div>
+    <div class="apertura-ctl">
+      <label for="apertura">Apertura</label>
+      <input type="range" id="apertura" min="0" max="100" step="1" value="70">
+      <output id="apertura-valor" for="apertura">70 %</output>
+    </div>
+  </div>
+  <div class="plano-y-panel">
+    <div>
+      <figure class="figura plano-lamina">
+        <div id="plano-lamina"></div>
+        <figcaption>Las piezas de Faro apiladas, de las fuentes (abajo) a la web (arriba). Cada pieza es un botón.</figcaption>
+      </figure>
+    </div>
+    <div class="panel-pieza" id="panel-pieza" aria-live="polite"></div>
+  </div>
+  <div class="fichas-pieza">
+    <article class="ficha-pieza" id="ficha-fuentes" data-pieza="fuentes" data-n="1" data-nombre="Fuentes" data-capa="Entrada">
+      <span class="rotulo">Pieza 1 de 11. Entrada</span>
+      <h3>Fuentes</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Lee cada día 34 fuentes activas: 28 por RSS y las otras 6 por consultas a arXiv, Hacker News, Hugging Face, dev.to y daily.dev.</dd>
+        <dt>Por qué así</dt><dd>No consta una prueba que compare listas de fuentes. La lista es una selección de fuentes verificadas, en cinco bloques: laboratorios oficiales, agregadores, búsqueda dirigida en arXiv, ingeniería y prensa técnica. Cada fuente lleva un peso de 0,7 a 1,5 que multiplica la nota de la criba.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">Python, RSS y las API de cada fuente</dd>
+        <dt>Dónde corre</dt><dd>el móvil</dd>
+        <dt>Estado</dt><dd>En producción</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-duplicados" data-pieza="duplicados" data-n="2" data-nombre="Duplicados" data-capa="Entrada">
+      <span class="rotulo">Pieza 2 de 11. Entrada</span>
+      <h3>Duplicados</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Descarta lo que ya se publicó: compara los títulos por parecido y por contención, y solo durante 14 días.</dd>
+        <dt>Por qué así</dt><dd>Una auditoría encontró que un título corto ya visto descartaba un título largo distinto, y que el resultado cambiaba con el orden de la comparación. Ahora la comparación es simétrica: la contención solo cuenta si ambos títulos superan los 25 caracteres. Los valores de 0,84 y de 14 días están fijados en el código y no consta una medida propia que los respalde.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">Python y una base SQLite de artículos vistos</dd>
+        <dt>Dónde corre</dt><dd>el móvil</dd>
+        <dt>Estado</dt><dd>En producción</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-criba" data-pieza="criba" data-n="3" data-nombre="Criba" data-capa="Entrada">
+      <span class="rotulo">Pieza 3 de 11. Entrada</span>
+      <h3>Criba</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Un modelo pone nota y causa a cada artículo nuevo, por lotes de 30, y propone hasta 12 de cada lote, solo los que lo merecen; puede no proponer ninguno. De las propuestas, el código se queda como mucho con las 50 mejores notas del día, con un máximo de 10 por fuente y prefiriendo temas distintos. El resto sale en la página de la criba.</dd>
+        <dt>Por qué así</dt><dd>El 7 de diciembre entraron 4 piezas y las 4 eran de la misma fuente. Por eso la criba pone un tope por fuente, hoy de 10 y provisional. El cupo es de hasta 50 piezas al día, como tope por arriba y no como objetivo. El listón de nota está a 0 hasta medirlo: con el peso de la fuente, el 6,5 anterior equivalía en bruto a notas de 4,3 a 9,3. Los prefiltros de título están vacíos porque la lista anterior habría quitado 3 piezas que sí se publicaron.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">Claude Haiku, con modelos de OpenCode de reserva</dd>
+        <dt>Dónde corre</dt><dd>el móvil</dd>
+        <dt>Estado</dt><dd>Construida y probada en una rama, sin desplegar</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-descarga" data-pieza="descarga" data-n="4" data-nombre="Descarga del texto" data-capa="Entrada">
+      <span class="rotulo">Pieza 4 de 11. Entrada</span>
+      <h3>Descarga del texto</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Baja la página de cada pieza elegida y extrae el texto. Con menos de 1.000 caracteres no cuenta como artículo. Si la página responde 403 o 429 se prueba una copia de Internet Archive de menos de 30 días. Sin texto completo no se redacta.</dd>
+        <dt>Por qué así</dt><dd>La primera ejecución real redactó una hoja a partir de un muro de JavaScript: 384 caracteres de cabecera y navegación que superaban el mínimo de entonces, 350. El artículo web real más corto de la caché tenía 1.694 caracteres, y el mínimo subió a 1.000. Una pieza elegida sin texto completo antes se perdía. Ahora entra en una cola de reintentos y, si la página bloquea con 403 o 429, se prueba una copia de Internet Archive de menos de 30 días. Nunca se redacta a partir del extracto.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">trafilatura y Wayback Machine</dd>
+        <dt>Dónde corre</dt><dd>el móvil</dd>
+        <dt>Estado</dt><dd>En producción</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-comprobaciones" data-pieza="comprobaciones" data-n="5" data-nombre="Comprobaciones por código" data-capa="Comprobación">
+      <span class="rotulo">Pieza 5 de 11. Comprobación</span>
+      <h3>Comprobaciones por código</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Valida la hoja local sin modelo: título, bloque «En 30 segundos», secciones 1 a 4 en orden con el experimento en la 4, sin sección 5, sin frontmatter, sin enlaces [[ ]], con 400 palabras como mínimo y los bloques de código cerrados. Una URL que no esté en el original ni sea su dirección invalida la versión. Las cifras sin respaldo no la invalidan: se marcan y se anotan.</dd>
+        <dt>Por qué así</dt><dd>Un modelo pequeño que revisa su propio texto largo acierta poco. Con el mismo modelo, comprobar el sentido acertó en 4 de 30 avisos (13 %) y añadió 28 s. En un examen con 15 artículos nuevos, un juez en lote avisó de 1 de 14 errores graves. La forma, las URL y las cifras se comprueban con código: el resultado es exacto, se repite igual y no gasta tiempo de modelo.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">Código Python, sin modelo</dd>
+        <dt>Dónde corre</dt><dd>el PC</dd>
+        <dt>Estado</dt><dd>Construida y probada en una rama, sin desplegar</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-web" data-pieza="web" data-n="6" data-nombre="Web" data-capa="Publicación">
+      <span class="rotulo">Pieza 6 de 11. Publicación</span>
+      <h3>Web</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Genera la web estática desde la biblioteca, con la maqueta del manual de taller. Tiene la edición de hoy, una página por pieza, la biblioteca, la criba, las herramientas y esta página. Todo texto se escapa y el Markdown se sanea. La publica el PC en GitHub Pages, en un repositorio aparte que solo lleva la web, con una lista cerrada de ficheros (el HTML, los estilos y los datos públicos) y un control que para la subida si aparece algo privado.</dd>
+        <dt>Por qué así</dt><dd>El 9 de diciembre se decidió dejar las notas de Obsidian y publicar una web en HTML, para poder enriquecerla. La primera ronda de maquetas no convenció porque todo parecía hecho con IA; la web nueva sigue la maqueta del manual de taller. El constructor anterior no saneaba el HTML. Se arregló con una lista de etiquetas permitidas tras convertir el Markdown y con una construcción que, si falla, deja intacta la web anterior.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">Python, Markdown y nh3</dd>
+        <dt>Dónde corre</dt><dd>el PC</dd>
+        <dt>Estado</dt><dd>En producción</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-redaccion-local" data-pieza="redaccion-local" data-n="7" data-nombre="Redactor local" data-capa="Redacción">
+      <span class="rotulo">Pieza 7 de 11. Redacción</span>
+      <h3>Redactor local</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Escribe la hoja en inglés, la traduce al español de forma literal y no escribe la sección 5. En las pruebas del 8 de diciembre dio 0 errores graves frente a 12 en 5 artículos densos. Está construido y probado en una rama; no se ha desplegado.</dd>
+        <dt>Por qué así</dt><dd>Al principio el modelo local escribía directamente en español. En un examen con 15 artículos nuevos dio 14 errores graves en 9 hojas, sobre todo al comprimir y traducir a la vez. El 8 de diciembre, con 5 artículos densos y una auditoría a ciegas, el español directo dio 12 graves y 19 menores; redactar en inglés, con reglas de autoría, y traducir al final de forma literal dio 0 graves y 8 menores. Un juez automático frase a frase no marcó ninguna de 99 frases candidatas y se quitó; además, su etapa costaba 74,8 s de los 161,4 s por hoja. La receta se midió solo con esos 5 artículos.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">Qwen4-35B-A3B cuantizado a 3 bits (IQ3_XXS), servido con llama-server</dd>
+        <dt>Dónde corre</dt><dd>el PC</dd>
+        <dt>Estado</dt><dd>Construida y probada en una rama, sin desplegar</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-paso-final" data-pieza="paso-final" data-n="8" data-nombre="Paso final sin modelo" data-capa="Comprobación">
+      <span class="rotulo">Pieza 8 de 11. Comprobación</span>
+      <h3>Paso final sin modelo</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Arregla con código lo que un modelo pequeño deja mal: alfabetos mezclados, siglas desarrolladas por su cuenta, atribuciones falsas y cifras sin respaldo, que quedan marcadas. Nunca borra una frase.</dd>
+        <dt>Por qué así</dt><dd>Una revisión del código mostró que 12 de 33 errores graves venían de las instrucciones al modelo: pedían desarrollar cada sigla y el modelo inventaba el significado. Se prohibió desarrollar las siglas que la fuente no define. Un arreglo con código quita además esas expansiones: limpió 3 de 3 graves de sigla sin falsos positivos dañinos y tarda 0 ms. En la prueba del 8 de diciembre quitó el último grave de sigla que quedaba.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">Código Python, sin modelo</dd>
+        <dt>Dónde corre</dt><dd>el PC</dd>
+        <dt>Estado</dt><dd>Construida y probada en una rama, sin desplegar</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-biblioteca" data-pieza="biblioteca" data-n="9" data-nombre="Biblioteca" data-capa="Almacén">
+      <span class="rotulo">Pieza 9 de 11. Almacén</span>
+      <h3>Biblioteca</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Guarda cada pieza con su original completo, las versiones de su resumen, las relaciones y las guías. La base lleva los metadatos y el hash de cada fichero; los textos viven en ficheros Markdown. El modelo local propone para cada pieza nueva sus guías y su relación con piezas anteriores; lo propuesto no se publica solo.</dd>
+        <dt>Por qué así</dt><dd>El 9 de diciembre se decidió dejar Obsidian y guardar cada pieza en una base de datos, con su original completo y menos complejidad. Se revisaron herramientas ya hechas para guardar artículos, como ArchiveBox, wallabag o Readeck, y se descartaron: exigían otra pila o un servidor con interfaz propia, sin ventaja medida. Se eligió SQLite para los metadatos, ficheros Markdown para los textos y una búsqueda de texto solo para proponer relaciones. Probada sobre una copia de las notas, la migración convirtió 82 hojas en 81 piezas y 82 versiones: dos hojas comparten dirección canónica y la migración las unió en una pieza. Está por decidir si son una o dos.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">SQLite, ficheros Markdown, el modelo local y una búsqueda de texto</dd>
+        <dt>Dónde corre</dt><dd>el PC</dd>
+        <dt>Estado</dt><dd>Construida y probada en una rama, sin desplegar</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-ciclo-diario" data-pieza="ciclo-diario" data-n="10" data-nombre="Ciclo diario con el PC" data-capa="Coordinación">
+      <span class="rotulo">Pieza 10 de 11. Coordinación</span>
+      <h3>Ciclo diario con el PC</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Con el PC ya despierto, el ciclo comprueba la configuración, recoge las fuentes hasta las 06:30, espera la GPU hasta las 06:45, arranca el modelo local, redacta hasta las 08:05, propone relaciones hasta las 08:20, publica y entrega los datos. Cada día termina en publicado, degradado o fallo, con sus motivos. Un temporizador escrito para las 06:00 lo lanza; el instalador no lo activa solo. Solo suspende el PC si se activa `suspender`, y hoy está apagado. Está construido y probado con piezas simuladas en una rama; no se ha desplegado ni ha corrido con el modelo real.</dd>
+        <dt>Por qué así</dt><dd>Había dos opciones: que el móvil redactara con el modelo del PC por la red, lo que obligaba a abrir el modelo a la red local, o que el PC lo haga todo y el móvil solo lo despierte y vigile. Se eligió la segunda: cumple lo pedido de hacerlo desde el ordenador y no expone nada nuevo. Además, el PC ya había redactado las 82 hojas y el móvil nunca completó una ejecución. El precio es que, si el PC no despierta, ese día no hay edición. Las fases tienen horas fijas para caber en el turno pedido de la GPU, de 05:50 a 08:30, y la última termina a las 08:21.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">Una máquina de fases en Python y la biblioteca</dd>
+        <dt>Dónde corre</dt><dd>el PC</dd>
+        <dt>Estado</dt><dd>Construida y probada en una rama, sin desplegar</dd>
+      </dl>
+    </article>
+    <article class="ficha-pieza" id="ficha-despertar-pc" data-pieza="despertar-pc" data-n="11" data-nombre="Despertar y vigilar el PC" data-capa="Coordinación">
+      <span class="rotulo">Pieza 11 de 11. Coordinación</span>
+      <h3>Despertar y vigilar el PC</h3>
+      <dl>
+        <dt>Qué hace</dt><dd>Previsto: a primera hora el móvil despierta el PC y vigila que el ciclo avance. Si el PC no despierta, la web conserva la edición anterior y su fecha lo muestra.</dd>
+        <dt>Por qué así</dt><dd>Es la parte del móvil de la opción elegida para el ciclo: el PC lo hace todo y el móvil lo despierta. El móvil ya tiene un vigilante desplegado y con pruebas que sabe despertar equipos por red y avisar, así que se adapta en vez de escribir otro. Hay un plan B: si despertar por red falla, se quita esta pieza y el PC se queda encendido. Ya llevaba 15 días seguidos encendido.</dd>
+        <dt>De qué está hecha</dt><dd class="tec">Wake-on-LAN y un temporizador del sistema</dd>
+        <dt>Dónde corre</dt><dd>el móvil</dd>
+        <dt>Estado</dt><dd>Previsto</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="rejilla" id="ingenieria" aria-labelledby="t-ing">
+  <div class="texto-y-margen">
+    <h2 id="t-ing" class="apartado"><span class="num">A</span>Ingeniería de IA</h2>
+    <p class="definicion">Lo que se ha hecho para que los resúmenes digan lo mismo que el original, y por qué.</p>
+    <table class="especificacion">
+      <thead><tr><th scope="col">Técnica</th><th scope="col">Qué se hace</th><th scope="col">Por qué</th></tr></thead>
+      <tbody>
+        <tr><td><b>Recorte y limpieza del original</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>Antes de dárselo al modelo local, el original se recorta a 26.000 caracteres respetando sus secciones. Se quitan los caracteres Unicode de formato, las etiquetas Unicode y los comentarios HTML.</td><td class="resultado">El modelo trabaja con un texto acotado y sin caracteres invisibles que cambien lo que lee. Se midió dejar el artículo entero y no hubo conclusión.</td></tr>
+        <tr><td><b>Órdenes escondidas en el original</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>Se busca una lista fija de marcadores, diez sin distinguir mayúsculas y uno exacto, y se borra lo que sigue a cada uno hasta 400 caracteres o el fin del párrafo. Si el marcador va dentro de un corchete o un paréntesis, se borra hasta su cierre. Lo borrado queda anotado en el registro de la pieza. El servidor local recibe el texto en una llamada de chat sin herramientas.</td><td class="resultado">Una frase como «nota para la IA» dentro de un artículo es contenido de la página, no una instrucción de Faro. No debe llegar al modelo como orden.</td></tr>
+        <tr><td><b>El original es dato, no instrucción</b><span class="rotulo">En producción</span></td><td>En la criba, la lista de artículos va entre etiquetas &lt;items&gt;, con la de cierre neutralizada y un aviso de que es material citado, no instrucciones. Claude se lanza sin herramientas y sin cargar la configuración personal. OpenCode corre con una configuración temporal, permisos denegados y una carpeta vacía.</td><td class="resultado">Un artículo es texto ajeno y puede traer órdenes. El modelo que puntúa no debe poder actuar ni leer nada fuera del mensaje.</td></tr>
+        <tr><td><b>Borrador en inglés y traducción literal</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>El modelo local escribe la hoja en inglés, el idioma del original, y después la traduce al español sin añadir ni quitar. Las reglas del prompt prohíben deducir la autoría de la URL o de los agradecimientos.</td><td class="resultado">Comprimir y traducir a la vez era donde más fallaba el modelo pequeño: en el examen sellado produjo 14 errores graves en 9 de 15 hojas. Con los pasos separados hubo 0 graves en 5 artículos densos.</td></tr>
+        <tr><td><b>Muestreo fiel</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>En el borrador y en la traducción: temperatura 0,15, top_p 0,9, top_k 20, sin penalización por repetir y sin razonamiento. Límite de 4.096 tokens de salida y 180 segundos por llamada.</td><td class="resultado">Un resumen tiene que repetir cifras y nombres del original tal cual. Con este muestreo los errores graves bajaron de 17 a 11 en 10 hojas auditadas.</td></tr>
+        <tr><td><b>Validación de la hoja</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>Cada versión del modelo local se valida con código: título, bloque «En 30 segundos», secciones 1 a 4 en orden, subapartado «Experimento» dentro de la 4, sin sección 5, sin frontmatter, sin enlaces [[ ]], 400 palabras como mínimo, bloques de código cerrados y ninguna URL que no venga del original. Una versión inválida se guarda con sus errores, cuenta como un intento y no se publica.</td><td class="resultado">Un modelo pequeño puede devolver una hoja incompleta o con una URL que no está en el original. Se detecta antes de publicar.</td></tr>
+        <tr><td><b>Comprobación de cifras contra el original</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>Cada cifra con unidad de la hoja se busca en el texto limpio y recortado que vio el modelo, por su valor y con límites de palabra: «17 %» no casa con «2017». Vale también el mismo dato en otro formato, como un porcentaje con su fracción o «5x» con «five times». Una cifra sin respaldo no invalida la hoja: el paso final marca su frase y la versión guarda la lista. Antes, con 6 cifras sin respaldo o más, la hoja se rechazaba.</td><td class="resultado">Una cifra inventada o cambiada cuenta como error grave en las auditorías. El umbral anterior de 6 salió de medir 15 hojas reales, en las que ninguna pasaba de 4 y esas 4 eran cálculos derivados.</td></tr>
+        <tr><td><b>Paso final sin modelo</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>Cuatro arreglos por código que no borran ninguna frase: pasar a letras latinas las palabras que mezclan alfabetos, borrar los tramos de chino, japonés o coreano que el original no trae, quitar la atribución falsa entre paréntesis y marcar las cifras sin respaldo. Además se quitan las expansiones de siglas que el original no define.</td><td class="resultado">Un modelo pequeño escribía a veces caracteres de otro alfabeto y desarrollaba siglas a su manera: 12 de 33 errores graves venían de la orden de desarrollar siglas. Un arreglo por código es repetible.</td></tr>
+        <tr><td><b>Criba por lotes</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>El triaje procesa lotes de 30 artículos en paralelo y cada lote propone como máximo 12. Un modelo puntúa el interés general y la relevancia para el trabajo. El código se queda con las 50 mejores notas del día, con un máximo de 10 por fuente, y reparte primero entre temas distintos.</td><td class="resultado">Mantiene acotado el tamaño de cada llamada y el número de piezas que entran. Hasta el 09-12 eran 5 al día; con 5 de unos 170 artículos, un mal día de la criba escondía lo importante. El tope por fuente es provisional y está en las reglas editables; ninguna fuente lo supera aunque falten piezas para completar el día.</td></tr>
+        <tr><td><b>Nota combinada y reglas editables</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>La nota de cada artículo combina 0,55 de interés general y 0,45 de relevancia para el trabajo, y se multiplica por el peso de la fuente. Las reglas viven en un fichero editable. Los umbrales y los prefiltros de títulos están hoy en valor neutro, sin filtrar nada.</td><td class="resultado">Un prefiltro sin medir habría quitado tres piezas que producción sí publicó, y una de sus expresiones casaba dentro de otra frase. Se medirá con una criba en sombra antes de activarlo; con FARO_CRIBA_SOMBRA=1 el ciclo deja cada día la entrada para esa criba.</td></tr>
+        <tr><td><b>Duplicados por título</b><span class="rotulo">En producción</span></td><td>Dos títulos son el mismo si su similitud llega a 0,84, o si uno contiene al otro y los dos pasan de 25 caracteres. Un título parecido solo cuenta como duplicado durante 14 días.</td><td class="resultado">Un título corto dentro de uno largo juntaba noticias distintas. El mínimo de 25 caracteres lo evita.</td></tr>
+        <tr><td><b>Cola de reintentos</b><span class="rotulo">En producción</span></td><td>Una pieza elegida a la que le falta el original, o cuya redacción falla, entra en una cola. Se hace un intento por día, tres como máximo: al tercer fallo se abandona y el estado del día la cita. De la cola de originales se reintentan 5 piezas por ejecución, y de la de redacción hasta 60 piezas por ciclo. Un artículo descartado solo queda como visto si su lote de la criba terminó bien.</td><td class="resultado">Antes, una pieza elegida sin texto completo o con la redacción fallida se perdía: quedaba como vista para siempre.</td></tr>
+        <tr><td><b>Cadena de modelos con cortacircuitos</b><span class="rotulo">En producción</span></td><td>La criba empieza por Claude Haiku y sigue con tres modelos gratuitos de OpenCode de reserva. Dos respuestas vacías seguidas de un proveedor, o un aviso de límite de uso, lo apartan el resto de la ejecución. En el ciclo del PC la redacción ya no usa esta cadena: la hace el modelo local.</td><td class="resultado">Evita seguir llamando a un proveedor que no responde y deja que la ejecución avance con el siguiente.</td></tr>
+        <tr><td><b>Relaciones propuestas con validación estricta</b><span class="rotulo">Construida y probada en una rama, sin desplegar</span></td><td>Para cada pieza nueva, el modelo local propone hasta 3 guías y hasta 3 relaciones, elegidas entre 8 candidatas de una búsqueda de texto. La propuesta se valida entera: se guarda completa o no se guarda. Entra como propuesta y no se publica sola.</td><td class="resultado">Un fallo de formato no puede dejar relaciones a medias, y lo que propone un modelo no debe salir sin revisión.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="rejilla" id="investigacion" aria-labelledby="t-inv">
+  <div>
+    <h2 id="t-inv" class="apartado"><span class="num">B</span>Investigación</h2>
+    <p>Lo que se probó, con qué y qué dio, por fecha.</p>
+    <table class="tabla-averias">
+      <thead><tr><th scope="col">Fecha</th><th scope="col">Qué se probó</th><th scope="col">Con qué</th><th scope="col">Qué dio</th><th scope="col">Decisión</th></tr></thead>
+      <tbody>
+        <tr><td class="f">2 dic</td><td data-col="Qué se probó">Claude Haiku como primer modelo de la criba y de la redacción</td><td data-col="Con qué">Los registros de producción desde el 27 de noviembre, revisados el 2 de diciembre</td><td data-col="Qué dio">Claude Haiku dio 114 respuestas buenas en 114 intentos: 20 de criba, 40 de redacción y 54 de guías. Los modelos gratuitos de OpenCode dieron 0 buenas en 14 intentos, todos con el límite de uso del proveedor.</td><td data-col="Decisión">Haiku pasó a ser el primero de cada cadena y los gratuitos, la reserva. La redacción con Haiku es la del flujo anterior; el ciclo del PC solo usa la cadena para la criba y redacta con el modelo local.</td></tr>
+        <tr><td class="f">5 al 6 dic</td><td data-col="Qué se probó">Una cuantización mayor del modelo local (Q4_K_XL)</td><td data-col="Con qué">Qwen4-35B-A3B en una máquina con 30 GB de RAM, frente a la versión de 3 bits</td><td data-col="Qué dio">No cabe en 30 GB de RAM y va unas 2,5 veces más lento, con cortes por tiempo: 68 s frente a 27 s.</td><td data-col="Decisión">Descartada. No cabe y va demasiado lento.</td></tr>
+        <tr><td class="f">5 al 6 dic</td><td data-col="Qué se probó">Un modelo denso como redactor</td><td data-col="Con qué">Qwen3.8-27B a 3 bits, en las rondas R1 a R3</td><td data-col="Qué dio">12 puntos menos de cobertura de hechos.</td><td data-col="Decisión">Descartado por cobertura. Solo se probó a 3 o 4 bits, y con otra tarjeta el resultado podría cambiar.</td></tr>
+        <tr><td class="f">6 al 7 dic</td><td data-col="Qué se probó">Gemma 4 como redactor</td><td data-col="Con qué">Gemma 4 26B-A4B con su perfil de muestreo propio, en 10 hojas auditadas</td><td data-col="Qué dio">Cobertura de 59,4 frente a 85,7 del modelo local base, y 8 errores graves, los mismos que él. Fue más rápido: mediana de 16,8 s frente a 41,5 s en las 6 fichas originales.</td><td data-col="Decisión">Descartado como recambio: es rápido, pero cubre poco.</td></tr>
+        <tr><td class="f">6 al 7 dic</td><td data-col="Qué se probó">Pedir la sección 1 en último lugar</td><td data-col="Con qué">Las 42 fichas del banco, con la sección 1 al final</td><td data-col="Qué dio">La nota bajó de 81,8 a 53,4. En 15 de las 42 hojas el modelo no escribió la sección 1.</td><td data-col="Decisión">Rechazada: lo que se pide al final se queda sin hacer.</td></tr>
+        <tr><td class="f">6 al 7 dic</td><td data-col="Qué se probó">Que el modelo verifique su propio resumen (Chain-of-Verification)</td><td data-col="Con qué">El mismo modelo que redacta; como verificador alternativo, un modelo denso y Gemma</td><td data-col="Qué dio">Precisión del 13 % (4 avisos ciertos de 30) y 28 s más por hoja. Con un modelo denso como verificador, 11 %; con Gemma, 7 %.</td><td data-col="Decisión">Rechazada. Un modelo pequeño no ve sus propios errores en un contexto largo.</td></tr>
+        <tr><td class="f">6 al 7 dic</td><td data-col="Qué se probó">Un detector de cifras que reconoce más formatos</td><td data-col="Con qué">Banco de 42 fichas con los hechos anotados</td><td data-col="Qué dio">La cobertura pasó de 82,6 a 83,4, sin empeorar, a cambio de 4 s más por el bloque de 150 cifras.</td><td data-col="Decisión">Adoptado: no empeora y cuesta poco tiempo.</td></tr>
+        <tr><td class="f">6 al 7 dic</td><td data-col="Qué se probó">Dar al modelo el artículo entero, sin el recorte a 26.000 caracteres</td><td data-col="Con qué">El banco de 42 fichas</td><td data-col="Qué dio">Cobertura de hechos de -1,8, con intervalo de -3,8 a +0,3, y 11 s más por hoja.</td><td data-col="Decisión">Sin conclusión: los hechos del banco se anotaron sobre el texto ya cortado, lo que favorece al recorte.</td></tr>
+        <tr><td class="f">7 dic</td><td data-col="Qué se probó">De dónde venían los errores graves de siglas</td><td data-col="Con qué">Revisión de las órdenes del prompt frente a los tipos de error de la auditoría</td><td data-col="Qué dio">12 de 33 errores graves venían de una orden del prompt de estilo que pedía desarrollar cada sigla.</td><td data-col="Decisión">Se cambió el prompt antes de culpar al modelo.</td></tr>
+        <tr><td class="f">7 dic</td><td data-col="Qué se probó">Quitar con código las expansiones de siglas que el original no define</td><td data-col="Con qué">Qwen4-35B-A3B, fase 3 de fidelidad</td><td data-col="Qué dio">Limpió 3 de 3 errores graves de sigla, sin falsos positivos dañinos.</td><td data-col="Decisión">Adoptada. La regla tiene sus tests.</td></tr>
+        <tr><td class="f">7 dic</td><td data-col="Qué se probó">Muestreo fiel</td><td data-col="Con qué">Auditoría a ciegas de 6 versiones sobre 10 hojas: temperatura 0,15 y sin penalizar la repetición frente al modelo local base</td><td data-col="Qué dio">Los errores graves bajaron de 17 a 11.</td><td data-col="Decisión">Fue la palanca local más fuerte; por eso la redacción usa temperatura 0,15 y no penaliza la repetición.</td></tr>
+        <tr><td class="f">7 al 8 dic</td><td data-col="Qué se probó">Otros modelos como jueces de las hojas</td><td data-col="Con qué">Ministral-3-14B y Mistral-Small-3.2-24B en ventana de 8K, sobre 10 hojas</td><td data-col="Qué dio">Ministral marcó 11 frases, unas 8 sin motivo. Mistral-Small no marcó ninguna y dejó pasar los 7 errores graves reales.</td><td data-col="Decisión">Descartados los dos: uno avisa de más y el otro aprueba todo.</td></tr>
+        <tr><td class="f">7 al 8 dic</td><td data-col="Qué se probó">Examen sellado</td><td data-col="Con qué">15 artículos inéditos, elegidos al azar y nunca usados para ajustar nada, redactados por el modelo local en español directo</td><td data-col="Qué dio">14 errores graves en 9 de las 15 hojas y 46 menores. El juez que revisaba en lote avisó de 1 de los 14. Tipos: 1 cifra, 5 combinaciones falsas, 5 atribuciones falsas, 2 sentidos invertidos y 1 nombre.</td><td data-col="Decisión">El origen principal era comprimir y traducir a la vez. Es el motivo de la prueba de redactar en inglés y traducir después.</td></tr>
+        <tr><td class="f">8 dic</td><td data-col="Qué se probó">Redactar en inglés, verificar y traducir al español</td><td data-col="Con qué">Los 5 artículos más densos, con auditoría a ciegas frente al español directo del mismo modelo</td><td data-col="Qué dio">Errores graves de 12 a 0 y menores de 19 a 8. El esquema fue válido en 4 de 5 hojas. La ejecución con juez tardó 161,4 s por pieza frente a unos 31,6 s en español directo. Sin juez serían 86,5 s, dato derivado de las etapas.</td><td data-col="Decisión">Adoptada como receta del modelo local, aún sin desplegar. El juez no marcó nada en 99 frases candidatas, así que la receta final no lo usa. Se midió con 5 artículos, sin un conjunto sellado.</td></tr>
+        <tr><td class="f">9 dic</td><td data-col="Qué se probó">Prueba de la migración a la biblioteca</td><td data-col="Con qué">Una copia del vault con 82 hojas, 12 guías y 18 diarios</td><td data-col="Qué dio">81 piezas, 82 versiones, 81 visibles, 40 relaciones y 12 guías. Repetir la migración no cambia ni duplica nada, y dos migraciones sin red en carpetas distintas dan el mismo volcado y los mismos ficheros.</td><td data-col="Decisión">Sirvió de puerta de la migración. Las dos hojas con la misma URL son una pieza con dos versiones.</td></tr>
+        <tr><td class="f">9 dic</td><td data-col="Qué se probó">Cómo escribe el triaje a su lector</td><td data-col="Con qué">Los 18 diarios existentes</td><td data-col="Qué dio">28 de 78 «Por qué importa» y 17 de 51 viñetas de ruido descartado usan primera o segunda persona.</td><td data-col="Decisión">Se escribieron reglas de estilo impersonales para esos textos. La criba en sombra se las pide al modelo y el código comprueba cada motivo: sin persona, sin estados internos, sin frases hechas, sin cifras sin respaldo y con 160 caracteres como máximo. El triaje del día no las aplica.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="rejilla" id="problemas" aria-labelledby="t-prob">
+  <div class="texto-y-margen">
+    <h2 id="t-prob" class="apartado"><span class="num">C</span>Problemas encontrados</h2>
+    <p>Averías reales, con cómo se vieron y cómo se repararon.</p>
+    <table class="tabla-averias">
+      <thead><tr><th scope="col">Síntoma</th><th scope="col">Cómo se vio</th><th scope="col">Reparación</th></tr></thead>
+      <tbody>
+        <tr><td data-col="Síntoma">En el flujo anterior, `faro run` terminaba con éxito aunque no saliera ninguna hoja o fallaran todas las llamadas.</td><td data-col="Cómo se vio">En la auditoría del código.</td><td data-col="Reparación">El comando salía con error si no había ninguna hoja, si fallaba la mayoría de las fuentes o si fallaban todos los lotes de la criba. El ciclo actual conserva las dos últimas reglas: con más de la mitad de las fuentes caídas, o sin ningún lote de la criba bueno, el día termina en fallo de recogida.</td></tr>
+        <tr><td data-col="Síntoma">Los artículos se marcaban como vistos aunque fallara su criba o su redacción, y no volvían.</td><td data-col="Cómo se vio">En la misma auditoría del código.</td><td data-col="Reparación">Solo se marcan como vistos los descartados de lotes que terminan bien. Una pieza elegida a la que le falta el original o cuya redacción falla entra en la cola de reintentos.</td></tr>
+        <tr><td data-col="Síntoma">Un título corto ya visto descartaba una noticia distinta con un título largo.</td><td data-col="Cómo se vio">La auditoría reprodujo que el resultado cambiaba según el orden de los títulos.</td><td data-col="Reparación">La comparación es simétrica y la contención solo vale si los dos títulos pasan de 25 caracteres.</td></tr>
+        <tr><td data-col="Síntoma">En el flujo anterior, una nota con `vigencia_dias` inválido tumbaba `faro run` cada día.</td><td data-col="Cómo se vio">En la auditoría del código.</td><td data-col="Reparación">Un valor inválido pasa al valor por defecto y la nota ilegible se salta, sin ocultar el resto.</td></tr>
+        <tr><td data-col="Síntoma">Los campos numéricos que escribe el modelo se convertían con `int()` sin comprobar.</td><td data-col="Cómo se vio">En la auditoría del código.</td><td data-col="Reparación">Una conversión estricta rechaza las puntuaciones que no son enteros.</td></tr>
+        <tr><td data-col="Síntoma">OpenCode leía la configuración personal y el texto de la web llegaba al modelo sin delimitar.</td><td data-col="Cómo se vio">En la auditoría del código.</td><td data-col="Reparación">OpenCode y Claude se lanzan aislados de la configuración personal, y la lista de artículos de la criba va entre etiquetas marcadas como dato, con el cierre neutralizado.</td></tr>
+        <tr><td data-col="Síntoma">Las escrituras de ficheros no eran atómicas y dos ejecuciones podían pisarse.</td><td data-col="Cómo se vio">En la auditoría del código.</td><td data-col="Reparación">Cada escritura pasa por un fichero temporal y un reemplazo atómico, y un candado deja una sola ejecución a la vez. Una segunda ejecución sale con el código 75 y un mensaje.</td></tr>
+        <tr><td data-col="Síntoma">El HTML de la web no estaba saneado y una construcción fallida podía dejar el sitio a medias.</td><td data-col="Cómo se vio">Lo recoge el commit del 27 de noviembre que lo corrigió.</td><td data-col="Reparación">Se sanea el HTML tras el Markdown con una lista de etiquetas permitidas, todo texto que viene de los datos se escapa, y cada página se escribe con un reemplazo atómico.</td></tr>
+        <tr><td data-col="Síntoma">Las cifras de una hoja no se contrastaban con el texto del original.</td><td data-col="Cómo se vio">En la auditoría del código.</td><td data-col="Reparación">Cada cifra con unidad se busca en el original por su valor y con límites de palabra. En el flujo anterior, con 6 cifras sin respaldo o más la hoja se rechazaba; hoy se marca la frase y la versión guarda la lista. El mismo método, aplicado entonces a las hojas citadas por las guías, tuvo un fallo medido en hojas reales: una fecha ISO, presente en 52 de 55 hojas, respaldaba cualquier cifra del 1 al 31. Se quitaron las fechas, las URL, los enlaces internos y el código antes de buscar. Esa comprobación de guías se retiró con el flujo anterior.</td></tr>
+        <tr><td data-col="Síntoma">Una página de bloqueo, de 384 caracteres de cabecera y navegación, se resumió como si fuera un artículo.</td><td data-col="Cómo se vio">En la primera ejecución real: salió una hoja a partir de un muro de JavaScript. El artículo web más corto de la caché tenía 1.694 caracteres.</td><td data-col="Reparación">Una página con menos de 1.000 caracteres no cuenta como texto completo, y la pieza se salta como «sin texto completo».</td></tr>
+        <tr><td data-col="Síntoma">Una pieza elegida sin texto completo, por ejemplo por una página bloqueada, se perdía.</td><td data-col="Cómo se vio">Lo describe el commit del 2 de diciembre que añadió la cola de reintentos.</td><td data-col="Reparación">Se busca una copia en Internet Archive, solo si tiene menos de 30 días y es una copia válida; si no, la pieza espera en la cola.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="rejilla" id="recursos" aria-labelledby="t-rec">
+  <div class="texto-y-margen">
+    <h2 id="t-rec" class="apartado"><span class="num">D</span>Recursos</h2>
+    <p>Las fuentes que se leen cada mañana, por tema, y las lecturas en que se apoya el método.</p>
+    <div class="fuentes-grupos">
+      <div>
+        <h3>Agentes y Orquestadores</h3>
+        <ul>
+          <li>Anthropic Engineering (mirror)</li>
+          <li>Hacker News AI (Algolia &gt;50 pts)</li>
+          <li>Latent Space</li>
+          <li>The Pragmatic Engineer</li>
+          <li>arXiv Coding Agents &amp; Memory</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Coding y DevTools</h3>
+        <ul>
+          <li>Addy Osmani (Elevate / AI Coding)</li>
+          <li>GitHub Blog AI &amp; ML</li>
+          <li>GitHub Changelog (Copilot)</li>
+          <li>Lobsters (tag AI)</li>
+          <li>Martin Fowler (AI &amp; Software)</li>
+          <li>Spring Blog (filtrado IA/boot)</li>
+          <li>arXiv cs.SE (filtrado IA/coding)</li>
+          <li>daily.dev Major Headlines</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Eficiencia y Costes</h3>
+        <ul>
+          <li>Cloudflare Blog (tag AI)</li>
+          <li>arXiv Weak Models, Prompting &amp; Benchmarks</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Evaluación, Fiabilidad y Seguridad</h3>
+        <ul>
+          <li>Chip Huyen</li>
+          <li>Hamel Husain (Evals &amp; LLMs)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Herramientas y Día a Día</h3>
+        <ul>
+          <li>Ars Technica Tech Lab (filtrado IA)</li>
+          <li>Google AI Blog</li>
+          <li>One Useful Thing (Ethan Mollick)</li>
+          <li>TLDR AI</li>
+          <li>TechCrunch AI</li>
+          <li>dev.to AI (top diario)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Modelos y Benchmarks</h3>
+        <ul>
+          <li>Ahead of AI (Sebastian Raschka)</li>
+          <li>Anthropic News (mirror)</li>
+          <li>Google DeepMind Blog</li>
+          <li>Hugging Face Daily Papers</li>
+          <li>MIT Technology Review AI</li>
+          <li>OpenAI News</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Open Source y Local</h3>
+        <ul>
+          <li>Hugging Face Blog</li>
+          <li>Interconnects (Nathan Lambert)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Prompting y Contexto</h3>
+        <ul>
+          <li>Eugene Yan</li>
+          <li>Lilian Weng (Lil&#x27;Log)</li>
+          <li>Simon Willison Weblog</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lecturas del método</h3>
+        <ul class="lecturas">
+          <li><a href="https://arxiv.org/abs/2309.11495">Chain-of-Verification Reduces Hallucination in Large Language Models</a></li>
+          <li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a></li>
+          <li><a href="https://arxiv.org/abs/2305.13534">How Language Model Hallucinations Can Snowball</a></li>
+          <li><a href="https://arxiv.org/abs/2009.13312">Reducing Quantity Hallucinations in Abstractive Summarization</a></li>
+          <li><a href="https://trafilatura.readthedocs.io/">Trafilatura: discover web content, extract text and metadata</a></li>
+          <li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li>
+          <li><a href="https://www.sqlite.org/fts5.html">SQLite FTS5 Extension</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Cómo está hecho">Informar de un problema</button></p>
+</footer>
+<script src="assets/glosario.js"></script>
+<script src="assets/plano.js"></script>
+<script src="assets/faro.js"></script>
+</body>
+</html>

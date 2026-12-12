@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Antigravity CLI. Faro de Alejandría</title>
+<meta name="description" content="Ficha de Antigravity CLI: cómo se instala, qué la hace distinta, qué trae de nuevo y qué cambió.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html" aria-current="page">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<p class="rastro rastro-ficha no-imprimir"><a href="../herramientas.html">Herramientas</a></p>
+
+<article class="ficha" aria-labelledby="t-ficha">
+  <header class="ficha-cabeza">
+    <div>
+      <h1 id="t-ficha">Antigravity CLI</h1>
+      <p class="rotulo">Comprobada el 11-12-2026 con su documentación oficial</p>
+    </div>
+    <div>
+      <ul class="fuentes-lista">
+        <li><a href="https://antigravity.google/docs/install">Antigravity CLI, instalación</a></li>
+        <li><a href="https://antigravity.google/docs/swarm">Antigravity CLI, enjambre de agentes</a></li>
+        <li><a href="https://antigravity.google/docs/cli/commands/diff">Antigravity CLI, revisión de cambios (diff)</a></li>
+        <li><a href="https://antigravity.google/docs/changelog/">Antigravity CLI, registro de cambios</a></li>
+        <li><a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli">Google, de Gemini CLI a Antigravity CLI</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="ficha-con-indice">
+    <nav class="ficha-indice no-imprimir" aria-label="Apartados de la ficha">
+      <ol>
+        <li><a href="#f1">Instalar</a></li>
+        <li><a href="#f2">Lo que la hace distinta</a></li>
+        <li><a href="#f3">Novedades</a></li>
+        <li><a href="#f4">Cambió</a></li>
+        <li><a href="#f-novedades">Novedades desde la última revisión</a></li>
+        <li><a href="#f-piezas">En la biblioteca</a></li>
+      </ol>
+    </nav>
+    <div class="ficha-cuerpo">
+    <section class="ficha-seccion entera" aria-labelledby="f1">
+      <h2 id="f1"><span class="globo" aria-hidden="true">1</span>Instalar</h2>
+<pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash
+</code></pre>
+<p>El binario se llama agy y se actualiza solo. En Windows, irm https://antigravity.google/cli/install.ps1 | iex.</p>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://antigravity.google/docs/install">Antigravity CLI, instalación</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f2">
+      <h2 id="f2"><span class="globo" aria-hidden="true">2</span>Lo que la hace distinta</h2>
+<p>Un enjambre (/swarm, en vista previa) con verificador y tablero común. No tiene /review: la revisión es un prompt libre o /diff.</p>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://antigravity.google/docs/swarm">Antigravity CLI, enjambre de agentes</a>, <a href="https://antigravity.google/docs/cli/commands/diff">Antigravity CLI, revisión de cambios (diff)</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f3">
+      <h2 id="f3"><span class="globo" aria-hidden="true">3</span>Novedades</h2>
+<ul class="lista">
+<li>La documentación de referencia ya cita funciones de la 1.5.19 a la 1.5.23, por delante de la última versión publicada.</li>
+<li>Sustituye a Gemini CLI para cuentas gratis y Google AI Pro y Ultra.</li>
+</ul>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://antigravity.google/docs/changelog/">Antigravity CLI, registro de cambios</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f4">
+      <h2 id="f4"><span class="globo" aria-hidden="true">4</span>Cambió</h2>
+<p class="cambio"><b>Cambió el 18-6-2026: </b>antes Gemini CLI servía a cuentas gratis y a Google AI Pro y Ultra. Ahora esas cuentas pasaron a Antigravity CLI. Gemini CLI sigue con Code Assist Standard y Enterprise y con clave de API de pago. <a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli">Fuente</a> <span class="etiqueta etiqueta-oficial">Doc. oficial</span></p>
+      <p class="ficha-fuente"><span class="rotulo">Fuente</span> <a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli">Google, de Gemini CLI a Antigravity CLI</a></p>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f-novedades">
+      <h2 id="f-novedades">Novedades desde la última revisión</h2>
+      <ul class="entradas">
+        <li class="entrada" data-id="256852afd8ed" data-buscar="muse como cerebro: arquitectura de cerebro ligero y manos locales, y economia de tokens muse as brain: thin-brain + home-hands architecture and token economics dev.to eficiencia y costes antigravity cli" data-temas="eficiencia-y-costes agentes-y-orquestadores" data-herramientas="antigravity"><span class="fecha">12-12-26</span><span><a href="../p/2026-12-12-muse-como-cerebro-arquitectura-de-cerebro-ligero-y-m.html">Muse como cerebro: arquitectura de cerebro ligero y manos locales, y economía de tokens</a></span><span class="pie">dev.to, 10 min</span></li>
+      </ul>
+    </section>
+
+    <section class="ficha-seccion entera" aria-labelledby="f-piezas">
+      <h2 id="f-piezas">En la biblioteca</h2>
+      <ul class="entradas">
+        <li class="entrada" data-id="319c1a171324" data-buscar="google antigravity: el agente personalizado consume 4 veces mas cuota por token google antigravity acp using &quot;custom-agent&quot; consumes 4x quota per token github.com eficiencia y costes arneses y orquestacion herramientas y flujos ia antigravity cli" data-temas="eficiencia-y-costes coding-y-devtools agentes-y-orquestadores" data-herramientas="antigravity"><span class="fecha">30-11-26</span><span><a href="../p/2026-11-30-google-antigravity-el-agente-personalizado-consume-4.html">Google Antigravity: el agente personalizado consume 4 veces más cuota por token</a></span><span class="pie">github.com, 5 min</span></li>
+        <li class="entrada" data-id="b2c084a41275" data-buscar="gemini 4 neon: nuevo modelo de google para agentes y codigo introducing gemini 4 neon blog.google modelos y benchmarks arneses y orquestacion evaluacion y benchmarks lanzamientos de modelos antigravity cli" data-temas="modelos-y-benchmarks agentes-y-orquestadores eficiencia-y-costes" data-herramientas="antigravity"><span class="fecha">18-11-26</span><span><a href="../p/2026-11-18-gemini-4-neon-nuevo-modelo-de-google-para-agentes-y.html">Gemini 4 Neon: nuevo modelo de Google para agentes y código</a></span><span class="pie">blog.google, 9 min</span></li>
+      </ul>
+    </section>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Antigravity CLI">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

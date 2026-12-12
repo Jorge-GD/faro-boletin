@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OpenFace: archivo permanente de modelos de IA de código abierto. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9a4edaca56c9" data-version="1" data-id="9a4edaca56c9" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">12</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 12 de diciembre de 2026</a><span>Pieza 12 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">OpenFace: archivo permanente de modelos de IA de código abierto</h1>
+      <p class="titulo-original" lang="en">OpenFace – A permanent archive for open-source AI models</p>
+      <div class="acciones">
+  <a class="boton" href="https://openface.co/">Original en openface.co</a>
+  <button type="button" class="boton" data-fav="9a4edaca56c9" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9a4edaca56c9" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9a4edaca56c9" data-titulo="OpenFace: archivo permanente de modelos de IA de código abierto" data-version="1" data-receta="en-es-9d167bb3" data-slug="2026-12-12-openface-archivo-permanente-de-modelos-de-ia-de-codi">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Quince cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los modelos y datasets de IA open-source corren el riesgo de desaparecer de la internet pública. Las plataformas de hosting centralizadas pueden retirar repositorios, cambiar licencias o desconectarse por completo. Cuando un modelo desaparece, la comunidad pierde el acceso a pesos que pueden haber tardado meses o años en entrenarse.</p>
+<p>Los mirrors existentes son frágiles. Un único repositorio de Hugging Face alojado en un servidor representa un único punto de fallo. Si ese servidor cae, el modelo se vuelve inaccesible. No existe redundancia integrada entre operadores independientes.</p>
+<p>El problema del archivo se agrava por el enorme volumen de modelos. Sin una capa de preservación distribuida y liderada por la comunidad, muchos modelos open-weight valiosos existen en solo una o dos ubicaciones. Estos son los archivos "en peligro": objetivos de alta prioridad con la menor cantidad de copias activas en la red.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>OpenFace distribuye la preservación de modelos y datasets a través de tres canales complementarios: swarms de BitTorrent v2, HTTP WebSeeds y mirrors de HF_ENDPOINT de reemplazo directo. Ningún servidor central almacena los pesos de los modelos. El proyecto almacena únicamente metadatos, manteniendo los costes de infraestructura en aproximadamente $40–50 al mes para un VPS de referencia.</p>
+<p><strong>Descarga y verificación de pesos.</strong> Los usuarios ejecutan la CLI de OpenFace para descargar modelos. El comando <code>openface pull Qwen/Qwen3-0.6B-FP8 --seed</code> obtiene los pesos mediante descargas multi-fuente verificadas con SHA-256 a través de BitTorrent y HTTP WebSeeds simultáneamente. Tras la descarga, el cliente hace seed del modelo de vuelta al swarm automáticamente.</p>
+<p><strong>Seed desde disco libre o caché de HF.</strong> Los voluntarios pueden aportar espacio en disco a la red. El comando <code>openface seed-hf-cache --seed</code> adopta automáticamente archivos Tier-0 en peligro hasta un límite de disco definido por el usuario. Alternativamente, los usuarios pueden hacer seed de pesos de Hugging Face ya existentes en su máquina sin uso adicional de disco. Los nodos voluntarios monitorizan la replicación en todo el catálogo y hacen seed automáticamente de los archivos más en peligro.</p>
+<p><strong>Ejecución de un mirror independiente.</strong> Cualquier persona puede sincronizar el catálogo JSONL completo y el índice <code>.torrent</code> en un VPS pequeño o en un endpoint <code>.onion</code> de Tor v3. El comando <code>openface-api --upstream-mirror https://openface.co</code> configura un mirror. La CLI y los seeders hacen failover automáticamente entre mirrors de clearnet. El endpoint <code>.onion</code> de Tor v3 proporciona acceso sin DNS. El tracker público está disponible en <code>udp://tracker.openface.co:6969/announce</code>.</p>
+<p><strong>Archivado de un repositorio de Hugging Face.</strong> Los usuarios pegan cualquier URL pública de un modelo o dataset. Los workers hacen streaming-hash de los archivos en RAM sin uso de disco, verifican los hashes SHA-256 de origen, firman el archivo con Ed25519 y publican el archivo <code>.torrent</code> canónico.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>OpenFace demuestra que la preservación permanente y descentralizada de artefactos de IA open-source es factible con cero almacenamiento central de pesos. La arquitectura se basa en distribución P2P y WebSeeds para lograr costes de almacenamiento de pesos de $0/mes.</p>
+<p>El proyecto está bajo licencia MIT y es explícitamente no comercial. No hay muros de pago ni <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>.</p>
+<p>La integridad se garantiza mediante verificación SHA-256 en todas las descargas y firmas Ed25519 en los archivos publicados. Esto asegura que los pesos espejados coincidan con los originales de origen.</p>
+<p>El sistema de clasificación "en peligro" identifica los archivos con la menor cantidad de copias activas. Estos archivos Tier-0 reciben prioridad automática por parte de los seeders voluntarios dentro de los límites de disco configurados.</p>
+<p>La infraestructura central de solo metadatos es mínima. Un VPS de referencia de $40–50 al mes cubre las operaciones del catálogo y del tracker. Todo el trabajo pesado —los pesos reales de los modelos— se transfiere a la red de voluntarios.</p>
+<p>El proyecto señala que el número de archivos Tier-0 en peligro y las métricas actuales de salud del swarm son dinámicos, reflejando el estado de replicación en tiempo real en todo el catálogo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>OpenFace sirve a la comunidad de IA open-source como un archivo permanente. Investigadores, desarrolladores y aficionados pueden utilizarlo para asegurar que los modelos y datasets sobrevivan a cambios de plataforma, cambios de licencia o fallos de infraestructura.</p>
+<p>El proyecto contempla tres roles: cliente de descarga verificado, seeder voluntario y operador de mirror independiente. Cada rol requiere una configuración mínima y se ejecuta desde la línea de comandos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Instala la CLI de OpenFace</strong> desde el repositorio del proyecto o el gestor de paquetes.</p>
+</li>
+<li>
+<p><strong>Descarga un modelo y hazle seed.</strong> Ejecuta:
+   <code>openface pull Qwen/Qwen3-0.6B-FP8 --seed</code>
+   Esto descarga el modelo Qwen3-0.6B-FP8 mediante BitTorrent y HTTP WebSeeds verificados con SHA-256, y luego comienza a hacer seed de vuelta al swarm.</p>
+</li>
+<li>
+<p><strong>Haz seed desde tu caché de HF existente.</strong> Si ya tienes modelos de Hugging Face en caché localmente, ejecuta:
+   <code>openface seed-hf-cache --seed</code>
+   Esto adopta automáticamente archivos Tier-0 en peligro hasta tu límite de disco sin usar espacio adicional en disco.</p>
+</li>
+<li>
+<p><strong>Comprueba la salud del swarm.</strong> Visita el dashboard de OpenFace para ver qué archivos están más en peligro y cuántos nodos voluntarios los están replicando.</p>
+</li>
+<li>
+<p><strong>Opcionalmente, ejecuta un mirror.</strong> En un VPS pequeño, sincroniza el catálogo completo:
+   <code>openface-api --upstream-mirror https://openface.co</code>
+   Tu mirror hará failover automáticamente y también puede exponerse a través del endpoint <code>.onion</code> de Tor v3 para acceso sin DNS.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 12 de diciembre de 2026</a>: 21 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-12.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-tu-gateway-de-ia-tiene-un-fallback-tiene-permiso.html"><span>Anterior, edición del 12 de diciembre</span><b>Tu gateway de IA tiene un fallback, ¿tiene permiso?</b></a>
+      <a class="siguiente" href="2026-12-12-modelo-on-device-de-apple-como-backend-de-un-agente.html"><span>Siguiente, edición del 12 de diciembre</span><b>Modelo on-device de Apple como backend de un agente Strands: CLI, Python y Rust</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

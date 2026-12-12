@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CATCH: benchmark para evaluar si los agentes de largo plazo conservan el contexto de la trayectoria. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="6bbc8fe521a4" data-version="1" data-id="6bbc8fe521a4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">13</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 13 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">CATCH: benchmark para evaluar si los agentes de largo plazo conservan el contexto de la trayectoria</h1>
+      <p class="titulo-original" lang="en">CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.15367v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="6bbc8fe521a4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="6bbc8fe521a4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="6bbc8fe521a4" data-titulo="CATCH: benchmark para evaluar si los agentes de largo plazo conservan el contexto de la trayectoria" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-catch-benchmark-para-evaluar-si-los-agentes-de-largo">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>344 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de horizonte largo acumulan más estado del que cabe en el contexto activo. Los requisitos, observaciones de herramientas, compromisos, correcciones y hechos llegan cuya relevancia es desconocida en el momento de su aparición. Los sistemas deben decidir qué conservar, resumir, externalizar, indexar o recuperar.</p>
+<p>Los benchmarks de contexto largo existentes revelan la consulta mientras el modelo aún está seleccionando evidencia. Los benchmarks de agentes puntúan únicamente el resultado final. Ninguno pregunta directamente si una ruta de contexto ya comprometida retiene la información causal distribuida que requiere una acción futura.</p>
+<p>Una continuación errónea puede surgir en tres etapas distintas. El estado requerido puede dejar de estar disponible después de que la ruta se compromete. La ruta puede no lograr leer la evidencia retenida cuando llega la sonda. El estado recuperado puede no convertirse en la acción correcta porque la tabla de decisiones se pierde o se aplica incorrectamente. Una puntuación de tarea final por sí sola no puede distinguir estas etapas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Pares contrafactuales y la métrica PCS</h3>
+<p>Cada elemento de CATCH-Compose es un par contrafactual de igual longitud extraído de un núcleo de escenario único. Ambas variantes comparten contexto de fondo, distractores y una sonda de vinculación tardía. Difieren en un único miembro causal designado. Este cambio único invierte el estado y la acción correctos.</p>
+<p>El controlador define en privado un conjunto mínimo de evidencia de 2, 3 o 4 eventos. Cada miembro es necesario. El conjunto completo es suficiente. Ningún subconjunto unitario determina la respuesta. Al menos un miembro requerido aparece antes de la ventana final de 16K y uno dentro de ella, con una separación por pares de al menos 4K <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>.</p>
+<p>Cada trayectoria comienza con una tabla de decisiones redactada como tarea que asigna combinaciones de asignaciones de estado a acciones opacas de igual longitud. Las etiquetas impiden que la semántica de la acción proporcione un atajo. El éxito requiere recuperar los campos de estado y retener o aplicar la tabla.</p>
+<p>El éxito composicional pareado (PCS) acredita una ruta solo cuando ambas variantes recuperan tanto el estado correcto como la acción correcta. La salida no válida, la acción no permitida, el reintento agotado y los fallos terminales de la cadena de rutas reciben cero y permanecen en el denominador.</p>
+<h3>Envolturas de acceso y el split Fresh</h3>
+<p>CATCH organiza las rutas en tres envolturas de acceso. Las rutas de contexto activo pre-sonda comprometen un artefacto antes de que se revele la sonda. La recuperación de historial bruto post-sonda retiene la trayectoria completa y lee en el momento de la sonda. La memoria híbrida indexada mantiene un almacén persistente con su propia interfaz de lectura.</p>
+<p>El split Fresh Semantic-Hard suprime por construcción la superposición directa de términos entre sonda y evidencia. Aísla si una ruta puede traducir la sonda tardía a través de alias y puentes, evaluando la etapa de lectura de forma independiente.</p>
+<p>Todas las rutas comparten el mismo ejecutor posterior y un límite de contexto visible para el ejecutor de 16K. El estimando es la utilidad de ruta de extremo a extremo condicionada al split, el backend activo, el contrato de acceso, el límite y el esquema estado-acción.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Tres cuellos de botella expuestos</h3>
+<p><strong>Disponibilidad.</strong> En el split nativo de origen, las rutas de contexto activo pre-sonda alcanzan un 0–26,3 % de PCS. La recuperación de historial bruto post-sonda alcanza un 81,3–98,8 %. La memoria híbrida indexada obtiene un 21,3–52,5 %. Esta brecha de vinculación tardía refleja lo que sobrevive al compromiso bajo cada envoltura de acceso.</p>
+<p><strong>Lectura.</strong> En Fresh Semantic-Hard, la recuperación léxica y densa cae al 13,8–21,3 %. Una única ruta de consulta generada alcanza un 86,3 %. El acceso bruto por sí solo no garantiza la lectura semántica. Dos rutas híbridas que comparten el mismo índice de eventos divergen en Fresh: la lectura léxica se abstiene en las 160 parejas, mientras que multi-hop recupera un 13,8 % de PCS. Esta diferencia se localiza en la etapa de lectura.</p>
+<p><strong>Accionabilidad.</strong> Las rutas de memoria estructurada recuperan muchas más parejas con estado correcto que parejas con estado y acción correctos. La memoria accionable también debe preservar la regla de decisión que mapea el estado a la acción.</p>
+<h3>Letra pequeña y limitaciones</h3>
+<p>La comparación de catorce rutas utiliza un único backend dinámico Terra, un límite de ejecutor de 16K, ocho familias definidas por el controlador, seis archivos de origen y acciones sin efectos secundarios en vivo. Los dos splits utilizan núcleos disjuntos y momentos de recolección diferentes, por lo que las diferencias entre splits son descriptivas y no pareadas. Los intervalos de confianza se condicionan a una única ejecución congelada y no cubren la variabilidad del backend o de la generación. Las comprobaciones directas de completitud de evidencia se limitan a lecturas léxicas que preservan la identidad. Para resúmenes y memorias empaquetadas, CATCH observa los límites de estado y salida en lugar de cada etapa interna de fallo. CATCH no evalúa privacidad, eliminación, autorización, caducidad de procedencia ni efectos secundarios en vivo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>CATCH reformula la gestión de contexto como la preservación de estado accionable y relevante para la decisión bajo solicitudes de vinculación tardía, en lugar de reducir tokens o recordar hechos aislados. Proporciona un marco de diagnóstico que localiza los fallos en disponibilidad, lectura o accionabilidad. Los profesionales pueden utilizar la estructura de envolturas de acceso para comparar sus propios pipelines de gestión de contexto contra la misma construcción contrafactual.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Construye un par contrafactual mínimo.</strong> Escribe una trayectoria corta con una tabla de decisiones redactada como tarea. Incrusta dos o tres eventos distantes que determinen conjuntamente un estado y una acción. Crea una segunda variante que modifique exactamente uno de esos eventos para que el estado y la acción correctos se inviertan.</p>
+</li>
+<li>
+<p><strong>Define la sonda de vinculación tardía.</strong> Escribe una pregunta de sonda que requiera razonamiento sobre el estado multi-evento. No incluyas la sonda en el texto de la trayectoria visible para la ruta antes del compromiso.</p>
+</li>
+<li>
+<p><strong>Compromete y prueba.</strong> Ejecuta tu ruta de gestión de contexto sobre la trayectoria. Deja que produzca un artefacto comprometido. Luego revela la sonda y puntúa si la ruta recupera el estado y la acción correctos en ambas variantes.</p>
+</li>
+<li>
+<p><strong>Diagnostica fallos.</strong> Si la ruta se abstiene o falla, comprueba si la evidencia requerida estaba disponible después del compromiso (disponibilidad), si la lectura la entregó (lectura) o si el estado se mapeó a la acción incorrecta (accionabilidad). Esta auditoría por etapas refleja las vistas de localización de fallos de CATCH.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-agentes-de-codigo-pueden-ocultar-y-restaurar-hechos.html"><span>Anterior, edición del 10 de diciembre</span><b>Agentes de código pueden ocultar y restaurar hechos en los pesos de un modelo</b></a>
+      <a class="siguiente" href="2026-12-10-modelos-locales-qwen-dentro-de-datasette-para-analiz.html"><span>Siguiente, edición del 10 de diciembre</span><b>Modelos locales Qwen dentro de Datasette para analizar datos y crear paneles (con llama-server)</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

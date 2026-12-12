@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elegir modelo por turno según el residuo de ejecución en agentes de terminal. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 4 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-04" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="6e67aa2bd58c" data-version="2" data-id="6e67aa2bd58c" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 4 de diciembre de 2026</span><span>Pieza 4 de 6</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Elegir modelo por turno según el residuo de ejecución en agentes de terminal</h1>
+      <p class="titulo-original" lang="en">Residual-Guided Model Selection for Terminal-Based Coding Agents</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.04727">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="6e67aa2bd58c" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="6e67aa2bd58c" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="6e67aa2bd58c" data-titulo="Elegir modelo por turno según el residuo de ejecución en agentes de terminal" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-04-elegir-modelo-por-turno-segun-el-residuo-de-ejecucio">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>283 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de modelos de lenguaje resuelven tareas de programación mediante ciclos repetidos de razonamiento, uso de herramientas y retroalimentación de ejecución. La demanda de razonamiento varía entre turnos: un agente puede continuar una secuencia planificada, interpretar un resultado inesperado o revisar su enfoque tras un fallo.</p>
+<p>Usar un modelo más grande en cada turno es costoso. Usar un modelo más pequeño en cada turno puede reducir el coste por llamada, pero puede requerir pasos adicionales o no lograr recuperarse de los errores. Por tanto, la selección de modelo a nivel de paso necesita evaluar si un modelo más barato puede gestionar la siguiente decisión sin generar más trabajo después.</p>
+<p>Una observación de terminal por sí sola no indica si un comando produjo el resultado que el agente esperaba. Una salida estándar vacía puede ser esperada tras una comprobación silenciosa o inesperada cuando el agente anticipaba una lista de coincidencias. Sin una referencia de lo que se esperaba, la decisión de enrutamiento carece de una señal explícita.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>ARFA registra expectativas <em>antes</em> de la ejecución del comando y utiliza un residuo de ejecución ponderado para seleccionar el modelo del siguiente turno de razonamiento.</p>
+<p><strong>Bucle del agente.</strong> En cada turno no terminal, el modelo seleccionado propone un comando de shell, su plan actual, un resultado esperado en lenguaje natural, expectativas estructuradas para el estado de salida y los flujos de salida, y una continuación candidata si la expectativa se cumple. El controlador ejecuta el comando y registra el estado de salida, stdout y stderr. El siguiente modelo lee la observación real y decide si continuar, revisar o finalizar.</p>
+<p><strong>Residuo de ejecución.</strong> Tras la ejecución, un controlador determinista puntúa las discrepancias entre expectativas y observaciones. El residuo es una suma ponderada de indicadores de discrepancia dividida por la suma de todos los pesos. Cinco comprobaciones contribuyen:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>Condición de discrepancia</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estado de salida</td>
+<td>El estado difiere de la clase esperada cero/no cero</td>
+<td>0,45</td>
+</tr>
+<tr>
+<td>Stdout</td>
+<td>El flujo está vacío cuando se esperaba salida, o viceversa</td>
+<td>0,20</td>
+</tr>
+<tr>
+<td>Stderr</td>
+<td>El flujo está vacío cuando se esperaba salida, o viceversa</td>
+<td>0,20</td>
+</tr>
+<tr>
+<td>Texto de error</td>
+<td>Se señala éxito y la observación contiene un término de error</td>
+<td>0,15</td>
+</tr>
+<tr>
+<td>Salida faltante</td>
+<td>Se señala salida visible y stdout está vacío</td>
+<td>0,20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las comprobaciones de texto usan coincidencia de subcadena sin distinción de mayúsculas. Los términos de error se buscan con límites de palabra.</p>
+<p><strong>Lógica de enrutamiento.</strong> ARFA selecciona el modelo rápido cuando el residuo es bajo y las salvaguardas de enrutamiento se cumplen. De lo contrario, selecciona el modelo lento. Las salvaguardas cubren completitud de la expectativa, análisis de la respuesta, disponibilidad de señales y llamadas rápidas consecutivas. El modelo seleccionado recibe entonces la observación real y el contexto visible de la tarea.</p>
+<p><strong>Completitud de la expectativa.</strong> Una puntuación de calidad separada mide con qué completitud el modelo especificó su expectativa, basándose en el número de campos estructurados proporcionados, la longitud de la expectativa en lenguaje natural y un indicador de completitud.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Diagnósticos offline.</strong> En 313 elementos de prueba de 40 tareas, el residuo con puerta alcanzó un ROC-AUC de 0,743 para clasificar pasos etiquetados como que necesitan razonamiento adicional. La línea base aprendida solo con observaciones obtuvo 0,749. Añadir el residuo a la puerta de expectativa aumentó el AUC en 0,124.</p>
+<p><strong>Evaluación principal en 100 tareas reservadas.</strong> Se compararon seis políticas de enrutamiento para cada una de dos parejas de modelos dentro de la misma familia.</p>
+<p><em>Qwen 7B / 14B:</em></p>
+<ul class="lista">
+<li>ARFA resolvió 42 tareas frente a 41 con siempre-lento, con un 14,4 % menos de tiempo de reloj real medio.</li>
+<li>Siempre-rápido resolvió 34 tareas.</li>
+<li>La puerta de expectativa también resolvió 42 tareas con un tiempo medio ligeramente menor (170,8 s frente a 176,1 s).</li>
+</ul>
+<p><em>Gemma 4B / 12B:</em></p>
+<ul class="lista">
+<li>ARFA resolvió 37 tareas frente a 28 con siempre-lento, con un 21,5 % menos de tiempo de reloj real medio.</li>
+<li>ARFA resolvió 37 tareas frente a 26 con la puerta de expectativa.</li>
+<li>Siempre-rápido resolvió 23 tareas.</li>
+</ul>
+<p><strong>Comparación con enrutamiento aprendido solo con observaciones.</strong> Gemma resolvió más tareas con ARFA (37 frente a 30) pero tardó más. Qwen resolvió una tarea adicional con un tiempo medio casi idéntico.</p>
+<p><strong>Resultados entre familias y de desarrollo.</strong> Menos llamadas al modelo lento no siempre redujeron el tiempo medio de tarea. En ejecuciones de desarrollo con Llama y Phi, las llamadas al modelo lento disminuyeron mientras el tiempo medio de tarea aumentó.</p>
+<p><strong>Ablación de traspaso.</strong> En una ablación de desarrollo con una pareja entre familias, el traspaso estructurado usó menos tiempo y menos <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> que el historial visible acotado, con 28 frente a 29 tareas resueltas.</p>
+<p><strong>Letra pequeña.</strong></p>
+<ul class="lista">
+<li>Todos los experimentos de tareas completadas usan solo InterCode NL2Bash. La transferencia a programación a nivel de repositorio o horizontes más largos no está probada.</li>
+<li>Cada condición tarea–política tiene una sola ejecución. Los intervalos bootstrap emparejados describen la variación entre tareas, no la variabilidad entre ejecuciones repetidas.</li>
+<li>Los valores p de McNemar se reportan sin ajuste por comparaciones múltiples.</li>
+<li>Todas las políticas comparadas solicitan expectativas. El coste incremental de la solicitud respecto a un prompt sin estos campos no está medido.</li>
+<li>Las anotaciones de demanda de razonamiento se produjeron con asistencia de IA y revisión humana. El prompt de evaluación original dejaba los códigos de etiqueta sin definir.</li>
+<li>El residuo mide la concordancia con la expectativa declarada. Una puntuación baja no establece que el comando o el plan sean correctos.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>ARFA está diseñado para flujos de trabajo de agentes donde un modelo rápido y uno lento están disponibles y el sistema necesita decidir turno a turno qué modelo invocar. Está orientado a entornos donde la retroalimentación de ejecución está disponible y los comandos producen resultados observables en el terminal. La política resulta más útil cuando el modelo rápido puede gestionar continuaciones rutinarias y el modelo lento se reserva para recuperación o replanificación.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un bucle de agente simple.</strong> Usa cualquier API de modelo de lenguaje con dos modelos de distintos tamaños. Define un esquema de respuesta que solicite un comando, un resultado esperado y una continuación candidata.</li>
+<li><strong>Implementa el residuo.</strong> Tras cada ejecución de comando, comprueba el estado de salida, la vacuidad de stdout/stderr, los términos de error y las señales de salida faltante. Calcula el residuo ponderado usando las cinco comprobaciones y los pesos de la Tabla 1.</li>
+<li><strong>Aplica el enrutamiento.</strong> Si el residuo está por debajo de un umbral y las salvaguardas se cumplen, enruta el siguiente turno al modelo rápido. De lo contrario, enruta al modelo lento.</li>
+<li><strong>Ejecuta un benchmark pequeño.</strong> Ejecuta 10–20 tareas basadas en shell. Compara el tiempo de reloj real medio y el éxito de tareas frente a las líneas base siempre-lento y siempre-rápido.</li>
+<li><strong>Inspecciona los residuos.</strong> Registra cada puntuación de residuo junto con la observación. Comprueba si los pasos con residuo alto corresponden a fallos o eventos de replanificación.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html">¿Tu tarea más barata de IA corre en tu modelo más caro?</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-04-rlvr-mejora-que-los-agentes-ganen-mas-pero-no-necesa.html"><span>Anterior, edición del 4 de diciembre</span><b>RLVR mejora que los agentes ganen más, pero no necesariamente que razonen de forma más fiable</b></a>
+      <a class="siguiente" href="2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html"><span>Siguiente, edición del 4 de diciembre</span><b>Los agentes de código escriben de más, y un prompt corto lo reduce</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

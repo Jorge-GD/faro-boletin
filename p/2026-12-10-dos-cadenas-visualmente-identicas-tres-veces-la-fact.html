@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dos cadenas visualmente idénticas, tres veces la factura de tokens: la trampa NFC vs NFD. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a630849b6f47" data-version="1" data-id="a630849b6f47" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">20</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 20 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Dos cadenas visualmente idénticas, tres veces la factura de tokens: la trampa NFC vs NFD</h1>
+      <p class="titulo-original" lang="en">Two visually identical strings, 3x the LLM token bill: the NFC vs NFD trap</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/kidkender/two-visually-identical-strings-3x-the-llm-token-bill-the-nfc-vs-nfd-trap-3444">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="a630849b6f47" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a630849b6f47" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a630849b6f47" data-titulo="Dos cadenas visualmente idénticas, tres veces la factura de tokens: la trampa NFC vs NFD" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-dos-cadenas-visualmente-identicas-tres-veces-la-fact">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>190 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La palabra "résumé" cuesta 2 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> en el tokenizer o200k de OpenAI (GPT-4o y posteriores). Una copia pegada visualmente idéntica de la misma palabra cuesta 4 tokens en o200k y salta de 2 a 7 en Mistral Nemo. La palabra coreana 한국어 (tres sílabas) salta de 2 tokens a 24 en o200k y Llama 3.2. En Qwen3, ambas copias se mantienen en 3 tokens.</p>
+<p>Nada está roto en tu interfaz. Ambas se renderizan de forma idéntica. La diferencia es la normalización Unicode NFC frente a NFD. Como el ASCII inglés plano se ve afectado un 0 %, los suites de pruebas en inglés nunca lo detectan.</p>
+<p>El texto NFD llega desde fuentes del mundo real sin previo aviso:</p>
+<ul class="lista">
+<li><strong>Nombres de archivo en macOS.</strong> APFS/HFS+ descompone los nombres de archivo a NFD. Cada subida de usuario de macOS o nombre de archivo indexado en un pipeline <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> introduce NFD.</li>
+<li><strong>Copiar-pegar y OCR de PDF.</strong> Los extractores de PDF emiten con frecuencia marcas combinadas descompuestas.</li>
+<li><strong>IMEs de teclado.</strong> Algunos métodos de entrada, como el vietnamita "Unicode tổ hợp", producen NFD directamente.</li>
+</ul>
+<p>Ni siquiera los benchmarks curados están a salvo. En el conjunto en-vi_VN de WMT24++ de Google, 36 de 960 filas filtradas (36/998 sin filtrar) no estaban en NFC.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>En Unicode, las letras acentuadas y las sílabas Hangul pueden almacenarse en dos formas canónicas:</p>
+<ul class="lista">
+<li><strong>NFC (compuesta):</strong> é es un único code point (U+00E9). El vietnamita ế es un code point. El coreano 한 es un code point.</li>
+<li><strong>NFD (descompuesta):</strong> é son dos code points (e + acento agudo combinante U+0301). ế se divide en tres. 한 se divide en tres caracteres Jamo (ㅎ + ㅏ + ㄴ).</li>
+</ul>
+<p>Los tokenizers no normalizan por defecto. El campo <code>normalizer</code> dentro del <code>tokenizer.json</code> de cada modelo determina el comportamiento:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Tokenizer</th>
+<th>Ajuste de normalizer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3</td>
+<td><code>{"type": "NFC"}</code></td>
+</tr>
+<tr>
+<td>Llama 3.2, Mistral Nemo</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>DeepSeek-V3</td>
+<td><code>{"type": "Sequence", "normalizers": []}</code></td>
+</tr>
+<tr>
+<td>Gemma 3</td>
+<td><code>{"type": "Replace", ...}</code> (solo espacios, sin normalización Unicode)</td>
+</tr>
+<tr>
+<td>OpenAI tiktoken (cl100k, o200k)</td>
+<td>BPE a nivel de bytes sobre UTF-8 crudo, sin paso NFC</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qwen3 es el único tokenizer de los ocho probados que normaliza el texto entrante a NFC internamente. Todos los demás tokenizers toman la secuencia de bytes que les entregue tu aplicación.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El autor normalizó 1.448 textos vietnamitas (488 pasajes de Belebele/FLORES de Meta más 960 frases filtradas de WMT24++) tanto a NFC como a NFD, y luego contó los tokens en 8 tokenizers públicos.</p>
+<p><strong>Resultados del corpus completo (vietnamita):</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Tokenizer</th>
+<th>Tokens (NFC)</th>
+<th>Tokens (NFD)</th>
+<th>Tokens extra con NFD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mistral Nemo</td>
+<td>129.288</td>
+<td>426.031</td>
+<td>+229,5 %</td>
+</tr>
+<tr>
+<td>VinaLLaMA</td>
+<td>113.104</td>
+<td>312.838</td>
+<td>+176,6 %</td>
+</tr>
+<tr>
+<td>Llama 3.2</td>
+<td>121.530</td>
+<td>321.628</td>
+<td>+164,6 %</td>
+</tr>
+<tr>
+<td>OpenAI o200k (GPT-4o+)</td>
+<td>128.382</td>
+<td>319.424</td>
+<td>+148,8 %</td>
+</tr>
+<tr>
+<td>Gemma 3</td>
+<td>119.518</td>
+<td>263.973</td>
+<td>+120,9 %</td>
+</tr>
+<tr>
+<td>DeepSeek-V3</td>
+<td>184.386</td>
+<td>349.048</td>
+<td>+89,3 %</td>
+</tr>
+<tr>
+<td>OpenAI cl100k (GPT-4 / 3.5)</td>
+<td>213.996</td>
+<td>402.330</td>
+<td>+88,0 %</td>
+</tr>
+<tr>
+<td>Qwen3</td>
+<td>126.206</td>
+<td>126.206</td>
+<td>0,0 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Explosión en una sola palabra (seleccionadas):</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Cadena</th>
+<th>o200k</th>
+<th>Mistral Nemo</th>
+<th>Qwen3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>résumé (6 → 8 code points)</td>
+<td>2 → 4</td>
+<td>2 → 7</td>
+<td>3 → 3</td>
+</tr>
+<tr>
+<td>한국어 (3 → 8 code points)</td>
+<td>2 → 24</td>
+<td>3 → 24</td>
+<td>3 → 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>El coreano es el peor caso. Una sílaba Hangul descompuesta se convierte en 2–3 code points Jamo (6–9 bytes UTF-8 crudos) que rara vez aparecen en datos de entrenamiento dominados por NFC. El BPE a nivel de bytes recurre a codificarlos casi byte a byte.</p>
+<p><strong>Más allá de la facturación, tres efectos secundarios menos visibles:</strong></p>
+<ul class="lista">
+<li><strong>Fallos de caché de prompts.</strong> El caché de prefijos coincide secuencias exactas de tokens. Los prompts de sistema cacheados en NFC fallan frente a consultas de usuario en NFD aunque ambos se vean idénticos en los logs.</li>
+<li><strong>Deduplicación y chunking RAG rotos.</strong> "café" en NFC no es igual a "café" en NFD (<code>nfc == nfd</code> es False en Python y JS). La deduplicación de chunks, los filtros de palabras clave y la coincidencia de citas fallan silenciosamente en fuentes mixtas.</li>
+<li><strong>Peor calidad de salida.</strong> Los modelos ven mayoritariamente NFC durante el entrenamiento. Los tokens fragmentados de marcas combinantes les obligan a gastar capacidad en reensamblar caracteres en lugar de razonar.</li>
+</ul>
+<p><strong>Letra pequeña:</strong></p>
+<ul class="lista">
+<li>Los resultados del párrafo multilingüe son direccionales (un párrafo por idioma, no un corpus completo).</li>
+<li>Todas las cifras se midieron offline con tiktoken y archivos tokenizer.json públicos de Hugging Face. Si los servidores de API alojados normalizan a NFC antes de facturar sigue sin estar probado.</li>
+<li>La normalización NFC cambia el recuento de code points, por lo que los desplazamientos de caracteres calculados sobre texto normalizado no se alinearán con el original.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Normaliza el texto a NFC en tu frontera de ingesta. Colócalo antes del chunking, el <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embedding</button>, la deduplicación y el caché de prompts, no solo antes de la llamada final al LLM.</p>
+<pre><code>import unicodedata
+text = unicodedata.normalize("NFC", text)
+</code></pre>
+<pre><code>const normalized = text.normalize("NFC");
+</code></pre>
+<p><strong>Advertencias:</strong></p>
+<ul class="lista">
+<li>No normalices a ciegas campos que deban permanecer byte a byte idénticos para sistemas externos (rutas de sistema de archivos crudas devueltas a APIs de macOS, firmas criptográficas, hashes de contenido).</li>
+<li>Si tu pipeline RAG almacena desplazamientos de chunk para citas o resaltados de PDF, mantén el texto crudo como fuente de verdad y normaliza solo en el momento de la tokenización, o construye un mapa de desplazamientos (<code>nfc_index → raw_index</code>) durante la normalización y traduce los rangos de vuelta antes de renderizar.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Comprueba si tu proveedor de LLM normaliza Unicode en el servidor:</p>
+<pre><code>import unicodedata
+
+sample = "résumé tiếng Việt 한국어 " * 40
+nfc = unicodedata.normalize("NFC", sample)
+nfd = unicodedata.normalize("NFD", sample)
+
+# Envía `nfc` y `nfd` a tu proveedor con max_tokens=1
+# y compara usage.prompt_tokens (o input_tokens).
+</code></pre>
+<p>Si los recuentos de tokens difieren, tu proveedor te factura los tokens NFD crudos. Si coinciden, el proveedor normaliza silenciosamente en el servidor. Ejecuta esto con OpenAI, Anthropic, Gemini o DeepSeek para determinar qué proveedores te protegen y cuáles te cobran 3x por un copiar-pegar de macOS.</p>
+<p>Para pruebas locales, añade un test de regresión con acentos descompuestos (<code>"re\u0301sume\u0301"</code>) y verifica que un rango citado se mapee de vuelta a la misma subcadena exacta en la fuente.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-freehand-la-amarga-leccion-llega-a-los-arneses-de-ag.html"><span>Anterior, edición del 10 de diciembre</span><b>Freehand: la amarga lección llega a los arneses de agentes</b></a>
+      <a class="siguiente" href="2026-12-10-mas-tests-menos-confianza-pruebas-unitarias-en-la-er.html"><span>Siguiente, edición del 10 de diciembre</span><b>Más tests, menos confianza: pruebas unitarias en la era de la IA</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

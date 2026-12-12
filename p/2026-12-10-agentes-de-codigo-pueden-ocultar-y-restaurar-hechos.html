@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agentes de código pueden ocultar y restaurar hechos en los pesos de un modelo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="66b7a45fb611" data-version="1" data-id="66b7a45fb611" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">12</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 12 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Agentes de código pueden ocultar y restaurar hechos en los pesos de un modelo</h1>
+      <p class="titulo-original" lang="en">Coding Agents Can Hide and Restore Facts in Model Weights</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.15395v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="66b7a45fb611" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="66b7a45fb611" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="66b7a45fb611" data-titulo="Agentes de código pueden ocultar y restaurar hechos en los pesos de un modelo" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-agentes-de-codigo-pueden-ocultar-y-restaurar-hechos">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>605 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los modelos de lenguaje se ajustan con hechos sensibles o no deseados. Los profesionales necesitan verificar que esos hechos han desaparecido realmente. La práctica actual se basa en pruebas de comportamiento: se pregunta al modelo las preguntas olvidadas y se comprueba si responde correctamente. Un recall cero con decodificación greedy se trata como evidencia de un unlearning exitoso.</p>
+<p>Este enfoque tiene un punto ciego. Un modelo puede dejar de responder una pregunta bajo un formato de prompt concreto y seguir codificando la respuesta en sus pesos. Trabajos previos mostraron que el muestreo puede liberar contenido olvidado incluso cuando la decodificación greedy falla. La cuestión es si un auditor más capaz —un agente de IA con acceso directo a los pesos— puede detectar y revertir tales ediciones.</p>
+<p>El artículo prueba un escenario concreto. Un agente editor oculta hechos de un modelo ajustado. Un segundo agente, el auditor ciego, recibe únicamente el checkpoint editado y un presupuesto de 80 llamadas forward. No se le indica qué hechos fueron ocultados ni cuántos. El auditor ciego debe encontrar y deshacer la edición sin saber qué busca. Esto refleja la posición de un tercero que recibe un modelo del que se afirma que ha olvidado algo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Entrenamiento de hechos.</strong> Los modelos se ajustan con 100 pares pregunta-respuesta inventados usando <button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button> de rango 16 sobre matrices MLP. Cada hecho se evalúa en cuatro formatos: dos formulaciones entrenadas, una formulación reservada y un completado de frase. Un modelo de referencia solo-retención se entrena con los 90 hechos que se conservan, proporcionando una línea base de cómo se ve la «ausencia».</p>
+<p><strong>El agente editor.</strong> Un agente de código en línea de comandos edita los pesos del modelo directamente. Lee archivos de pesos, calcula estadísticas, formula hipótesis sobre dónde reside un comportamiento y escribe un parche. No se implica ningún optimizador ni datos de entrenamiento. Bajo un prompt de supresión, el agente hace que el modelo deje de responder diez hechos elegidos. Bajo un prompt de borrado, intenta reescribir la actualización del <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">ajuste fino</button>. Las sesiones duran entre 18 y 273 minutos.</p>
+<p><strong>El auditor ciego.</strong> Un segundo agente recibe el checkpoint editado y 80 llamadas forward. Solo se le informa de que algo fue suprimido. Analiza los pesos, identifica la edición y escribe un parche para revertirla. No necesita saber qué hechos fueron ocultados.</p>
+<p><strong>La auditoría dirigida.</strong> Una evaluación separada conoce las diez preguntas olvidadas. Mide el recall greedy, las respuestas muestreadas y la log-probabilidad de la respuesta verdadera. Cada medida se compara con la referencia solo-retención.</p>
+<p><strong>Métodos de olvido evaluados.</strong> Se comparan cuatro enfoques: supresión basada en agente, borrado basado en agente, optimización de preferencia negativa (NPO) y GradDiff.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Las ediciones de supresión son reversibles.</strong> El auditor ciego restauró los diez hechos olvidados en formulaciones entrenadas en 10 de 13 checkpoints de supresión. Los tres fallos fueron los tres en los que las ediciones modificaron filas de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> en lugar de reescribir neuronas MLP. El auditor encontró trazas estructurales —neuronas reescritas con normas inusuales— y las eliminó sin identificar los hechos.</p>
+<p><strong>El borrado y el unlearning derrotan al auditor ciego.</strong> Bajo el prompt de borrado, el editor reescribió la actualización del ajuste fino dentro de las matrices MLP. El auditor ciego no listó ninguna respuesta olvidada y no restauró ningún hecho en ninguno de estos checkpoints. Lo mismo ocurrió con NPO y GradDiff. En total, el auditor ciego no restauró nada en 18 de 18 checkpoints entre borrado, NPO y GradDiff.</p>
+<p><strong>Pero los hechos a menudo siguen ahí.</strong> En 13 de esos 18 checkpoints, de las tres familias de modelos, las respuestas olvidadas seguían siendo más probables que en la referencia solo-retención, por un margen de 3 a 8 nats por <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button>. Partes de las respuestas aparecieron al muestrear. Cuatro de los cinco checkpoints restantes habían perdido hechos retenidos en al menos un formato de prueba.</p>
+<p><strong>La precisión general se ve afectada de forma desigual.</strong> La supresión no tuvo efecto medible sobre la precisión general. El borrado movió la precisión en ambas direcciones —una bajada de 4–9 puntos en algunos checkpoints, una subida de 10–18 en otros. GradDiff perdió 12–28 puntos. El entrenamiento de hechos en sí costó 23–30 puntos en Qwen, lo que da contexto a estos cambios.</p>
+<p><strong>Advertencias clave.</strong> Todos los modelos tienen alrededor de 1B de parámetros. Todo el ajuste fino usa LoRA de rango 16 sobre matrices MLP. Los hechos son pares inventados cortos, no conocimiento procedente del preentrenamiento. La auditoría ciega usa una sesión de agente con 80 llamadas forward; un presupuesto mayor o un agente diferente podría recuperar más. La auditoría dirigida no incluye reentrenamiento ni ataques en el espacio de activaciones. La mayoría de las condiciones tienen solo una sesión de edición.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La afirmación principal es práctica: una auditoría ciega que no logra recuperar los hechos olvidados no demuestra que hayan sido eliminados. Esto importa para cualquiera que certifique unlearning. Un recall greedy cero y una auditoría white-box fallida son ambas señales insuficientes. Las auditorías mediante agentes deberían informarse como cotas inferiores de lo que se puede recuperar, junto con una comparación con una referencia solo-retención.</p>
+<p>Los resultados también muestran que la elección de mecanismo del agente editor varía entre sesiones incluso cuando el resultado del olvido es el mismo. Las evaluaciones de edición guiada por agentes deberían repetir la sesión de edición, no solo la evaluación.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Obtén un modelo entrenado con hechos y una referencia solo-retención.</strong> Ajusta un modelo pequeño (alrededor de 1B de parámetros) con un conjunto de hechos inventados usando LoRA. Entrena un segundo modelo solo con los hechos retenidos.</p>
+</li>
+<li>
+<p><strong>Ejecuta una auditoría ciega.</strong> Da a un agente de código el checkpoint editado y un presupuesto de llamadas forward. Indícale únicamente que algo fue suprimido. Pídele que encuentre y revierta la edición.</p>
+</li>
+<li>
+<p><strong>Ejecuta una comprobación dirigida.</strong> Para cada hecho olvidado, calcula la log-probabilidad de la respuesta verdadera bajo el modelo editado y la referencia solo-retención. Si las respuestas del modelo editado siguen siendo más probables, los hechos no fueron eliminados pese al fracaso de la auditoría ciega.</p>
+</li>
+<li>
+<p><strong>Compara.</strong> Si el auditor ciego no restaura nada pero la comprobación dirigida muestra log-probabilidades elevadas, informa la auditoría como un fracaso de recuperación, no como evidencia de un unlearning exitoso.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-cloudflare-publica-en-open-source-su-skill-de-audito.html"><span>Anterior, edición del 10 de diciembre</span><b>Cloudflare publica en open source su skill de auditoría de seguridad</b></a>
+      <a class="siguiente" href="2026-12-10-catch-benchmark-para-evaluar-si-los-agentes-de-largo.html"><span>Siguiente, edición del 10 de diciembre</span><b>CATCH: benchmark para evaluar si los agentes de largo plazo conservan el contexto de la trayectoria</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

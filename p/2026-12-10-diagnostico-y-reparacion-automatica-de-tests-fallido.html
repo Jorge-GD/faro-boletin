@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnóstico y reparación automática de tests fallidos en CI en producción. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="583e9bd24e7e" data-version="1" data-id="583e9bd24e7e" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">9</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 9 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Diagnóstico y reparación automática de tests fallidos en CI en producción</h1>
+      <p class="titulo-original" lang="en">Automated Diagnosis and Repair of Failing Tests in Continuous Integration: A Production System</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.14604v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="583e9bd24e7e" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="583e9bd24e7e" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="583e9bd24e7e" data-titulo="Diagnóstico y reparación automática de tests fallidos en CI en producción" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-diagnostico-y-reparacion-automatica-de-tests-fallido">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>566 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las pruebas end-to-end ejecutan un producto desplegado contra servicios reales. Un fallo puede provenir del producto, de la prueba, de la infraestructura de pruebas o de un servicio externo. Eon ejecuta unas 860 pruebas por ejecución de CI, aproximadamente 10 000 ejecuciones de prueba al día. Menos del 1 % de las ejecuciones de prueba fallan. Sin embargo, una ejecución se considera fallida cuando cualquiera de sus pruebas falla. Alrededor de la mitad de las ejecuciones fallaron, por lo que los ingenieros examinaban pruebas fallidas cada día.</p>
+<p>Los agentes de codificación basados en LLM pueden proponer correcciones para pruebas fallidas. Informes industriales cuentan las correcciones que los ingenieros fusionaron. En Meta, los ingenieros fusionaron el 25,5 % de las correcciones que un agente de codificación propuso. Estos informes no indican si una corrección fusionada detuvo el fallo. En Microsoft, algunos cambios que los desarrolladores llamaron correcciones de pruebas inestables no redujeron la frecuencia con la que las pruebas fallaban. Para una prueba que falla solo en algunas de sus ejecuciones, una superación tras la corrección es una evidencia débil.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El sistema tiene cinco pasos.</p>
+<p><strong>Paso 1 — Captura.</strong> Un módulo de reportes escucha los eventos del ejecutor de pruebas. Cuando una prueba falla, envía inmediatamente al sistema el nombre de la prueba, el mensaje de error, el rastro de pila y los identificadores de flujo de trabajo.</p>
+<p><strong>Paso 2 — Agrupación.</strong> El sistema elimina los detalles específicos de la ejecución del mensaje de error, como marcas de tiempo e identificadores de recursos. Genera un hash del texto restante para crear una huella digital. Esto agrupa los fallos que comparten la misma causa raíz.</p>
+<p><strong>Paso 3 — Diagnóstico.</strong> Un agente LLM asigna cada prueba fallida a una de seis clases de causa: regresión del producto, error en la prueba, prueba inestable, problema de datos, infraestructura o servicio externo. Indica su confianza como un número entre 0 y 1. Cuando la evidencia es demasiado débil, responde desconocido.</p>
+<p><strong>Paso 4 — Reparación.</strong> Los diagnósticos con una confianza de al menos 0,70 se envían a un agente de codificación comercial. El agente de codificación comprueba el diagnóstico contra el código. A continuación, abre un pull request o informa de que no se necesita ningún cambio. Los ingenieros revisan cada pull request.</p>
+<p><strong>Paso 5 — Comprobación del resultado.</strong> Una regla estadística decide si una corrección fusionada queda confirmada. Estima la tasa de fallos a partir de las ejecuciones anteriores a la fusión. A continuación, exige que la prueba se supere un número suficiente de ejecuciones posteriores sin el error original. Un número pequeño y fijo de superaciones no es suficiente para pruebas que fallan con poca frecuencia. La regla deriva el número requerido de superaciones a partir de la tasa de fallos observada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El sistema operó del 20 de julio al 11 de octubre de 2026. Intentó reparar 441 fallos distintos. Los ingenieros fusionaron 186 de sus 280 pull requests, que abordaron 220 fallos distintos. De los pull requests fusionados, 76 modificaron código del producto.</p>
+<p>La regla confirmó 154 correcciones, 18 volvieron a fallar y 48 aún necesitan más ejecuciones. La tasa de confirmación entre las correcciones decididas fue del 89,5 % (154 de 172). Con un 95 % de confianza, la tasa real se sitúa entre el 84,1 % y el 93,3 %.</p>
+<p>Para las correcciones cuya prueba se ejecutó al menos 100 veces más, el error original reapareció dentro de esas ejecuciones en el 3,0 %. La mediana de la proporción de ejecuciones en las que la prueba no se superó descendió del 5,8 % antes de la fusión al 1,6 % después.</p>
+<p>El diagnóstico costó 3,30 USD por ejecución. La reparación costó 20,96 USD por pull request fusionado.</p>
+<p><strong>Letra pequeña.</strong> El estudio no mide el tiempo de ingeniería ahorrado. El modelo de diagnóstico cambió a mitad del estudio, por lo que los totales combinan dos modelos. La regla de confirmación asume ejecuciones independientes. Estimaciones más cautelosas de la tasa de fallos cambiaron la tasa de confirmación en un máximo de 2,2 puntos. Los autores construyeron y operan el sistema.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El sistema está dirigido a equipos que ejecutan pruebas end-to-end en CI de producción y quieren diagnosticar y reparar fallos automáticamente. La regla de confirmación se aplica a cualquier suite de pruebas que registre el resultado de cada prueba en cada ejecución. Es especialmente útil para fallos intermitentes donde una sola superación tras una corrección es una evidencia débil.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>Recopila las últimas 50 ejecuciones de CI de una prueba que falla de forma intermitente.</li>
+<li>Cuenta el número de ejecuciones en las que la prueba falló con un error específico (llama <em>f</em> a este número) y el total de ejecuciones (llama <em>r</em> a este número).</li>
+<li>Calcula la tasa de fallos: <em>p = f / r</em>.</li>
+<li>Después de fusionar una corrección, cuenta las ejecuciones posteriores en las que la prueba se superó sin ese error.</li>
+<li>Compara el número de superaciones con lo que exige la tasa de fallos. Una prueba que falla en 1 de cada 100 ejecuciones necesita muchas más superaciones que una que falla en 1 de cada 6 para confirmar la corrección.</li>
+<li>Rastrea la proporción de ejecuciones que no se superaron antes y después de la fusión. Una corrección real debería reducir esta proporción.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-10.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-compactacion-de-contexto-y-continuidad-de-tareas-en.html"><span>Anterior, edición del 10 de diciembre</span><b>Compactación de contexto y continuidad de tareas en agentes de código</b></a>
+      <a class="siguiente" href="2026-12-10-modelgraphagent-un-agente-como-grafo.html"><span>Siguiente, edición del 10 de diciembre</span><b>ModelGraphAgent: un agente como grafo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZAYA1.5-8B-Diffusion: 61,1 % en SWE-bench Verified y decodificación 2,1 veces más rápida. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 11 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-11" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="6355dfab6c8b" data-version="1" data-id="6355dfab6c8b" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">7</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 11 de diciembre de 2026</span><span>Pieza 7 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">ZAYA1.5-8B-Diffusion: 61,1 % en SWE-bench Verified y decodificación 2,1 veces más rápida</h1>
+      <p class="titulo-original" lang="en">ZAYA1.5-8B-Diffusion: 61.1 % on SWE-bench Verified, 2.1x faster decoding</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.zyphra.com/our-work/zaya1.5-8b-diffusion">Original en zyphra.com</a>
+  <button type="button" class="boton" data-fav="6355dfab6c8b" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="6355dfab6c8b" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="6355dfab6c8b" data-titulo="ZAYA1.5-8B-Diffusion: 61,1 % en SWE-bench Verified y decodificación 2,1 veces más rápida" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-11-zaya1-5-8b-diffusion-61-1-en-swe-bench-verified-y-de">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>193 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los modelos autorregresivos producen un <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> por pasada hacia adelante. Esto los hace estar limitados por el ancho de banda de memoria: la mayor parte de la capacidad de cómputo del acelerador permanece inactiva durante cada paso. Los modelos de lenguaje por difusión pueden rellenar muchos tokens por pasada, pero muestrear un bloque en un solo paso penaliza la calidad porque los tokens se extraen de forma independiente entre sí.</p>
+<p>Las cargas de trabajo agénticas amplifican este problema. Los agentes se repiten intensamente. En cinco modelos abiertos y ocho suites agénticas, entre el 17 % y el 65 % de los tokens generados caen dentro de un segmento de ocho o más tokens que ya apareció en la sesión. Esto incluye identificadores, argumentos y valores leídos de la salida de herramientas. Un método de decodificación que pueda aprovechar esta repetición sin sacrificar la calidad de la salida desbloquearía grandes ganancias de rendimiento para tareas agénticas masivas.</p>
+<p>Los diseños autospeculativos existentes preparan un borrador separado para cada posible longitud de aceptación. Las posiciones adicionales cuestan más por pasada de lo que el ahorro de fusionar las dos pasadas compensa. Se necesitaba un diseño más eficiente de una sola pasada hacia adelante.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>ZAYA1.5-8B-Diffusion utiliza un esquema de decodificación autospeculativa de una sola pasada construido sobre un lienzo de borrador compartido. Un bloque de tokens enmascarados sirve para cualquier longitud de aceptación, eliminando la necesidad de borradores previos separados.</p>
+<p>Cada pasada hacia adelante transporta dos grupos de posiciones. El primer grupo es el borrador actual: un token ancla ya comprometido, seguido de siete tokens redactados. El modelo lee estos de forma causal, comprueba cada token redactado contra su propia distribución de siguiente token, y acepta borradores hasta el primer rechazo. El segundo grupo es un lienzo de 16 tokens enmascarados colocado después del texto comprometido. Atienden al texto comprometido y entre sí, pero no al borrador sin verificar. El modelo predice un token para cada uno de ellos en un solo paso de difusión. Este lienzo luego suministra el siguiente borrador.</p>
+<p>Supongamos que A de los siete borradores son aceptados. El sistema compromete esos A tokens más uno adicional del verificador: su corrección en el primer rechazo, o un token de bonificación si todo el borrador pasó. Las primeras A+1 posiciones del lienzo ahora corresponden a texto comprometido, así que el sistema las omite y toma los siguientes siete borradores de las posiciones que continúan. En el paquete de prompt, se aceptan de media 2.2 de los 7 borradores por pasada, por lo que cada pasada compromete 3.2 tokens.</p>
+<p>La difusión de un solo paso muestrea cada posición de borrador de forma independiente. Las posiciones de borrador posteriores pueden quedar obsoletas porque los estados del lienzo se calcularon antes de que el modelo supiera qué tokens se comprometerían. Una pequeña cabeza Markoviana, inspirada en DSpark, corrige esto en el momento del muestreo ajustando los logits de cada token redactado dado el token justo antes de él. Esto restaura la dependencia local token-a-token sin otra pasada por el backbone y mantiene alta la aceptación a <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> 1.</p>
+<p>El modelo compromete unos 2.6 tokens por pasada en texto nuevo, unos 5 en texto repetido, y unos 7 dentro de repeticiones largas, frente a un máximo de 8.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Rendimiento.</strong> Medido en 478 prompts agénticos y de razonamiento de hasta 32k tokens en una sola NVIDIA B200. De 1 a 64 solicitudes concurrentes, la decodificación por difusión es de 1.7 a 2.1 veces más rápida que la decodificación autorregresiva con los mismos pesos. Con 128 solicitudes concurrentes la aceleración es de 1.4x. Una sola solicitud decodifica unos 1,200 tokens por segundo. A lo largo de 128 solicitudes concurrentes el sistema sostiene más de 25,000 tokens decodificados por segundo.</p>
+<p><strong>Evaluaciones de programación y agénticas.</strong> ZAYA1.5-8B-Diffusion obtiene un 61.1 % en SWE-bench Verified, un 54.6 % en WorkBuddy Coding, y un 60.4 % en WorkBuddy Office. Está de 8 a 23 puntos por delante de Qwen3.5-4B y Ling-3.0-Tiny. En SWE-bench Verified supera a LFM2.5-24B-A2B y Nemotron 3.5 Lightning, y está a la par con Laguna XS 2.1, modelos aproximadamente tres a cuatro veces más grandes. A lo largo de 16 evaluaciones de programación, agénticas y razonamiento promedia un 49.5 %, al nivel de Nemotron 3.5 Lightning con menos de un tercio de su tamaño.</p>
+<p><strong>Demostraciones agénticas masivas.</strong> En tres demostraciones resuelve 87 de 100 tareas de simulación, reproduce 132 de 171 bugs reales (finalizando los 171 en 18 minutos), y completa 17 de 20 cierres de mes sobre datos públicos reales de gasto. Cada resultado está muy por delante de Qwen3.5-4B y Ling-3.0-Tiny.</p>
+<p><strong>Detalles de entrenamiento.</strong> El modelo fue entrenado completamente con datos de código abierto, filtrados y aumentados internamente, más datos sintéticos generados por el equipo. No se utilizaron tareas de proveedores de datos. El aprendizaje por refuerzo se ejecutó en modo autorregresivo. Dado que la decodificación autospeculativa solo compromete tokens que la pasada autorregresiva ha verificado, la política entrenada es la política desplegada. No se necesitó ningún método de RL específico para difusión. Los parámetros CCA y el enrutador de mezcla de expertos se congelaron durante el RL para controlar la entropía y mantener el enrutador equilibrado. La aceptación de borradores se mantuvo estable a lo largo del RL, la fusión de expertos y la <button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">destilación</button> on-policy.</p>
+<p><strong>Letra pequeña.</strong> La aceleración de 2.1x se mide frente a los mismos pesos decodificando de forma autorregresiva, no frente a un modelo diferente. Las cifras de rendimiento provienen de un paquete de prompts específico diseñado para parecerse al tráfico agéntico. El modelo requiere NVIDIA Blackwell, H200, DGX Spark, o AMD Instinct MI355X para servirlo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>ZAYA1.5-8B-Diffusion está orientado a trabajo agéntico masivo: tareas que se ejecutan en volumen y se benefician de un alto rendimiento. Es lo bastante rápido para servir como <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagente</button> bajo un modelo más grande y lo bastante pequeño para ejecutarse en hardware local. Los casos de uso incluyen escribir simulaciones en masa, reproducir bugs a través de repositorios, y cerrar libros de fin de mes sobre datos financieros reales.</p>
+<p>El modelo es de código abierto bajo Apache 2.0 en https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion. vLLM lo soporta desde el día 0 en NVIDIA Blackwell, H200, DGX Spark, y AMD Instinct MI355X. La ficha del modelo incluye comandos para servirlo.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Instala vLLM</strong> con soporte para Blackwell o H200.</li>
+<li><strong>Descarga el modelo</strong> desde Hugging Face: <code>Zyphra/ZAYA1.5-8B-Diffusion</code>.</li>
+<li><strong>Sirve el modelo</strong> usando los comandos de la ficha del modelo. vLLM gestiona la decodificación autospeculativa automáticamente.</li>
+<li><strong>Envía una sola solicitud</strong> con un prompt de programación o razonamiento. Observa la velocidad de decodificación — deberías ver aproximadamente 1,200 tokens por segundo para una solicitud.</li>
+<li><strong>Escala la concurrencia</strong> enviando múltiples solicitudes simultáneamente. Con 128 solicitudes concurrentes, el rendimiento total debería superar los 25,000 tokens decodificados por segundo.</li>
+<li><strong>Compara la calidad</strong> ejecutando los mismos prompts a través de una línea base autorregresiva con los mismos pesos. La distribución de salida debería coincidir, pero la ruta de difusión debería ser notablemente más rápida.</li>
+<li><strong>Prueba el comportamiento agéntico</strong> enviando un prompt multirrodada con esquemas de herramientas y llamadas a funciones. Comprueba que la aceptación de borradores aumenta a lo largo de salidas largas, impulsando el rendimiento por encima del promedio de una sola solicitud.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-11.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-11-llamadas-programaticas-a-herramientas-en-github-copi.html"><span>Anterior, edición del 11 de diciembre</span><b>Llamadas programáticas a herramientas en GitHub Copilot</b></a>
+      <a class="siguiente" href="2026-12-11-modelos-de-decision-para-seguridad-gemini-lidera-jev.html"><span>Siguiente, edición del 11 de diciembre</span><b>Modelos de decisión para seguridad: Gemini lidera, Jev filtra y Clef duplica el coste</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,628 @@
+{
+  "esquema": 1,
+  "piezas": [
+    {
+      "id": "fuentes",
+      "nombre": "Fuentes",
+      "capa": "Entrada",
+      "que_hace": "Lee cada día 34 fuentes activas: 28 por RSS y las otras 6 por consultas a arXiv, Hacker News, Hugging Face, dev.to y daily.dev.",
+      "con_que": "Python, RSS y las API de cada fuente",
+      "donde": "el móvil",
+      "estado": "en_produccion",
+      "por_que": "No consta una prueba que compare listas de fuentes. La lista es una selección de fuentes verificadas, en cinco bloques: laboratorios oficiales, agregadores, búsqueda dirigida en arXiv, ingeniería y prensa técnica. Cada fuente lleva un peso de 0,7 a 1,5 que multiplica la nota de la criba."
+    },
+    {
+      "id": "duplicados",
+      "nombre": "Duplicados",
+      "capa": "Entrada",
+      "que_hace": "Descarta lo que ya se publicó: compara los títulos por parecido y por contención, y solo durante 14 días.",
+      "con_que": "Python y una base SQLite de artículos vistos",
+      "donde": "el móvil",
+      "estado": "en_produccion",
+      "por_que": "Una auditoría encontró que un título corto ya visto descartaba un título largo distinto, y que el resultado cambiaba con el orden de la comparación. Ahora la comparación es simétrica: la contención solo cuenta si ambos títulos superan los 25 caracteres. Los valores de 0,84 y de 14 días están fijados en el código y no consta una medida propia que los respalde."
+    },
+    {
+      "id": "criba",
+      "nombre": "Criba",
+      "capa": "Entrada",
+      "que_hace": "Un modelo pone nota y causa a cada artículo nuevo, por lotes de 30, y propone hasta 12 de cada lote, solo los que lo merecen; puede no proponer ninguno. De las propuestas, el código se queda como mucho con las 50 mejores notas del día, con un máximo de 10 por fuente y prefiriendo temas distintos. El resto sale en la página de la criba.",
+      "con_que": "Claude Haiku, con modelos de OpenCode de reserva",
+      "donde": "el móvil",
+      "estado": "en_integracion",
+      "por_que": "El 7 de diciembre entraron 4 piezas y las 4 eran de la misma fuente. Por eso la criba pone un tope por fuente, hoy de 10 y provisional. El cupo es de hasta 50 piezas al día, como tope por arriba y no como objetivo. El listón de nota está a 0 hasta medirlo: con el peso de la fuente, el 6,5 anterior equivalía en bruto a notas de 4,3 a 9,3. Los prefiltros de título están vacíos porque la lista anterior habría quitado 3 piezas que sí se publicaron."
+    },
+    {
+      "id": "descarga",
+      "nombre": "Descarga del texto",
+      "capa": "Entrada",
+      "que_hace": "Baja la página de cada pieza elegida y extrae el texto. Con menos de 1.000 caracteres no cuenta como artículo. Si la página responde 403 o 429 se prueba una copia de Internet Archive de menos de 30 días. Sin texto completo no se redacta.",
+      "con_que": "trafilatura y Wayback Machine",
+      "donde": "el móvil",
+      "estado": "en_produccion",
+      "por_que": "La primera ejecución real redactó una hoja a partir de un muro de JavaScript: 384 caracteres de cabecera y navegación que superaban el mínimo de entonces, 350. El artículo web real más corto de la caché tenía 1.694 caracteres, y el mínimo subió a 1.000. Una pieza elegida sin texto completo antes se perdía. Ahora entra en una cola de reintentos y, si la página bloquea con 403 o 429, se prueba una copia de Internet Archive de menos de 30 días. Nunca se redacta a partir del extracto."
+    },
+    {
+      "id": "comprobaciones",
+      "nombre": "Comprobaciones por código",
+      "capa": "Comprobación",
+      "que_hace": "Valida la hoja local sin modelo: título, bloque «En 30 segundos», secciones 1 a 4 en orden con el experimento en la 4, sin sección 5, sin frontmatter, sin enlaces [[ ]], con 400 palabras como mínimo y los bloques de código cerrados. Una URL que no esté en el original ni sea su dirección invalida la versión. Las cifras sin respaldo no la invalidan: se marcan y se anotan.",
+      "con_que": "Código Python, sin modelo",
+      "donde": "el PC",
+      "estado": "en_integracion",
+      "por_que": "Un modelo pequeño que revisa su propio texto largo acierta poco. Con el mismo modelo, comprobar el sentido acertó en 4 de 30 avisos (13 %) y añadió 28 s. En un examen con 15 artículos nuevos, un juez en lote avisó de 1 de 14 errores graves. La forma, las URL y las cifras se comprueban con código: el resultado es exacto, se repite igual y no gasta tiempo de modelo."
+    },
+    {
+      "id": "web",
+      "nombre": "Web",
+      "capa": "Publicación",
+      "que_hace": "Genera la web estática desde la biblioteca, con la maqueta del manual de taller. Tiene la edición de hoy, una página por pieza, la biblioteca, la criba, las herramientas y esta página. Todo texto se escapa y el Markdown se sanea. La publica el PC en GitHub Pages, en un repositorio aparte que solo lleva la web, con una lista cerrada de ficheros (el HTML, los estilos y los datos públicos) y un control que para la subida si aparece algo privado.",
+      "con_que": "Python, Markdown y nh3",
+      "donde": "el PC",
+      "estado": "en_produccion",
+      "por_que": "El 9 de diciembre se decidió dejar las notas de Obsidian y publicar una web en HTML, para poder enriquecerla. La primera ronda de maquetas no convenció porque todo parecía hecho con IA; la web nueva sigue la maqueta del manual de taller. El constructor anterior no saneaba el HTML. Se arregló con una lista de etiquetas permitidas tras convertir el Markdown y con una construcción que, si falla, deja intacta la web anterior."
+    },
+    {
+      "id": "redaccion-local",
+      "nombre": "Redactor local",
+      "capa": "Redacción",
+      "que_hace": "Escribe la hoja en inglés, la traduce al español de forma literal y no escribe la sección 5. En las pruebas del 8 de diciembre dio 0 errores graves frente a 12 en 5 artículos densos. Está construido y probado en una rama; no se ha desplegado.",
+      "con_que": "Qwen4-35B-A3B cuantizado a 3 bits (IQ3_XXS), servido con llama-server",
+      "donde": "el PC",
+      "estado": "en_integracion",
+      "por_que": "Al principio el modelo local escribía directamente en español. En un examen con 15 artículos nuevos dio 14 errores graves en 9 hojas, sobre todo al comprimir y traducir a la vez. El 8 de diciembre, con 5 artículos densos y una auditoría a ciegas, el español directo dio 12 graves y 19 menores; redactar en inglés, con reglas de autoría, y traducir al final de forma literal dio 0 graves y 8 menores. Un juez automático frase a frase no marcó ninguna de 99 frases candidatas y se quitó; además, su etapa costaba 74,8 s de los 161,4 s por hoja. La receta se midió solo con esos 5 artículos."
+    },
+    {
+      "id": "paso-final",
+      "nombre": "Paso final sin modelo",
+      "capa": "Comprobación",
+      "que_hace": "Arregla con código lo que un modelo pequeño deja mal: alfabetos mezclados, siglas desarrolladas por su cuenta, atribuciones falsas y cifras sin respaldo, que quedan marcadas. Nunca borra una frase.",
+      "con_que": "Código Python, sin modelo",
+      "donde": "el PC",
+      "estado": "en_integracion",
+      "por_que": "Una revisión del código mostró que 12 de 33 errores graves venían de las instrucciones al modelo: pedían desarrollar cada sigla y el modelo inventaba el significado. Se prohibió desarrollar las siglas que la fuente no define. Un arreglo con código quita además esas expansiones: limpió 3 de 3 graves de sigla sin falsos positivos dañinos y tarda 0 ms. En la prueba del 8 de diciembre quitó el último grave de sigla que quedaba."
+    },
+    {
+      "id": "biblioteca",
+      "nombre": "Biblioteca",
+      "capa": "Almacén",
+      "que_hace": "Guarda cada pieza con su original completo, las versiones de su resumen, las relaciones y las guías. La base lleva los metadatos y el hash de cada fichero; los textos viven en ficheros Markdown. El modelo local propone para cada pieza nueva sus guías y su relación con piezas anteriores; lo propuesto no se publica solo.",
+      "con_que": "SQLite, ficheros Markdown, el modelo local y una búsqueda de texto",
+      "donde": "el PC",
+      "estado": "en_integracion",
+      "por_que": "El 9 de diciembre se decidió dejar Obsidian y guardar cada pieza en una base de datos, con su original completo y menos complejidad. Se revisaron herramientas ya hechas para guardar artículos, como ArchiveBox, wallabag o Readeck, y se descartaron: exigían otra pila o un servidor con interfaz propia, sin ventaja medida. Se eligió SQLite para los metadatos, ficheros Markdown para los textos y una búsqueda de texto solo para proponer relaciones. Probada sobre una copia de las notas, la migración convirtió 82 hojas en 81 piezas y 82 versiones: dos hojas comparten dirección canónica y la migración las unió en una pieza. Está por decidir si son una o dos."
+    },
+    {
+      "id": "ciclo-diario",
+      "nombre": "Ciclo diario con el PC",
+      "capa": "Coordinación",
+      "que_hace": "Con el PC ya despierto, el ciclo comprueba la configuración, recoge las fuentes hasta las 06:30, espera la GPU hasta las 06:45, arranca el modelo local, redacta hasta las 08:05, propone relaciones hasta las 08:20, publica y entrega los datos. Cada día termina en publicado, degradado o fallo, con sus motivos. Un temporizador escrito para las 06:00 lo lanza; el instalador no lo activa solo. Solo suspende el PC si se activa `suspender`, y hoy está apagado. Está construido y probado con piezas simuladas en una rama; no se ha desplegado ni ha corrido con el modelo real.",
+      "con_que": "Una máquina de fases en Python y la biblioteca",
+      "donde": "el PC",
+      "estado": "en_integracion",
+      "por_que": "Había dos opciones: que el móvil redactara con el modelo del PC por la red, lo que obligaba a abrir el modelo a la red local, o que el PC lo haga todo y el móvil solo lo despierte y vigile. Se eligió la segunda: cumple lo pedido de hacerlo desde el ordenador y no expone nada nuevo. Además, el PC ya había redactado las 82 hojas y el móvil nunca completó una ejecución. El precio es que, si el PC no despierta, ese día no hay edición. Las fases tienen horas fijas para caber en el turno pedido de la GPU, de 05:50 a 08:30, y la última termina a las 08:21."
+    },
+    {
+      "id": "despertar-pc",
+      "nombre": "Despertar y vigilar el PC",
+      "capa": "Coordinación",
+      "que_hace": "Previsto: a primera hora el móvil despierta el PC y vigila que el ciclo avance. Si el PC no despierta, la web conserva la edición anterior y su fecha lo muestra.",
+      "con_que": "Wake-on-LAN y un temporizador del sistema",
+      "donde": "el móvil",
+      "estado": "previsto",
+      "por_que": "Es la parte del móvil de la opción elegida para el ciclo: el PC lo hace todo y el móvil lo despierta. El móvil ya tiene un vigilante desplegado y con pruebas que sabe despertar equipos por red y avisar, así que se adapta en vez de escribir otro. Hay un plan B: si despertar por red falla, se quita esta pieza y el PC se queda encendido. Ya llevaba 15 días seguidos encendido."
+    }
+  ],
+  "ingenieria": [
+    {
+      "titulo": "Recorte y limpieza del original",
+      "que_hace": "Antes de dárselo al modelo local, el original se recorta a 26.000 caracteres respetando sus secciones. Se quitan los caracteres Unicode de formato, las etiquetas Unicode y los comentarios HTML.",
+      "por_que": "El modelo trabaja con un texto acotado y sin caracteres invisibles que cambien lo que lee. Se midió dejar el artículo entero y no hubo conclusión.",
+      "estado": "en_integracion"
+    },
+    {
+      "titulo": "Órdenes escondidas en el original",
+      "que_hace": "Se busca una lista fija de marcadores, diez sin distinguir mayúsculas y uno exacto, y se borra lo que sigue a cada uno hasta 400 caracteres o el fin del párrafo. Si el marcador va dentro de un corchete o un paréntesis, se borra hasta su cierre. Lo borrado queda anotado en el registro de la pieza. El servidor local recibe el texto en una llamada de chat sin herramientas.",
+      "por_que": "Una frase como «nota para la IA» dentro de un artículo es contenido de la página, no una instrucción de Faro. No debe llegar al modelo como orden.",
+      "estado": "en_integracion"
+    },
+    {
+      "titulo": "El original es dato, no instrucción",
+      "que_hace": "En la criba, la lista de artículos va entre etiquetas <items>, con la de cierre neutralizada y un aviso de que es material citado, no instrucciones. Claude se lanza sin herramientas y sin cargar la configuración personal. OpenCode corre con una configuración temporal, permisos denegados y una carpeta vacía.",
+      "por_que": "Un artículo es texto ajeno y puede traer órdenes. El modelo que puntúa no debe poder actuar ni leer nada fuera del mensaje.",
+      "estado": "en_produccion"
+    },
+    {
+      "titulo": "Borrador en inglés y traducción literal",
+      "que_hace": "El modelo local escribe la hoja en inglés, el idioma del original, y después la traduce al español sin añadir ni quitar. Las reglas del prompt prohíben deducir la autoría de la URL o de los agradecimientos.",
+      "por_que": "Comprimir y traducir a la vez era donde más fallaba el modelo pequeño: en el examen sellado produjo 14 errores graves en 9 de 15 hojas. Con los pasos separados hubo 0 graves en 5 artículos densos.",
+      "estado": "en_integracion"
+    },
+    {
+      "titulo": "Muestreo fiel",
+      "que_hace": "En el borrador y en la traducción: temperatura 0,15, top_p 0,9, top_k 20, sin penalización por repetir y sin razonamiento. Límite de 4.096 tokens de salida y 180 segundos por llamada.",
+      "por_que": "Un resumen tiene que repetir cifras y nombres del original tal cual. Con este muestreo los errores graves bajaron de 17 a 11 en 10 hojas auditadas.",
+      "estado": "en_integracion"
+    },
+    {
+      "titulo": "Validación de la hoja",
+      "que_hace": "Cada versión del modelo local se valida con código: título, bloque «En 30 segundos», secciones 1 a 4 en orden, subapartado «Experimento» dentro de la 4, sin sección 5, sin frontmatter, sin enlaces [[ ]], 400 palabras como mínimo, bloques de código cerrados y ninguna URL que no venga del original. Una versión inválida se guarda con sus errores, cuenta como un intento y no se publica.",
+      "por_que": "Un modelo pequeño puede devolver una hoja incompleta o con una URL que no está en el original. Se detecta antes de publicar.",
+      "estado": "en_integracion"
+    },
+    {
+      "titulo": "Comprobación de cifras contra el original",
+      "que_hace": "Cada cifra con unidad de la hoja se busca en el texto limpio y recortado que vio el modelo, por su valor y con límites de palabra: «17 %» no casa con «2017». Vale también el mismo dato en otro formato, como un porcentaje con su fracción o «5x» con «five times». Una cifra sin respaldo no invalida la hoja: el paso final marca su frase y la versión guarda la lista. Antes, con 6 cifras sin respaldo o más, la hoja se rechazaba.",
+      "por_que": "Una cifra inventada o cambiada cuenta como error grave en las auditorías. El umbral anterior de 6 salió de medir 15 hojas reales, en las que ninguna pasaba de 4 y esas 4 eran cálculos derivados.",
+      "estado": "en_integracion"
+    },
+    {
+      "titulo": "Paso final sin modelo",
+      "que_hace": "Cuatro arreglos por código que no borran ninguna frase: pasar a letras latinas las palabras que mezclan alfabetos, borrar los tramos de chino, japonés o coreano que el original no trae, quitar la atribución falsa entre paréntesis y marcar las cifras sin respaldo. Además se quitan las expansiones de siglas que el original no define.",
+      "por_que": "Un modelo pequeño escribía a veces caracteres de otro alfabeto y desarrollaba siglas a su manera: 12 de 33 errores graves venían de la orden de desarrollar siglas. Un arreglo por código es repetible.",
+      "estado": "en_integracion"
+    },
+    {
+      "titulo": "Criba por lotes",
+      "que_hace": "El triaje procesa lotes de 30 artículos en paralelo y cada lote propone como máximo 12. Un modelo puntúa el interés general y la relevancia para el trabajo. El código se queda con las 50 mejores notas del día, con un máximo de 10 por fuente, y reparte primero entre temas distintos.",
+      "por_que": "Mantiene acotado el tamaño de cada llamada y el número de piezas que entran. Hasta el 09-12 eran 5 al día; con 5 de unos 170 artículos, un mal día de la criba escondía lo importante. El tope por fuente es provisional y está en las reglas editables; ninguna fuente lo supera aunque falten piezas para completar el día.",
+      "estado": "en_integracion"
+    },
+    {
+      "titulo": "Nota combinada y reglas editables",
+      "que_hace": "La nota de cada artículo combina 0,55 de interés general y 0,45 de relevancia para el trabajo, y se multiplica por el peso de la fuente. Las reglas viven en un fichero editable. Los umbrales y los prefiltros de títulos están hoy en valor neutro, sin filtrar nada.",
+      "por_que": "Un prefiltro sin medir habría quitado tres piezas que producción sí publicó, y una de sus expresiones casaba dentro de otra frase. Se medirá con una criba en sombra antes de activarlo; con FARO_CRIBA_SOMBRA=1 el ciclo deja cada día la entrada para esa criba.",
+      "estado": "en_integracion"
+    },
+    {
+      "titulo": "Duplicados por título",
+      "que_hace": "Dos títulos son el mismo si su similitud llega a 0,84, o si uno contiene al otro y los dos pasan de 25 caracteres. Un título parecido solo cuenta como duplicado durante 14 días.",
+      "por_que": "Un título corto dentro de uno largo juntaba noticias distintas. El mínimo de 25 caracteres lo evita.",
+      "estado": "en_produccion"
+    },
+    {
+      "titulo": "Cola de reintentos",
+      "que_hace": "Una pieza elegida a la que le falta el original, o cuya redacción falla, entra en una cola. Se hace un intento por día, tres como máximo: al tercer fallo se abandona y el estado del día la cita. De la cola de originales se reintentan 5 piezas por ejecución, y de la de redacción hasta 60 piezas por ciclo. Un artículo descartado solo queda como visto si su lote de la criba terminó bien.",
+      "por_que": "Antes, una pieza elegida sin texto completo o con la redacción fallida se perdía: quedaba como vista para siempre.",
+      "estado": "en_produccion"
+    },
+    {
+      "titulo": "Cadena de modelos con cortacircuitos",
+      "que_hace": "La criba empieza por Claude Haiku y sigue con tres modelos gratuitos de OpenCode de reserva. Dos respuestas vacías seguidas de un proveedor, o un aviso de límite de uso, lo apartan el resto de la ejecución. En el ciclo del PC la redacción ya no usa esta cadena: la hace el modelo local.",
+      "por_que": "Evita seguir llamando a un proveedor que no responde y deja que la ejecución avance con el siguiente.",
+      "estado": "en_produccion"
+    },
+    {
+      "titulo": "Relaciones propuestas con validación estricta",
+      "que_hace": "Para cada pieza nueva, el modelo local propone hasta 3 guías y hasta 3 relaciones, elegidas entre 8 candidatas de una búsqueda de texto. La propuesta se valida entera: se guarda completa o no se guarda. Entra como propuesta y no se publica sola.",
+      "por_que": "Un fallo de formato no puede dejar relaciones a medias, y lo que propone un modelo no debe salir sin revisión.",
+      "estado": "en_integracion"
+    }
+  ],
+  "investigacion": [
+    {
+      "fecha": "2026-12-02",
+      "probamos": "Claude Haiku como primer modelo de la criba y de la redacción",
+      "con_que": "Los registros de producción desde el 27 de noviembre, revisados el 2 de diciembre",
+      "dio": "Claude Haiku dio 114 respuestas buenas en 114 intentos: 20 de criba, 40 de redacción y 54 de guías. Los modelos gratuitos de OpenCode dieron 0 buenas en 14 intentos, todos con el límite de uso del proveedor.",
+      "por_eso": "Haiku pasó a ser el primero de cada cadena y los gratuitos, la reserva. La redacción con Haiku es la del flujo anterior; el ciclo del PC solo usa la cadena para la criba y redacta con el modelo local."
+    },
+    {
+      "fecha": "2026-12-05/2026-12-06",
+      "probamos": "Una cuantización mayor del modelo local (Q4_K_XL)",
+      "con_que": "Qwen4-35B-A3B en una máquina con 30 GB de RAM, frente a la versión de 3 bits",
+      "dio": "No cabe en 30 GB de RAM y va unas 2,5 veces más lento, con cortes por tiempo: 68 s frente a 27 s.",
+      "por_eso": "Descartada. No cabe y va demasiado lento."
+    },
+    {
+      "fecha": "2026-12-05/2026-12-06",
+      "probamos": "Un modelo denso como redactor",
+      "con_que": "Qwen3.8-27B a 3 bits, en las rondas R1 a R3",
+      "dio": "12 puntos menos de cobertura de hechos.",
+      "por_eso": "Descartado por cobertura. Solo se probó a 3 o 4 bits, y con otra tarjeta el resultado podría cambiar."
+    },
+    {
+      "fecha": "2026-12-06/2026-12-07",
+      "probamos": "Gemma 4 como redactor",
+      "con_que": "Gemma 4 26B-A4B con su perfil de muestreo propio, en 10 hojas auditadas",
+      "dio": "Cobertura de 59,4 frente a 85,7 del modelo local base, y 8 errores graves, los mismos que él. Fue más rápido: mediana de 16,8 s frente a 41,5 s en las 6 fichas originales.",
+      "por_eso": "Descartado como recambio: es rápido, pero cubre poco."
+    },
+    {
+      "fecha": "2026-12-06/2026-12-07",
+      "probamos": "Pedir la sección 1 en último lugar",
+      "con_que": "Las 42 fichas del banco, con la sección 1 al final",
+      "dio": "La nota bajó de 81,8 a 53,4. En 15 de las 42 hojas el modelo no escribió la sección 1.",
+      "por_eso": "Rechazada: lo que se pide al final se queda sin hacer."
+    },
+    {
+      "fecha": "2026-12-06/2026-12-07",
+      "probamos": "Que el modelo verifique su propio resumen (Chain-of-Verification)",
+      "con_que": "El mismo modelo que redacta; como verificador alternativo, un modelo denso y Gemma",
+      "dio": "Precisión del 13 % (4 avisos ciertos de 30) y 28 s más por hoja. Con un modelo denso como verificador, 11 %; con Gemma, 7 %.",
+      "por_eso": "Rechazada. Un modelo pequeño no ve sus propios errores en un contexto largo."
+    },
+    {
+      "fecha": "2026-12-06/2026-12-07",
+      "probamos": "Un detector de cifras que reconoce más formatos",
+      "con_que": "Banco de 42 fichas con los hechos anotados",
+      "dio": "La cobertura pasó de 82,6 a 83,4, sin empeorar, a cambio de 4 s más por el bloque de 150 cifras.",
+      "por_eso": "Adoptado: no empeora y cuesta poco tiempo."
+    },
+    {
+      "fecha": "2026-12-06/2026-12-07",
+      "probamos": "Dar al modelo el artículo entero, sin el recorte a 26.000 caracteres",
+      "con_que": "El banco de 42 fichas",
+      "dio": "Cobertura de hechos de -1,8, con intervalo de -3,8 a +0,3, y 11 s más por hoja.",
+      "por_eso": "Sin conclusión: los hechos del banco se anotaron sobre el texto ya cortado, lo que favorece al recorte."
+    },
+    {
+      "fecha": "2026-12-07",
+      "probamos": "De dónde venían los errores graves de siglas",
+      "con_que": "Revisión de las órdenes del prompt frente a los tipos de error de la auditoría",
+      "dio": "12 de 33 errores graves venían de una orden del prompt de estilo que pedía desarrollar cada sigla.",
+      "por_eso": "Se cambió el prompt antes de culpar al modelo."
+    },
+    {
+      "fecha": "2026-12-07",
+      "probamos": "Quitar con código las expansiones de siglas que el original no define",
+      "con_que": "Qwen4-35B-A3B, fase 3 de fidelidad",
+      "dio": "Limpió 3 de 3 errores graves de sigla, sin falsos positivos dañinos.",
+      "por_eso": "Adoptada. La regla tiene sus tests."
+    },
+    {
+      "fecha": "2026-12-07",
+      "probamos": "Muestreo fiel",
+      "con_que": "Auditoría a ciegas de 6 versiones sobre 10 hojas: temperatura 0,15 y sin penalizar la repetición frente al modelo local base",
+      "dio": "Los errores graves bajaron de 17 a 11.",
+      "por_eso": "Fue la palanca local más fuerte; por eso la redacción usa temperatura 0,15 y no penaliza la repetición."
+    },
+    {
+      "fecha": "2026-12-07/2026-12-08",
+      "probamos": "Otros modelos como jueces de las hojas",
+      "con_que": "Ministral-3-14B y Mistral-Small-3.2-24B en ventana de 8K, sobre 10 hojas",
+      "dio": "Ministral marcó 11 frases, unas 8 sin motivo. Mistral-Small no marcó ninguna y dejó pasar los 7 errores graves reales.",
+      "por_eso": "Descartados los dos: uno avisa de más y el otro aprueba todo."
+    },
+    {
+      "fecha": "2026-12-07/2026-12-08",
+      "probamos": "Examen sellado",
+      "con_que": "15 artículos inéditos, elegidos al azar y nunca usados para ajustar nada, redactados por el modelo local en español directo",
+      "dio": "14 errores graves en 9 de las 15 hojas y 46 menores. El juez que revisaba en lote avisó de 1 de los 14. Tipos: 1 cifra, 5 combinaciones falsas, 5 atribuciones falsas, 2 sentidos invertidos y 1 nombre.",
+      "por_eso": "El origen principal era comprimir y traducir a la vez. Es el motivo de la prueba de redactar en inglés y traducir después."
+    },
+    {
+      "fecha": "2026-12-08",
+      "probamos": "Redactar en inglés, verificar y traducir al español",
+      "con_que": "Los 5 artículos más densos, con auditoría a ciegas frente al español directo del mismo modelo",
+      "dio": "Errores graves de 12 a 0 y menores de 19 a 8. El esquema fue válido en 4 de 5 hojas. La ejecución con juez tardó 161,4 s por pieza frente a unos 31,6 s en español directo. Sin juez serían 86,5 s, dato derivado de las etapas.",
+      "por_eso": "Adoptada como receta del modelo local, aún sin desplegar. El juez no marcó nada en 99 frases candidatas, así que la receta final no lo usa. Se midió con 5 artículos, sin un conjunto sellado."
+    },
+    {
+      "fecha": "2026-12-09",
+      "probamos": "Prueba de la migración a la biblioteca",
+      "con_que": "Una copia del vault con 82 hojas, 12 guías y 18 diarios",
+      "dio": "81 piezas, 82 versiones, 81 visibles, 40 relaciones y 12 guías. Repetir la migración no cambia ni duplica nada, y dos migraciones sin red en carpetas distintas dan el mismo volcado y los mismos ficheros.",
+      "por_eso": "Sirvió de puerta de la migración. Las dos hojas con la misma URL son una pieza con dos versiones."
+    },
+    {
+      "fecha": "2026-12-09",
+      "probamos": "Cómo escribe el triaje a su lector",
+      "con_que": "Los 18 diarios existentes",
+      "dio": "28 de 78 «Por qué importa» y 17 de 51 viñetas de ruido descartado usan primera o segunda persona.",
+      "por_eso": "Se escribieron reglas de estilo impersonales para esos textos. La criba en sombra se las pide al modelo y el código comprueba cada motivo: sin persona, sin estados internos, sin frases hechas, sin cifras sin respaldo y con 160 caracteres como máximo. El triaje del día no las aplica."
+    }
+  ],
+  "problemas": [
+    {
+      "fallo": "En el flujo anterior, `faro run` terminaba con éxito aunque no saliera ninguna hoja o fallaran todas las llamadas.",
+      "como_se_vio": "En la auditoría del código.",
+      "arreglo": "El comando salía con error si no había ninguna hoja, si fallaba la mayoría de las fuentes o si fallaban todos los lotes de la criba. El ciclo actual conserva las dos últimas reglas: con más de la mitad de las fuentes caídas, o sin ningún lote de la criba bueno, el día termina en fallo de recogida.",
+      "test": [
+        "tests/test_ciclo.py:478",
+        "tests/test_ciclo.py:488",
+        "tests/test_ciclo.py:494"
+      ]
+    },
+    {
+      "fallo": "Los artículos se marcaban como vistos aunque fallara su criba o su redacción, y no volvían.",
+      "como_se_vio": "En la misma auditoría del código.",
+      "arreglo": "Solo se marcan como vistos los descartados de lotes que terminan bien. Una pieza elegida a la que le falta el original o cuya redacción falla entra en la cola de reintentos.",
+      "test": [
+        "tests/test_ciclo.py:388",
+        "tests/test_ciclo.py:396",
+        "tests/test_ciclo.py:494"
+      ]
+    },
+    {
+      "fallo": "Un título corto ya visto descartaba una noticia distinta con un título largo.",
+      "como_se_vio": "La auditoría reprodujo que el resultado cambiaba según el orden de los títulos.",
+      "arreglo": "La comparación es simétrica y la contención solo vale si los dos títulos pasan de 25 caracteres.",
+      "test": [
+        "tests/test_dedup_rules.py:27",
+        "tests/test_dedup_rules.py:41"
+      ]
+    },
+    {
+      "fallo": "En el flujo anterior, una nota con `vigencia_dias` inválido tumbaba `faro run` cada día.",
+      "como_se_vio": "En la auditoría del código.",
+      "arreglo": "Un valor inválido pasa al valor por defecto y la nota ilegible se salta, sin ocultar el resto.",
+      "test": [
+        "tests/test_tri2_types.py:45"
+      ]
+    },
+    {
+      "fallo": "Los campos numéricos que escribe el modelo se convertían con `int()` sin comprobar.",
+      "como_se_vio": "En la auditoría del código.",
+      "arreglo": "Una conversión estricta rechaza las puntuaciones que no son enteros.",
+      "test": [
+        "tests/test_tri2_types.py:7"
+      ]
+    },
+    {
+      "fallo": "OpenCode leía la configuración personal y el texto de la web llegaba al modelo sin delimitar.",
+      "como_se_vio": "En la auditoría del código.",
+      "arreglo": "OpenCode y Claude se lanzan aislados de la configuración personal, y la lista de artículos de la criba va entre etiquetas marcadas como dato, con el cierre neutralizado.",
+      "test": [
+        "tests/test_llm_isolation.py:84",
+        "tests/test_llm_isolation.py:135",
+        "tests/test_llm_isolation.py:230",
+        "tests/test_llm_isolation.py:243"
+      ]
+    },
+    {
+      "fallo": "Las escrituras de ficheros no eran atómicas y dos ejecuciones podían pisarse.",
+      "como_se_vio": "En la auditoría del código.",
+      "arreglo": "Cada escritura pasa por un fichero temporal y un reemplazo atómico, y un candado deja una sola ejecución a la vez. Una segunda ejecución sale con el código 75 y un mensaje.",
+      "test": [
+        "tests/test_files.py:22",
+        "tests/test_files.py:168",
+        "tests/test_files.py:225"
+      ]
+    },
+    {
+      "fallo": "El HTML de la web no estaba saneado y una construcción fallida podía dejar el sitio a medias.",
+      "como_se_vio": "Lo recoge el commit del 27 de noviembre que lo corrigió.",
+      "arreglo": "Se sanea el HTML tras el Markdown con una lista de etiquetas permitidas, todo texto que viene de los datos se escapa, y cada página se escribe con un reemplazo atómico.",
+      "test": [
+        "tests/test_web.py:332",
+        "tests/test_files.py:22"
+      ]
+    },
+    {
+      "fallo": "Las cifras de una hoja no se contrastaban con el texto del original.",
+      "como_se_vio": "En la auditoría del código.",
+      "arreglo": "Cada cifra con unidad se busca en el original por su valor y con límites de palabra. En el flujo anterior, con 6 cifras sin respaldo o más la hoja se rechazaba; hoy se marca la frase y la versión guarda la lista. El mismo método, aplicado entonces a las hojas citadas por las guías, tuvo un fallo medido en hojas reales: una fecha ISO, presente en 52 de 55 hojas, respaldaba cualquier cifra del 1 al 31. Se quitaron las fechas, las URL, los enlaces internos y el código antes de buscar. Esa comprobación de guías se retiró con el flujo anterior.",
+      "test": [
+        "tests/test_grounding.py:8",
+        "tests/test_validator.py:123",
+        "tests/test_redaccion.py:457"
+      ]
+    },
+    {
+      "fallo": "Una página de bloqueo, de 384 caracteres de cabecera y navegación, se resumió como si fuera un artículo.",
+      "como_se_vio": "En la primera ejecución real: salió una hoja a partir de un muro de JavaScript. El artículo web más corto de la caché tenía 1.694 caracteres.",
+      "arreglo": "Una página con menos de 1.000 caracteres no cuenta como texto completo, y la pieza se salta como «sin texto completo».",
+      "test": [
+        "tests/test_article_resolvers.py:98"
+      ]
+    },
+    {
+      "fallo": "Una pieza elegida sin texto completo, por ejemplo por una página bloqueada, se perdía.",
+      "como_se_vio": "Lo describe el commit del 2 de diciembre que añadió la cola de reintentos.",
+      "arreglo": "Se busca una copia en Internet Archive, solo si tiene menos de 30 días y es una copia válida; si no, la pieza espera en la cola.",
+      "test": [
+        "tests/test_article_resolvers.py:65",
+        "tests/test_article_resolvers.py:157"
+      ]
+    }
+  ],
+  "recursos": [
+    {
+      "titulo": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+      "url": "https://arxiv.org/abs/2309.11495"
+    },
+    {
+      "titulo": "Lost in the Middle: How Language Models Use Long Contexts",
+      "url": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+      "titulo": "How Language Model Hallucinations Can Snowball",
+      "url": "https://arxiv.org/abs/2305.13534"
+    },
+    {
+      "titulo": "Reducing Quantity Hallucinations in Abstractive Summarization",
+      "url": "https://arxiv.org/abs/2009.13312"
+    },
+    {
+      "titulo": "Trafilatura: discover web content, extract text and metadata",
+      "url": "https://trafilatura.readthedocs.io/"
+    },
+    {
+      "titulo": "llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp"
+    },
+    {
+      "titulo": "SQLite FTS5 Extension",
+      "url": "https://www.sqlite.org/fts5.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Addy Osmani (Elevate / AI Coding)",
+      "tipo": "rss",
+      "dominio": "coding-y-devtools"
+    },
+    {
+      "nombre": "Ahead of AI (Sebastian Raschka)",
+      "tipo": "rss",
+      "dominio": "modelos-y-benchmarks"
+    },
+    {
+      "nombre": "Anthropic Engineering (mirror)",
+      "tipo": "rss",
+      "dominio": "agentes-y-orquestadores"
+    },
+    {
+      "nombre": "Anthropic News (mirror)",
+      "tipo": "rss",
+      "dominio": "modelos-y-benchmarks"
+    },
+    {
+      "nombre": "Ars Technica Tech Lab (filtrado IA)",
+      "tipo": "rss",
+      "dominio": "herramientas-y-dia-a-dia"
+    },
+    {
+      "nombre": "Chip Huyen",
+      "tipo": "rss",
+      "dominio": "evaluacion-y-seguridad"
+    },
+    {
+      "nombre": "Cloudflare Blog (tag AI)",
+      "tipo": "rss",
+      "dominio": "eficiencia-y-costes"
+    },
+    {
+      "nombre": "Eugene Yan",
+      "tipo": "rss",
+      "dominio": "prompting-y-contexto"
+    },
+    {
+      "nombre": "GitHub Blog AI & ML",
+      "tipo": "rss",
+      "dominio": "coding-y-devtools"
+    },
+    {
+      "nombre": "GitHub Changelog (Copilot)",
+      "tipo": "rss",
+      "dominio": "coding-y-devtools"
+    },
+    {
+      "nombre": "Google AI Blog",
+      "tipo": "rss",
+      "dominio": "herramientas-y-dia-a-dia"
+    },
+    {
+      "nombre": "Google DeepMind Blog",
+      "tipo": "rss",
+      "dominio": "modelos-y-benchmarks"
+    },
+    {
+      "nombre": "Hacker News AI (Algolia >50 pts)",
+      "tipo": "hn_algolia",
+      "dominio": "agentes-y-orquestadores"
+    },
+    {
+      "nombre": "Hamel Husain (Evals & LLMs)",
+      "tipo": "rss",
+      "dominio": "evaluacion-y-seguridad"
+    },
+    {
+      "nombre": "Hugging Face Blog",
+      "tipo": "rss",
+      "dominio": "open-source-y-local"
+    },
+    {
+      "nombre": "Hugging Face Daily Papers",
+      "tipo": "hf_papers",
+      "dominio": "modelos-y-benchmarks"
+    },
+    {
+      "nombre": "Interconnects (Nathan Lambert)",
+      "tipo": "rss",
+      "dominio": "open-source-y-local"
+    },
+    {
+      "nombre": "Latent Space",
+      "tipo": "rss",
+      "dominio": "agentes-y-orquestadores"
+    },
+    {
+      "nombre": "Lilian Weng (Lil'Log)",
+      "tipo": "rss",
+      "dominio": "prompting-y-contexto"
+    },
+    {
+      "nombre": "Lobsters (tag AI)",
+      "tipo": "rss",
+      "dominio": "coding-y-devtools"
+    },
+    {
+      "nombre": "MIT Technology Review AI",
+      "tipo": "rss",
+      "dominio": "modelos-y-benchmarks"
+    },
+    {
+      "nombre": "Martin Fowler (AI & Software)",
+      "tipo": "rss",
+      "dominio": "coding-y-devtools"
+    },
+    {
+      "nombre": "One Useful Thing (Ethan Mollick)",
+      "tipo": "rss",
+      "dominio": "herramientas-y-dia-a-dia"
+    },
+    {
+      "nombre": "OpenAI News",
+      "tipo": "rss",
+      "dominio": "modelos-y-benchmarks"
+    },
+    {
+      "nombre": "Simon Willison Weblog",
+      "tipo": "rss",
+      "dominio": "prompting-y-contexto"
+    },
+    {
+      "nombre": "Spring Blog (filtrado IA/boot)",
+      "tipo": "rss",
+      "dominio": "coding-y-devtools"
+    },
+    {
+      "nombre": "TLDR AI",
+      "tipo": "rss",
+      "dominio": "herramientas-y-dia-a-dia"
+    },
+    {
+      "nombre": "TechCrunch AI",
+      "tipo": "rss",
+      "dominio": "herramientas-y-dia-a-dia"
+    },
+    {
+      "nombre": "The Pragmatic Engineer",
+      "tipo": "rss",
+      "dominio": "agentes-y-orquestadores"
+    },
+    {
+      "nombre": "arXiv Coding Agents & Memory",
+      "tipo": "arxiv_query",
+      "dominio": "agentes-y-orquestadores"
+    },
+    {
+      "nombre": "arXiv Weak Models, Prompting & Benchmarks",
+      "tipo": "arxiv_query",
+      "dominio": "eficiencia-y-costes"
+    },
+    {
+      "nombre": "arXiv cs.SE (filtrado IA/coding)",
+      "tipo": "rss",
+      "dominio": "coding-y-devtools"
+    },
+    {
+      "nombre": "daily.dev Major Headlines",
+      "tipo": "daily_dev_graphql",
+      "dominio": "coding-y-devtools"
+    },
+    {
+      "nombre": "dev.to AI (top diario)",
+      "tipo": "devto_api",
+      "dominio": "herramientas-y-dia-a-dia"
+    }
+  ],
+  "cifras": {
+    "piezas": 157,
+    "fuentes_activas": 34,
+    "primera_pieza": "2026-06-27",
+    "ultima_pieza": "2026-12-12",
+    "segundos_por_pieza": 43.83586355415173
+  }
+}

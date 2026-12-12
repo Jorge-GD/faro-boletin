@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Una base de conocimiento para Claude, ChatGPT y Codex: cinco lecciones de un servidor MCP con permisos por persona. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 7 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+</head>
+<body data-edicion="2026-12-07" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 22 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 30.5 8.6 12h4.8L15 30.5z"/><path d="M8.2 17h5.6M7.8 22.5h6.4"/><path d="M6.5 12h9M8.4 12V7.5h5.2V12M8.4 7.5 11 4.5l2.6 3"/><path d="M11 9.2v1.2"/><path d="M3 31h16"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b800bcc8a02d" data-version="2" data-id="b800bcc8a02d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 7 de diciembre de 2026</span><span>Pieza 3 de 4</span><span>Vigente hasta marzo de 2027</span></p>
+      <h1 id="titulo-pieza">Una base de conocimiento para Claude, ChatGPT y Codex: cinco lecciones de un servidor MCP con permisos por persona</h1>
+      <p class="titulo-original" lang="en">One knowledge base under Claude, ChatGPT and Codex: what building an MCP server with per-person permissions taught us</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/codna/one-knowledge-base-under-claude-chatgpt-and-codex-what-building-an-mcp-server-with-per-person-2oio">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="b800bcc8a02d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b800bcc8a02d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b800bcc8a02d" data-titulo="Una base de conocimiento para Claude, ChatGPT y Codex: cinco lecciones de un servidor MCP con permisos por persona" data-version="2" data-receta="en-es-3923a684" data-slug="2026-12-07-una-base-de-conocimiento-para-claude-chatgpt-y-codex">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>33 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>CoDNA es una base de conocimiento construida como páginas en markdown. Cada página es privada para su creador hasta que se comparte. Las personas leen y escriben a través de una interfaz web. Las herramientas de IA leen y escriben a través de un servidor <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> que expone más de sesenta herramientas. El sistema se distribuye como un único binario de Go con Postgres y Typesense detrás.</p>
+<p>Una restricción dio forma al lado MCP: una herramienta de IA debe ver exactamente lo que ve la persona que la conectó. No lo que ve una cuenta de servicio, y no «todo, filtrado después». Esto significa que el servidor MCP no puede tener su propio modelo de permisos. Debe delegar en los mismos controles de identidad y acceso que usa la interfaz web.</p>
+<p>De esa restricción se derivan varios problemas prácticos. El proveedor de identidad debe permitir que los clientes de IA se registren a sí mismos, lo que abre una vía para que desconocidos obtengan <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> que parecen los de una persona. Las instrucciones del MCP tienen un presupuesto de caracteres que los clientes truncan silenciosamente. Las rutinas programadas se ejecutan con las mismas credenciales que los chats interactivos pero sin nadie supervisando. Y un endpoint sin estado no puede distinguir la sesión de Claude de una persona de su sesión de ChatGPT sin una contabilidad adicional.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Lección 1 — Sé un servidor de recursos y no emitas tokens</h3>
+<p>CoDNA valida JWTs del proveedor de identidad propio del despliegue y no emite ninguno. No hay ninguna API key que pegar en un cliente. Un cliente que solo conoce la dirección descubre el resto mediante un flujo de tres pasos: POST a <code>/mcp</code> sin token, recibir un 401 con una cabecera <code>WWW-Authenticate</code> que apunta a una URL de metadatos de recursos, obtener esa URL para conocer el servidor de autorización y los scopes soportados, luego autenticarse contra el proveedor de identidad y reintentar con el token.</p>
+<p>El equipo rechazó tres alternativas. Los tokens de acceso personal requerirían revocar credenciales en dos sistemas durante el proceso de salida. Un servidor de autorización integrado convertiría la base de conocimiento en parte un producto de identidad. Un token estático para desarrollo es un salto de autenticación custodiado por una única variable de entorno.</p>
+<p>Dos detalles importan. La identidad se basa en <code>(issuer, subject)</code>, nunca en el email, porque las direcciones se reasignan. El endpoint MCP no añade reglas de permisos propias. Cada herramienta resuelve un actor a partir del token bearer y llama a los mismos servicios que llama la API REST, de modo que los dos no pueden divergir. Existen tokens de larga duración para el tooling que gestiona la instancia, pero <code>/mcp</code> los rechaza por prefijo.</p>
+<h3>Lección 2 — Un token válido no es una persona</h3>
+<p>Para que un cliente se conecte solo con la dirección, el proveedor de identidad debe soportar Dynamic Client Registration. Claude, ChatGPT, Codex y Gemini CLI se conectan de esa manera. Pero un proveedor que registra un cliente para Claude también registra uno para un desconocido. Un cliente autorregistrado podría obtener una cuenta de servicio, asignar su nombre a un claim de email marcado como verificado, y producir un token correctamente firmado que se lea como el de una persona.</p>
+<p>El equipo cerró esto dos veces. Primero, un token bearer no crea a nadie. Una persona llega a través del inicio de sesión web, cuyo ID token está dirigido al cliente web y lleva el nonce que se le dio a ese navegador. El token de una herramienta solo se acepta desde un subject ya vinculado. Segundo, un cliente autorregistrado no obtiene claim mappers. La configuración del realm de Keycloak vacía la lista que un cliente registrado anónimamente puede solicitar, de modo que el token no puede ser moldeado en primer lugar.</p>
+<p>Hallazgos menores: los registros se acumulan uno por conexión, y la política anónima de Keycloak los limita a 200 por defecto. Codex se registra solicitando todos los scopes que lista la metadata del proveedor, así que lista solo los scopes que un cliente registrante puede tener. Los clientes difieren en si usan <code>localhost</code> o <code>127.0.0.1</code> en la ruta de callback, y una discrepancia solo se manifiesta como un opaco <code>invalid_redirect_uri</code>.</p>
+<h3>Lección 3 — Las instrucciones tienen un presupuesto, y el final se corta</h3>
+<p>Un servidor MCP envía instrucciones cuando un cliente se conecta. El 2026-10-24 el equipo comprobó qué conservan los clientes. Claude Code conserva los primeros 2048 caracteres de las instrucciones de un servidor y descarta el resto. Las instrucciones de CoDNA llegaban a unas 2450 caracteres, así que la última regla nunca había llegado al modelo allí.</p>
+<p>El equipo acortó las reglas a unas 1300 caracteres y añadió un test para mantenerlas ahí. El detalle se movió a la descripción propia de cada herramienta. El orden es lo que pueden permitirse perder: reglas primero, luego una línea nombrando las skills del equipo, luego un párrafo sobre la conexión actual. Claude Code normalmente pierde ese último párrafo, así que una herramienta llamada <code>brief</code> devuelve la misma información bajo demanda.</p>
+<p>Las skills también se sirven como recursos MCP y prompts. Cada una es <code>skill://&lt;nombre&gt;</code> y un prompt, que Claude Code muestra como un comando de barra diagonal. Se generan cuando se piden, como el llamante, de modo que una skill dejada de compartir deja de llegar a las herramientas de alguien de inmediato.</p>
+<p>Los errores siguen el mismo razonamiento. Un fallo es un resultado de herramienta con una frase sobre la que el modelo puede actuar, no un error de protocolo. El mensaje nunca confirma si un documento existe.</p>
+<h3>Lección 4 — Una ejecución que nadie supervisa necesita su propia dirección</h3>
+<p>La herramienta de IA de una persona tiene todos los derechos de esa persona. En una conversación eso está bien: las herramientas de solo lectura llevan <code>readOnlyHint</code>, y los clientes confirman el resto. Una rutina programada es diferente. Puede editar, eliminar y compartir sin que nadie mire.</p>
+<p>El servidor no puede distinguir las dos cosas solo con el token. Una rutina usa el mismo conector, cliente y token que los chats de su creador. Así que la ejecución tiene que declarar qué es con la dirección. Un endpoint separado en <code>/mcp/unattended</code> da a la ejecución una lista de herramientas reducida. Lee todo lo que su persona puede leer, escribe solo sus propias páginas en output, y sugiere cambios en todo lo demás para que una persona los acepte. La política de permisos rechaza una escritura fuera de output sea cual sea la herramienta que lo pida.</p>
+<p>Un token para <code>/mcp</code> antes también funcionaba en la API REST, donde no se aplicaba ninguna de estas limitaciones. Ahora el token de una herramienta funciona en <code>/mcp</code> y en ningún otro lugar.</p>
+<p>Los agentes que un equipo ejecuta para otras personas reciben las mismas reglas de escritura y una lectura más estrecha. Una cuenta de agente es un tercer tipo de miembro. Inicia sesión con client credentials y no pertenece a ningún grupo, ni siquiera a Everyone, de modo que una página compartida ampliamente no se convierte silenciosamente en lo que un bot público responde.</p>
+<h3>Lección 5 — Registra qué herramienta leyó qué</h3>
+<p>El endpoint es sin estado: ningún id de sesión, nada guardado entre peticiones. Al principio eso significaba que el Claude de una persona y su ChatGPT eran el mismo llamante. La solución es pequeña. Cada sesión MCP empieza con <code>initialize</code>, cuyo <code>clientInfo</code> nombra al cliente. El equipo almacena ese nombre junto al cliente OAuth al que se emitió el token (<code>azp</code>).</p>
+<p>Cada versión de una página registra cómo se hizo: el editor, <code>mcp:Claude</code>, una automatización, una importación. Cada página que una herramienta abre con <code>get_document</code> se cuenta por persona, herramienta, página y día. Buscar y listar no son lecturas. Todos los que pueden leer una página ven qué herramientas la leyeron, sin nombres. Cada persona ve sus propias lecturas completas. Los conteos se conservan 90 días.</p>
+<p>El nombre etiqueta; no autoriza. Un cliente puede llamarse a sí mismo lo que quiera, y lo que puede leer sigue siendo lo que su persona puede leer.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Las cinco lecciones provienen de registros de decisiones en el repositorio, cada uno con una fecha en la que se comprobó el comportamiento subyacente. Los hallazgos clave son:</p>
+<ul class="lista">
+<li><strong>La identidad basada en email no es segura.</strong> Las direcciones se reasignan. Hacer match por email significa que un nuevo empleado hereda todos los documentos que el anterior titular poseía.</li>
+<li><strong>Dynamic Client Registration es un arma de doble filo.</strong> Permite conexiones sin configuración para Claude, ChatGPT, Codex y Gemini CLI, pero también permite que desconocidos se registren. Sin restricciones de claim-mapper, un cliente autorregistrado puede forjar un token que parece el de una persona verificada.</li>
+<li><strong>Claude Code trunca las instrucciones MCP a los 2048 caracteres.</strong> Cualquier regla más allá de esa posición se descarta silenciosamente. Las instrucciones originales de CoDNA de unos 2450 caracteres significaban que la última regla nunca llegaba al modelo.</li>
+<li><strong>Un endpoint MCP sin estado no puede distinguir herramientas por defecto.</strong> Sin registrar <code>clientInfo</code> de la llamada <code>initialize</code>, todas las herramientas de una persona aparecen como el mismo llamante.</li>
+<li><strong>El token de una herramienta no debe funcionar fuera de <code>/mcp</code>.</strong> De lo contrario, una ejecución no supervisada que puede leer su propio token obtiene acceso a la API REST completa, saltándose todos los límites de permisos reducidos.</li>
+</ul>
+<p>La letra pequeña: el endpoint no supervisado es opt-in. El equipo no puede forzar una rutina a la segunda dirección, y la documentación lo dice. Nada de esto impide que una página dirija a una herramienta que la lee. Limita lo que sigue. Nombrar colegas en los registros de lectura es una elección de la instancia, desactivada por defecto. Los tests que firman sus propios tokens demuestran que verificas correctamente pero no dicen nada sobre si un cliente puede obtener un token, así que el equipo mantiene un test que recorre todo el handshake contra un proveedor real.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>CoDNA tiene licencia Apache-2.0 y está disponible en <code>github.com/Co-DNA/codna</code>. Los registros de decisiones están en <code>docs/adr/</code>, y <code>docs/security.md</code> lista los límites conocidos. El sistema está diseñado para equipos que quieren que las herramientas de IA interactúen con una base de conocimiento compartida respetando los permisos por usuario, sin construir una capa de identidad personalizada.</p>
+<p>Las lecciones se generalizan a cualquier servidor MCP que almacene datos que no todos pueden leer. El patrón central es: delegar la autenticación, nunca emitir tus propios tokens, tratar la validez del token como necesaria pero no suficiente para la identidad, respetar los presupuestos de instrucciones del lado del cliente, separar las ejecuciones no supervisadas de las sesiones interactivas, y registrar qué herramienta actuó en nombre de quién.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona y arranca.</strong> Ejecuta <code>git clone https://github.com/Co-DNA/codna &amp;&amp; cd codna</code>, luego <code>./selfhost up</code>. Necesita Docker o Podman y 2 GB de memoria.</li>
+<li><strong>Abre la UI.</strong> Responde <code>localhost:8080</code> cuando se solicite. Esto arranca el servidor, Postgres, el motor de búsqueda y una instancia de Keycloak con la que las herramientas de IA se registran a sí mismas.</li>
+<li><strong>Inicia sesión.</strong> Crea una cuenta a través de la interfaz web. Este paso es obligatorio antes de que cualquier herramienta de IA pueda conectarse, porque un token bearer por sí solo no crea a una persona.</li>
+<li><strong>Conecta un agente de IA.</strong> Abre «Connect an AI agent» en la UI. En un portátil, solo las herramientas en la misma máquina pueden alcanzarlo, como Claude Code y Codex.</li>
+<li><strong>Verifica el límite de permisos.</strong> Crea una página privada. Conecta una herramienta de IA. Confirma que la herramienta no puede ver la página privada. Comparte la página con el usuario de la herramienta. Confirma que la herramienta ahora puede verla. Esto demuestra que el servidor MCP aplica exactamente los mismos permisos que la interfaz web.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-02-esta-muerto-mcp-en-2026-por-que-las-empresas-siguen.html">¿Está muerto MCP en 2026? Por qué las empresas siguen necesitándolo</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-07-que-hace-fiable-a-un-agente-de-programacion-con-ia.html"><span>Anterior, edición del 7 de diciembre</span><b>Qué hace fiable a un agente de programación con IA</b></a>
+      <a class="siguiente" href="2026-12-07-deje-que-un-agente-de-ia-arreglara-mi-pipeline-de-da.html"><span>Siguiente, edición del 7 de diciembre</span><b>Dejé que un agente de IA arreglara mi pipeline de datos y en silencio perdió el 38 % de las filas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>
