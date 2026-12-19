@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DraftBridge: puente entre borradores neuronales y reutilización de contexto para decodificación especulativa. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="50f26e7680cb" data-version="1" data-id="50f26e7680cb" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">19</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 19 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">DraftBridge: puente entre borradores neuronales y reutilización de contexto para decodificación especulativa</h1>
+      <p class="titulo-original" lang="en">DraftBridge: Bridging Neural Drafts and Context Reuse for Speculative Decoding</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.23924v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="50f26e7680cb" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="50f26e7680cb" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="50f26e7680cb" data-titulo="DraftBridge: puente entre borradores neuronales y reutilización de contexto para decodificación especulativa" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-draftbridge-puente-entre-borradores-neuronales-y-reu">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>597 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las salidas de grandes modelos de lenguaje en edición de código, reparación de programas y diálogo multidisco frequently copian pasajes largos del contexto de la solicitud. La <button type="button" class="glosario-termino" data-termino="speculative-decoding" aria-expanded="false">decodificación especulativa</button> reduce la latencia de inferencia haciendo que un generador de borradores económico proponga <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> que el modelo objetivo verifica en paralelo. Los generadores neuronales de borradores —como EAGLE-3, SWIFT, DFlash y CaDDTree— predicen un horizonte corto con un coste medible por paso de borrado. Los métodos basados en recuperación pueden proponer continuaciones largas con un coste casi nulo, pero solo cuando el prefijo actual de decodificación coincide con un punto de entrada en el contexto.</p>
+<p>El problema central es que unos pocos tokens recién generados pueden romper la coincidencia de prefijo que la redacción de borradores basada en recuperación necesita. Esto oculta una continuación reutilizable mucho más larga de la consulta. Los métodos híbridos existentes combinan recuperación con predicción neuronal, pero cada uno está construido en torno a un generador de borradores específico concreto. No existe una única regla que funcione de forma transversal entre modelos de borradores independientes, cabezales a nivel de características, métodos de salto de capas autoespeculativos y generadores de borradores de difusión por bloques.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>DraftBridge se adosa a un generador neuronal de borradores existente (el <strong>anfitrión</strong>) sin modificarlo. El anfitrión mantiene su generador de borradores, su presupuesto de verificación y su kernel de verificación. Cada ronda se desarrolla en tres pasos:</p>
+<p><strong>Paso 1 — Consultas condicionadas al borrador.</strong> DraftBridge toma prefijos del borrador del anfitrión y extiende consultas exactas en el prompt y en la salida confirmada. A partir del token raíz, sigue la ruta del hijo con mayor puntuación en el árbol de borradores. En cada ancla a lo largo de esta ruta, prueba los últimos <em>w</em> tokens para <em>w</em> ∈ {8, 6, 4} en orden decreciente, conservando el primer ancho que produce al menos una coincidencia. La fuente de recuperación es el prompt seguido de la salida confirmada hasta el momento en la solicitud actual. Un índice exacto sobre esta fuente devuelve hasta ocho posiciones donde aparece una consulta.</p>
+<p><strong>Paso 2 — Fusión de árboles.</strong> Las continuaciones recuperadas se adosan al prefijo que las localizó, formando rutas que pueden extenderse más allá del horizonte de predicción del anfitrión. Las rutas recuperadas y neuronales se fusionan en un único árbol de prefijo compartido. Una asignación best-first selecciona nodos por masa de aceptación estimada bajo un presupuesto común de verificación.</p>
+<p><strong>Paso 3 — Compuerta sensible al coste.</strong> Cuando la raíz ya coincide y la redacción de borradores resulta costosa en el anfitrión, DraftBridge omite el borrador por completo y envía la continuación recuperada sola. Esta decisión utiliza los tiempos de redacción de borradores y de verificación medidos durante la decodificación. Una regla fija, seleccionada sobre datos de desarrollo, sirve para todos los anfitriones.</p>
+<p>La interfaz del anfitrión es mínima: el anfitrión debe devolver un árbol de borradores con raíz en el token pendiente, con una log-probabilidad acumulada para cada nodo. Tanto los generadores de borradores en cadena como los generadores de borradores en árbol exponen esta misma interfaz.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Cargas de trabajo de reutilización de código.</strong> DraftBridge se probó sobre cinco anfitriones de cuatro familias de generadores de borradores (modelo de borrador independiente, EAGLE-3, SWIFT, DFlash y CaDDTree) sobre dos modelos objetivo de 8B (Llama-3.1-8B-Instruct y Qwen3-8B). En CanItEdit y HumanEvalFix, acelera las 20 configuraciones de modelo anfitrión–conjunto de datos con un factor de 1,05–3,83× sobre el anfitrión sin modificar. La aceleración máxima alcanza 8,73× sobre la decodificación autorregresiva en Llama-3.1-8B. La ganancia relativa es mayor donde el borrador nativo es más débil: SWIFT gana 1,813–3,831× y el modelo de borrador independiente gana 1,534–3,162×. Incluso los anfitriones más fuertes (DFlash y CaDDTree) aún ganan 1,052–1,528×.</p>
+<p><strong>Generación general.</strong> En el conjunto Spec-Bench (seis categorías de tarea, 560 turnos), DraftBridge acelera siete de diez configuraciones de modelo anfitrión hasta 1,15×, con ganancias que alcanzan hasta 1,17× en subtareas multidisco y fundamentadas en la entrada. En las tres configuraciones restantes de difusión por bloques, el rendimiento se mantiene en paridad con el anfitrión nativo.</p>
+<p><strong>Comparación con recuperación independiente.</strong> Con EAGLE-3, DFlash y CaDDTree, el anfitrión aumentado es más rápido que los cinco métodos de recuperación ejecutados de forma independiente. DraftBridge reduce el tiempo de pared en un 2,2–17,9 % relativo a SAM lookup en las 20 configuraciones de reutilización de código.</p>
+<p><strong>Por qué difieren las ganancias.</strong> La aceleración equivale a la ganancia de τ (tokens confirmados por paso de verificación) multiplicada por la ratio del tiempo de ronda nativo frente al aumentado. Los generadores de borradores rápidos (EAGLE-3, DFlash, CaDDTree) tienen ratios de coste de redacción de borradores frente a verificación de 0,12–0,22, por lo que las ganancias de τ se traducen directamente en aceleración de extremo a extremo. Los generadores de borradores lentos (SpS, SWIFT) tienen ratios de 0,90–2,90, y la compuerta sensible al coste omite casi todas las rondas con raíz coincidente posteriores al precalentamiento, haciendo sus rondas un 1,03–1,33× más baratas.</p>
+<p><strong>Letra pequeña.</strong> DraftBridge es una extensión de reutilización de contexto para una única solicitud. Sus ganancias dependen de la cantidad de texto reutilizable en el prompt y en la salida actual. Utiliza un preajuste a nivel de carga de trabajo para el límite de continuación λ (reutilización de código frente a texto general). La evaluación cubre decodificación codiciosa de solicitud única sobre dos modelos de 8B únicamente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>DraftBridge está dirigido a cargas de trabajo donde las salidas del LLM intercalan texto nuevo con pasajes ya presentes en el contexto: edición iterativa de código, reparación de programas, reutilización del historial de conversación y edición de archivos fuente. Está diseñado para adosarse como extensión de reemplazo directo a cualquier configuración existente de decodificación especulativa, independientemente de la familia del generador de borradores.</p>
+<p>Casos de uso clave incluyen:</p>
+<ul class="lista">
+<li><strong>Edición y reparación de código</strong>, donde las salidas copian pasajes largos de archivos de contexto.</li>
+<li><strong>Diálogo multidisco</strong>, donde turnos anteriores proporcionan continuaciones reutilizables.</li>
+<li><strong>Generación aumentada por recuperación</strong>, donde los documentos recuperados contienen texto que el modelo reproducirá.</li>
+</ul>
+<p>El método no requiere entrenamiento. Se adosa al generador de borradores existente del anfitrión, al presupuesto de verificación y al kernel de verificación. El único requisito es que el anfitrión exponga un árbol de borradores con log-probabilidades acumuladas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura un pipeline de decodificación especulativa</strong> con cualquier anfitrión compatible (p. ej., EAGLE-3 sobre Llama-3.1-8B-Instruct). Confirma la aceleración del anfitrión nativo sobre la decodificación autorregresiva en una tarea de reutilización de código como CanItEdit.</p>
+</li>
+<li>
+<p><strong>Adosa DraftBridge</strong> al anfitrión. No se necesitan cambios en el generador de borradores, el presupuesto de verificación ni el kernel. La fuente de recuperación es automáticamente el prompt más la salida confirmada para la solicitud actual.</p>
+</li>
+<li>
+<p><strong>Ejecuta la inferencia sobre una carga de trabajo de reutilización de código</strong> (p. ej., CanItEdit o HumanEvalFix) con DraftBridge activado. Compara la aceleración de extremo a extremo y τ (tokens confirmados por paso de verificación) frente al anfitrión nativo.</p>
+</li>
+<li>
+<p><strong>Observa el comportamiento de la compuerta.</strong> En generadores de borradores lentos (p. ej., SWIFT o un modelo de borrador independiente), comprueba que la compuerta sensible al coste omita los borradores cuando la raíz ya coincide. En generadores de borradores rápidos (p. ej., DFlash), verifica que τ aumenta sustancialmente mientras el coste de verificación se mantiene modesto.</p>
+</li>
+<li>
+<p><strong>Compara frente a la recuperación independiente.</strong> Ejecuta decodificación de búsqueda en el prompt (PLD) y SAM-Decoding sobre la misma carga de trabajo. Confirma que DraftBridge supera a ambos, ya que combina predicciones neuronales con recuperación en lugar de depender solo de la recuperación.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-11-zaya1-5-8b-diffusion-61-1-en-swe-bench-verified-y-de.html">ZAYA1.5-8B-Diffusion: 61,1 % en SWE-bench Verified y decodificación 2,1 veces más rápida</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-just-redefine-the-portal-freeing-agent-context-manag.html">Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-fly-sprites-como-entorno-de-ejecucion-sandboxed-para.html"><span>Anterior, edición del 16 de diciembre</span><b>Fly Sprites como entorno de ejecución sandboxed para Datasette Agent</b></a>
+      <a class="siguiente" href="2026-12-16-como-harbor-se-convirtio-en-el-estandar-para-evaluar.html"><span>Siguiente, edición del 16 de diciembre</span><b>Cómo Harbor se convirtió en el estándar para evaluar agentes de IA</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

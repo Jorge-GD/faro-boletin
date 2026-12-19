@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo Meesho usa IA para aprobar pull requests de bajo riesgo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b998739adf02" data-version="1" data-id="b998739adf02" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">36</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 36 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo Meesho usa IA para aprobar pull requests de bajo riesgo</h1>
+      <p class="titulo-original" lang="en">How Meesho lets AI clear low-risk pull requests</p>
+      <div class="acciones">
+  <a class="boton" href="https://openai.com/business/customer-stories/meesho-code-review-codex">Original en openai.com</a>
+  <button type="button" class="boton" data-fav="b998739adf02" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b998739adf02" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b998739adf02" data-titulo="Cómo Meesho usa IA para aprobar pull requests de bajo riesgo" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-como-meesho-usa-ia-para-aprobar-pull-requests-de-baj">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Tres cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>A medida que la IA escribe más código en toda la industria, un cambio puede parecer seguro en un servicio pero aún afectar a servicios que dependen de él. Meesho atiende a muchos clientes fuera de las grandes ciudades indias que compran en línea por primera vez, lo que hace que la fiabilidad sea crítica.</p>
+<p>Los bugs más difíciles de detectar en la revisión suelen estar fuera de las líneas que un ingeniero modificó. Un test que no puede fallar — por ejemplo, uno que asigna el mismo precio a todos los artículos — es fácil de pasar por alto porque nada se rompe visiblemente. Este riesgo crece a medida que los agentes de codificación escriben ellos mismos más parte de los tests.</p>
+<p>Meesho necesitaba un sistema que pudiera razonar sobre bases de código grandes, detectar problemas entre servicios y que aun así permitiera a los desarrolladores confiar en su output.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Meesho construyó mReview con GPT‑6.1 Sol y el Codex SDK. El sistema utiliza un pipeline multiagente:</p>
+<ol class="lista">
+<li>
+<p><strong>Agentes de detección</strong> leen el código que rodea un cambio, no solo el diff. Un agente busca errores de lógica, otro problemas de seguridad y un tercero regresiones de rendimiento. Estos agentes señalan posibles problemas incluso cuando tienen incertidumbre, porque omitir un bug cuesta más que una falsa alarma.</p>
+</li>
+<li>
+<p><strong>Agente de verificación</strong> comprueba cada hallazgo. Rastrea el cambio a través del código que lo llama y los servicios que interactúan con él. Si no puede señalar código concreto que respalde el hallazgo, mReview lo descarta de los comentarios del pull request.</p>
+</li>
+<li>
+<p><strong>Agente de deduplicación y selección</strong> combina hallazgos duplicados y selecciona los problemas más importantes. Solo los bloqueos y advertencias llegan al pull request.</p>
+</li>
+<li>
+<p><strong>Evaluación de riesgo</strong> evalúa cada pull request. Cuando hay incertidumbre, mReview asigna un nivel de riesgo más alto para que un ingeniero pueda revisarlo con más detalle.</p>
+</li>
+</ol>
+<p>Según Vibin Reddy (ingeniero principal en Meesho), la ventaja de GPT‑6.1 Sol es que Meesho puede permitirse que el modelo razone sobre problemas que abarcan grandes cantidades de código. «Puedes lanzarle problemas muy difíciles y también muchos datos, algo que antes era muy costoso y simplemente no escalaba», afirma.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Meesho rastrea dos métricas clave: la proporción de bugs que mReview detecta por sí solo y la proporción de sus comentarios que los desarrolladores resuelven. Para Vibin, la segunda medida es la señal más clara de confianza: «Sabemos que los desarrolladores confían en la herramienta solo si están resolviendo los comentarios.»</p>
+<p>En un ejemplo concreto, un pull request añadía precios de productos a un informe de analítica con un test destinado a verificar que cada precio coincidía con el artículo correcto. El test asignaba el mismo precio a todos los artículos, por lo que intercambiar dos artículos no cambiaría el resultado. mReview lo marcó como bloqueo. El ingeniero corrigió el test en segundos, antes de que el cambio se fusionara.</p>
+<p>mReview aprueba un pull request automáticamente solo cuando está clasificado como de bajo riesgo y todos los comentarios han sido resueltos. Los cambios de bajo riesgo avanzan más rápido, mientras que los revisores concentran su tiempo en cambios que podrían afectar a otros servicios.</p>
+<p>El sistema está deliberadamente sesgado hacia el recall en la fase de detección — señalando incluso problemas inciertos — pero la fase de verificación filtra de forma agresiva para mantener el ruido bajo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>mReview está diseñado para equipos que quieren revisión de código asistida por IA sin abrumar a los desarrolladores con falsos positivos. Es especialmente útil cuando los agentes de codificación generan tanto código como tests, ya que un test que no puede fallar es difícil de detectar manualmente.</p>
+<p>El sistema reserva la atención humana para cambios de mayor riesgo, lo que lo hace adecuado para organizaciones con bases de código grandes y muchos servicios interdependientes.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un repo pequeño multi-servicio</strong> con al menos dos servicios que compartan una dependencia (p. ej., un servicio de precios y un servicio de analítica).</li>
+<li><strong>Introduce un bug sutil</strong>: escribe un test que use el mismo valor para todas las entradas, haciéndolo imposible de fallar.</li>
+<li><strong>Ejecuta una pasada de detección</strong> con un modelo capaz (GPT‑6.1 Sol o similar) con un prompt para que revise el código circundante, no solo el diff. Pídele que identifique tests que en realidad no pueden fallar.</li>
+<li><strong>Añade un paso de verificación</strong>: pide al modelo que rastree el problema señalado a través del código que lo llama y confirme si la preocupación es real.</li>
+<li><strong>Mide la precisión</strong>: cuenta cuántos hallazgos sobreviven a la verificación frente a cuántos se descartan. Esto refleja el pipeline de mReview y te da una idea del compromiso entre recall y ruido.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-cloudflare-publica-en-open-source-su-skill-de-audito.html">Cloudflare publica en open source su skill de auditoría de seguridad</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-01-mas-agentes-menos-puntos-ciegos-como-funciona-la-rev.html">Más agentes, menos puntos ciegos: cómo funciona la revisión de código de GitHub Copilot</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-escalando-el-juicio-de-ingenieria-en-roblox-autonomi.html">Escalando el juicio de ingeniería en Roblox: autonomía segura en revisión de código con IA</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-langsmith-managed-agents-agentes-persistentes-con-cu.html"><span>Anterior, edición del 16 de diciembre</span><b>LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo</b></a>
+      <a class="siguiente" href="2026-12-16-guia-visual-de-busqueda-vectorial-filtrada-y-recall.html"><span>Siguiente, edición del 16 de diciembre</span><b>Guía visual de búsqueda vectorial filtrada y recall semántico con QBAT y SCaNN en AlloyDB</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

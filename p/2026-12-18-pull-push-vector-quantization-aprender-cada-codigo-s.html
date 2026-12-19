@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pull-Push Vector Quantization: aprender cada código sin pérdidas auxiliares. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="4966dd55d8f3" data-version="1" data-id="4966dd55d8f3" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">14</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 14 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Pull-Push Vector Quantization: aprender cada código sin pérdidas auxiliares</h1>
+      <p class="titulo-original" lang="en">Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.21769">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="4966dd55d8f3" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="4966dd55d8f3" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="4966dd55d8f3" data-titulo="Pull-Push Vector Quantization: aprender cada código sin pérdidas auxiliares" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-pull-push-vector-quantization-aprender-cada-codigo-s">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>560 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los generadores de imágenes autorregresivos (AR) representan las imágenes como secuencias de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> discretos producidos por un tokenizer VQ. El encoder del tokenizer mapea parches de imagen a vectores de características, y un cuantizador vectorial reemplaza cada vector de características por su código más cercano en un codebook aprendido. El codebook define el vocabulario visual que utilizan los modelos AR, por lo que su calidad es fundamental para el rendimiento de generación.</p>
+<p>La asignación al código más cercano no es diferenciable. La mayoría de los trabajos anteriores utiliza el estimador de derivada directa (straight-through estimator), que copia los gradientes desde la entrada del decoder hasta la salida del encoder. Esto permite que la pérdida de reconstrucción actualice el encoder y el decoder, pero <strong>no</strong> el codebook. Por tanto, el aprendizaje del codebook depende de pérdidas auxiliares:</p>
+<ul class="lista">
+<li><strong>Pérdida de codebook</strong> mueve cada código seleccionado hacia las características del encoder que le fueron asignadas.</li>
+<li><strong>Pérdida de compromiso</strong> atrae cada característica del encoder hacia su código seleccionado.</li>
+</ul>
+<p>Estas pérdidas auxiliares minimizan una distancia en el espacio del encoder, no la pérdida de reconstrucción. Los autores miden directamente la desalineación:</p>
+<ul class="lista">
+<li>El gradiente de la pérdida de codebook tiene una similitud coseno media con el gradiente de reconstrucción cercana a cero (0.08–0.16).</li>
+<li>El gradiente de la pérdida de compromiso apunta <strong>en contra</strong> del gradiente de reconstrucción para la mayoría de las características del encoder.</li>
+<li>Aplicar la actualización de la pérdida de codebook aumenta la pérdida de reconstrucción en la mayoría de las imágenes.</li>
+<li>Añadir la actualización de la pérdida de compromiso a la actualización del encoder también aumenta la pérdida de reconstrucción.</li>
+</ul>
+<p>Simplemente eliminar estas pérdidas tampoco funciona. Sin pérdidas auxiliares, la utilización del codebook cae al 19.8 % en IBQ, dejando la mayoría de los códigos sin usar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>PPVQ reemplaza la asignación dura al código más cercano con un esquema de suave-a-duro que transmite el gradiente de reconstrucción a cada código.</p>
+<p><strong>Paso directo.</strong> PPVQ calcula kernels gaussianos entre cada característica del encoder $z_i$ y todos los códigos ${\mathcal{C}_k}$:</p>
+<p>$$p_{i,k} = \frac{\exp!\big(-\frac{\tau}{2}\lVert z_i - \mathcal{C}<em>k\rVert^2\big)}{\sum</em>{j=1}^{K}\exp!\big(-\frac{\tau}{2}\lVert z_i - \mathcal{C}_j\rVert^2\big)}$$</p>
+<p>Se selecciona el código con la probabilidad de asignación más alta (one-hot), igualando el comportamiento estándar del código más cercano. El parámetro $\tau &gt; 0$ controla la nitidez. PPVQ normaliza L2 las características del encoder y los códigos, y utiliza $\tau = 1$.</p>
+<p><strong>Paso inverso.</strong> Un estimador de derivada directa copia el gradiente de reconstrucción desde la asignación one-hot hasta las probabilidades de asignación $p_{i,k}$. Dado que $p_{i,k}$ es diferenciable respecto tanto a la característica del encoder como a todos los códigos, el gradiente de reconstrucción se propaga simultáneamente al encoder y a todo el codebook.</p>
+<p><strong>Dinámica de atracción-repulsión.</strong> El gradiente crea una relación guiada por los datos entre códigos y características:</p>
+<ul class="lista">
+<li>Un código se <strong>atrae</strong> hacia una característica del encoder si seleccionar ese código reduciría la pérdida de reconstrucción.</li>
+<li>Un código se <strong>repela</strong> si seleccionarlo aumentaría la pérdida.</li>
+</ul>
+<p>Esto reemplaza tanto la pérdida de codebook como la pérdida de compromiso. Todo el tokenizer —encoder, codebook y decoder— se entrena solo con la pérdida de reconstrucción. Tampoco se necesita ninguna pérdida de entropía.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Calidad de reconstrucción.</strong> En ImageNet 256×256 con 16K códigos:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Método</th>
+<th>rFID</th>
+<th>Uso del codebook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IBQ</td>
+<td>1.374</td>
+<td>96 %</td>
+</tr>
+<tr>
+<td>PPVQ-IBQ</td>
+<td>1.341</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>FVQ</td>
+<td>1.306</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>PPVQ-FVQ</td>
+<td>1.269</td>
+<td>100 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con 262K códigos sobre el backbone FVQ, el rFID baja de 1.013 a 0.983. PPVQ reduce el rFID en todos los tamaños de codebook probados en ambos backbones. Entre los cuantizadores comparados, solo PPVQ aprende su codebook sin pérdidas auxiliares.</p>
+<p><strong>Calidad de generación.</strong> Los modelos AR condicionales por clase entrenados con tokens PPVQ superan a las líneas base:</p>
+<ul class="lista">
+<li>FVQ-L: el gFID baja de 2.958 a 2.825; el sFID baja de 6.462 a 6.278.</li>
+<li>IBQ-L: el gFID baja de 2.563 a 2.488.</li>
+</ul>
+<p>Cuando el tokenizer y el generador se entrenan conjuntamente con GEAR, PPVQ reduce el gFID entre un 18–30 % en comparación con IBQ.</p>
+<p><strong>Geometría del codebook.</strong> PPVQ produce códigos más uniformemente espaciados y un uso más equilibrado:</p>
+<ul class="lista">
+<li>La irregularidad de espaciado baja de 0.145 a 0.081 en FVQ y de 0.381 a 0.058 en IBQ.</li>
+<li>El uso efectivo sube de 0.904 a 0.952 en IBQ.</li>
+</ul>
+<p><strong>Transferencia <button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button>.</strong> En CelebA-HQ 256×256 (tokenizers entrenados en ImageNet, sin <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button>), PPVQ reduce el rFID en todas las configuraciones y mejora la utilización del codebook.</p>
+<p><strong>Letra pequeña.</strong> Los experimentos se centran en ImageNet a resolución 256×256 y en generación AR condicional por clase. No se han probado resoluciones mayores (p. ej., 1024×1024), datos de entrenamiento más grandes y diversos, ni generación condicional por texto. Los autores esperan que PPVQ sea aplicable a estos entornos sin modificación, ya que solo cambia el paso inverso del cuantizador.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>PPVQ es un reemplazo directo del cuantizador en cualquier tokenizer VQ que utilice actualmente pérdidas auxiliares de codebook o de compromiso. Está diseñado para:</p>
+<ul class="lista">
+<li><strong>Pipelines de generación de imágenes AR</strong> donde la calidad de los tokens afecta directamente al FID de generación.</li>
+<li><strong>Modelos multimodales unificados</strong> que procesan y generan imágenes mediante predicción del siguiente token.</li>
+<li><strong>Frameworks de entrenamiento conjunto tokenizer-generador</strong> como GEAR.</li>
+</ul>
+<p>El método no añade nuevos términos de pérdida ni nuevos hiperparámetros más allá de la nitidez del kernel $\tau$. Requiere normalización L2 de las características del encoder y de los códigos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Parte de un tokenizer VQ existente</strong> (p. ej., basado en FVQ o IBQ) entrenado en un conjunto de datos de imágenes pequeño.</li>
+<li><strong>Reemplaza el paso inverso del cuantizador.</strong> En lugar de la asignación al código más cercano con el estimador de derivada directa, calcula probabilidades de kernel gaussiano sobre todos los códigos usando $\tau = 1$ con características y códigos normalizados L2.</li>
+<li><strong>Aplica el estimador de derivada directa desde la selección one-hot hasta el vector de probabilidades.</strong> Esto transmite el gradiente de reconstrucción a todos los códigos.</li>
+<li><strong>Elimina todas las pérdidas auxiliares</strong> (pérdida de codebook, pérdida de compromiso, pérdida de entropía). Entrena con la pérdida de reconstrucción (más las pérdidas perceptual y adversarial si ya están presentes).</li>
+<li><strong>Supervisa la utilización del codebook.</strong> Con VQ estándar y sin pérdidas auxiliares, la utilización colapsa a ~20 %. Con PPVQ, todos los códigos deberían seguir en uso.</li>
+<li><strong>Compara el rFID</strong> en un conjunto de validación. Deberías observar una mejora pequeña pero consistente respecto al cuantizador de referencia.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-auraworld-arnes-de-agente-para-modelos-de-mundo-auto.html"><span>Anterior, edición del 18 de diciembre</span><b>AuraWorld: arnés de agente para modelos de mundo auto-evolutivos basados en código</b></a>
+      <a class="siguiente" href="2026-12-18-anthropic-lanza-claude-conjectures-catalogo-abierto.html"><span>Siguiente, edición del 18 de diciembre</span><b>Anthropic lanza Claude Conjectures: catálogo abierto de descubrimientos científicos generados con IA y $100M en becas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

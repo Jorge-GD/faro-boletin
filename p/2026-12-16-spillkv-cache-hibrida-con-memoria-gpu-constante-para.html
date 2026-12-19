@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SpillKV: caché híbrida con memoria GPU constante para contextos ilimitados. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="c75c761267bf" data-version="1" data-id="c75c761267bf" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">38</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 38 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">SpillKV: caché híbrida con memoria GPU constante para contextos ilimitados</h1>
+      <p class="titulo-original" lang="en">Forgetting Is Affordable When Information Is Recoverable: Unbounded-Context Hybrid LLMs with $O(1)$ GPU Memory</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.24831v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="c75c761267bf" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="c75c761267bf" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="c75c761267bf" data-titulo="SpillKV: caché híbrida con memoria GPU constante para contextos ilimitados" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-spillkv-cache-hibrida-con-memoria-gpu-constante-para">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1895 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las cachés de clave-valor (KV) convencionales crecen linealmente con la longitud del contexto T. A 4M de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, la caché KV por sí sola requiere 128 GiB en Qwen3.5-9B y 80 GiB en Qwen3.6-35B-A3B. Esto llena una GPU H100 de 80 GiB con una sola secuencia. Los modelos híbridos como Jamba y Qwen3.5/3.6 sustituyen la mayoría de las capas de atención por capas recurrentes de tamaño fijo, reduciendo el coste por token. Sin embargo, las capas de atención restantes siguen creciendo linealmente. Mientras tanto, los <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> rotatorios de posición (RoPE) y los métodos de reescalado de frecuencia como YaRN se degradan mucho más allá de las longitudes de contexto preentrenadas.</p>
+<p>Una heurística natural para cachés acotadas es retener los tokens que el estado recurrente predice peor, es decir, los tokens con grandes residuos de actualización. Los autores encuentran lo contrario en flujos multiaguja de 4K tokens. El relleno de prosa ordinaria produce errores de predicción mayores (0,465) que los hechos clave–valor insertados (0,390). Esta inversión del residuo significa que la sorpresa no marca la importancia, y la expulsión ingenua basada en el error de predicción selecciona los tokens equivocados.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>SpillKV divide la memoria en cuatro niveles por función. Tres niveles residen en HBM GPU de tamaño constante O(1) (73,5–76,9 MiB por solicitud durante el prefill). El cuarto nivel almacena la transcripción completa como texto plano en el host (~4–8 MB por 1M de tokens).</p>
+<p><strong>L0 (Memoria de trabajo).</strong> Cada capa de atención fija un prefijo corto de prompt sinks y mantiene una ventana deslizante de los últimos W = 256 tokens. Estos nunca se expulsan.</p>
+<p><strong>L1 (Memoria asociativa).</strong> Las capas recurrentes GDN comprimen el contexto más antiguo en una matriz de estado de tamaño fijo. Los autores adaptan estas capas mediante <button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button> de rango 16 sobre las proyecciones de entrada/salida de GDN y parámetros de decaimiento descongelados. En Qwen3.6-35B-A3B, esto añade solo 15,8 MB en BF16 (0,023 % de los parámetros del modelo). El entrenamiento usa una pérdida Dual-Mode Awakening que simultáneamente iguala al maestro original de atención completa y empuja la recurrencia a transportar información de largo alcance cuando la ventana de atención se recorta.</p>
+<p><strong>L2 (Memoria verbatim selectiva).</strong> Los tokens que salen de L0 se agrupan en páginas atómicas de 8 tokens. Un único enrutador de páginas compartido (469–731 KB) lee estados ocultos y 12 estadísticas agregadas de puerta de escritura/decaimiento de GDN para decidir qué páginas retener en una caché de víctimas acotada. Bajo un presupuesto nominal de 768 slots, L2 contiene hasta 63 páginas (504 tokens) para prompts estándar. El enrutador aplica una convolución centrada de 7 páginas para un scoring consciente del contexto.</p>
+<p><strong>L3 (Memoria externa).</strong> La transcripción completa se almacena como archivo de solo lectura en el host, buscable con comandos estándar de Unix/Python. Los extractos recuperados se añaden directamente a L0 sin recomputación de prefijo. El modelo aprende mediante aprendizaje por refuerzo con prefijo congelado a distinguir lo que recuerda de lo que ha desvanecido, respondiendo directamente cuando los hechos caben en la memoria GPU o buscando en L3 cuando no.</p>
+<p><strong>Manejo de posiciones.</strong> SpillKV extiende el desplazamiento de posiciones pre-RoPE de StreamingLLM a páginas L2 seleccionadas no contiguas. Esto permite un recall selectivo de 4M de tokens en posiciones RoPE nativas sin reentrenamiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>La capacidad general se preserva.</strong> Con atención completa, la adaptación Dual-Mode mejora ligeramente la media de las cinco tareas: de 82,50 % a 84,38 % (+1,88 pts) en 9B, y de 80,94 % a 83,13 % (+2,19 pts) en 35B-A3B. Bajo un presupuesto acotado de KV = 2048, ambos modelos mantienen medias comparables: 80,31 % en 9B (−2,19 pts) y 80,63 % en 35B-A3B (−0,31 pts).</p>
+<p><strong>El olvido sigue siendo recuperable a escala.</strong> En un control de recall de passkey de profundidad 9 y 4M emparejado en 9B, compact pre-RoPE logra un recall exacto en frontera de 8/9 (5/9 estricto) con memoria GPU plana. Sobre los mismos nueve flujos, 16× YaRN colapsa a 1/9. El modelo 9B desplaza adaptivamente las búsquedas de 1M de 0 % a 100 % a lo largo de 1–10.000 hechos.</p>
+<p><strong>La memoria selectiva refuerza agentes de largo horizonte.</strong> En 35B-A3B, SpillKV más que duplica LongMemEval frente a un agente de ventana deslizante equivalente (20,5 → 45,3 con KV ≤ 768, ~130× más pequeño que el KV Full-GQA de 100K).</p>
+<p><strong>Memoria GPU plana.</strong> De 1M a 4M de tokens, la memoria GPU pico asignada se mantiene plana en 17,03 GiB/dispositivo en 9B y 34,17 GiB/dispositivo en 35B-A3B. Por el contrario, el KV de atención completa solo crece de 32 a 128 GiB en 9B y de 20 a 80 GiB en 35B-A3B.</p>
+<p><strong>Letra pequeña.</strong> La búsqueda externa añade un turno de búsqueda y relectura (~16 ms de búsqueda en archivo del host). El sistema sigue siendo más débil que la atención completa O(T) en depuración holística de repositorios completos (9B ∞ Bench Code.Debug: 90,0 % sin herramientas Full GQA frente a 37,5 % para búsqueda O(1) de 4 rondas). La persistencia multi-turno de hechos releídos a lo largo de sesiones largas sigue sin medirse. Varios subconjuntos de benchmarks son de tamaño modesto (LongMemEval n = 24, Code.Debug n = 8). Los experimentos de serving validan el rendimiento en una sola H100, no el serving distribuido multi-GPU.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>SpillKV está dirigido a aplicaciones de largo horizonte donde el contexto crece hasta millones de tokens pero la memoria GPU es fija. Los casos de uso incluyen QA de documentos largos, agentes multi-sesión y repositorios de código que exceden la capacidad KV de una sola GPU. La arquitectura se aplica a backbones híbridos recurrentes–atención (ratio GDN-a-GQA de 3:1) como Qwen3.5 y Qwen3.6.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Carga un backbone híbrido.</strong> Comienza con Qwen3.5-9B en una sola H100 de 80 GiB. Confirma que el modelo tiene 24 capas GDN + 8 capas GQA y 49,5 MiB de estado recurrente fijo.</p>
+</li>
+<li>
+<p><strong>Configura el presupuesto de cuatro niveles.</strong> Establece N_max = 768 slots: 4 prompt sinks, W = 256 de ventana L0, y 63 páginas L2 (504 tokens). Verifica que la memoria GPU pico se mantenga en ~73,5 MiB para la caché durante el prefill.</p>
+</li>
+<li>
+<p><strong>Ejecuta una recuperación de aguja única de 128K.</strong> Inserta una passkey de 7 dígitos al 50 % de profundidad en un flujo de 128K tokens. Consulta al modelo sin herramientas. En 9B, compact pre-RoPE debería lograr un 100 % de precisión S-NIAH (10/10).</p>
+</li>
+<li>
+<p><strong>Escala a 4M de tokens.</strong> Extiende el flujo a 4.194.304 tokens con passkeys al 10 %–90 % de profundidad. Confirma memoria GPU plana en 17,03 GiB. Espera un recall exacto en frontera de 8/9 con compact pre-RoPE. Compara frente a 16× YaRN sobre los mismos flujos (espera 1/9).</p>
+</li>
+<li>
+<p><strong>Activa la búsqueda L3.</strong> Almacena la transcripción completa como texto en el host (~4–8 MB/1M tokens). Lanza una consulta cuyo hecho haya desbordado L2. Verifica que el modelo emite un comando de búsqueda, recupera el extracto y lo añade a L0 sin recomputación de prefijo. Mide la latencia de extremo a extremo (búsqueda en host ~16 ms más decodificación).</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-delta-softmax-attention-borrado-selectivo-de-claves.html">Delta-Softmax Attention: borrado selectivo de claves con memoria constante para contexto largo</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-escalado-de-kimi-k3-1-pro-en-amd-mi355x-con-inferenc.html">Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-guia-visual-de-busqueda-vectorial-filtrada-y-recall.html"><span>Anterior, edición del 16 de diciembre</span><b>Guía visual de búsqueda vectorial filtrada y recall semántico con QBAT y SCaNN en AlloyDB</b></a>
+      <a class="siguiente" href="2026-12-16-se-pueden-fiar-las-descargas-de-hugging-face-como-me.html"><span>Siguiente, edición del 16 de diciembre</span><b>¿Se pueden fiar las descargas de Hugging Face como métrica de éxito?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

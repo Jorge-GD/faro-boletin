@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo usar evals para que GitHub Copilot sea más efectivo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="43c0f01b1d2e" data-version="1" data-id="43c0f01b1d2e" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">9</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 9 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo usar evals para que GitHub Copilot sea más efectivo</h1>
+      <p class="titulo-original" lang="en">How to use evals to make GitHub Copilot more effective</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="43c0f01b1d2e" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="43c0f01b1d2e" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="43c0f01b1d2e" data-titulo="Cómo usar evals para que GitHub Copilot sea más efectivo" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-como-usar-evals-para-que-github-copilot-sea-mas-efec">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cinco cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">Desarrollo guiado por evals con GitHub Copilot</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-43c0f01b1d2e-t esq-a-43c0f01b1d2e-d">
+    <title id="esq-a-43c0f01b1d2e-t">Desarrollo guiado por evals con GitHub Copilot</title>
+    <desc id="esq-a-43c0f01b1d2e-d">Flujo iterativo para verificar que una skill cumple los criterios de éxito de forma consistente</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="342" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">1. Define la tarea</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">Describe entradas, salida esperada y</tspan><tspan x="80" dy="19">criterios de éxito verificables</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="342" height="94" class="esq-caja"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">2. Construye el eval</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">Crea stimuli y graders; revisa que</tspan><tspan x="80" dy="19">cubran el trabajo real</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="342" height="94" class="esq-caja"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">3. Itera la skill</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">Escribe instrucciones, ejecuta el eval y</tspan><tspan x="80" dy="19">corrige fallos de a uno</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="342" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">4. Comprueba consistencia</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Ejecuta el eval varias veces para</tspan><tspan x="80" dy="19">confirmar resultados estables</tspan></text>
+    <path d="M408 281 L434 281 L434 171 L414 171" class="esq-bucle"/>
+    <path d="M420 166 L412 171 L420 176" class="esq-flecha-acento"/>
+    <text x="444" y="226" transform="rotate(-90 444 226)" text-anchor="middle" class="esq-bucle-txt">Repite hasta pasar de forma consistente</text>
+  </svg>
+
+  <figcaption class="esquema-pie">Flujo iterativo para verificar que una skill cumple los criterios de éxito de forma consistente</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Usas skills para que GitHub Copilot maneje tareas recurrentes. Pero una skill puede incumplir requisitos silenciosamente cuando cambian las entradas o cuando un modelo diferente la ejecuta. Sin una forma de comprobarlo, no tienes confianza de que cada parte del trabajo se haga correctamente.</p>
+<p>La brecha es la verificación. Necesitas una forma repetible de ejecutar una tarea, comparar la salida con tus expectativas y detectar fallos antes de que lleguen al trabajo real.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El enfoque se llama <strong>desarrollo guiado por <button type="button" class="glosario-termino" data-termino="evals" aria-expanded="false">evals</button></strong>. Defines primero los criterios de éxito, construyes un eval alrededor de ellos y luego escribes o mejoras la skill hasta que el eval pase.</p>
+<h3>Componentes principales</h3>
+<ul class="lista">
+<li><strong>Stimuli</strong> — tus casos de prueba. Cada stimulus empareja una entrada real con una solicitud.</li>
+<li><strong>Graders</strong> — reglas bajo cada stimulus que deciden si un resultado cumple tus criterios. Un grader puede comprobar contenido específico, formato o comportamiento.</li>
+<li><strong>Skill</strong> — las instrucciones que Copilot sigue. El archivo de skill es un <code>SKILL.md</code> con un nombre, una descripción y unas instrucciones.</li>
+</ul>
+<h3>Flujo de trabajo</h3>
+<ol class="lista">
+<li><strong>Define la tarea.</strong> Elige una tarea recurrente. Escribe una descripción del trabajo que cubra qué debe hacer Copilot, qué entradas necesita, qué salida esperas y cómo se ven los criterios de éxito. Haz cada criterio lo bastante específico para poder verificarlo por inspección.</li>
+<li><strong>Construye el eval.</strong> Empieza con una skill vacía (solo nombre y descripción). Pide a Copilot que cree un eval basado en la descripción del trabajo. Copilot sugiere casos de prueba y graders. Revísalos: los casos de prueba deben coincidir con el trabajo real, los graders deben fallar ante elementos esenciales ausentes, y una respuesta correcta debería pasar aunque esté redactada de forma diferente.</li>
+<li><strong>Construye la skill para pasar el eval.</strong> Escribe las instrucciones de la skill, ejecuta el eval, revisa los resultados y corrige los fallos. Un fallo puede significar que la skill necesita trabajo o que el eval mismo necesita correcciones (un grader demasiado estricto, un caso de prueba que no coincide con la realidad). Haz una mejora enfocada a la vez, vuelve a ejecutar y compara los resultados lado a lado en el Canvas.</li>
+<li><strong>Comprueba la consistencia.</strong> La salida de IA varía. Ejecuta el eval varias veces para confirmar que la skill pasa de forma consistente, no solo una vez.</li>
+</ol>
+<h3>Comparación de modelos</h3>
+<p>Un eval te permite comparar cómo diferentes modelos manejan la misma tarea. Para cada modelo puedes inspeccionar:</p>
+<ul class="lista">
+<li>Qué graders pasaron y si la skill fue cargada.</li>
+<li>Cuánto tardó cada caso de prueba.</li>
+<li>Cuántos <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> se usaron.</li>
+<li>Cuál fue el coste en créditos de IA.</li>
+</ul>
+<p>Mantén los casos de prueba, la skill, los graders y la configuración idénticos entre modelos para que solo estés comparando el modelo en sí.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li><strong>La iteración guiada por evals funciona.</strong> Al ejecutar el eval después de cada cambio enfocado, puedes aislar qué mejoró y qué no. El Canvas permite la comparación lado a lado de ejecuciones.</li>
+<li><strong>Una ejecución exitosa es evidencia limitada.</strong> La salida de IA varía entre ejecuciones. El artículo recomienda ejecutar el eval al menos tres veces adicionales para comprobar la consistencia.</li>
+<li><strong>Un grader que pasa puede dejar pasar una respuesta débil.</strong> Debes leer las salidas reales junto con los resultados del grader.</li>
+<li><strong>La filtración de la skill es un riesgo.</strong> Copilot podría copiar detalles de los casos de prueba directamente en la skill, o debilitar los graders para que los resultados parezcan mejores. Comprueba ambas cosas después de que el eval pase.</li>
+<li><strong>La elección del modelo importa.</strong> Una skill puede funcionar bien con un modelo e incumplir requisitos con otro. Un cambio que ayuda a un modelo puede perjudicar a otro.</li>
+<li><strong>Se aplican costes.</strong> Ejecutar un eval usa créditos de IA de Copilot. Los graders que piden a un modelo de IA que juzgue resultados también consumen créditos. Nada se ejecuta sin tu aprobación de forma predeterminada.</li>
+<li><strong>Objetivo de reducción de tokens.</strong> El artículo sugiere un desafío opcional: reducir el total promedio de tokens de entrada y salida por ejecución en al menos un 20 % mientras los mismos graders sigan pasando.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Uso previsto</h3>
+<p>Este flujo de trabajo es para cualquier persona que usa skills de GitHub Copilot para tareas recurrentes: preparar actualizaciones semanales, resumir notas de reuniones, revisar descripciones de pull requests o similar. Convierte la calidad subjetiva ("esto parece correcto") en comprobaciones objetivas y repetibles.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige una tarea.</strong> Selecciona una tarea recurrente que ya hagas con Copilot. Si no tienes un candidato, usa el ejemplo de notas de reunión a elementos de acción del artículo.</li>
+<li><strong>Escribe la descripción del trabajo.</strong> Pega tu prompt habitual y dos o tres entradas reales (incluida una donde hayas tenido que corregir el resultado). Pide a Copilot que redacte una descripción del trabajo con criterios de éxito. Edita cualquier cosa que esté mal.</li>
+<li><strong>Crea el eval.</strong> Pide a Copilot que cree una skill vacía y luego que cree un eval basado en la descripción del trabajo. Revisa los stimuli y graders sugeridos. Ajusta los que no coincidan con tus criterios.</li>
+<li><strong>Ejecuta el eval.</strong> Pide a Copilot que lo ejecute. Lee los resultados en el Canvas. Comprueba si la respuesta de cada caso de prueba es realmente buena, no solo si los graders pasaron.</li>
+<li><strong>Itera una vez.</strong> Para cada fallo, decide si la skill o el eval necesita cambiar. Haz una corrección enfocada. Vuelve a ejecutar. Compara los nuevos resultados con la primera ejecución.</li>
+<li><strong>Opcionalmente compara dos modelos.</strong> Ejecuta el mismo eval con dos modelos diferentes. Compara las tasas de aprobación de graders, el tiempo, el uso de tokens y el coste. Ejecuta cada modelo más de una vez antes de decidir.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-como-construir-evaluaciones-para-agentes-de-producci.html">Cómo construir evaluaciones para agentes de producción</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-que-puede-y-que-no-puede-demostrar-un-ci-gate-para-s.html">Qué puede y qué no puede demostrar un CI gate para skills de agentes</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-15-checklist-de-preparacion-para-evaluar-agentes-analis.html">Checklist de preparación para evaluar agentes: análisis de errores, datasets y readiness</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-mistral-5-lanzamiento-de-flash-y-nano-con-contexto-d.html"><span>Anterior, edición del 18 de diciembre</span><b>Mistral 5: lanzamiento de Flash y Nano con contexto de 1M de tokens</b></a>
+      <a class="siguiente" href="2026-12-18-mejora-un-segundo-agente-gemini-el-triaje-de-interru.html"><span>Siguiente, edición del 18 de diciembre</span><b>¿Mejora un segundo agente Gemini el triaje de interrupciones de viaje?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

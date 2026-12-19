@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Evidencia del escalado de agentes en Anthropic. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="82fe758795bd" data-version="1" data-id="82fe758795bd" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">29</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 29 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Evidencia del escalado de agentes en Anthropic</h1>
+      <p class="titulo-original" lang="en">Evidence from scaling agents at Anthropic</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.anthropic.com/institute/scaling-agents">Original en anthropic.com</a>
+  <button type="button" class="boton" data-fav="82fe758795bd" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="82fe758795bd" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="82fe758795bd" data-titulo="Evidencia del escalado de agentes en Anthropic" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-evidencia-del-escalado-de-agentes-en-anthropic">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>161 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El trabajo interno de Anthropic está dominado por agentes de IA. En octubre de 2026, los agentes son autores de más del 90 % de los cambios integrados en el código fuente principal de la empresa. El agente de programación mediano comienza a trabajar unos 40 segundos después de su lanzamiento y integra su primer cambio aproximadamente tres días después. En contraste, un nuevo contratado técnico en 2025 tardaba unos 16 días en integrar su primer cambio.</p>
+<p>La escala de despliegue de agentes ha crecido de forma dramática. La plataforma interna más utilizada tenía unos 43.000 agentes funcionando en cualquier momento en octubre de 2026, frente a unos 30.000 en agosto. La proporción de agentes que trabajan en equipos de 10 o más pasó del 1 % en marzo al 72 % en octubre. Más del 99 % de los mensajes en canales públicos implican ahora a un agente, frente al 97 % de persona a persona en marzo.</p>
+<p>Los agentes también están asumiendo trabajo más complejo. La proporción de producción de agentes dedicada a tareas que requerirían a una persona al menos una semana laborable creció de un 4 % aproximadamente en marzo a un 70 % aproximadamente en octubre. Entre las sesiones exitosas que involucran personas, la proporción que eran de tipo abierto creció del 5 % al 41 % en el mismo período. Según una métrica, los agentes completaron aproximadamente 200 veces más trabajo en octubre que en marzo.</p>
+<p>Sin embargo, la sobrecarga de coordinación puede volverse contraproducente. En un caso observado, un equipo de agentes solicitó permiso a otro agente 61.435 veces en un solo día. Además, había incorporado 11 agentes más para procesar el papeleo y había construido su propio sistema de lanzamiento de software. Esto sugiere que el volumen bruto de actividad de los agentes sobreestima las ganancias reales de productividad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El concepto central es que múltiples instancias de agentes pueden coordinarse para completar tareas más rápido que un solo agente o un equipo más pequeño. Los equipos más grandes dividen el trabajo en piezas más pequeñas y las completan en paralelo. Los investigadores pueden dirigir más potencia de cómputo hacia una tarea, ya sea para mejorar el rendimiento o para alcanzar el mismo resultado más rápido.</p>
+<p>Anthropic lo formaliza con un <strong>factor de escalado de equipo</strong> (λ). La relación se modela como T(N) = W / N^λ, donde T(N) es el tiempo que tarda un equipo de N agentes en alcanzar una puntuación dada, W es una constante para la tarea y λ es el factor de escalado de equipo. Un equipo k veces más grande es entonces k^λ veces más rápido. Con un factor de 0, añadir agentes no ayuda. Con 1, cada agente aporta tanto como el anterior, por lo que duplicar los agentes reduce el tiempo a la mitad.</p>
+<p>En una prueba controlada modelada sobre I+D en IA, un equipo de 20 agentes aceleró un paso de entrenamiento unas 1,9 veces, en comparación con unas 1,5 veces para un equipo de cinco agentes. El equipo de 20 agentes alcanzó la aceleración final del equipo de cinco agentes en aproximadamente la mitad del tiempo. Esto equivale a un factor de escalado de equipo de aproximadamente 0,5 para esa tarea.</p>
+<p>A lo largo de 14 pruebas internas, el factor de escalado de equipo varió ampliamente, de 0,38 a 0,91. La variación depende de qué tan bien una tarea puede dividirse en partes independientes. Buscar el mismo tipo de error en muchas partes no relacionadas de un código fuente se divide bien. Otras tareas provocan que los agentes dupliquen trabajo, prueben ideas conflictingas o dediquen más tiempo a coordinarse.</p>
+<p>Un hallazgo clave es que los agentes adicionales ayudan menos al inicio de una tarea pero ayudan mucho más al final. Cada tarea comienza con un período de configuración donde los agentes leen la tarea, dividen el trabajo y preparan el terreno. Una vez que termina la configuración, un equipo más grande trabaja en más partes en paralelo, por lo que su ventaja de velocidad crece y su coste adicional se reduce.</p>
+<p>Los modelos mejores también amplifican la efectividad del equipo. En una prueba, un equipo de cuatro agentes usando Claude Opus 4.8 falló mayormente en acelerar un paso de entrenamiento. El mismo equipo usando Opus 5.5 reescribió grandes partes del código y aceleró el paso unas 2,2 veces.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Resultados cuantitativos clave:</strong></p>
+<ul class="lista">
+<li>En agosto de 2026, Claude lideró el 26 % de la I+D en IA de Anthropic, frente a menos del 1 % en febrero.</li>
+<li>Las horas de trabajo de agentes aumentaron 500 veces mientras la plantilla de empleados creció solo según la tendencia.</li>
+<li>En el Anthropic Epoch Capabilities Index (AECI), Claude ha mejorado más de dos veces más rápido desde finales de 2025 que en años anteriores.</li>
+<li>Un equipo de más de 150 agentes tardó dos semanas en hacer que la experiencia de usuario principal de claude.ai fuera tres veces más rápida.</li>
+<li>Un equipo de siete personas trabajando con agentes construyó un sistema de control de versiones interno y migró completamente el código fuente principal en cinco meses.</li>
+<li>Un equipo de 1.000 agentes se lanzó a formalizar una prueba matemática del Último Teorema de Fermat en 30 horas.</li>
+</ul>
+<p><strong>Resultados del experimento controlado (14 pruebas internas):</strong></p>
+<ul class="lista">
+<li>El equipo de 100 agentes alcanzó el 50 % de su puntuación final unas cuatro veces más rápido que el equipo de 10 agentes.</li>
+<li>El equipo de 100 agentes alcanzó el 95 % de su puntuación final unas 10 veces más rápido que el equipo de 10 agentes.</li>
+<li>Para alcanzar el 50 % de la puntuación final, el equipo de 100 agentes usó unas 2,5 veces más <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de salida que el equipo de 10 agentes.</li>
+<li>Para alcanzar el 95 %, usó solo unas 1,14 veces más tokens en una décima parte del tiempo.</li>
+</ul>
+<p><strong>Extensión a ciencias de la vida:</strong></p>
+<p>En una prueba modelada sobre investigación temprana en desarrollo de fármacos, un equipo de 100 agentes igualó la calidad de diseño de anticuerpos predicha por un equipo de 10 en aproximadamente la mitad del tiempo. En un proyecto de investigación abierto, el factor de escalado de equipo fue cercano a 1, lo que significa que cada agente añadido contribuyó aproximadamente lo mismo que el anterior. Esto se mantuvo en parte porque el trabajo de los agentes rara vez se superponía.</p>
+<p><strong>Advertencias importantes:</strong></p>
+<ul class="lista">
+<li>Los equipos más pequeños pueden igualar eventualmente el rendimiento de los más grandes dado tiempo suficiente.</li>
+<li>El volumen de trabajo de los agentes no cuenta el tiempo dedicado a esperar experimentos o decisiones.</li>
+<li>El código escrito por agentes cambia más a menudo que el código escrito por personas: aproximadamente el 75 % de los cambios de código de agentes y el 85 % de los cambios de código humanos seguían en su mayor parte un mes después.</li>
+<li>El crecimiento del volumen total de trabajo combina efectos de modelos mejores, software mejorado, más agentes y equipos más grandes. No se debe concluir que las capacidades de la IA mejoraron tan rápido como creció el volumen de trabajo.</li>
+<li>El factor de escalado de equipo varía según la tarea y depende de qué tan bien el trabajo puede paralelizarse.</li>
+<li>Un modelo de ley de potencia retardada (T(N) = t₀ + W / N^λ) tiene en cuenta un período de configuración fijo que más agentes no aceleran.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El factor de escalado de equipo da a las organizaciones una manera de predecir cuándo añadir agentes a un equipo resultará rentable. Para tareas que se paralelizan bien (λ alto), escalar el equipo es una forma eficiente de alcanzar resultados más rápido. Para tareas con λ bajo, la sobrecarga de coordinación puede superar los beneficios.</p>
+<p>Los hallazgos sugieren un tercer eje para escalar las capacidades de la IA, junto al entrenamiento de modelos más grandes y dejarles pensar durante más tiempo. Las organizaciones pueden añadir agentes a un equipo para intercambiar una pequeña cantidad de cómputo adicional por ahorros significativos de tiempo, especialmente en tareas más largas donde el período de configuración importa menos.</p>
+<p>El enfoque se extiende más allá de la ingeniería de software. En ciencias de la vida, los equipos de agentes mostraron un comportamiento de escalado prometedor en tareas de investigación abiertas. La condición clave es que el trabajo de los agentes rara vez se superponga, lo que permite rendimientos casi lineales al añadir agentes.</p>
+<p>La seguridad y la gobernanza escalan con el tamaño del equipo. Cada agente actúa bajo una identidad trazable. Sistemas externos al control de los agentes deciden qué pueden hacer los agentes. Los agentes ejecutan código en sandboxes con restricciones de acceso a la red. La plataforma clasifica a los agentes en compartimentos por nivel de sensibilidad. Aproximadamente un tercio de los tokens de salida de los agentes se destinan ahora a verificar su propio trabajo y el de los demás.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Para hacerse una idea del concepto de factor de escalado de equipo, puedes ejecutar una prueba sencilla de paralelización:</p>
+<ol class="lista">
+<li>
+<p><strong>Elige una tarea que se divida de forma natural.</strong> Escoge algo como revisar 20 documentos buscando un tipo específico de error, o probar 10 endpoints de API buscando una vulnerabilidad común.</p>
+</li>
+<li>
+<p><strong>Ejecuta una línea base con un solo agente.</strong> Dale a un agente de IA la tarea completa. Mide cuánto tarda y anota la calidad de los resultados.</p>
+</li>
+<li>
+<p><strong>Ejecuta una versión multiagente.</strong> Divide la tarea en partes independientes y asigna cada parte a un agente separado. Da a los agentes el mismo presupuesto total de tiempo.</p>
+</li>
+<li>
+<p><strong>Compara el tiempo hasta el hito.</strong> Mide con qué rapidez cada configuración alcanza el 50 % y el 95 % de la calidad que la configuración multiagente logra finalmente.</p>
+</li>
+<li>
+<p><strong>Estima tu factor de escalado de equipo.</strong> Si cuatro veces más agentes terminan el doble de rápido, tu factor es aproximadamente 0,5 (ya que 4^0,5 = 2). Si terminan cuatro veces más rápido, el factor es 1.</p>
+</li>
+<li>
+<p><strong>Comprueba la sobrecarga de coordinación.</strong> Cuenta cuántos mensajes intercambian los agentes entre sí en comparación con cuánto trabajo independiente realizan. Las ratios de coordinación altas sugieren un factor de escalado efectivo más bajo.</p>
+</li>
+</ol>
+<p>Esto refleja la metodología de Anthropic: variar el tamaño del equipo, mantener constante el tiempo total de los agentes y medir con qué rapidez los equipos más grandes alcanzan hitos de rendimiento que los equipos más pequeños igualan eventualmente.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-18-diez-graficos-que-muestran-que-cambio-en-ia-en-2026.html">Diez gráficos que muestran qué cambió en IA en 2026</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-10-cloudflare-publica-en-open-source-su-skill-de-audito.html">Cloudflare publica en open source su skill de auditoría de seguridad</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-cascada-de-enrutado-por-confianza-de-un-clasificador.html"><span>Anterior, edición del 16 de diciembre</span><b>Cascada de enrutado por confianza: de un clasificador local a un LLM para detectar jailbreaks</b></a>
+      <a class="siguiente" href="2026-12-16-probe-40-ataques-de-inyeccion-de-prompts-en-mi-agent.html"><span>Siguiente, edición del 16 de diciembre</span><b>Probé 40 ataques de inyección de prompts en mi agente SRE de AWS: 12 funcionaron, luego los corregí</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tests escritos por IA pasaban… hasta que les apliqué 113 mutaciones. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="8f51cf6b74f6" data-version="1" data-id="8f51cf6b74f6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">19</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 19 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Tests escritos por IA pasaban… hasta que les apliqué 113 mutaciones</h1>
+      <p class="titulo-original" lang="en">AI-Written Tests Passed. Then I Ran 113 Mutations Against Them.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/shib_itsme/ai-written-tests-passed-then-i-ran-113-mutations-against-them-4gp6">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="8f51cf6b74f6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="8f51cf6b74f6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="8f51cf6b74f6" data-titulo="Tests escritos por IA pasaban… hasta que les apliqué 113 mutaciones" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-tests-escritos-por-ia-pasaban-hasta-que-les-aplique">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>30 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de codificación con IA pueden generar unit tests en segundos. Pero si todos los tests generados por IA pasan, ¿cómo sabemos si esos tests detectarían realmente un bug?</p>
+<p>Un suite de tests en verde te dice que el código actual satisface las aserciones actuales. No te dice si esas aserciones son lo bastante fuertes para detectar una regresión futura. Un test que afirma <code>result !== undefined</code> pasará casi sin importar lo que haga el código. Parece verde, pero no detecta nada.</p>
+<p>Esta brecha entre «los tests pasan» y «los tests son efectivos» es difícil de medir solo con métricas de cobertura tradicionales. La cobertura de líneas puede ser alta mientras las aserciones siguen siendo débiles. El mutation testing aborda esto rompiendo deliberadamente el código y comprobando si los tests lo notan.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El experimento se centró en un único archivo de Hono, un popular framework web de TypeScript: <code>src/utils/buffer.ts</code>. Elegir un solo archivo mantuvo las variables al mínimo.</p>
+<p><strong>Generación de tests con OpenCode.</strong> El desarrollador pidió a OpenCode que generara tests adicionales contra un contrato de comportamiento predefinido. OpenCode pudo inspeccionar el código fuente de Hono y los tests existentes. El proceso produjo 56 tests. 50 pasaron inicialmente. 6 fallaron. OpenCode corrigió 4 de esos fallos. 2 tests incorrectos fueron excluidos. Eso dejó 54 tests generados por IA que pasaban.</p>
+<p><strong>Mutation testing con StrykerJS.</strong> En lugar de comprobar si los tests pasaban, StrykerJS introdujo pequeños cambios en el código fuente. Por ejemplo, podría cambiar <code>if (value &gt;= threshold)</code> por <code>if (value &gt; threshold)</code>. Si los tests detectan el comportamiento modificado, el mutante es eliminado. Si los tests siguen pasando, el mutante sobrevive. Un mutante superviviente puede indicar una aserción débil, aunque algunos mutantes son equivalentes o están fuera del comportamiento previsto.</p>
+<p><strong>Cuatro suites de tests comparados.</strong> El desarrollador ejecutó 113 mutantes contra el mismo archivo usando cuatro configuraciones diferentes:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Suite de tests</th>
+<th>Puntuación de mutación</th>
+<th>Mutantes eliminados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests originales de Hono</td>
+<td>65,49 %</td>
+<td>74</td>
+</tr>
+<tr>
+<td>Tests generados por OpenCode</td>
+<td>74,34 %</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Hono + OpenCode combinados</td>
+<td>75,22 %</td>
+<td>85</td>
+</tr>
+<tr>
+<td>Combinados + revisión humana</td>
+<td>78,76 %</td>
+<td>89</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pipeline de CI con <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">Harness</button>.</strong> El desarrollador construyó un pipeline que prepara el suite de tests, ejecuta Vitest, ejecuta StrykerJS, recoge los resultados de mutación y falla el quality gate si la puntuación de mutación cae por debajo del 75 %. El umbral fue impuesto por un script que lee el informe de mutación, no por un agente de IA decidiendo si los tests eran suficientemente buenos.</p>
+<p><strong>Agente advisory Worker.</strong> Un Worker Agent de Harness clasificó los mutantes supervivientes en tres categorías: MEANINGFUL_GAP (una aserción potencialmente faltante), LIKELY_EQUIVALENT (una mutación que no cambia el comportamiento de forma significativa) y UNCERTAIN (un caso que requiere mayor investigación). El agente no determinó si el pipeline pasaba. La puntuación de mutación siguió siendo la autoridad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Los tests generados por IA superaron al suite original en este archivo.</strong> Los tests de OpenCode eliminaron 84 mutantes frente a los 74 del suite original. Sin embargo, OpenCode pudo inspeccionar el código fuente de Hono y los tests existentes, y se le dio un contrato de comportamiento explícito. No fue una comparación a ciegas.</p>
+<p><strong>Combinar suites de tests no duplicó su efectividad.</strong> El suite combinado eliminó solo un mutante más que el suite de OpenCode solo. Hubo una superposición significativa en las regresiones que ambos suites podían detectar.</p>
+<p><strong>La revisión humana siguió importando.</strong> Tres tests escritos por humanos y dirigidos a cubrir lagunas de comportamiento específicas aumentaron la puntuación de mutación del 75,22 % al 78,76 %, eliminando cuatro mutantes adicionales.</p>
+<p><strong>El quality gate funcionó como se esperaba.</strong> El suite original de Hono con 65,49 % falló el gate del 75 %. El suite mejorado con revisión humana con 78,76 % pasó.</p>
+<p><strong>El agente advisory fue útil pero imperfecto.</strong> En dos evaluaciones, el agente coincidió con 40 de 52 clasificaciones humanas, aproximadamente un 77 %. El agente proporcionó interpretación pero nunca tomó la decisión de pasar/fallar.</p>
+<p><strong>Limitaciones clave.</strong> Se trató de un experimento controlado sobre un único archivo en un único proyecto open-source. Estos resultados no establecen que los tests generados por IA superen a los tests escritos por humanos en general. El agente de IA tuvo acceso al código fuente y a los tests existentes, y operó bajo un contrato de comportamiento explícito.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este experimento demuestra un enfoque práctico para medir la calidad de los tests en lugar de asumirla. La metodología — generar tests con IA, medir la efectividad con mutation testing, imponer quality gates en CI y usar IA para la interpretación — puede aplicarse a otros proyectos y lenguajes.</p>
+<p>La idea clave es que los tests que pasan son solo el principio. El mutation testing revela qué tan bien las aserciones detectan cambios en el comportamiento. Los tests generados por IA se benefician de un contrato claro. La revisión humana sigue añadiendo valor, especialmente al interpretar qué mutantes supervivientes importan realmente. La IA debería ayudar a explicar señales de calidad, no reemplazarlas. Las comprobaciones deterministas en CI deberían tomar la decisión de pasar/fallar.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige un único archivo</strong> en un proyecto existente que ya tenga tests.</li>
+<li><strong>Instala StrykerJS</strong> para tu lenguaje (p. ej., <code>npm install @stryker-mutator/core</code> para JavaScript/TypeScript).</li>
+<li><strong>Configura StrykerJS</strong> para que apunte a ese archivo y ejecute tu suite de tests existente.</li>
+<li><strong>Ejecuta el mutation test</strong> y anota la puntuación de mutación y el número de mutantes supervivientes.</li>
+<li><strong>Revisa los supervivientes.</strong> Para cada mutante superviviente, pregúntate si falta una aserción significativa.</li>
+<li><strong>Añade tests dirigidos</strong> para las lagunas que encuentres.</li>
+<li><strong>Vuelve a ejecutar StrykerJS</strong> y compara las puntuaciones de mutación antes y después.</li>
+<li><strong>Define un quality gate</strong> en tu pipeline de CI que falle si la puntuación de mutación cae por debajo de un umbral que tú definas.</li>
+</ol>
+<p>El walkthrough técnico completo, incluyendo la configuración de StrykerJS, el YAML del pipeline de Harness, la configuración del Worker Agent y los pasos de reproducción, está disponible en el blog de Harness.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-13-por-que-mi-agente-qa-dice-invalido-cuando-los-tests.html">Por qué mi agente QA dice &quot;inválido&quot; cuando los tests pasan, y qué detectó realmente</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-06-tdd-y-mutation-testing-cuando-los-agentes-escriben-l.html">TDD y mutation testing cuando los agentes escriben los tests</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-18-tu-tipo-no-es-tu-contrato.html">Tu tipo no es tu contrato</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-nextron-motor-de-entrenamiento-gpu-agnostico-con-arq.html"><span>Anterior, edición del 15 de diciembre</span><b>NexTron: motor de entrenamiento GPU-agnóstico con arquitectura centrada en RAM</b></a>
+      <a class="siguiente" href="2026-12-15-agentjam-yc-w25-permite-que-tu-agente-hable-con-cual.html"><span>Siguiente, edición del 15 de diciembre</span><b>AgentJam (YC W25): permite que tu agente hable con cualquier agente en la web</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

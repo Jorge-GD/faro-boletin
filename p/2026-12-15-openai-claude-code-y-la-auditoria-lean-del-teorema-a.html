@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OpenAI, Claude Code y la auditoría Lean del teorema abc de MIT: 448K líneas y un test fallido. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="597072ce9380" data-version="1" data-id="597072ce9380" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">10</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 10 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">OpenAI, Claude Code y la auditoría Lean del teorema abc de MIT: 448K líneas y un test fallido</h1>
+      <p class="titulo-original" lang="en">OpenAI math and Claude Code: inside MIT&#x27;s abc and Riemann Lean audit</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/axrisi/openai-math-and-claude-code-inside-mits-abc-and-riemann-lean-audit-1ijn">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="597072ce9380" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="597072ce9380" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="597072ce9380" data-titulo="OpenAI, Claude Code y la auditoría Lean del teorema abc de MIT: 448K líneas y un test fallido" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-openai-claude-code-y-la-auditoria-lean-del-teorema-a">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>145 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La conjetura $abc$, propuesta por David Masser y Joseph Oesterlé en la década de 1980, establece que para todo real $\varepsilon &gt; 0$, solo existen finitos tríos coprimos $(a, b, c)$ con $a + b = c$ que satisfagan $c &gt; \operatorname{rad}(abc)^{1+\varepsilon}$. En agosto de 2012, Shinichi Mochizuki publicó más de 500 páginas reclamando una prueba mediante la teoría de Teichmüller interuniversal. Seis años después, el medallista Fields Peter Scholze y Jakob Stix identificaron un vacío irremediable en el Corolario 3.12. La matemática pura permaneció en un estancamiento de 14 años.</p>
+<p>La Hipótesis de Riemann Extendida (ERH) para funciones zeta de Dedekind es una generalización cuyo caso para los números racionales implica la clásica Hipótesis de Riemann del Milenio Clay. Ambas conjeturas se encuentran entre los problemas abiertos más importantes de la teoría de números.</p>
+<p>El 7 de diciembre de 2026, el matemático de Anthropic Levent Alpöge anunció en X que él y un colega habían usado Claude para demostrar $abc$ y ERH, publicando 41 declaraciones Lean sin demostrar que terminaban en <code>sorry</code>. Cinco días después, OpenAI lanzó 12 PDFs completados junto con módulos Lean compilados — un preprint de 82 páginas sobre la conjetura $abc$, un preprint de 145 páginas sobre ERH y ocho artículos sobre transcendencia. El catálogo más amplio contiene ahora 748 manuscritos en 379 familias, con aproximadamente un 42 % formalizados en Lean.</p>
+<p>El problema práctico: ¿cómo se verifica una prueba generada por máquina de una conjetura centenaria cuando el texto se extiende a cientos de páginas y ningún humano ha terminado de leerlo?</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Pipeline de generación de pruebas</h3>
+<p>Un modelo interno no revelado de OpenAI promedió 3 horas de cómputo de razonamiento de ChatGPT Pro por resultado. El modelo evolucionó un marco de teoría de complejidad desarrollado originalmente para geometría tensorial — incluyendo una cota inferior de $9/4$ sobre el exponente de multiplicación de matrices — hacia geometría tensorial aritmética. Aplicó este marco a la conjetura de Schanuel, $abc$, la conjetura de Vojta y ERH.</p>
+<p>En el manuscrito de 82 páginas sobre $abc$, OpenAI define una torre exponencial base dos $\operatorname{tow}<em>0(t) = t$ y $\operatorname{tow}</em>{j+1}(t) = 2^{\operatorname{tow}_j(t)}$, establece $N = 1 + \lceil 1/\varepsilon \rceil$, y demuestra:</p>
+<p>$$c \leq \max{\operatorname{tow}_6(10^{15} \cdot N),\; \operatorname{rad}(abc)^{1+\varepsilon}}$$</p>
+<p>La cota $\operatorname{tow}_6(10^{15} \cdot N)$ es una torre de potencias de seis niveles de doses. El archivo Lean <code>EffectiveABC.lean</code> también demuestra que las funciones recursivas primitivas calculan el multiplicador óptimo y enumeran cada trío maximizador para $\varepsilon = p/q &gt; 0$ racional.</p>
+<h3>Arquitectura de verificación</h3>
+<p>Andrew Sutherland del MIT utilizó Claude Code para orquestar un pipeline de verificación aislado en un servidor AWS AMD EPYC 9R45 de 192 núcleos sin acceso a red. El pipeline comprobó múltiples vectores de ataque:</p>
+<ul class="lista">
+<li><strong>Integridad de Mathlib</strong>: La comparación de identidad de bytes contra una copia prístina confirmó 8 directorios idénticos tanto para ERH como para $abc$.</li>
+<li><strong>Auditoría de axiomas</strong>: <code>#print axioms</code> sobre los teoremas objetivo confirmó únicamente axiomas estándar (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) con cero dependencias de <code>sorryAx</code>. ERH usó 5 axiomas estándar; $abc$ usó 11.</li>
+<li><strong>Reproducción con kernels independientes</strong>: Seis verificadores — <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>lean4lean</code>, <code>nanoda</code>, <code>con-leche</code> y <code>con-ron</code> — reprodujeron los 2.008 módulos (1.081 módulos / 199.784 líneas para ERH; 1.189 módulos / 248.201 líneas para $abc$). Todos pasaron.</li>
+<li><strong>Pruebas del comparador</strong>: <code>lake comparator</code> v4.36.0 y el comparador independiente v4.34.0 verificaron la consistencia reto-solución.</li>
+</ul>
+<p>Michael Rubinstein de Waterloo confirmó ERH de forma independiente con Claude Code, verificando las 820.536 declaraciones de ERH + Mathlib en <code>lean4lean</code>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Lo que pasó</h3>
+<p>Los cinco kernels Lean independientes aceptaron todos los módulos de ambas conjeturas. Las compilaciones en sandbox se completaron con cero errores: 210 segundos para ERH, 287 segundos para $abc$. No existen marcadores <code>sorry</code> dentro de las soluciones compiladas. Las advertencias <code>sorry</code> que aparecen en algunas tablas provienen exclusivamente de compilar archivos de especificación de retos de forma aislada.</p>
+<h3>El fallo del comparador</h3>
+<p>Uno de los cuatro retos de $abc$ — <code>MinimalFourTermException</code> — falló tanto <code>lake comparator</code> v4.36.0 como el comparador independiente v4.34.0 con código de salida 1. La causa: la búsqueda de type-class de Lean sintetizó un testigo auxiliar (<code>instIsPrimePolyIdeal</code>) que demuestra que un ideal polinómico es primo. Diferentes imports auxiliares en el ámbito provocaron que la búsqueda de instancias encontrara un término de prueba de 7.881 caracteres en el archivo del reto frente a un término de prueba de 7.688 caracteres en la solución. El comparador exige constantes dependientes con identidad de bytes incluyendo términos de prueba, por lo que rechazó la coincidencia.</p>
+<p>Bajo la irrelevancia de pruebas de Lean, dos pruebas cualesquiera del mismo <code>Prop</code> son definicionalmente iguales y no pueden alterar la declaración del teorema. Los cinco kernels y los verificadores de comparación de declaraciones (<code>con-leche --compare</code>, <code>con-ron --compare</code>) aceptaron <code>MinimalFourTermException</code> (pasan: 8).</p>
+<h3>La cuestión sin resolver</h3>
+<p>Sutherland añadió una advertencia al inicio de ambas páginas de estado del MIT: <em>"Las declaraciones verificadas son las de los archivos de retos de OpenAI; si dicen lo que afirman los artículos es una cuestión separada, no resuelta por estas comprobaciones."</em></p>
+<p>Los kernels solo garantizan que las conclusiones se siguen de las definiciones del archivo de reto — 116 líneas usando <code>RiemannHypothesis</code> de Mathlib para ERH, hasta 382 líneas de definiciones personalizadas de codificación de curvas en <code>MinimalFourTermException.lean</code>. Si esas definiciones codifican fielmente las afirmaciones matemáticas de las 467 páginas de texto sigue siendo una cuestión de juicio humano. OpenAI califica el repositorio como "datos de investigación en bruto", y un error de signo del 7 de octubre de 2026 ya obligó a retirar tres manuscritos.</p>
+<p>Abhishek Saha de la Queen Mary University of London, tras leer el artículo sobre ERH, lo describió como si leyera "un sueño psicodélico conjurado por una IA superhumana, con escasa semejanza con las matemáticas humanas reconocibles".</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Implicaciones para la investigación en IA verificable</h3>
+<p>Esta publicación demuestra que los sistemas de IA pueden generar pruebas formales de problemas abiertos mayores a escala, y que la verificación con kernels independientes puede confirmar la corrección en horas en lugar de años. El pipeline de verificación que construyó Sutherland — sandbox aislado, comprobaciones de identidad de bytes, auditoría de axiomas, reproducción multi-kernel — es una plantilla reutilizable para auditar cualquier envío en Lean.</p>
+<p>El fallo de <code>MinimalFourTermException</code> aporta una lección concreta de ingeniería: el hashing sintáctico del AST es demasiado frágil para tipos dependientes. Los comparadores automáticos de pruebas deben comparar declaraciones módulo irrelevancia de pruebas, no identidad de bytes de los términos de prueba.</p>
+<p>El cuello de botella se ha desplazado. La comprobación con kernels elimina la laboriosa verificación de pruebas. El trabajo restante es la auditoría humana de especificaciones: confirmar que las declaraciones formalizadas en Lean expresan realmente las afirmaciones matemáticas pretendidas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Puedes reproducir los pasos centrales de verificación en cualquier máquina con Lean 4 instalado:</p>
+<ol class="lista">
+<li><strong>Clona el repositorio</strong> en el commit <code>0a7d702ba75d</code> desde <code>github.com/openai/math</code>.</li>
+<li><strong>Compila ERH</strong>: Ejecuta <code>lake build</code> dentro del directorio <code>erh/</code>. Confirma cero errores y cero advertencias <code>sorry</code> en los módulos de la solución.</li>
+<li><strong>Audita los axiomas</strong>: Ejecuta <code>#print axioms ExtendedRiemannHypothesis</code> en un archivo Lean que importe la solución de ERH. Verifica que solo aparezcan <code>propext</code>, <code>Classical.choice</code> y <code>Quot.sound</code>.</li>
+<li><strong>Reproduce la discrepancia del comparador</strong>: Compila <code>MinimalFourTermException</code> con <code>lake comparator</code> v4.36.0. Observa el fallo con salida 1 en <code>instIsPrimePolyIdeal</code>. Luego ejecuta <code>con-leche --compare</code> sobre el mismo par y observa que pasa.</li>
+<li><strong>Inspecciona la diferencia de longitud del término de prueba</strong>: Usa <code>#eval</code> o <code>#check</code> para medir el término de instancia sintetizado para <code>instIsPrimePolyIdeal</code> bajo distintos ámbitos de imports. Confirma la discrepancia entre 7.881 y 7.688 caracteres.</li>
+</ol>
+<p>Este ejercicio toma aproximadamente 15 minutos en una máquina moderna e ilustra tanto la potencia como la fragilidad de los comparadores automáticos de pruebas actuales.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-verificacion-independiente-de-las-demostraciones-lea.html">Verificación independiente de las demostraciones Lean del teorema de subespacio invariante asistidas por Claude</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-verificacion-independiente-de-las-demostraciones-lea.html">Verificación independiente de las demostraciones Lean del teorema de subespacio invariante asistidas por Claude</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-13-openai-publica-pruebas-verificadas-con-lean-de-la-co.html">OpenAI publica pruebas verificadas con Lean de la conjetura abc, la conjetura de Schanuel y la hipótesis de Riemann extendida</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-los-8-ajustes-de-claude-code-que-estoy-usando-ahora.html"><span>Anterior, edición del 15 de diciembre</span><b>Los 8 ajustes de Claude Code que estoy usando ahora mismo</b></a>
+      <a class="siguiente" href="2026-12-15-el-firewall-de-paquetes-de-github-ahora-tambien-cubr.html"><span>Siguiente, edición del 15 de diciembre</span><b>El firewall de paquetes de GitHub ahora también cubre paquetes Python de PyPI</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Delta-Softmax Attention: borrado selectivo de claves con memoria constante para contexto largo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="161ec5281fdb" data-version="1" data-id="161ec5281fdb" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 4 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Delta-Softmax Attention: borrado selectivo de claves con memoria constante para contexto largo</h1>
+      <p class="titulo-original" lang="en">Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.20844v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="161ec5281fdb" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="161ec5281fdb" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="161ec5281fdb" data-titulo="Delta-Softmax Attention: borrado selectivo de claves con memoria constante para contexto largo" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-delta-softmax-attention-borrado-selectivo-de-claves">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>962 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-comparativa">
+  <div class="esquema-cabeza"><span class="esquema-sello">Comparativa</span><strong class="esquema-titulo">Delta-Softmax vs. enfoques previos de olvido</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 420" role="img" aria-labelledby="esq-a-161ec5281fdb-t esq-a-161ec5281fdb-d">
+    <title id="esq-a-161ec5281fdb-t">Delta-Softmax vs. enfoques previos de olvido</title>
+    <desc id="esq-a-161ec5281fdb-d">Delta-Softmax Attention supera a solo-adición, recurrencias lineales y atención con decaimiento en contexto largo</desc>
+    <rect x="10" y="10" width="212" height="56" class="esq-cab"/>
+    <text x="22" y="33" class="esq-etiq"><tspan x="22" dy="0">Enfoques previos</tspan></text>
+    <rect x="238" y="10" width="212" height="56" class="esq-cab esq-destacada"/>
+    <text x="250" y="33" class="esq-etiq"><tspan x="250" dy="0">Delta-Softmax</tspan><tspan x="250" dy="20">Attention</tspan></text>
+    <rect x="10" y="76" width="212" height="75" class="esq-caja"/>
+    <rect x="238" y="76" width="212" height="75" class="esq-caja esq-destacada"/>
+    <text x="22" y="100" class="esq-det"><tspan x="22" dy="0">Solo-adición: memoria</tspan><tspan x="22" dy="19">crece linealmente con</tspan><tspan x="22" dy="19">la secuencia</tspan></text>
+    <text x="250" y="100" class="esq-det"><tspan x="250" dy="0">Kernel de coseno con</tspan><tspan x="250" dy="19">umbral: decaimiento</tspan><tspan x="250" dy="19">selectivo</tspan></text>
+    <rect x="10" y="161" width="212" height="75" class="esq-caja"/>
+    <rect x="238" y="161" width="212" height="75" class="esq-caja esq-destacada"/>
+    <text x="22" y="185" class="esq-det"><tspan x="22" dy="0">Recurrencias lineales:</tspan><tspan x="22" dy="19">techo de rango estricto</tspan><tspan x="22" dy="19">al comprimir</tspan></text>
+    <text x="250" y="185" class="esq-det"><tspan x="250" dy="0">Capacidad de borrado</tspan><tspan x="250" dy="19">exponencial sin</tspan><tspan x="250" dy="19">interferencias</tspan></text>
+    <rect x="10" y="246" width="212" height="75" class="esq-caja"/>
+    <rect x="238" y="246" width="212" height="75" class="esq-caja esq-destacada"/>
+    <text x="22" y="270" class="esq-det"><tspan x="22" dy="0">FoX: puertas escalares</tspan><tspan x="22" dy="19">ciegas dañan hechos</tspan><tspan x="22" dy="19">persistentes</tspan></text>
+    <text x="250" y="270" class="esq-det"><tspan x="250" dy="0">Híbridos 3:1 con 0.0</tspan><tspan x="250" dy="19">B/tok de memoria</tspan><tspan x="250" dy="19">adicional</tspan></text>
+    <rect x="10" y="331" width="212" height="75" class="esq-caja"/>
+    <rect x="238" y="331" width="212" height="75" class="esq-caja esq-destacada"/>
+    <text x="22" y="355" class="esq-det"><tspan x="22" dy="0">Sel. Attention: ReLU</tspan><tspan x="22" dy="19">crudo con fugas en el</tspan><tspan x="22" dy="19">50 % de pares</tspan></text>
+    <text x="250" y="355" class="esq-det"><tspan x="250" dy="0">Solo 0.38 % parámetros</tspan><tspan x="250" dy="19">añadidos al modelo</tspan><tspan x="250" dy="19">congelado</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">Delta-Softmax Attention supera a solo-adición, recurrencias lineales y atención con decaimiento en contexto largo</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El razonamiento con contexto largo requiere dos operaciones opuestas: retener hechos persistentes con recuerdo exacto y borrar físicamente estados intermedios desactualizados. La síntesis de documentos exige recuperación exacta a través de miles de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. El razonamiento multinivel sobrescribe continuamente los enlaces intermedios y cierra borradores temporales.</p>
+<p>Las arquitecturas actuales no logran equilibrar ambas necesidades:</p>
+<ul class="lista">
+<li><strong>Transformers de solo-adición</strong> hacen crecer la memoria linealmente con la longitud de la secuencia. Los estados desactualizados contaminan la atención sobre el contexto superviviente.</li>
+<li><strong>Recurrencias lineales</strong> (p. ej., DeltaNet, Gated DeltaNet) comprimen el historial en matrices de estado de tamaño fijo. Cuando los hechos activos superan la dimensión de la cabeza, alcanzan un techo de rango estricto y se confunden por encima de ese límite.</li>
+<li><strong>Atención completa con decaimiento</strong> (p. ej., FoX, Selective Attention) reduce directamente los pesos pasados, pero no puede separar hechos de la misma edad. FoX aplica puertas de olvido escalares ciegas a la clave que debilitan los hechos persistentes tempranos junto con las entradas desactualizadas. Selective Attention aplica ReLU crudo a puntuaciones no normalizadas, con fugas en el 50 % de los pares aleatorios y fragmentando la memoria a nivel de token.</li>
+</ul>
+<p>Ningún enfoque anterior elimina los estados desactualizados de la memoria sin perder recuerdo exacto ni dañar los hechos persistentes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Delta-Softmax Attention añade un sesgo de supervivencia logarítmica a nivel de página directamente a la atención softmax estándar. Los tokens se agrupan en páginas de longitud B. Cada página completada acumula un sesgo de supervivencia logarítmico no positivo tras su último token.</p>
+<p><strong>Kernel de coseno con umbral.</strong> Las proyecciones aprendidas mapean cada token a una consulta de borrado de norma unitaria y cada página a una clave de norma unitaria. El borrado se activa solo cuando su similitud de coseno supera un margen κ ∈ (0, 1). La magnitud de borrado usa un ReLU cuadrado de la similitud umbralizada, escalada por una tasa de borrado aprendida y una puerta de escritura. Este diseño asegura:</p>
+<ul class="lista">
+<li>Decaimiento exactamente cero en el intervalo [−1, κ] con inicio C¹, a diferencia del ReLU crudo que presenta fugas.</li>
+<li>Borrado selectivo por clave: solo se decaen las páginas cuyo contenido coincide con la consulta de borrado.</li>
+<li>Separabilidad de hechos de la misma edad: las claves calientes (sobrescritas) decaen hacia −∞ mientras las claves frías (persistentes) permanecen exactamente en 0.</li>
+</ul>
+<p><strong>Eliminación alineada a páginas y Survival-Time RoPE.</strong> El decaimiento suave durante el entrenamiento paralelo se convierte en eliminación física de páginas en la inferencia. La acumulación de prefijo alineada a páginas durante el entrenamiento es equivalente a la decodificación secuencial preasignada. Esto habilita híbridos 3:1 (intercalando capas lineales y de atención completa) con un coste de memoria adicional de 0.0 B/tok.</p>
+<p><strong>Adaptación de modelo congelado.</strong> Para modelos preentrenados con pesos de backbone fijos, la autodestilación Zero-<button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button> y el Reinforcement Learning for Selective Erasure (RLSE) añaden solo un 0.38 % de parámetros. RLSE combina RL de desalojo sin crítico con supervisión de atención del profesor para servir límites de memoria arbitrarios sin actualizaciones del backbone.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El artículo establece tres garantías formales:</p>
+<p><strong>Capacidad de borrado exponencial sin interferencias (Teoremas 3.1 y 3.2).</strong> Cualquier kernel bilineal no negativo admite a como máximo <em>r</em> canales de borrado mutuamente libres de interferencia, donde <em>r</em> es el rango. En contraste, para claves normalizadas en ℓ₂ en ℝ^{d_e} con margen de coseno κ, existen N ≥ exp(¼ d_e κ²) claves tales que el borrado exacto de cualquier clave objetivo induce un decaimiento idénticamente cero sobre las N−1 claves frías restantes. Esto eleva la capacidad de lineal a exponencial en d_e. Delta-Softmax generaliza estrictamente el olvido escalar: FoX se recupera como un caso límite cuando el margen de coseno tiende a cero y el tamaño de página es igual a uno.</p>
+<p><strong>Equivalencia secuencial (Teorema 3.3).</strong> La acumulación de prefijo paralelo alineada a páginas durante el entrenamiento es equivalente, salvo la asociatividad de punto flotante, a la decodificación secuencial. La eliminación física de páginas desactualizadas introduce una brecha de perplejidad cero.</p>
+<p><strong>Escalado de cómputo en inferencia duplicado (Proposición 3.4).</strong> El método duplica la pendiente logarítmica asintótica del escalado de cómputo en tiempo de prueba.</p>
+<p><strong>Resultados experimentales:</strong></p>
+<ul class="lista">
+<li>A 8× la longitud de entrenamiento en pares clave-valor K, Delta-Softmax mantiene un recuerdo mínimo cercano al 100 % en claves frías persistentes y calientes actualizadas por encima del rango R_tot con solo un 2.1 % de páginas retenidas.</li>
+<li>En preentrenamiento a escala de 125M, el híbrido 3:1 Delta-Softmax-H alcanza 18.51 PPL válido con un 10.5 % de memoria KV respecto a Transformer++, con 17.0 GiB de memoria pico y un rendimiento de 123.4K <button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tok/s</button>.</li>
+<li>A escala de 345M, Delta-Softmax-H alcanza 12.45 PPL válido con un 10.2 % de memoria KV, superando a Gated DeltaNet en métricas downstream.</li>
+<li>En Qwen3.5-9B congelado con un 0.38 % de parámetros añadidos, Delta-Softmax alcanza un 54.87 % en LongBench v2 frente al 53.28 % de memoria completa con 2048 MB, comprimiendo un estado de 262K tokens en un factor de 12.0× hasta 689 MB con 0.0 B/tok.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Delta-Softmax está orientado a cargas de trabajo de razonamiento con contexto largo donde la memoria debe permanecer constante independientemente de la longitud de la secuencia. Las aplicaciones clave incluyen:</p>
+<ul class="lista">
+<li><strong>Síntesis de documentos</strong> que requieren recuperación exacta a través de miles de tokens con redacción iterativa.</li>
+<li><strong>Razonamiento multinivel</strong> que sobrescribe estados intermedios y cierra borradores temporales.</li>
+<li><strong>Seguimiento de variables</strong> en generación de código y razonamiento formal.</li>
+<li><strong>Servicio de modelos de frontera</strong> bajo presupuestos de memoria estrictos en hardware comercial.</li>
+</ul>
+<p>La arquitectura híbrida 3:1 (Delta-Softmax-H) intercala 9 capas Gated DeltaNet con 3 capas Delta-Softmax, combinando la eficiencia de recurrencia lineal con el recuerdo exacto de la atención completa. Para modelos preentrenados congelados, Zero-LoRA y RLSE permiten la adaptación sin actualizaciones de los pesos del backbone.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Instala el arnés de evaluación.</strong> Usa EvalScope 1.15.1 en precisión BF16, como se emplea en los benchmarks de 9B del artículo.</li>
+<li><strong>Carga un checkpoint de Qwen3.5-9B congelado.</strong> No se necesitan actualizaciones de los pesos del backbone.</li>
+<li><strong>Aplica la adaptación Zero-LoRA + RLSE.</strong> Añade el 0.38 % de parámetros de borrado mediante autodestilación y aprendizaje por refuerzo para borrado selectivo.</li>
+<li><strong>Establece un presupuesto de memoria.</strong> Configura el tamaño de página B y el umbral de borrado ε (el artículo usa ε = 0.01 para desalojo duro).</li>
+<li><strong>Ejecuta la evaluación en LongBench v2.</strong> Compara la precisión con tu límite de memoria objetivo. El artículo reporta un 54.87 % con 2048 MB frente al 53.28 % de memoria completa.</li>
+<li><strong>Mide la compresión.</strong> Para un contexto de 262K tokens, verifica que el estado se comprime en un factor de 12.0× hasta 689 MB con cero bytes adicionales por token.</li>
+<li><strong>Comprueba la extrapolación.</strong> Prueba a 8× la longitud de entrenamiento en tareas sintéticas MQAR-Overwrite. Confirma un recuerdo cercano al 100 % en claves persistentes con solo un 2.1 % de páginas retenidas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-05-minimax-m4-modelo-multimodal-de-2-74-billones-de-par.html">MiniMax M4: modelo multimodal de 2,74 billones de parámetros con contexto de 1 millón de tokens</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-just-redefine-the-portal-freeing-agent-context-manag.html">Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-spillkv-cache-hibrida-con-memoria-gpu-constante-para.html">SpillKV: caché híbrida con memoria GPU constante para contextos ilimitados</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-como-construir-evaluaciones-para-agentes-de-producci.html"><span>Anterior, edición del 15 de diciembre</span><b>Cómo construir evaluaciones para agentes de producción</b></a>
+      <a class="siguiente" href="2026-12-15-openai-lanza-skydive-agente-de-uso-de-ordenador-en-m.html"><span>Siguiente, edición del 15 de diciembre</span><b>OpenAI lanza Skydive: agente de uso de ordenador en Mac con vídeo en tiempo real y 17× velocidad</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="ef4a7b41035e" data-version="1" data-id="ef4a7b41035e" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">46</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 46 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM</h1>
+      <p class="titulo-original" lang="en">Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM</p>
+      <div class="acciones">
+  <a class="boton" href="https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x">Original en vllm.ai</a>
+  <button type="button" class="boton" data-fav="ef4a7b41035e" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="ef4a7b41035e" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="ef4a7b41035e" data-titulo="Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-escalado-de-kimi-k3-1-pro-en-amd-mi355x-con-inferenc">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>644 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las cargas de trabajo agénticas multi-turno como AgentX reproducen historiales de más de 100K <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> a través de decenas de turnos de uso de herramientas, esperando un streaming rápido de tokens una vez que comienza la generación. El coste de serving por token se reduce a una sola ratio: tokens útiles producidos por GPU-hora dividido entre el coste por hora-chip.</p>
+<p>En un modelo híbrido de 2.8T como Kimi K3.1 Pro, cada sesión activa acopla páginas KV de atención dispersa, checkpoints recurrentes lineales y KV de ventana deslizante del drafter especulativo. Acoplar prefill y decode en un único nodo de 8 GPUs obliga a que ambas fases compartan un mismo esquema de paralelismo y un mismo pool de HBM. Esto deja cómputo sin usar a baja concurrencia y agota la capacidad KV bajo carga multi-turno pesada.</p>
+<p>El modelo en sí complica el desafío. Kimi K3.1 Pro tiene 93 capas (1 densa + 92 <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button>), intercalando 69 capas lineales recurrentes Kimi Delta Attention (KDA) con 24 capas Gated DeepSeek Sparse Attention (DSA / MLA). Lleva 896 expertos enrutados (top-16) más 2 expertos compartidos y un drafter especulativo DSpark de 5 capas que usa atención de ventana deslizante de 2,048 tokens. Cada sesión que regresa acopla por tanto tres tipos de estado distintos — páginas KV latentes DSA, checkpoints recurrentes KDA y páginas SWA de DSpark — a través de instancias de cómputo y memoria del host.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La idea central es la Inferencia Disagregada (DI): dividir prefill y decode en nodos de 8 GPUs separados, cada uno ajustado a las características de paralelismo y batch de su fase. Cuatro palancas a nivel de sistema desbloquean ganancias de TCO en AMD Instinct MI355X (288 GB HBM3E).</p>
+<h3>Palanca 1 — Dimensionar los ratios de GPUs prefill-decode por régimen</h3>
+<p>Cada nodo de prefill ejecuta TP8 con Decode Context Parallelism de 8 vías (DCP8) y MegaMoE EP8, enviando KV fresco vía MoRI-IO (RDMA WRITE). Decode se especializa en dos regímenes:</p>
+<ul class="lista">
+<li><strong>Régimen de bajo ITL</strong> (c8–c16): Decode ejecuta TP8 / DCP1 con draft K = 7, limitando cada nodo de decode a 1–2 secuencias activas. Los Persistent FlyDSL MonoKernels sostienen una latencia inter-token p90 de 2.98 ms a c8. Un traspaso MoRI-IO en el mismo riel convierte shards de prefill DCP8 en decode DCP1 replicado mediante una copia RDMA por rank más un broadcast xGMI intra-nodo.</li>
+<li><strong>Régimen de throughput</strong> (c48–c264): Decode ejecuta TP8 / DCP8 con draft K = 4, elevando los límites de secuencias por nodo a 5–96. El salto de prefijo local DSA permite que decode reporte su límite de acierto local para que prefill omita los bloques DSA coincidentes, reduciendo el volumen p50 de escritura RDMA un 41 % (1,126 → 668 MiB a través de 8 ranks).</li>
+</ul>
+<p>La ratio P:D se ajusta en consecuencia: 1P1D a c8, 1P2D a c16, 1P3D a c48, y luego se rebalancea a 1P2D a c64 y 2P3D a c264.</p>
+<h3>Palanca 2 — Intercambiar DRAM del host por recomputación en GPU</h3>
+<p>En AgentX, el 95.7 %–96.8 % de los tokens de prefill consultados coinciden con prefijos en caché. A alta concurrencia, las sesiones activas expulsan bloques KV inactivos de la HBM de la GPU mientras esperan llamadas a herramientas. MoRI-UMBP (Unified Memory and Buffer Pool) agrupa ~1.8 TB de DRAM del host por nodo (~9 TB a través de cinco nodos en 2P3D) como un nivel de caché compartido. A c264, este nivel de host suministra el 62.2 % de todos los tokens de prefill consultados, manteniendo el cómputo de prefill fresco por debajo del 4.3 %.</p>
+<p>Tres mecanismos coordinados respaldan este nivel:</p>
+<ul class="lista">
+<li><strong>Master de solo metadatos y pool de host P/D a nivel de clúster</strong>: El master de MoRI-UMBP rastrea leases de objetos sin retransmitir cargas KV. Tanto los nodos de prefill como los de decode contribuyen con DRAM del host en un único nivel compartido con deduplicación TP intra-nodo.</li>
+<li><strong>Admisión Shortest-Prefill-First (SPF)</strong>: SPF ordena las solicitudes en cola por longitud de sufijo sin caché, evitando que un prefill frío de 100K+ monopolice los presupuestos de paso. En una prueba A/B controlada, SPF redujo la espera post-restauración un 66.6 % (2.41 → 0.80 s) y el <button type="button" class="glosario-termino" data-termino="ttft" aria-expanded="false">TTFT</button> con acierto en host un 27.3 % (6.08 → 4.42 s).</li>
+<li><strong>Enrutamiento consciente de carga con afinidad de prefijo de 1 s</strong>: El vLLM Router combina balanceo de carga activa con pegajosidad de sesión de 1 s. Frente a hashing consistente en una prueba 1P2D c64, este enfoque balanceó las solicitudes activas entre ambos nodos de decode y redujo el TTFT P90 un 11.7 % (8.06 → 7.12 s).</li>
+</ul>
+<h3>Palanca 3 — Acelerar prefill y recuperar HBM para capacidad KV</h3>
+<p>Activar MegaMoE EP8 por sí solo hizo inicialmente un benchmark de 128K un 11 % más lento. Dos cuellos de botella causaron la regresión: el experto compartido en paralelo y la proyección ascendente latente post-combine permanecieron fragmentados en TP8, forzando colectivas extra alrededor de cada bloque MoE. El kernel de lotes grandes de MegaMoE también usaba por defecto activaciones de 8 bits × pesos de 4 bits en lugar de 4-bit MXFP4.</p>
+<p>Replicar los pesos del experto compartido y latentes en cada GPU eliminó esas colectivas TP extra, convirtiendo la ralentización del 11 % en una reducción de wall-time de −9.9 %. Actualizar a Large-M 4-bit MXFP4 (a4w4) elevó la reducción total de wall-time mediana a −14.7 % (420.0 → 358.1 s).</p>
+<p>El coste de ~20.1 GiB por GPU de la replicación de pesos fue recuperado a través de tres áreas: deduplicación de buffers residentes (8.13–10.37 GiB/GPU desde reutilización del comunicador NCCL, 2.44 GiB desde aliasing de pesos zero-copy, 1.17 GiB desde partición de buffers MegaMoE), acotación del espacio de trabajo transitorio de prefill (−74 % de scratch máximo) y defragmentación del asignador de inicio (4.10 → 0.79 GiB de fragmentación inactiva). El resultado: los workers de prefill se inicializan con 44.73 GiB de KV disponible/GPU y los workers de decode con 72.60 GiB con una utilización de memoria GPU de 0.95.</p>
+<p>Optimizaciones adicionales de prefill incluyen el bucketing de tablas de páginas del scorer AITER (redondeando anchos a 6 buckets de potencias de dos, elevando el throughput aislado del P-worker un +25.7 %) y MLA disperso fragmentado por consulta (ShardQ) para ráfagas largas sin caché (+2.5 % a +4.1 %).</p>
+<h3>Palanca 4 — Especializar decode por anchura de batch</h3>
+<p>Los Persistent FlyDSL MonoKernels y la fusión cross-layer del draft DSpark sostienen una latencia inter-token de respuesta completa p90 de 2.98 ms a c8 en el régimen de bajo ITL. En el régimen de throughput, la verificación RecoverSSM fusionada y el chunking HIP-graph escalan los nodos de decode a c264 hasta batches activos anchos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados principales</h3>
+<p>Bajo el precio de referencia SemiAnalysis InferenceX ($1.50/GPU-hr), las cinco recetas de DI multi-nodo logran lo siguiente:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Receta</th>
+<th>Interactividad P90</th>
+<th>Total tok/$</th>
+<th>Δ vs. Single-Node</th>
+<th>Total <button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tok/s</button>/GPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2P3D c264 (40 GPUs, DCP8)</td>
+<td>55.2 tok/s/usuario</td>
+<td>63.08M</td>
+<td>+27.9 %</td>
+<td>26,283</td>
+</tr>
+<tr>
+<td>1P2D c64 (24 GPUs, DCP8)</td>
+<td>104.5 tok/s/usuario</td>
+<td>38.01M</td>
+<td>+48.4 %</td>
+<td>15,838</td>
+</tr>
+<tr>
+<td>1P3D c48 (32 GPUs, DCP8)</td>
+<td>156.2 tok/s/usuario</td>
+<td>22.33M</td>
+<td>+21.9 %</td>
+<td>9,305</td>
+</tr>
+<tr>
+<td>1P2D c16 (24 GPUs, DCP1)</td>
+<td>258.3 tok/s/usuario</td>
+<td>10.95M</td>
+<td>+42.2 %</td>
+<td>4,562</td>
+</tr>
+<tr>
+<td>1P1D c8 (16 GPUs, DCP1)</td>
+<td>335.3 tok/s/usuario</td>
+<td>5.74M</td>
+<td>—</td>
+<td>2,390</td>
+</tr>
+</tbody>
+</table></div>
+<p>En los cuatro puntos de interactividad superpuestos, la DI multi-nodo eleva el throughput por GPU y los tokens/$ en +21.9 % a +48.4 % respecto a Single-Node MI355X. En el extremo de throughput, 2P3D c264 alcanza 63.08M tok/$ — un +40.4 % por encima del pico Single-Node Day-0. En el extremo interactivo, 1P1D c8 eleva la velocidad de streaming post-primer-token de 314.1 a 335.3 tok/s/usuario.</p>
+<h3>Verificación de precisión</h3>
+<p>Las ejecuciones de precisión GSM8K con 1,319 prompts y pesos reales bajo muestreo de rechazo por bloques reales puntúan 97.88 %–98.33 % de coincidencia estricta en las cinco recetas. Los barridos de throughput usan las curvas de aceptación sintética calibradas de InferenceX (3.96 a K = 7, 3.36 a K = 4) con 0 solicitudes descartadas por error.</p>
+<h3>Letra pequeña y advertencias</h3>
+<ul class="lista">
+<li>Los valores Δ vs. Single-Node están interpolados linealmente entre puntos de interactividad adyacentes. El punto 1P1D c8 excede el máximo de Single-Node de 314.1 tok/s/usuario, por lo que no hay comparación directa disponible.</li>
+<li>La configuración 2P3D c264 intercambia interactividad por throughput: 55.2 tok/s/usuario frente a 30.9 tok/s/usuario en el pico Single-Node, pero con un TTFT P90 de 27.6 s frente a 1.81 s en Single-Node c1.</li>
+<li>Las comparaciones de componentes y microbenchmarks se midieron en revisiones específicas del modelo y configuraciones de prueba descritas en cada subsección.</li>
+<li>La progresión histórica de un solo nodo (+22 % de 18,716 a 22,826 tok/s/GPU) abarca actualizaciones de kernels, runtime, drafter y calibración de aceptación golden, en lugar de una prueba A/B de una sola variable.</li>
+<li>La reserva diferida opt-in de bloques de recepción (deshabilitada por defecto) redujo las solicitudes de decode con bloques vacíos de una media de 27 a 0.1 en pruebas de estrés a c192, pero no está activa en las recetas publicadas.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este trabajo apunta al serving en producción de grandes modelos híbridos MoE en clústeres AMD Instinct MI355X. Las recetas están integradas en vLLM (PRs #71832 y #71055) y están diseñadas para cargas de trabajo agénticas donde las conversaciones multi-turno dominan el coste de GPU. Las cuatro palancas — paralelismo específico por fase, caché KV en host-DRAM, prefill sin colectivas y decode especializado por anchura de batch — se aplican ampliamente a cualquier modelo con demandas heterogéneas de prefill/decode y ventanas de contexto grandes.</p>
+<p>El enfoque resulta más impactante cuando:</p>
+<ul class="lista">
+<li>Las conversaciones llevan historiales de más de 100K tokens con alta reutilización de prefijos entre turnos.</li>
+<li>Las cargas de trabajo abarcan un amplio rango de interactividad, desde agentes de programación interactivos hasta trabajos de throughput por lotes.</li>
+<li>La DRAM del host por nodo es sustancial (~1.8 TB o más), permitiendo niveles de caché significativos.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Clona la receta DI upstream de vLLM.</strong> Descarga vLLM main con la receta MoRI P/D para MI355X (PR #71832) y la integración DI de ROCm (PR #71055). Verifica que tu entorno apunta a AMD Instinct MI355X (gfx950) con ROCm instalado.</p>
+</li>
+<li>
+<p><strong>Lanza una configuración 1P1D.</strong> Arranca un nodo de prefill (TP8 / DCP8 / EP8) y un nodo de decode (TP8 / DCP1, draft K = 7). Apunta MoRI-IO al endpoint RDMA del nodo de prefill. Establece <code>max_num_seqs=1</code> en el nodo de decode para apuntar al régimen de bajo ITL.</p>
+</li>
+<li>
+<p><strong>Envía una solicitud multi-turno estilo AgentX.</strong> Usa un prompt de 128K tokens con un sufijo corto de salida de herramienta. Mide la latencia inter-token P90 y el TTFT. Espera ~2.98 ms de ITL p90 y ~335 tok/s/usuario de velocidad de streaming a c8.</p>
+</li>
+<li>
+<p><strong>Escala a modo throughput.</strong> Cambia decode a DCP8 con draft K = 4. Activa el salto de prefijo local DSA y la caché de host MoRI-UMBP (~1.8 TB/nodo). Añade un segundo nodo de decode (1P2D) y eleva la concurrencia a c64. Verifica que las tasas de acierto de la caché de host suben y el cómputo de prefill fresco se mantiene por debajo del 4.3 %.</p>
+</li>
+<li>
+<p><strong>Valida la precisión.</strong> Ejecuta el suite GSM8K de 1,319 prompts bajo muestreo de rechazo por bloques reales. Confirma que las puntuaciones de coincidencia estricta caen dentro del rango 97.88 %–98.33 % reportado en las cinco recetas.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-cuando-el-trace-culpaba-al-all-reduce-verificar-un-p.html">Cuando el trace culpaba al all-reduce: verificar un profiler contra límites físicos en vLLM</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-cuando-el-trace-culpaba-al-all-reduce-verificar-un-p.html">Cuando el trace culpaba al all-reduce: verificar un profiler contra límites físicos en vLLM</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-cokv-aceleracion-de-serving-multi-agente-mediante-pr.html">CoKV: aceleración de serving multi-agente mediante propiedad de páginas KV</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-spillkv-cache-hibrida-con-memoria-gpu-constante-para.html">SpillKV: caché híbrida con memoria GPU constante para contextos ilimitados</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-12-infire-lecciones-de-construir-un-motor-de-inferencia.html">Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-contribuciones-en-go-en-la-era-de-los-llm.html"><span>Anterior, edición del 16 de diciembre</span><b>Contribuciones en Go en la era de los LLM</b></a>
+      <a class="siguiente" href="2026-12-16-artrl-adaptively-rewriting-tasks-online-for-agentic.html"><span>Siguiente, edición del 16 de diciembre</span><b>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

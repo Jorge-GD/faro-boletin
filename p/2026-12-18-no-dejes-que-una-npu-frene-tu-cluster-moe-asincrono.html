@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>No dejes que una NPU frene tu clúster MoE: asíncrono EPLB en vLLM Ascend. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="5904d6d4d319" data-version="1" data-id="5904d6d4d319" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">16</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 16 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">No dejes que una NPU frene tu clúster MoE: asíncrono EPLB en vLLM Ascend</h1>
+      <p class="titulo-original" lang="en">Don&#x27;t Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend&#x27;s Async EPLB</p>
+      <div class="acciones">
+  <a class="boton" href="https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb">Original en vllm.ai</a>
+  <button type="button" class="boton" data-fav="5904d6d4d319" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="5904d6d4d319" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="5904d6d4d319" data-titulo="No dejes que una NPU frene tu clúster MoE: asíncrono EPLB en vLLM Ascend" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-no-dejes-que-una-npu-frene-tu-cluster-moe-asincrono">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>106 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los equipos que sirven grandes modelos <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> como DeepSeek, Qwen3-MoE o GLM a través de múltiples NPUs suelen activar Expert Parallelism (EP) para fragmentar cientos de expertos entre dispositivos. En tráfico de producción, el enrutamiento de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> es naturalmente sesgado: un puñado de expertos populares satura sus NPUs anfitrionas mientras los expertos más fríos permanecen mayormente inactivos.</p>
+<p>Dado que cada capa MoE se sincroniza entre ranks, la única NPU más lenta retrasa todo el clúster. Esto incrementa tanto el <button type="button" class="glosario-termino" data-termino="ttft" aria-expanded="false">Time to First Token</button> (TTFT) como el Time Per Output Token (TPOT).</p>
+<p>EPLB (Expert Parallelism Load Balancer) aborda esto creando réplicas adicionales de expertos calientes y colocándolas en NPUs infrautilizadas para distribuir la carga. Hacer que esto funcione en producción sin perjudicar la latencia requiere resolver tres problemas prácticos de ingeniería:</p>
+<ol class="lista">
+<li><strong>Planificar colocaciones que no oscilen.</strong> Las políticas ingenuas hacen thrashing entre diseños, desperdiciando ancho de banda y causando inestabilidad.</li>
+<li><strong>Mover pesos de expertos de varios megabytes sin detener la inferencia activa.</strong> Las transferencias no deben bloquear el flujo de decodificación en primer plano ni corromper pesos en vivo.</li>
+<li><strong>Mantener las búsquedas de enrutamiento y el seguimiento de carga compatibles con la reproducción de grafo estático.</strong> El servicio de alto rendimiento en Ascend depende de la captura y reproducción de ACL Graph; cualquier sincronización con el host o cambio de identidad del tensor invalida el grafo.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura de tres planos puramente asíncrona</h3>
+<p>vLLM Ascend se basa en el plano de control EPLB de vLLM upstream y separa la ejecución específica de Ascend en tres planos—Control, Movement y Data—que se ejecutan completamente de forma asíncrona con compromisos capa por capa.</p>
+<p>Un worker en segundo plano transfiere pesos de expertos capa por capa. Solo entre pasos forward, el hilo principal compromete una capa completada, actualiza su tabla de enrutamiento in situ y señala al worker mediante un evento diferido que el búfer de recepción puede reutilizarse. La inferencia en primer plano nunca se pausa por transferencias y nunca lee pesos a medio escribir.</p>
+<p>Cuando se configuran expertos redundantes, vLLM Ascend distribuye las réplicas redundantes round-robin entre todos los ranks EP al inicio. Esto le da al clúster un diseño inicial equilibrado antes de que se ejecute la primera reorganización.</p>
+<h3>STAIR: política de colocación predeterminada</h3>
+<p>La política STAIR (Statistically and Temporally Aware Incremental Rearrangement) modela la varianza temporal, la co-activación y la topología del clúster en lugar de depender de heurísticas codiciosas de conteo promedio de tokens.</p>
+<p><strong>Modelado de riesgo consciente de la covarianza.</strong> STAIR comprime la ventana de carga en bins cronológicos (64 por defecto), calcula la media ponderada, la varianza y la matriz completa de covarianza entre expertos. Puntúa cada rank usando una métrica de riesgo por cuantil (μ + z·σ). Dos expertos que tienden a dispararse juntos se colocan en NPUs diferentes para evitar puntos calientes de resonancia.</p>
+<p><strong>Doble compuerta de histéresis y verificaciones de no-regresión.</strong> La reorganización se activa solo cuando el equilibrio cae por debajo de un umbral relativo (0.95 por defecto) o umbral absoluto (0.90 por defecto), evitando thrashing inútil. Los diseños candidatos se rechazan si la media o el pico P95 de desequilibrio rank pico-promedio regresan.</p>
+<p><strong>Presupuestos de topología y planificación en subprocesos sin GIL.</strong> Los operadores pueden limitar las transferencias por rank y entre nodos (por ejemplo, <code>cross_node_transfer_limit=0</code> prohíbe estrictamente los movimientos entre nodos). Los expertos retenidos permanecen en sus slots existentes, y las transferencias intra-nodo se prefieren primero. Las capas MoE se fragmentan round-robin entre todos los ranks EP y se planifican en subprocesos persistentes aislados, manteniendo la planificación de CPU completamente fuera del GIL del hilo principal de inferencia Python.</p>
+<h3>Transferencias HIXL unilaterales con preservación nativa de FRACTAL_NZ</h3>
+<p>En las NPUs Ascend, los pesos MoE <button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">cuantizados</button> típicamente se convierten después de la carga al diseño fractal FRACTAL_NZ amigable con Cube de Ascend (incluyendo variantes parametrizadas C0 como FRACTAL_NZ_C0_16 para cuantización de bajo bit). Convertir pesos de vuelta a ND, almacenarlos temporalmente en memoria de la CPU del host y recastear a NZ en la NPU de destino añade latencia pesada y contención PCIe/CPU.</p>
+<p>En su lugar, la NPU receptora emite operaciones HIXL READ unilaterales directamente desde la HBM de la NPU remota hacia un búfer de recepción local. Esto significa cero copias en la CPU del host, cero escrituras a pesos en vivo durante la inferencia y cero interrupciones al flujo en primer plano del emisor. Todos los pesos de expertos participantes y búferes de recepción están registrados en regiones fusionadas alineadas a 2 MiB con almacenamiento subyacente fijado.</p>
+<p>Cada método de cuantización expone los tensores exactos que su kernel lee mediante <code>get_eplb_weight_views()</code>. Los búferes de recepción se asignan con <code>torch_npu.empty_with_format</code> para que preserven el formato NZ exacto y el stride del experto de origen, evitando el fallback silencioso de ACLNN a ND bajo <code>empty_like</code> simple. Una vez que una capa termina de transferirse, el hilo principal copia esos búferes NZ nativos en el dispositivo al espacio de trabajo de pesos en vivo entre pasos y actualiza la tabla de enrutamiento—listo para kernels Fused MoE / MegaMoE con cero conversiones de formato.</p>
+<p>Al inicio, todos los ranks EP negocian la disponibilidad de HIXL. Si algún rank carece de un binding coincidente, el grupo retrocede limpiamente a <code>torch_gloo</code> y ajusta los límites de migración STAIR no establecidos para evitar tormentas de staging, mientras transporta una receta NzCastSpec unificada en las vistas de pesos para que las variantes parametrizadas NZ C0 puedan seguir reconstruyéndose con precisión en el dispositivo.</p>
+<h3>Seguridad de ACL Graph y fusión de operadores</h3>
+<p>Para mantener el overhead de EPLB mínimo en la ruta caliente, el plano de datos introduce dos optimizaciones dirigidas.</p>
+<p><strong>Tabla de enrutamiento periódica de forma fija.</strong> En lugar de muestreo aleatorio de réplicas, cada capa usa una tabla determinista de forma fija [1024, E] en el dispositivo. Al hacer commit, los contenidos se actualizan in situ mediante <code>copy_(non_blocking=True)</code>, preservando la identidad del tensor y las direcciones del dispositivo para que la reproducción de ACL Graph siga siendo válida con cero sincronizaciones con el host.</p>
+<p><strong>Operador fusionado de Gating + mapeo EPLB.</strong> Softmax y gating Sigmoid renormalizado (tanto agrupado como no agrupado) se fusionan directamente con la búsqueda en la tabla de expertos lógico-a-físico, eliminando un lanzamiento independiente de kernel de mapeo. Las rutas no fusionadas usan kernels Triton sin atómicos precompilados mediante warmup JIT al inicio. En Atlas A3 (CANN 9.2.0, mediana de 25 reproducciones de NPU Graph entre 1–8,192 filas), la fusión de operadores reduce la latencia un 37.0 %–80.7 %.</p>
+<h3>Amplia cobertura de cuantización y hardware entre generaciones</h3>
+<p>Gracias a las vistas de pesos propiedad de la cuantización y las transferencias que preservan el formato, EPLB admite formatos de pesos convencionales a través de las generaciones Ascend. Los formatos no admitidos como FP8 por bloques y W4A16 fallan rápidamente al inicio en lugar de comportarse incorrectamente de forma silenciosa.</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Formato de Peso</th>
+<th>Estado</th>
+<th>Comportamiento de Almacenamiento y Transferencia</th>
+<th>Hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BF16 / FP16</td>
+<td>Admitido</td>
+<td>Mueve pesos y sesgos sin cuantizar directamente</td>
+<td>A2 / A3 / A5</td>
+</tr>
+<tr>
+<td>W8A8 / W8A8 Dynamic</td>
+<td>Admitido</td>
+<td>Pesos persistentes por experto (conscientes de NZ) y escalas</td>
+<td>A2 / A3 / A5</td>
+</tr>
+<tr>
+<td>W4A8</td>
+<td>Admitido</td>
+<td>Pesos persistentes por experto (conscientes de NZ), escalas y sesgos de escala</td>
+<td>A2 / A3 / A5</td>
+</tr>
+<tr>
+<td>W4A4 / W8A8 MXFP</td>
+<td>Admitido</td>
+<td>Mueve tensores de expertos ND nativos directamente</td>
+<td>A5</td>
+</tr>
+<tr>
+<td>W4A8 MXFP</td>
+<td>Admitido</td>
+<td>Mueve listas de pesos FRACTAL_NZ por experto (con NzCastSpec); las escalas permanecen en ND</td>
+<td>A5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los expertos redundantes no están admitidos en A2 (<code>num_redundant_experts</code> debe permanecer en 0). A3 y A5 admiten expertos redundantes.</p>
+<h3>Funcionalidades operativas</h3>
+<p><strong>Recolección de carga filtrada por fase.</strong> Para despliegues Prefill/Decode colocados donde el tráfico de prefill y decode tienen diferentes patrones de popularidad de expertos, los operadores pueden recolectar solo prefill (para objetivo TTFT), decode (para objetivo TPOT) o todos los lotes.</p>
+<p><strong>Observabilidad integrada.</strong> Cuando el registro de balancedness está habilitado, <code>ms_metrics</code> reutiliza las estadísticas de carga ya reducidas para reportar <code>avg_tokens</code>, <code>max_tokens</code> y balancedness sin colectivas adicionales. También rastrea expertos migrados por HIXL por capa, solicitudes de transferencia y volúmenes de bytes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Benchmark de extremo a extremo</h3>
+<p>En un único nodo 8×A5 (CANN 9.3.0), DeepSeek-V4.1-Flash (cuantización MXFP + <button type="button" class="glosario-termino" data-termino="speculative-decoding" aria-expanded="false">decodificación especulativa</button> MTP de 5 tokens) fue evaluado en una configuración colocada DP8 / TP1 / EP8 PD (ACL Graph FULL_DECODE_ONLY) usando AISBench (16K entrada / 1K salida, ignore_eos, 64 concurrencia fija, 256/256 solicitudes exitosas). La línea base (EPLB deshabilitado) se comparó contra EPLB asíncrono (<code>policy=stair</code>, <code>communicator=hixl</code>, <code>num_redundant_experts=8</code>, <code>window_size=300</code>, <code>step_interval=500</code>).</p>
+<p><strong>Rendimiento.</strong> El rendimiento total subió de 9,784.3 a 10,514.6 <button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tok/s</button> (+7.5 %). El rendimiento de salida subió de 562.5 a 604.5 tok/s (+7.5 %). El tiempo total de ejecución para 256 solicitudes cayó de 466.0 s a 433.7 s (−6.9 %).</p>
+<p><strong>Latencia.</strong> El TPOT medio cayó de 105.6 ms a 97.3 ms (−7.9 %). El E2EL medio cayó de 113.4 s a 104.7 s (−7.7 %). El TTFT P90 bajó de 14.15 s a 13.05 s (−7.8 %), mostrando que el EPLB en vivo mejoró en lugar de penalizar la capacidad de respuesta de prefill.</p>
+<p><strong>Migraciones sin paradas.</strong> El worker en segundo plano completó 11 ciclos de reorganización comprometidos (después de 5 ciclos de calentamiento previos a la medición). El ITL P99 cayó de 726.3 ms a 603.1 ms (−17.0 %), confirmando que las lecturas HIXL unilaterales y los commits asíncronos por capa mantienen la decodificación en primer plano fluida.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El benchmark usó un clúster de nodo único 8×A5. El comportamiento multi-nodo con transferencias entre nodos no fue reportado.</li>
+<li>Los expertos redundantes no están disponibles en hardware A2.</li>
+<li>Los formatos de cuantización no admitidos (FP8 por bloques, W4A16) fallan al inicio en lugar de degradar con elegancia.</li>
+<li>Los umbrales de STAIR (0.95 relativo, 0.90 absoluto) son valores predeterminados; los operadores deben ajustarlos para sus patrones de tráfico.</li>
+<li>La disponibilidad de HIXL se negocia al inicio. Si algún rank carece de un binding coincidente, todo el grupo retrocede a <code>torch_gloo</code>.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Quién debería usar esto</h3>
+<p>El EPLB asíncrono de vLLM Ascend está dirigido a equipos que sirven grandes modelos MoE (DeepSeek, Qwen3-MoE, GLM, etc.) en NPUs Ascend A2/A3/A5 con Expert Parallelism habilitado. Es más valioso cuando el enrutamiento de tokens está lo suficientemente sesgado como para que unos pocos expertos calientes representen un cuello de botella del clúster. El sistema es compatible con vLLM v0.34.0 y main, usando Model Runner V2.</p>
+<h3>Parámetros clave de configuración</h3>
+<ul class="lista">
+<li><code>num_redundant_experts</code>: número de réplicas adicionales a distribuir (0 en A2).</li>
+<li><code>policy</code>: estrategia de colocación (predeterminada <code>stair</code>).</li>
+<li><code>communicator</code>: backend de transferencia (<code>hixl</code> o fallback <code>torch_gloo</code>).</li>
+<li><code>window_size</code> / <code>step_interval</code>: ventana de recolección de carga y cadencia de reorganización.</li>
+<li><code>cross_node_transfer_limit</code>: límite de movimientos de expertos entre nodos (0 los prohíbe).</li>
+<li><code>load_collection_phase</code>: filtra estadísticas de carga a prefill, decode o todos los lotes.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Establece la línea base.</strong> Lanza vLLM Ascend con tu modelo MoE en un nodo 8×A5 (o A3) con EP habilitado. Deja EPLB deshabilitado. Ejecuta una carga corta de AISBench o sintética y registra rendimiento, TPOT medio e ITL P99.</p>
+</li>
+<li>
+<p><strong>Habilita EPLB asíncrono.</strong> Añade la configuración de EPLB: <code>policy=stair</code>, <code>communicator=hixl</code>, <code>num_redundant_experts=8</code>, <code>window_size=300</code>, <code>step_interval=500</code>. Reinicia el servidor.</p>
+</li>
+<li>
+<p><strong>Ejecuta la misma carga.</strong> Ejecuta el benchmark idéntico. Compara el rendimiento total, TPOT medio, TTFT P90 e ITL P99 contra la línea base.</p>
+</li>
+<li>
+<p><strong>Verifica la observabilidad.</strong> Habilita el registro de balancedness e inspecciona la salida de <code>ms_metrics</code>. Verifica que aparezcan las métricas <code>avg_tokens</code>, <code>max_tokens</code> y balancedness, y que se reporten los conteos de migración HIXL por capa y volúmenes de bytes.</p>
+</li>
+<li>
+<p><strong>Ajusta los umbrales.</strong> Si las reorganizaciones son demasiado frecuentes o demasiado raras, ajusta los umbrales de histéresis relativo (0.95 por defecto) y absoluto (0.90 por defecto). Vuelve a ejecutar y compara la estabilidad.</p>
+</li>
+</ol>
+<p>Para opciones de configuración completas, consulta la Guía de Usuario de EPLB de vLLM Ascend y el repositorio de vLLM Ascend.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-sirviendo-deepseek-v4-1-flash-en-atlas-950-superpod.html">Sirviendo DeepSeek-V4.1-Flash en Atlas 950 SuperPoD con vLLM Ascend: benchmarks de decodificación</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-anthropic-lanza-claude-conjectures-catalogo-abierto.html"><span>Anterior, edición del 18 de diciembre</span><b>Anthropic lanza Claude Conjectures: catálogo abierto de descubrimientos científicos generados con IA y $100M en becas</b></a>
+      <a class="siguiente" href="2026-12-18-fine-tuning-de-nvidia-nemotron-3-5-para-decisiones-d.html"><span>Siguiente, edición del 18 de diciembre</span><b>Fine-tuning de NVIDIA Nemotron 3.5 para decisiones de traspaso entre agentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

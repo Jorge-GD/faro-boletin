@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Por qué mi agente QA dice &quot;inválido&quot; cuando los tests pasan, y qué detectó realmente. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 13 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-13" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0cbb5492e9ed" data-version="1" data-id="0cbb5492e9ed" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 13 de diciembre de 2026</span><span>Pieza 1 de 9</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Por qué mi agente QA dice &quot;inválido&quot; cuando los tests pasan, y qué detectó realmente</h1>
+      <p class="titulo-original" lang="en">Why my QA agent says INVALID when the tests pass, and what it caught</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/shubham399/why-my-qa-agent-says-invalid-when-the-tests-pass-and-what-it-caught-2p3f">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="0cbb5492e9ed" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0cbb5492e9ed" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0cbb5492e9ed" data-titulo="Por qué mi agente QA dice &quot;inválido&quot; cuando los tests pasan, y qué detectó realmente" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-13-por-que-mi-agente-qa-dice-invalido-cuando-los-tests">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>32 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">Pipeline de verificación del agente QA</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-0cbb5492e9ed-t esq-a-0cbb5492e9ed-d">
+    <title id="esq-a-0cbb5492e9ed-t">Pipeline de verificación del agente QA</title>
+    <desc id="esq-a-0cbb5492e9ed-d">QA ejecuta tests, juzga su validez y devuelve PASS, FAIL o INVALID sin poder editar código ni tests.</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">Recibir brief</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">Ticket, rutas de tests, comando, archivos</tspan><tspan x="80" dy="19">modificados y worktree</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">Ejecutar tests</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">Comando indicado y suite completa de cada</tspan><tspan x="80" dy="19">paquete modificado</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="378" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">Comprobar validez</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">Criterios cubiertos, aserciones reales, sin</tspan><tspan x="80" dy="19">mocks ni tests saltados</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">Auto-revisión y veredicto</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Relee ticket, tests y diff; emite PASS, FAIL</tspan><tspan x="80" dy="19">o INVALID</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">QA ejecuta tests, juzga su validez y devuelve PASS, FAIL o INVALID sin poder editar código ni tests.</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Una ejecución de tests en verde puede mentir. Un test sin aserción pasa. Un test que mockea lo que prueba pasa. Un test saltado nunca se ejecuta pero sigue contando como aprobado en el resumen. Un desarrollador bajo presión puede editar un test hasta que el rojo desaparezca.</p>
+<p>Cada uno de esos casos produce una marca verde y deja la funcionalidad sin demostrar. El agente que escribió el código ya cree que funciona. No debería ser el último en juzgarlo.</p>
+<p>El agente QA existe para ser un lector sin interés en esa creencia. Comprueba dos cosas: si los tests pasan y si merecen confianza.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura y restricciones</h3>
+<p>QA funciona con Haiku 5.5. Sus herramientas son Read, Bash, Grep, Glob y Artifact. No hay herramienta Edit ni herramienta Agent, así que no puede modificar archivos ni generar sub-agentes. Solo escribe en su propia carpeta de memoria. QA es el único agente que ejecuta los tests; el desarrollador escribe código y nunca ejecuta la suite.</p>
+<p>El brief llega del desarrollador o del tech lead. Lleva el ticket, las rutas de los tests, el comando de test, los archivos modificados y la ruta del <button type="button" class="glosario-termino" data-termino="worktree" aria-expanded="false">worktree</button>.</p>
+<h3>Verificación en tres pasos</h3>
+<ol class="lista">
+<li><strong>Ejecutar.</strong> Ejecutar el comando de test indicado y después la suite completa del paquete de cada archivo modificado para detectar roturas en otras partes.</li>
+<li><strong>Comprobar la validez de los tests.</strong> Cada criterio de aceptación del ticket debe tener un test. Un criterio que nombre un rango (p. ej., «devuelve un 4xx») necesita tests con al menos dos valores de ese rango. Los tests deben afirmar comportamiento real: sin aserciones vacías, sin mockear la función bajo prueba, sin tests saltados. El desarrollador no debe haber modificado archivos de test, verificado con <code>git diff --stat</code>.</li>
+<li><strong>Comprobar que el diff es mínimo.</strong> Señalar código que ningún test ni criterio necesite.</li>
+</ol>
+<h3>Tres veredictos</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Veredicto</th>
+<th>Significado</th>
+<th>Quién lo corrige</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PASS</strong></td>
+<td>Los tests pasan, los tests son válidos, no hay código innecesario</td>
+<td>Nadie, se continúa</td>
+</tr>
+<tr>
+<td><strong>FAIL</strong></td>
+<td>Un test falla, otros tests se rompieron, el desarrollador tocó tests o se añadió código innecesario</td>
+<td>Desarrollador</td>
+</tr>
+<tr>
+<td><strong>INVALID</strong></td>
+<td>Los tests son incorrectos u omiten un criterio</td>
+<td>Tech lead</td>
+</tr>
+</tbody>
+</table></div>
+<p>INVALID es la adición clave. Dice que el código puede estar bien pero el test con el que se le evaluó era malo. Sin él, un test malo hace dar vueltas al desarrollador.</p>
+<h3>Formato del informe</h3>
+<pre><code>VERDICT: PASS | FAIL | INVALID
+RUN: &lt;command&gt; -&gt; &lt;pass/fail counts&gt;
+ISSUES:
+- &lt;file:line&gt; &lt;problem&gt;
+LEARNED: &lt;lessons saved, or none&gt;
+</code></pre>
+<h3>La auto-revisión sustituye al revisor Sonnet</h3>
+<p>Antes de devolver PASS, QA hace una auto-revisión. Relee una vez más el ticket, las rutas de los tests y el diff, buscando un criterio omitido, un test débil o código innecesario. Esto sustituyó a un revisor Sonnet que costaba unos $0.133 por ejecución frente a unos $0.005 sin él.</p>
+<h3>Reutilizar el PASS del desarrollador</h3>
+<p>Cuando QA devuelve PASS, el desarrollador pega el informe completo de QA en su propia salida. El tech lead puede reutilizar ese PASS sin volver a ejecutar QA solo cuando se cumplen dos condiciones: el desarrollador pegó el informe completo (no un resumen) y nada cambió en el worktree después de ese informe.</p>
+<h3>Memoria</h3>
+<p>QA guarda las formas de mal test que detectó, los tests inestables y el comando de suite completa para cada paquete. Una lección por línea, con la fecha. Mantener MEMORY.md por debajo de 150 líneas. Guardar la forma, no el nombre del test.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados medidos</h3>
+<p>Las mediciones provienen de un caso limpio con tests débiles, usando el mismo brief 10 veces en cada configuración:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Configuración</th>
+<th>PASS</th>
+<th>INVALID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisor Sonnet, sin regla de rangos</td>
+<td>7</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Revisor Sonnet más regla de rangos</td>
+<td>0</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Ejecución de QA</th>
+<th>Coste por ejecución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Llamó al revisor Sonnet</td>
+<td>unos $0.133</td>
+</tr>
+<tr>
+<td>No lo llamó</td>
+<td>unos $0.005</td>
+</tr>
+</tbody>
+</table></div>
+<p>El revisor costaba unas 25 veces más y aun así dejó pasar tests débiles 7 veces de 10. Una única regla escrita sobre rangos hizo que el mismo brief devolviera INVALID 10 de 10 veces.</p>
+<h3>Lo que esto no demuestra</h3>
+<ul class="lista">
+<li>Los números de 10 ejecuciones provienen de un caso y un brief. No demuestran que una regla supere a un revisor en general.</li>
+<li>La configuración actual (auto-revisión, sin revisor) no se ha medido por separado.</li>
+<li>La auto-revisión es Haiku leyendo su propio trabajo una segunda vez. Es más barata pero no son unos ojos distintos.</li>
+<li>La regla de rangos cubre solo rangos. Un test débil de otra forma puede pasar igualmente.</li>
+<li>Haiku puede pasar por alto un bug sutil en un diff grande.</li>
+<li>Reutilizar el PASS del desarrollador depende de que el tech lead compruebe que nada cambió después de él.</li>
+</ul>
+<p>La verificación más pesada sigue existendo un nivel arriba: el tech lead funciona con Opus 5.5 y lleva cada PASS a su asesor antes de dar el ticket por cerrado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este diseño se aplica a cualquier pipeline de código multi-agente donde un agente escribe código y otro debe juzgar el resultado. La idea central es que un verificador con herramientas de edición arreglará los problemas en silencio en lugar de reportarlos. Quitar la herramienta Edit es la regla.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Crea el agente QA</strong> con Read, Bash, Grep, Glob y Artifact. Sin Edit, sin Agent.</li>
+<li><strong>Añade la ejecución de tests a nivel de paquete</strong> para que se detecten roturas entre carpetas.</li>
+<li><strong>Añade las comprobaciones de validez de los tests</strong>: la regla de rangos (al menos dos valores por criterio de rango), la comprobación de aserciones vacías y la comprobación con <code>git diff --stat</code> para confirmar que el desarrollador no tocó los tests.</li>
+<li><strong>Añade los tres veredictos</strong> (PASS, FAIL, INVALID) y el formato del informe.</li>
+<li><strong>Añade un paso de auto-revisión</strong> antes de devolver PASS.</li>
+<li><strong>Haz que el desarrollador pegue el informe PASS completo de QA</strong>, y deja que el tech lead lo reutilice solo cuando nada haya cambiado después de él.</li>
+<li><strong>Ejecuta un brief 10 veces y cuenta los veredictos.</strong> Si se dividen, encuentra el hueco y escríbelo como regla.</li>
+</ol>
+<p>Empieza por quitar la herramienta Edit y por la ejecución a nivel de paquete. Esas dos cosas detectan los falsos verdes más baratos.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-13.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-06-tdd-y-mutation-testing-cuando-los-agentes-escriben-l.html">TDD y mutation testing cuando los agentes escriben los tests</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-goodcodebench-evaluar-la-mantenibilidad-de-agentes-c.html">GoodCodeBench: evaluar la mantenibilidad de agentes con revisiones de código reales</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-tests-escritos-por-ia-pasaban-hasta-que-les-aplique.html">Tests escritos por IA pasaban… hasta que les apliqué 113 mutaciones</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu.html">Por qué tu AGENTS.md se pudre: el techo del 9,87 % y cuándo convertir una regla en código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-infire-lecciones-de-construir-un-motor-de-inferencia.html"><span>Anterior, edición del 12 de diciembre</span><b>Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto</b></a>
+      <a class="siguiente" href="2026-12-13-claude-code-en-modo-automatico-por-que-claudeignore.html"><span>Siguiente, edición del 13 de diciembre</span><b>Claude Code en modo automático: por qué .claudeignore no funciona y cómo bloquearlo de verdad</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

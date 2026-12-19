@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo GitHub Copilot Fusion elige modelo y otras preguntas clave del Copilot Day. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="91706a6749a5" data-version="1" data-id="91706a6749a5" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">29</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 29 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo GitHub Copilot Fusion elige modelo y otras preguntas clave del Copilot Day</h1>
+      <p class="titulo-original" lang="en">How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="91706a6749a5" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="91706a6749a5" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="91706a6749a5" data-titulo="Cómo GitHub Copilot Fusion elige modelo y otras preguntas clave del Copilot Day" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-como-github-copilot-fusion-elige-modelo-y-otras-preg">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>24 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los equipos que usan GitHub Copilot se enfrentan a varias dificultades recurrentes:</p>
+<ul class="lista">
+<li><strong>La selección del modelo es manual y estática.</strong> Los desarrolladores eligen un único modelo por tarea, a menudo sin saber cuál se adapta mejor a la carga de trabajo.</li>
+<li><strong>El coste es difícil de predecir.</strong> Las revisiones de mayor esfuerzo y las llamadas a múltiples modelos pueden consumir créditos de IA de forma impredecible en todo un equipo.</li>
+<li><strong>Los equipos de seguridad carecen de confianza.</strong> Sin controles claros —exclusión de contenido, políticas de modelos, sandboxes aislados— los responsables de seguridad se resisten a una adopción más amplia de la IA.</li>
+<li><strong>Las automatizaciones son difíciles de compartir.</strong> Los equipos crean flujos de trabajo con agentes útiles, pero les cuesta copiarlos, compartirlos o gobernarlos entre repositorios.</li>
+<li><strong>Los sandboxes en la nube carecen de conectividad.</strong> Los agentes que se ejecutan en entornos aislados no pueden acceder fácilmente a registros privados ni a sistemas de staging.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Enrutado de Copilot Fusion</h3>
+<p>Para cada solicitud, Fusion analiza lo que la tarea necesita —razonamiento, generación de código, depuración o uso de herramientas. A continuación selecciona el enfoque más eficiente que cumple el nivel de calidad correspondiente al nivel de esfuerzo elegido. Antes de enrutar, comprueba el estado y la disponibilidad de cada modelo en tiempo real.</p>
+<p>Se utilizan tres patrones de ejecución:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Patrón</th>
+<th>Cómo funciona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single</strong></td>
+<td>Un único modelo gestiona la solicitud. La mayoría de las solicitudes siguen esta vía.</td>
+</tr>
+<tr>
+<td><strong>Cascade</strong></td>
+<td>Un modelo eficiente redacta un borrador. Un evaluador lo acepta o lo escala a un modelo más potente.</td>
+</tr>
+<tr>
+<td><strong>Critique</strong></td>
+<td>Un modelo redacta el borrador, otros modelos lo revisan en paralelo y el primer modelo lo revisa. Los revisores señalan problemas pero nunca editan el borrador.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fusion elige entre modelos de distintos proveedores, limitados a los que incluye el plan del usuario y permite la organización. Los usuarios pueden pasar el cursor sobre el nivel de esfuerzo situado debajo de una respuesta para ver qué modelos la gestionaron.</p>
+<h3>Enrutado a modelos locales (vista previa pública)</h3>
+<p>En el nivel de esfuerzo Standard, Fusion puede enrutar a modelos locales:</p>
+<ul class="lista">
+<li><strong>MAI Code 1.1 Flash</strong> en Windows.</li>
+<li><strong>Qwen3.8 Flash Next</strong> a través de un proveedor como Ollama en GitHub Copilot CLI.</li>
+</ul>
+<p>Para activar los modelos locales, activa primero las funciones experimentales (<code>copilot --experimental</code> en la CLI, o Configuración &gt; Experimental en la aplicación Copilot).</p>
+<h3>Fábricas de software y automatizaciones</h3>
+<p>Las automatizaciones codifican los estándares, las comprobaciones y las revisiones de un equipo en flujos de trabajo que los agentes ejecutan de forma continua. Los usuarios establecen la dirección, revisan los resultados y deciden qué se fusiona. Las automatizaciones pueden copiarse entre repositorios, compartirse mediante un enlace y adjuntar resultados a issues y pull requests.</p>
+<h3>Sandboxes en la nube</h3>
+<p>Los sandboxes en la nube son entornos Linux aislados y de corta duración creados por sesión de Copilot. A fecha de 15 de diciembre, incluyen un explorador de archivos, terminal, reenvío de puertos y conectividad con Tailscale —todo ellos disponibles de forma general. Tailscale permite a los agentes acceder a recursos privados mediante concesiones.</p>
+<h3>Mejoras en la revisión de código</h3>
+<p>El esfuerzo de revisión Adaptive pondera la complejidad y el riesgo de cada pull request, eligiendo Lite, Balanced o Max. Max ejecuta pasadas de revisión independientes con modelos de distintos proveedores y las concilia en una única revisión. Tres nuevas funciones de seguridad están disponibles de forma general: escaneo de IA de protección de secretos, vulnerabilidades de dependencias y cumplimiento de licencias.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Benchmarks de coste y energía</h3>
+<p>GitHub Copilot Fusion ofrece un <strong>58 % menos de coste</strong> que Opus 5.5 Max con Claude Code y un <strong>41 % menos de consumo de energía</strong>, anunciado en colaboración con Microsoft AI for Good Lab.</p>
+<h3>Estimaciones de coste de revisión</h3>
+<p>En promedio, una revisión de código consume un estimado de:</p>
+<ul class="lista">
+<li><strong>$0.25</strong> en créditos de IA con esfuerzo Lite.</li>
+<li><strong>$1.50</strong> con esfuerzo Balanced.</li>
+<li><strong>$10</strong> con esfuerzo Max.</li>
+</ul>
+<h3>Fechas clave y disponibilidad</h3>
+<ul class="lista">
+<li>La autenticación servidor a servidor está disponible de forma general desde el 3 de diciembre de 2026.</li>
+<li>A partir del 14 de enero de 2027, Adaptive se convierte en el esfuerzo de revisión predeterminado siempre que ningún otro ajuste seleccione uno.</li>
+<li>A fecha de 10 de diciembre, la actividad de revisión de código ya no aparece en los recuentos de agentes en la nube, lo que permite una comparación directa.</li>
+<li>GPT-6.3 Astra está disponible de forma general en GitHub Copilot, incluida Copilot Fusion.</li>
+</ul>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>Fusion en sí no conlleva ningún cargo adicional. Se paga por cada modelo que llama a la tarifa estándar de ese modelo.</li>
+<li>Los niveles de esfuerzo High y Max pueden llamar a más de un modelo por tarea, consumiendo más créditos de IA que Standard.</li>
+<li>Los administradores Enterprise pueden desactivar un modelo para Fusion sin desactivarlo en todas partes. Si desactivan un modelo que Max requiere, Max desaparece del selector.</li>
+<li>Un enlace de automatización compartida es una instantánea; crea un nuevo enlace tras realizar cambios.</li>
+<li>Las tres nuevas funciones de seguridad (escaneo de IA de protección de secretos, vulnerabilidades de dependencias, cumplimiento de licencias) están desactivadas de forma predeterminada y cada una añade consumo de créditos de IA.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Abre GitHub Copilot CLI</strong> e inicia una sesión.</li>
+<li><strong>Selecciona Copilot Fusion</strong> en el selector de modelos (aparece junto a los modelos individuales).</li>
+<li><strong>Envía una tarea de programación</strong> — por ejemplo, pídele que genere una función de utilidad con manejo de errores.</li>
+<li><strong>Pasa el cursor sobre el nivel de esfuerzo</strong> mostrado debajo de la respuesta para ver qué modelo(s) gestionaron la solicitud.</li>
+<li><strong>Cambia los niveles de esfuerzo</strong> (Standard, High, Max) y repite el mismo prompt. Observa cómo cambia el enrutado y cuántos modelos están implicados.</li>
+<li><strong>Consulta tu panel de uso de IA</strong> para comparar el consumo de créditos entre niveles de esfuerzo.</li>
+<li><em>(Opcional)</em> Activa las funciones experimentales con <code>/experimental on</code> y prueba el enrutado a modelos locales en esfuerzo Standard si tienes Ollama o MAI Code 1.1 Flash disponible.</li>
+</ol>
+<p>Hasta el 31 de diciembre de 2026, los planes de GitHub Copilot de pago reciben un 30 % de descuento en los costes de modelos con Copilot Fusion y un 30 % de descuento en las revisiones automáticas de código con esfuerzo Adaptive (se aplican términos y condiciones).</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-09-copilot-fusion-agentes-de-codigo-a-un-tercio-del-cos.html">Copilot Fusion: agentes de código a un tercio del coste</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-como-github-copilot-fusion-ahorra-un-41-de-energia-e.html">Cómo GitHub Copilot Fusion ahorra un 41 % de energía en tareas de agente de código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-agent-merge-en-la-nube-anade-correcciones-de-revisio.html">Agent Merge en la nube añade correcciones de revisión y despliegue más sencillo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-rune-v2-6-0-abandona-electron-y-pasa-a-escritorio-y.html"><span>Anterior, edición del 18 de diciembre</span><b>Rune v2.6.0 abandona Electron y pasa a escritorio y web nativo</b></a>
+      <a class="siguiente" href="2026-12-18-el-servidor-mcp-de-github-ahora-lista-hallazgos-de-c.html"><span>Siguiente, edición del 18 de diciembre</span><b>El servidor MCP de GitHub ahora lista hallazgos de Code Quality para agentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

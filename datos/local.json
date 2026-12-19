@@ -1,0 +1,874 @@
+{
+  "esquema": 1,
+  "fecha_guia": "2026-12-17",
+  "fecha_novedades": "2026-12-19",
+  "sellos": {
+    "medido": "Medido en nuestra máquina",
+    "autor": "Lo dice el autor",
+    "doc": "Doc. oficial",
+    "estudio": "Estudio",
+    "criterio": "Criterio"
+  },
+  "tramos": [
+    {
+      "id": "8",
+      "nombre": "8 GB",
+      "tipo": "tarjeta",
+      "gb": 8,
+      "estado": "sin_medir",
+      "corto": "De fuera: un estudio con Gemma 4 E4B, que cabe en una tarjeta de 4 GB.",
+      "resumen": "No hemos medido este tramo. El modelo de nuestra guía es demasiado grande para 8 GB de tarjeta. Lo que sabemos viene de fuera y lleva su sello.",
+      "de_fuera": [
+        {
+          "texto": "Un estudio de terceros midió Gemma 4 E4B en una tarjeta de 8 GB y en otra de 4 GB. Las respuestas coinciden en 15 de 16 configuraciones. La tarjeta de 4 GB deja una tabla de 1,59 GB en la RAM y va a unos dos tercios de la velocidad.",
+          "sello": "estudio",
+          "fuente": {
+            "titulo": "dev.to, Thinking on constrained deployments",
+            "url": "https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "nombre": "12 GB",
+      "tipo": "tarjeta",
+      "gb": 12,
+      "estado": "sin_medir",
+      "corto": "De fuera: paquetes STQ de Basalt para tarjetas de 12 a 16 GB.",
+      "resumen": "No hemos medido este tramo. Con 12 GB de tarjeta, buena parte del modelo de nuestra guía tiene que quedarse en la RAM del equipo. Lo que sabemos viene de fuera y lleva su sello.",
+      "de_fuera": [
+        {
+          "texto": "Desde la versión 0.7.3, Basalt admite paquetes STQ, hechos por la comunidad, para tarjetas de 12 a 16 GB. Los expertos ocupan unos 11,4 GiB en el paquete de 16 GB y 10,5 GiB en el de 12 GB, más una parte fija. Lo que no cabe va a la RAM del equipo. El proyecto mide, en una tarjeta de 16 GB, KLD 0,133 frente a 0,072 del NVFP4 (menos es mejor) y top-1 91,2 % frente a 93,7 %. La documentación es la de la 0.7.3, y la 0.8.0 repite estas cifras. Basalt solo funciona en tarjetas NVIDIA Blackwell.",
+          "sello": "autor",
+          "fuente": {
+            "titulo": "Documentación de Basalt 0.7.3, precisión de Qwen4-35B-A3B",
+            "url": "https://github.com/jesdga95/basalt/blob/v0.7.3/docs/precision/qwen4-35b-a3b.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "nombre": "16 GB",
+      "tipo": "tarjeta",
+      "gb": 16,
+      "estado": "medido",
+      "resumen": "El tramo que hemos medido. El mismo modelo corre con dos motores y la calidad de las tres variantes que probamos empata.",
+      "de_fuera": [
+        {
+          "texto": "Desde la versión 0.7.3, Basalt admite paquetes STQ, hechos por la comunidad, para tarjetas de 12 a 16 GB. Los expertos ocupan unos 11,4 GiB en el paquete de 16 GB y 10,5 GiB en el de 12 GB, más una parte fija. Lo que no cabe va a la RAM del equipo. El proyecto mide, en una tarjeta de 16 GB, KLD 0,133 frente a 0,072 del NVFP4 (menos es mejor) y top-1 91,2 % frente a 93,7 %. La documentación es la de la 0.7.3, y la 0.8.0 repite estas cifras. Basalt solo funciona en tarjetas NVIDIA Blackwell.",
+          "sello": "autor",
+          "fuente": {
+            "titulo": "Documentación de Basalt 0.7.3, precisión de Qwen4-35B-A3B",
+            "url": "https://github.com/jesdga95/basalt/blob/v0.7.3/docs/precision/qwen4-35b-a3b.md"
+          }
+        }
+      ],
+      "recomendacion": {
+        "modelo": {
+          "nombre": "Qwen4-35B-A3B",
+          "texto": "Un modelo de expertos: 35.000 millones de parámetros y unos 3.000 millones activos a la vez."
+        },
+        "cuantizacion": {
+          "nombre": "NVFP4",
+          "texto": "El formato de 4 bits de NVIDIA. Cada peso ocupa 4 bits, con una escala cada 16: unos 4,5 bits en total."
+        },
+        "motor": {
+          "nombre": "Basalt",
+          "texto": "El programa que ejecuta el modelo. Solo funciona en tarjetas NVIDIA Blackwell. Medimos la versión 0.7.2; la última es la 0.8.0, del 15 de diciembre, y no la hemos medido."
+        },
+        "borrador": {
+          "nombre": "DFlash2",
+          "texto": "Un modelo pequeño propone tokens y el grande los comprueba. En Basalt es el de serie y acepta del 70 al 74 % de las apuestas."
+        },
+        "por_que": "Con una tarjeta NVIDIA Blackwell, Basalt escribe unas 2,2 veces más rápido que llama.cpp con el mismo modelo y la misma tarjeta. La calidad empata. La batería de 64 casos tarda 17 minutos frente a 41.",
+        "velocidad": [
+          {
+            "variante": "Basalt, NVFP4 y DFlash2",
+            "tok_s": 387,
+            "tanda_min": 17,
+            "sello": "medido"
+          },
+          {
+            "variante": "llama.cpp, ISTA IQ3_XXS y MTP",
+            "tok_s": 172,
+            "tanda_min": 41,
+            "sello": "medido"
+          }
+        ],
+        "calidad": {
+          "resultado": "empate",
+          "banda_puntos": 10,
+          "texto": "Con 64 casos solo se ven diferencias de 10 puntos o más.",
+          "puntos": [
+            {
+              "variante": "ISTA con llama.cpp",
+              "valor": 0.86
+            },
+            {
+              "variante": "Unsloth con llama.cpp",
+              "valor": 0.82
+            },
+            {
+              "variante": "NVFP4 con Basalt",
+              "valor": 0.86
+            }
+          ]
+        },
+        "memoria": {
+          "vram_gb": 16,
+          "vram_usada_gb": 15.1,
+          "vram_libre_gb": 1.1,
+          "kv_inicio_gb": 0.1,
+          "kv_max_gb": 1.2,
+          "contexto_tokens": 102400,
+          "libre_recomendado_gb": 1.5,
+          "ram_expertos_gb": 18.5,
+          "texto": "Si la tarjeta también pinta el escritorio, deja al menos 1,5 GB de VRAM libres. Con 1,1 GB libres vimos la pantalla quedarse en negro. La caché de la conversación crece: de 0,1 GB al empezar a 1,2 GB con 102.400 tokens.",
+          "derivadas": [
+            {
+              "texto": "Los pesos y la memoria de trabajo ocupan ≈ 13,9 GB de la tarjeta (los 15,1 GB ocupados menos 1,2 GB de caché con 102.400 tokens).",
+              "sello": "criterio"
+            }
+          ]
+        },
+        "requisitos": {
+          "ram_minima_gb": 18.5,
+          "texto": "Solo tarjetas NVIDIA de la serie RTX 50 (Blackwell). En nuestras pruebas el sistema usó 18,5 GB de RAM para los expertos. No hemos probado con menos, así que no sabemos si es el mínimo."
+        },
+        "alternativa": {
+          "motor": {
+            "nombre": "llama.cpp",
+            "texto": "Con este modelo es más lento que Basalt, pero no pide una tarjeta NVIDIA Blackwell. Nuestras medidas son anteriores a la v1.2.0, del 16 de diciembre."
+          },
+          "cuantizacion": {
+            "nombre": "ISTA GSQ-RCO IQ3_XXS",
+            "texto": "Un fichero de 15,5 GB y unos 3 bits por peso, sin la tabla de n-gramas, que va aparte. Es el que medimos."
+          },
+          "borrador": {
+            "nombre": "MTP nueva, 2 apuestas",
+            "texto": "La MTP va dentro del fichero, sin segundo modelo. Con DFlash2 la velocidad bajó un 5 % en código y subió un 17 % en prosa."
+          },
+          "por_que": "Es la opción para cualquier otra tarjeta de 16 GB. Escribe a 172 tok/s, con la misma calidad. Con las cuantizaciones de Unsloth (UD-IQ3_XXS, 3 apuestas) escribe a 154 tok/s, con una calidad que empata.",
+          "velocidad": [
+            {
+              "variante": "llama.cpp, ISTA IQ3_XXS y MTP (2 apuestas)",
+              "tok_s": 172,
+              "sello": "medido"
+            },
+            {
+              "variante": "llama.cpp, Unsloth UD-IQ3_XXS y MTP (3 apuestas)",
+              "tok_s": 154,
+              "sello": "medido"
+            }
+          ],
+          "memoria": {
+            "vram_gb": 16,
+            "vram_usada_gb": 14.6,
+            "vram_libre_gb": 1.7,
+            "kv_max_gb": 1.06,
+            "contexto_tokens": 102400,
+            "ram_expertos_gb": null,
+            "texto": "La RAM no la medimos aparte."
+          }
+        },
+        "fuentes": [
+          {
+            "sello": "medido",
+            "titulo": "Nuestras medidas del 4 al 11 de diciembre de 2026",
+            "url": null
+          },
+          {
+            "sello": "autor",
+            "titulo": "NVIDIA, presentación de NVFP4",
+            "url": "https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference"
+          },
+          {
+            "sello": "autor",
+            "titulo": "Ficha de RadixArk/Qwen4-35B-A3B-Dflash2 en Hugging Face",
+            "url": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2"
+          },
+          {
+            "sello": "autor",
+            "titulo": "Ficha de unsloth/Qwen4-35B-A3B-GGUF en Hugging Face",
+            "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+          },
+          {
+            "sello": "autor",
+            "titulo": "Ficha de ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF en Hugging Face",
+            "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+          },
+          {
+            "sello": "autor",
+            "titulo": "Basalt en GitHub",
+            "url": "https://github.com/jesdga95/basalt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "24",
+      "nombre": "24 GB",
+      "tipo": "tarjeta",
+      "gb": 24,
+      "estado": "sin_medir",
+      "corto": "Sin medidas ni fuentes de fuera. Solo sabemos lo que pesan los ficheros.",
+      "resumen": "No hemos medido este tramo ni tenemos fuentes de fuera. Lo publicado para 16 GB puede servir de punto de partida, pero habría que medirlo.",
+      "de_fuera": []
+    },
+    {
+      "id": "32",
+      "nombre": "32 GB o más",
+      "tipo": "tarjeta",
+      "gb": 32,
+      "estado": "sin_medir",
+      "corto": "Solo datos de tamaño: NVFP4, 34,4 GB; Q8_0, 60,0 GB.",
+      "resumen": "No hemos medido este tramo. El paquete de 4 bits que usamos en 16 GB no cabe entero en 32 GB.",
+      "de_fuera": [
+        {
+          "texto": "El paquete NVFP4 que usamos en 16 GB pesa 34,4 GB en disco, más que una tarjeta de 32 GB.",
+          "sello": "criterio",
+          "fuente": {
+            "titulo": "Nuestra medida del 11 de diciembre",
+            "url": null
+          }
+        },
+        {
+          "texto": "Unsloth publica el mismo modelo en 8 bits por peso (Q8_0). Pesa 60,0 GB en total, 38,2 GB el fichero del modelo y 21,8 GB la tabla de n-gramas. Tampoco cabe entero en 32 GB.",
+          "sello": "autor",
+          "fuente": {
+            "titulo": "Ficha de unsloth/Qwen4-35B-A3B-GGUF en Hugging Face",
+            "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mac",
+      "nombre": "Mac",
+      "tipo": "unificada",
+      "gb": null,
+      "estado": "sin_medir",
+      "corto": "Memoria unificada: de 24 a 128 GB en el MacBook Pro de 16 pulgadas con M5 Pro o M5 Max.",
+      "resumen": "No hemos medido en Mac. Su memoria es unificada, la comparten el procesador y la GPU, y su tamaño depende del chip. No damos recomendación hasta medirlo.",
+      "de_fuera": [
+        {
+          "texto": "Unsloth publica Qwen4-35B-A3B convertido a MLX de 4 bits, el formato de Apple. Según Unsloth, con su aplicación corre con 24 GB de RAM. No tiene medidas nuestras.",
+          "sello": "autor",
+          "fuente": {
+            "titulo": "Hugging Face, unsloth/Qwen4-35B-A3B-MLX-4bit",
+            "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-MLX-4bit"
+          }
+        },
+        {
+          "texto": "Simon Willison enseña en un vídeo un plugin de Datasette que sirve el mismo modelo, en su versión de 58,8 GB, con llama-server en un Mac. No da medidas de velocidad.",
+          "sello": "autor",
+          "fuente": {
+            "titulo": "Simon Willison, 9 de diciembre",
+            "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/"
+          }
+        },
+        {
+          "texto": "El MacBook Pro de 16 pulgadas con chip M5 Pro o M5 Max se vende con entre 24 y 128 GB de memoria unificada, según el chip y la configuración.",
+          "sello": "doc",
+          "fuente": {
+            "titulo": "Apple, MacBook Pro de 16 pulgadas (M5 Pro o M5 Max), especificaciones técnicas",
+            "url": "https://support.apple.com/126319"
+          }
+        }
+      ]
+    }
+  ],
+  "usos": [
+    {
+      "id": "programar",
+      "nombre": "Programar",
+      "nota": "Un asistente que escribe y arregla código."
+    },
+    {
+      "id": "documentos",
+      "nombre": "Leer documentos largos",
+      "nota": "Resumir o consultar textos muy largos. Es el caso que más memoria pide, porque la caché de la conversación crece."
+    },
+    {
+      "id": "charlar",
+      "nombre": "Charlar",
+      "nota": "Conversaciones cortas y preguntas sueltas. Apenas gasta caché."
+    }
+  ],
+  "cifras": {
+    "paquete_gb": 34.4,
+    "ficheros": [
+      {
+        "nombre": "ISTA GSQ-RCO IQ2_S",
+        "gb": 13.4
+      },
+      {
+        "nombre": "ISTA GSQ-RCO Q2_K_XL",
+        "gb": 14.5
+      },
+      {
+        "nombre": "ISTA GSQ-RCO IQ3_XXS",
+        "gb": 15.5,
+        "medido": true
+      },
+      {
+        "nombre": "ISTA GSQ-RCO IQ3_S",
+        "gb": 16.6
+      },
+      {
+        "nombre": "Unsloth UD-IQ1_S",
+        "gb": 21.3
+      },
+      {
+        "nombre": "Unsloth UD-IQ2_XXS",
+        "gb": 23.4
+      },
+      {
+        "nombre": "Unsloth UD-IQ3_XXS",
+        "gb": 28.7
+      },
+      {
+        "nombre": "Paquete NVFP4 (Basalt)",
+        "gb": 34.4,
+        "medido": true
+      },
+      {
+        "nombre": "Unsloth UD-Q4_K_XL",
+        "gb": 36.2
+      }
+    ],
+    "bits": [
+      {
+        "nombre": "Sin cuantizar (BF16, 16 bits)",
+        "gb": 112.8
+      },
+      {
+        "nombre": "8 bits (Q8_0)",
+        "gb": 60.0
+      },
+      {
+        "nombre": "Unos 4 bits (UD-Q4_K_XL)",
+        "gb": 36.2
+      },
+      {
+        "nombre": "NVFP4 (4 bits y escalas), paquete de Basalt",
+        "gb": 34.4
+      },
+      {
+        "nombre": "Unos 3 bits (ISTA IQ3_XXS)",
+        "gb": 15.5
+      }
+    ],
+    "borrador": {
+      "codigo": 4.5,
+      "charla": 2.8,
+      "contexto_tokens": 40960
+    },
+    "mtp": {
+      "sin_tok_s": 120,
+      "con_tok_s": 172
+    },
+    "aceptacion": {
+      "poca": [
+        14,
+        34
+      ],
+      "mucha": [
+        70,
+        74
+      ]
+    },
+    "fuentes": {
+      "paquete": {
+        "sello": "criterio",
+        "titulo": "Peso del paquete NVFP4 en disco, nuestra medida del 11 de diciembre",
+        "url": null
+      },
+      "expertos_cpu": {
+        "sello": "estudio",
+        "titulo": "Guía de expertos en la CPU (Hugging Face)",
+        "url": "https://huggingface.co/blog/Doctor-Shotgun/llamacpp-moe-offload-guide"
+      },
+      "ficheros": {
+        "sello": "autor",
+        "titulo": "Listados de Hugging Face",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main"
+      },
+      "borrador": {
+        "sello": "autor",
+        "titulo": "Ficha de DFlash2",
+        "url": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2"
+      }
+    }
+  },
+  "novedades": [
+    {
+      "fecha": "2026-12-18",
+      "tipo": "motor",
+      "titulo": "llama.cpp b13467: The mul_mat, norm, ssm and MoE fusion tests move to fusion.cpp, so their",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13467",
+      "fuente": "ggml-org/llama.cpp",
+      "para_ti": "La versión b13467 de llama.cpp cita algo que usan estos modelos (MTP, DFlash, expertos o NVFP4). La nota no trae medidas: si usas llama.cpp, mide antes y después.",
+      "tramos": [
+        "todos"
+      ],
+      "sello": "doc",
+      "origen": "vigia"
+    },
+    {
+      "fecha": "2026-12-18",
+      "tipo": "motor",
+      "titulo": "llama.cpp b13465: Assisted-by: dsh:llama.cpp/ggml-org/Qwen4-35B-A3B-GGUF (RTX 5090 32GB, DDR5 128GB)",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13465",
+      "fuente": "ggml-org/llama.cpp",
+      "para_ti": "La versión b13465 de llama.cpp cita algo que usan estos modelos (MTP, DFlash, expertos o NVFP4). La nota no trae medidas: si usas llama.cpp, mide antes y después.",
+      "tramos": [
+        "todos"
+      ],
+      "sello": "doc",
+      "origen": "vigia"
+    },
+    {
+      "fecha": "2026-12-18",
+      "tipo": "motor",
+      "titulo": "basalt v0.9.0: 2026-12-18. Taken from `main`. Build from source: [building](https://github.com/jesdga95/basalt/blob/v0.9.0/docs/building.md…",
+      "url": "https://github.com/jesdga95/basalt/releases/tag/v0.9.0",
+      "fuente": "jesdga95/basalt",
+      "para_ti": "Basalt, el motor de nuestra guía de 16 GB, publica la versión v0.9.0. Las cifras de su nota son del autor y no las hemos medido.",
+      "tramos": [
+        "12",
+        "16",
+        "24",
+        "32"
+      ],
+      "sello": "doc",
+      "origen": "vigia"
+    },
+    {
+      "fecha": "2026-12-16",
+      "tipo": "motor",
+      "titulo": "llama.cpp b13382: arreglo del soporte de DFlash2 para Qwen4-35B-A3B",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13382",
+      "fuente": "Versión b13382 en GitHub (#33695)",
+      "para_ti": "Arregla el soporte del borrador DFlash2 de Qwen4-35B-A3B: llama.cpp ya convierte el borrador que publica RadixArk y le da las entradas de atención que espera. Es posterior a la v1.2.0. La nota no trae medidas. Nuestra medida de DFlash2 en llama.cpp, con una versión anterior, no la hemos repetido.",
+      "tramos": [
+        "16",
+        "24",
+        "32"
+      ],
+      "sello": "doc",
+      "origen": "a_mano",
+      "concepto": "borrador"
+    },
+    {
+      "fecha": "2026-12-16",
+      "tipo": "motor",
+      "titulo": "llama.cpp v1.2.0: caché de expertos MoE, MTP y DFlash",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "fuente": "Versión v1.2.0 en GitHub",
+      "para_ti": "Mejora la caché de expertos MoE, la que usan los modelos que dejan expertos en la RAM. Se busca y se rellena dentro del grafo, reutiliza la memoria de trabajo de la lectura del prompt al generar y lee del disco con E/S directa. Toca también la MTP de Qwen4 y el borrador DFlash. La nota no trae medidas. Nuestras medidas con llama.cpp son anteriores: si lo usas, mide antes y después.",
+      "tramos": [
+        "12",
+        "16",
+        "24",
+        "32"
+      ],
+      "sello": "doc",
+      "origen": "a_mano",
+      "concepto": "moe"
+    },
+    {
+      "fecha": "2026-12-15",
+      "tipo": "motor",
+      "titulo": "Basalt 0.8.0: un plan de memoria antes de arrancar y una revisión del equipo",
+      "url": "https://github.com/jesdga95/basalt/releases/tag/v0.8.0",
+      "fuente": "Versión 0.8.0 de Basalt en GitHub",
+      "para_ti": "La opción --gpu-plan simula el arranque y dice qué va a cada tarjeta, qué se queda en la RAM y si arranca. Cubre Qwen4-35B-A3B. Según el autor, la memoria libre que prevé se desvió menos de 220 MiB de la real en las nueve pruebas que comprobó. basalt doctor revisa el equipo antes de arrancar y dice cada problema con su arreglo. Nuestra medida sigue siendo con la 0.7.2: no hemos medido la 0.8.0.",
+      "tramos": [
+        "12",
+        "16",
+        "24",
+        "32"
+      ],
+      "sello": "autor",
+      "origen": "a_mano",
+      "concepto": "moe"
+    },
+    {
+      "fecha": "2026-12-11",
+      "tipo": "motor",
+      "titulo": "Medimos Qwen4-35B-A3B en una tarjeta de 16 GB con dos motores",
+      "url": null,
+      "fuente": "Medidas propias del 4 al 11 de diciembre de 2026",
+      "para_ti": "Basalt 0.7.2, con NVFP4 y DFlash2, escribe a 387 tokens por segundo. llama.cpp, con ISTA IQ3_XXS y la MTP nueva, a 172. La calidad empata. Es el caso de nuestra guía de 16 GB.",
+      "tramos": [
+        "16"
+      ],
+      "sello": "medido",
+      "origen": "a_mano"
+    },
+    {
+      "fecha": "2026-12-11",
+      "tipo": "cuantizacion",
+      "titulo": "Basalt 0.7.3 admite paquetes STQ, de la comunidad, para tarjetas de 12 a 16 GB",
+      "url": "https://github.com/jesdga95/basalt/blob/v0.7.3/docs/precision/qwen4-35b-a3b.md",
+      "fuente": "Documentación de Basalt 0.7.3, precisión de Qwen4-35B-A3B",
+      "para_ti": "Los expertos ocupan unos 11,4 GiB en el paquete de 16 GB y 10,5 GiB en el de 12 GB, más una parte fija. Lo que no cabe va a la RAM del equipo. En una tarjeta de 16 GB el proyecto mide KLD 0,133 frente a 0,072 del NVFP4 (menos es mejor) y top-1 91,2 % frente a 93,7 %. Son cifras del autor, de la documentación de la 0.7.3. La 0.8.0 las repite. Basalt solo funciona en tarjetas NVIDIA Blackwell.",
+      "tramos": [
+        "12",
+        "16"
+      ],
+      "sello": "autor",
+      "origen": "a_mano",
+      "concepto": "cuantizacion"
+    },
+    {
+      "fecha": "2026-12-10",
+      "tipo": "motor",
+      "titulo": "llama.cpp b13146: la caché de expertos MoE se busca y se rellena dentro del grafo",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13146",
+      "fuente": "Versión b13146 en GitHub (#33963)",
+      "para_ti": "Toca la caché de los modelos de expertos, la que usan los que dejan expertos en la RAM. La nota de la versión no trae medidas: si usas llama.cpp, mide antes y después.",
+      "tramos": [
+        "12",
+        "16",
+        "24"
+      ],
+      "sello": "doc",
+      "origen": "a_mano",
+      "concepto": "moe"
+    },
+    {
+      "fecha": "2026-12-10",
+      "tipo": "motor",
+      "titulo": "De vibe-coding a verified-coding: verificación del soporte de modelos de expertos en nano-vLLM",
+      "url": "https://arxiv.org/abs/2612.16993",
+      "fuente": "arXiv 2612.16993",
+      "para_ti": "No cambia nada en tu equipo. Cuenta cómo se verificó con pruebas formales el soporte de modelos de expertos que se añadió a nano-vLLM, un motor pequeño de uso didáctico. Se envió a arXiv el 10 de diciembre.",
+      "tramos": [
+        "todos"
+      ],
+      "sello": "estudio",
+      "origen": "a_mano",
+      "concepto": "moe",
+      "biblioteca": "2026-12-11-de-vibe-coding-a-verified-coding-verificacion-asisti"
+    },
+    {
+      "fecha": "2026-12-10",
+      "tipo": "motor",
+      "titulo": "Modelos Qwen locales dentro de Datasette, con llama-server",
+      "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+      "fuente": "Simon Willison, 9 de diciembre",
+      "para_ti": "Un plugin lanza llama-server y sirve el modelo sin conexión, desde uno de 2,7 GB hasta Qwen4-35B-A3B en su versión de 58,8 GB. La fuente no da medidas.",
+      "tramos": [
+        "mac"
+      ],
+      "sello": "autor",
+      "origen": "a_mano",
+      "biblioteca": "2026-12-10-modelos-locales-qwen-dentro-de-datasette-para-analiz"
+    },
+    {
+      "fecha": "2026-12-09",
+      "tipo": "tecnica",
+      "titulo": "DFlash2: un borrador de unos 395 millones de parámetros para Qwen4-35B-A3B",
+      "url": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2",
+      "fuente": "Ficha de RadixArk/Qwen4-35B-A3B-Dflash2",
+      "para_ti": "Verifica 8 tokens por paso: 1 ancla y 7 propuestos. El autor mide 4,35 tokens aceptados por comprobación en 6 pruebas: 4,5 en código y 2,8 en conversación. Lo midió en una tarjeta de centro de datos, con 40.960 tokens de contexto. La ficha no trae fecha de publicación: damos el día en que la vimos.",
+      "tramos": [
+        "16",
+        "24",
+        "32"
+      ],
+      "sello": "autor",
+      "origen": "a_mano",
+      "concepto": "borrador",
+      "visto": true
+    },
+    {
+      "fecha": "2026-12-07",
+      "tipo": "tecnica",
+      "titulo": "Qwen publica una MTP nueva para Qwen4-35B-A3B, y ISTA da un parche para los ficheros ya bajados",
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "fuente": "Ficha de Qwen/Qwen4-35B-A3B y ficha de ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "para_ti": "Qwen actualizó la MTP el 7 de diciembre para generar más rápido. Los pesos del modelo siguen igual: solo cambia la capa MTP. Las cuantizaciones de ISTA la traen, y su script patch_mtp.py la cambia en los ficheros ya bajados. En una prueba corta de ISTA en una H200, una tarjeta de centro de datos y no una de casa, la velocidad fue de 0,9 a 1,5 veces la de sin MTP. Son cifras del autor.",
+      "tramos": [
+        "12",
+        "16",
+        "24",
+        "32"
+      ],
+      "sello": "autor",
+      "origen": "a_mano",
+      "concepto": "mtp"
+    },
+    {
+      "fecha": "2026-12-06",
+      "tipo": "herramienta",
+      "titulo": "Mistral Vibe: agente de programación para bases de código enormes",
+      "url": null,
+      "fuente": "Mistral Vibe",
+      "para_ti": "Según la pieza, se puede desplegar en infraestructura propia, local o en una nube privada. No dice que corra en una tarjeta de casa.",
+      "tramos": [
+        "todos"
+      ],
+      "sello": "autor",
+      "origen": "a_mano",
+      "biblioteca": "2026-12-06-mistral-vibe-agente-de-programacion-para-bases-de-co"
+    },
+    {
+      "fecha": "2026-12-05",
+      "tipo": "cuantizacion",
+      "titulo": "ISTA publica cuantizaciones GSQ-RCO de Qwen4-35B-A3B, con un parche para la MTP nueva",
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "fuente": "Ficha de ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "para_ti": "Al publicarse eran cuatro builds. Hoy son ocho, de 13,4 a 20,9 GB cada uno: cuatro IQ (de 13,4 a 16,6 GB) y cuatro K (de 14,5 a 20,9 GB). La tabla de n-gramas va aparte y es la misma para todos (21,8 GB en Q8_0 o 41,0 GB en BF16). El IQ3_XXS, de 15,5 GB, es el que medimos con la MTP nueva.",
+      "tramos": [
+        "12",
+        "16",
+        "24"
+      ],
+      "sello": "autor",
+      "origen": "a_mano",
+      "concepto": "cuantizacion"
+    },
+    {
+      "fecha": "2026-12-03",
+      "tipo": "modelo",
+      "titulo": "Qwen4-35B-A3B: un modelo de expertos con 35.000 millones de parámetros y 3.000 millones activos, más una tabla de n-gramas",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "fuente": "Ficha de Qwen/Qwen4-35B-A3B",
+      "para_ti": "Según Qwen, a los 35.000 millones de parámetros se suman 20.000 millones de la tabla de n-gramas y 2.000 millones de la MTP. Tiene 256 expertos, de los que trabajan 8 más uno compartido por cada token, y admite hasta 1.048.576 tokens de contexto. Es el modelo de nuestra guía de 16 GB.",
+      "tramos": [
+        "todos"
+      ],
+      "sello": "autor",
+      "origen": "a_mano",
+      "concepto": "moe"
+    },
+    {
+      "fecha": "2026-12-03",
+      "tipo": "tecnica",
+      "titulo": "Qwen4 saca su tabla de n-gramas de la memoria y la deja en el SSD",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "fuente": "Ficha de unsloth/Qwen4-35B-A3B-GGUF",
+      "para_ti": "Según Unsloth, el Engram (20.000 millones de parámetros) puede ir al SSD y bajar el uso de RAM y VRAM. Con su aplicación, un GGUF de 3 bits corre con 18 GB de RAM porque la tabla se lee del SSD. Esos ficheros pesan de 28,7 a 30,9 GB en disco, con la tabla incluida (11,5 GB). No lo hemos medido.",
+      "tramos": [
+        "todos"
+      ],
+      "sello": "autor",
+      "origen": "a_mano"
+    },
+    {
+      "fecha": "2026-12-03",
+      "tipo": "cuantizacion",
+      "titulo": "Qwen4-35B-A3B en MLX de 4 bits, el formato de Apple",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-MLX-4bit",
+      "fuente": "Hugging Face, unsloth/Qwen4-35B-A3B-MLX-4bit",
+      "para_ti": "Es la conversión de Unsloth para Mac. Según Unsloth, con su aplicación corre con 24 GB de RAM. No tenemos medidas en Mac, y es un hueco a propósito.",
+      "tramos": [
+        "mac"
+      ],
+      "sello": "autor",
+      "origen": "a_mano",
+      "concepto": "cuantizacion"
+    },
+    {
+      "fecha": "2026-11-28",
+      "tipo": "tecnica",
+      "titulo": "Gemma 4 E4B en una tarjeta de 4 GB: las mismas respuestas que en 8 GB, a cambio de tiempo",
+      "url": "https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6",
+      "fuente": "dev.to, Thinking on constrained deployments",
+      "para_ti": "Una tabla de 1,59 GB se queda en la RAM y el modelo cabe en 4 GB. Mismas respuestas en 15 de 16 configuraciones, a unos dos tercios de la velocidad de la tarjeta de 8 GB.",
+      "tramos": [
+        "8"
+      ],
+      "sello": "estudio",
+      "origen": "a_mano",
+      "concepto": "borrador",
+      "biblioteca": "2026-11-28-gemma-4-e4b-en-una-tarjeta-de-4-gb-las-mismas-respue"
+    }
+  ],
+  "biblioteca": [
+    {
+      "slug": "2026-12-18-segmentacion-y-apuntado-sin-texto-para-molmo-3-en-vl",
+      "titulo": "Segmentación y apuntado sin texto para Molmo 3 en vLLM",
+      "fecha": "2026-12-18"
+    },
+    {
+      "slug": "2026-12-18-no-dejes-que-una-npu-frene-tu-cluster-moe-asincrono",
+      "titulo": "No dejes que una NPU frene tu clúster MoE: asíncrono EPLB en vLLM Ascend",
+      "fecha": "2026-12-18"
+    },
+    {
+      "slug": "2026-12-18-mistral-5-lanzamiento-de-flash-y-nano-con-contexto-d",
+      "titulo": "Mistral 5: lanzamiento de Flash y Nano con contexto de 1M de tokens",
+      "fecha": "2026-12-18"
+    },
+    {
+      "slug": "2026-12-16-escalado-de-kimi-k3-1-pro-en-amd-mi355x-con-inferenc",
+      "titulo": "Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM",
+      "fecha": "2026-12-16"
+    },
+    {
+      "slug": "2026-12-16-cuando-el-trace-culpaba-al-all-reduce-verificar-un-p",
+      "titulo": "Cuando el trace culpaba al all-reduce: verificar un profiler contra límites físicos en vLLM",
+      "fecha": "2026-12-16"
+    },
+    {
+      "slug": "2026-12-15-sirviendo-deepseek-v4-1-flash-en-atlas-950-superpod",
+      "titulo": "Sirviendo DeepSeek-V4.1-Flash en Atlas 950 SuperPoD con vLLM Ascend: benchmarks de decodificación",
+      "fecha": "2026-12-15"
+    },
+    {
+      "slug": "2026-12-11-de-vibe-coding-a-verified-coding-verificacion-asisti",
+      "titulo": "De vibe-coding a verified-coding: verificación asistida por IA de un fork de vLLM",
+      "fecha": "2026-12-11"
+    },
+    {
+      "slug": "2026-12-10-modelos-locales-qwen-dentro-de-datasette-para-analiz",
+      "titulo": "Modelos locales Qwen dentro de Datasette para analizar datos y crear paneles (con llama-server)",
+      "fecha": "2026-12-10"
+    },
+    {
+      "slug": "2026-12-06-mistral-vibe-agente-de-programacion-para-bases-de-co",
+      "titulo": "Mistral Vibe: agente de programación para bases de código enormes",
+      "fecha": "2026-12-06"
+    },
+    {
+      "slug": "2026-11-28-gemma-4-e4b-en-una-tarjeta-de-4-gb-las-mismas-respue",
+      "titulo": "Gemma 4 E4B en una tarjeta de 4 GB: las mismas respuestas que en 8 GB, a cambio de tiempo",
+      "fecha": "2026-11-28"
+    }
+  ],
+  "conceptos": [
+    {
+      "id": "borrador",
+      "corto": "Borrador (DFlash)",
+      "titulo": "Un borrador que propone y un modelo que comprueba",
+      "resumen": "Escribir token a token es lento porque cada token pide una pasada completa del modelo grande. Un borrador pequeño puede adelantar varios tokens y el grande los comprueba todos de una vez.",
+      "pasos": [
+        "Sin borrador, el modelo grande escribe un token por pasada. Aquí lleva uno: «cabe». Cada pasada es cara porque recorre el modelo entero.",
+        "El borrador es pequeño y rápido: el de DFlash2 tiene unos 395 millones de parámetros. Propone de golpe un bloque de tokens. En el dibujo son 8, y DFlash2 comprueba 8 por paso: 1 ancla y 7 propuestos. Son apuestas: pueden estar mal.",
+        "El modelo grande comprueba los 8 en una sola pasada, en lugar de escribirlos uno a uno.",
+        "Se queda con los buenos, hasta el primero que falla. Aquí valen 5 («cabe en la GPU y»). El sexto, «un», no es lo que habría escrito el grande, y los dos siguientes se descartan con él.",
+        "En esa misma pasada, el grande escribe su propio token en el sitio del que falló: «la». Resultado: 6 tokens con 1 pasada, en vez de 6 pasadas.",
+        "Cuánto compensa depende de cuántas apuestas acierta el borrador. Si acierta poco, comprobar cuesta más de lo que se ahorra. Las dos filas son un dibujo con los porcentajes que medimos, no tokens reales."
+      ],
+      "medido": [
+        {
+          "sello": "medido",
+          "texto": "DFlash2 en llama.cpp: la velocidad baja un 5 % en código y sube un 17 % en prosa. Acepta solo del 14 al 34 % de las apuestas, y no compensa frente a la MTP."
+        },
+        {
+          "sello": "medido",
+          "texto": "DFlash2 en Basalt: es el borrador de serie y acepta del 70 al 74 %."
+        }
+      ],
+      "fuentes": [
+        {
+          "sello": "autor",
+          "titulo": "DFlash: borrador de difusión por bloques (arXiv 2602.06036). Los autores afirman más de 6 veces de mejora.",
+          "url": "https://arxiv.org/abs/2602.06036"
+        }
+      ]
+    },
+    {
+      "id": "mtp",
+      "corto": "MTP",
+      "titulo": "El propio modelo adivina los tokens siguientes",
+      "resumen": "MTP (predicción de varios tokens) hace que el modelo traiga unas cabezas extra que adivinan los tokens que vienen detrás. Es la misma idea del borrador, pero con el borrador dentro del modelo.",
+      "pasos": [
+        "Un modelo normal solo predice un token, el siguiente. Por eso escribe de uno en uno.",
+        "Con MTP, el modelo se entrena además con unas cabezas pequeñas que predicen los tokens +2 y +3 al mismo tiempo.",
+        "Esas apuestas funcionan como borrador. En la pasada siguiente, el modelo comprueba cuáles valen y se queda con las buenas.",
+        "No hace falta un segundo modelo: la capa MTP va dentro del fichero. En nuestra tarjeta de 16 GB, con ISTA y 2 apuestas, en código la velocidad sube de 120 a 172 tok/s, un 44 % más (cifras redondeadas)."
+      ],
+      "medido": [
+        {
+          "sello": "medido",
+          "texto": "ISTA con llama.cpp: en código, de 120 a 172 tok/s con la MTP nueva dentro del fichero GGUF y 2 apuestas."
+        },
+        {
+          "sello": "medido",
+          "texto": "Con la MTP en un fichero Q8_0 aparte la mejora fue del 15 % en código y del 62 % en prosa, y ocupa unos 2 GB más."
+        }
+      ],
+      "fuentes": [
+        {
+          "sello": "estudio",
+          "titulo": "Gloeckle y otros, 2024, predicción de varios tokens (arXiv 2404.19737)",
+          "url": "https://arxiv.org/abs/2404.19737"
+        },
+        {
+          "sello": "autor",
+          "titulo": "ISTA: la MTP nueva de Qwen del 7 de diciembre. En una H200, una tarjeta de centro de datos, la velocidad fue de 0,9 a 1,5 veces la de sin MTP",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+        }
+      ]
+    },
+    {
+      "id": "cuantizacion",
+      "corto": "Cuantización y NVFP4",
+      "titulo": "Menos bits por peso, menos memoria",
+      "resumen": "Un modelo es una lista enorme de números, los pesos. Guardarlos con menos bits ocupa menos a costa de algo de precisión. El dibujo usa los ficheros reales de este modelo.",
+      "pasos": [
+        "Sin cuantizar (BF16, 16 bits por peso) el modelo pesa 112,8 GB. Es el mismo modelo, guardado con todo su detalle.",
+        "A 8 bits por peso (Q8_0) pesa 60,0 GB, casi la mitad.",
+        "A unos 4 bits (UD-Q4_K_XL de Unsloth) pesa 36,2 GB.",
+        "NVFP4 es el formato de 4 bits de NVIDIA: cada peso son 4 bits, con una escala cada 16 pesos y otra global, unos 4,5 bits en total. El paquete que usa Basalt pesa 34,4 GB.",
+        "Los tamaños de arriba incluyen la tabla de n-gramas, de 20.000 millones de parámetros. El fichero de ISTA que medimos, de unos 3 bits (IQ3_XXS), la deja aparte (21,8 GB en Q8_0) y pesa 15,5 GB. Sin la tabla, el UD-IQ3_XXS de Unsloth pesa 17,2 GB: en Unsloth la tabla viene en un segundo fichero de cada cuantización (11,5 GB en las de 3 bits). Cabe casi en la tarjeta de 16 GB, pero pierde más detalle: por eso se mide la calidad en vez de suponerla."
+      ],
+      "medido": [
+        {
+          "sello": "medido",
+          "texto": "La calidad de las tres variantes empata: con 64 casos solo se ven diferencias de 10 puntos o más."
+        }
+      ],
+      "fuentes": [
+        {
+          "sello": "autor",
+          "titulo": "NVIDIA: presentación de NVFP4",
+          "url": "https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference"
+        },
+        {
+          "sello": "autor",
+          "titulo": "Unsloth: GGUF dinámicos, con bits distintos en cada capa",
+          "url": "https://unsloth.ai/docs/basics/unsloth-dynamic-v3.0-gguf"
+        }
+      ]
+    },
+    {
+      "id": "moe",
+      "corto": "Expertos en la RAM",
+      "titulo": "Expertos en la RAM: lo que no cabe en la tarjeta",
+      "resumen": "Un modelo de expertos (MoE) tiene muchas piezas, pero para cada token solo trabajan unas pocas. Eso permite dejar la mayoría en la RAM del equipo.",
+      "pasos": [
+        "Qwen4-35B-A3B tiene 256 expertos. Cada experto es una pieza pequeña del modelo. Según Qwen, a sus 35.000 millones de parámetros se suman 20.000 millones de una tabla de n-gramas y 2.000 millones de la MTP.",
+        "Para cada token, un selector elige 8 expertos más uno compartido. Solo esos trabajan: por eso, de los 35.000 millones de parámetros de la parte principal del modelo, usa unos 3.000 millones a la vez.",
+        "El token siguiente elige otros 8. Cada token puede pedir expertos distintos.",
+        "La tarjeta guarda la atención y los expertos que más se usan, y la RAM guarda el resto. El reparto del dibujo es ilustrativo, porque el real depende del motor.",
+        "Cuando el selector pide un experto que está en la RAM, lo trabaja el procesador. Por eso la RAM también cuenta: Basalt usó 15,1 GB de la tarjeta y 18,5 GB de RAM."
+      ],
+      "medido": [
+        {
+          "sello": "medido",
+          "texto": "Basalt usó 15,1 GB de VRAM y 18,5 GB de RAM. El tramo depende de la tarjeta y también de la RAM."
+        }
+      ],
+      "fuentes": [
+        {
+          "sello": "estudio",
+          "titulo": "Guía de descarga de expertos a la CPU en llama.cpp (Hugging Face)",
+          "url": "https://huggingface.co/blog/Doctor-Shotgun/llamacpp-moe-offload-guide"
+        },
+        {
+          "sello": "autor",
+          "titulo": "Ficha de Qwen/Qwen4-35B-A3B: 256 expertos, 8 activos más 1 compartido, 35.000 millones de parámetros más 20.000 de n-gramas y 2.000 de MTP",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ]
+    }
+  ]
+}

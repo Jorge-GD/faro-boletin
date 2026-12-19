@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>El modelo solo escribe la spec, pero un campo de título intentó ejecutar código. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="148b0653c189" data-version="1" data-id="148b0653c189" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 3 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">El modelo solo escribe la spec, pero un campo de título intentó ejecutar código</h1>
+      <p class="titulo-original" lang="en">The Model Only Writes the Spec. A Title Field Still Tried to Run Code.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/muhammad_abdullahshah_96/the-model-only-writes-the-spec-a-title-field-still-tried-to-run-code-66d">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="148b0653c189" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="148b0653c189" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="148b0653c189" data-titulo="El modelo solo escribe la spec, pero un campo de título intentó ejecutar código" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-el-modelo-solo-escribe-la-spec-pero-un-campo-de-titu">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Doce cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Generar código backend a partir de un prompt en lenguaje natural usando un modelo para escribir el código en cada ejecución introduce no determinismo. La misma entrada puede producir una salida diferente cada vez. Los modelos derivan: una ejecución olvida una regla de validación, la siguiente inventa un helper que no existe. Depurar se vuelve casi imposible cuando la base de código se improvisa desde cero en cada invocación.</p>
+<p>Un segundo problema agrava esto. Incluso cuando la generación es determinista, las cadenas de la especificación —títulos, descripciones, campos de versión— pueden llevar cargas maliciosas. Estas cadenas terminan dentro del código fuente Python generado como literales de cadena. Una comilla o una barra invertida en el lugar equivocado convierte los datos en sintaxis, permitiendo la ejecución arbitraria de código.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El pipeline divide el trabajo en dos fases con una frontera clara:</p>
+<p><strong>Fase 1 — Redacción de la especificación (modelo).</strong> El único trabajo del modelo es producir una especificación OpenAPI a partir de un prompt del usuario. El sistema llama a openai/gpt-oss-120b de Groq en modo JSON a <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> 0.2. Esta baja temperatura mantiene los nombres de campos y tipos estables y legibles por máquina. Nombrar recursos, adivinar campos razonables y dar forma a los endpoints son tareas de juicio donde los modelos rinden bien.</p>
+<p><strong>Fase 2 — Generación de código (plantillas).</strong> Un módulo de slots mapea tipos de especificación a tipos de código. Las plantillas Jinja2 renderizan los archivos de salida. No hay una segunda llamada al modelo en ningún punto del pipeline. El boilerplate CRUD, el cableado de autenticación y patrones similares son trabajo de transcripción, exactamente donde los modelos derivan silenciosamente. Las plantillas deterministas no derivan; están bien o mal de una manera reproducible.</p>
+<p><strong>Validación y sandboxing.</strong> Cada archivo Python renderizado recibe una verificación de sintaxis con <code>ast.parse</code>. El servicio luego arranca en un sandbox y debe pasar una verificación de salud dentro de 30 segundos o la ejecución falla. El sandbox usa aislamiento a nivel de proceso: un subprocess supervisado en loopback, un entorno limpio, un secreto JWT nuevo por sandbox y una rama de base de datos Neon eliminada cuando el sandbox muere. El pool está limitado a 8 con un TTL de una hora.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Corrección de seguridad (3 de diciembre).</strong> Un campo <code>info.title</code> o <code>version</code> no confiable en una especificación podía ejecutar código. Las cadenas de la especificación terminan dentro del código fuente Python generado como literales de cadena. Si un título contiene una comilla o una barra invertida en el lugar equivocado, deja de ser dato y se convierte en sintaxis. El autor había estado tratando la especificación como un formato intermedio confiable porque el generador la consumía. Ese fue el error.</p>
+<p>La corrección rechaza comillas, barras invertidas y caracteres de control en esos campos. El autor eligió el rechazo en lugar del escapado porque un título de servicio no tiene ninguna necesidad legítima de un carácter de comilla, y cada regla de escapado es una regla que puede estar sutilmente mal. Se añadieron cinco nuevas pruebas, llevando el total a 226 pruebas aprobadas (commit 6423537).</p>
+<p><strong>Estado de la evaluación.</strong> El corpus de evaluación tiene 50 prompts, pero solo 6 se han medido hasta ahora en modo fixture. No se ha publicado ninguna tasa de aprobación. El autor explícitamente se niega a inventar una.</p>
+<p><strong>Lección clave.</strong> Audita cada cadena que cruza desde la entrada hacia el código fuente generado, no solo las rutas y los nombres de campos, sino también títulos, descripciones, cadenas de versión y valores por defecto. Trata la salida del modelo como entrada no confiable con la misma sospecha que le darías a la subida de un archivo de un desconocido.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Spec2Run está dirigido a desarrolladores que quieren un servicio backend reproducible a partir de un prompt o una especificación. El enfoque determinista significa que los fallos apuntan a un problema de plantilla o de especificación, no al estado de ánimo del modelo. La herramienta está activa en spec2run.fluxyai.codes.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Genera un servicio a partir de un prompt.</strong> Ve a spec2run.fluxyai.codes y escribe un prompt simple describiendo un backend (por ejemplo, "una API de lista de tareas con usuarios"). Observa la especificación generada y la salida de código.</p>
+</li>
+<li>
+<p><strong>Prueba la corrección de seguridad.</strong> Intenta incluir un carácter de comilla o una barra invertida en el campo <code>info.title</code> de una especificación importada. El validador debería rechazarlo ahora.</p>
+</li>
+<li>
+<p><strong>Inspecciona el determinismo.</strong> Ejecuta el mismo prompt dos veces. Compara el código generado. Con plantillas (no código generado por modelo), la salida debería ser idéntica para la misma especificación.</p>
+</li>
+<li>
+<p><strong>Verifica el sandbox.</strong> Observa el timeout de la verificación de salud (30 segundos) y nota si el servicio arranca con éxito o si la ejecución falla.</p>
+</li>
+<li>
+<p><strong>Lee la corrección.</strong> Mira el commit 6423537 para ver las cinco nuevas pruebas que validan el rechazo de caracteres peligrosos en los campos de cadena de la especificación.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-14-keep-the-receipts-un-libro-de-justificaciones-ayuda.html">Keep the Receipts: Un libro de justificaciones ayuda a LLMs abiertos a acercarse al rendimiento frontier en revisión de diálogos</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-09-30-ruleevolve-reglas-de-codigo-que-evolucionan-solas-pa.html">RuleEvolve: reglas de código que evolucionan solas para agentes de programación</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-ai-hulud-campana-maliciosa-activa-dirigida-a-agentes.html"><span>Anterior, edición del 14 de diciembre</span><b>AI Hulud: Campaña maliciosa activa dirigida a agentes de IA en expansión</b></a>
+      <a class="siguiente" href="2026-12-14-incertidumbre-localizada-en-codigo-generado-por-llm.html"><span>Siguiente, edición del 14 de diciembre</span><b>Incertidumbre localizada en código generado por LLM: señales de estado oculto para detectar alucinaciones</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

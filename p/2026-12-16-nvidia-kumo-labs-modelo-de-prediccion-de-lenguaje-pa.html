@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NVIDIA Kumo-Labs: modelo de predicción de lenguaje para datos tabulares. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0eed3d618a97" data-version="1" data-id="0eed3d618a97" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 3 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">NVIDIA Kumo-Labs: modelo de predicción de lenguaje para datos tabulares</h1>
+      <p class="titulo-original" lang="en">NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="0eed3d618a97" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0eed3d618a97" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0eed3d618a97" data-titulo="NVIDIA Kumo-Labs: modelo de predicción de lenguaje para datos tabulares" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-nvidia-kumo-labs-modelo-de-prediccion-de-lenguaje-pa">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>27 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Buena parte de los datos operativos del mundo reside en tablas: pagos, reclamaciones, pedidos e historiales de pacientes. Hacer predicciones a partir de estos datos a menudo depende de conocimiento que se encuentra fuera de la tabla misma. Un analista de fraude, por ejemplo, sabe qué registra cada campo, qué patrones señalan fraude y qué reglas cambiaron recientemente.</p>
+<p>Los LLMs tienen dificultades para razonar directamente sobre tablas grandes. Las filas deben «textificarse», es decir, convertirse a formato de texto. Este proceso oculta la estructura y consume rápidamente la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button>. Una tabla de 71.000 filas requeriría más de 21 millones de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> como texto, aproximadamente 80 veces la ventana de contexto de 262K tokens de Nemotron 3 Nano y 20 veces la ventana de contexto de los LLMs de frontera en el momento de escribir esto.</p>
+<p>Los enfoques agénticos que llaman a bibliotecas de análisis pueden ser efectivos, pero no escalan bien a predicciones por lotes. Mientras tanto, los LLMs han demostrado ser fuertes aprendices in-context cuando se les da un pequeño número de ejemplos en forma de texto. Por separado, los TFMs han cambiado el panorama de la ciencia de datos tabular igualando o superando a modelos específicos de tarea sin ajuste previo. La cuestión es si las ventajas de los TFMs y los LLMs pueden combinarse.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura</h3>
+<p>Kumo-Labs TLP está inspirado en modelos de visión-lenguaje como LLaVA. Trata una tabla como una nueva modalidad de entrada para un LLM. El modelo publicado utiliza el modelo NVIDIA KumoTabular como TFM y NVIDIA Nemotron 3 Nano como LLM.</p>
+<p>Un pequeño proyector entrenado mapea la representación de la fila de consulta del TFM al espacio de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embedding</button> de tokens del LLM como un puñado de tokens. Estos tokens ocupan la misma porción del contexto del LLM independientemente de cuántas filas lea el TFM. Esto permite al modelo aprender de tablas demasiado grandes para serializar como texto.</p>
+<p>El resto del prompt es texto ordinario: la descripción de la tabla, el nombre y las notas de cada columna, los valores de la consulta y una lista de clases mapeadas cada una a una letra de respuesta. El LLM responde con una sola letra, y sus probabilidades sobre esas letras se convierten en las probabilidades de clase del modelo.</p>
+<h3>Entrenamiento</h3>
+<p>Durante el entrenamiento, tanto el TFM como el LLM se ajustan con adaptadores de bajo rango (<button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button>), mientras que los proyectores se entrenan completamente. El modelo también aprende tokens de prompt suave compartidos entre tablas: cuatro después de la descripción de la tabla y cuatro después de cada columna.</p>
+<p>Para alinear el LLM y el TFM, se crea un corpus sintético de alineación. Los datos se muestrean de un Modelo Causal Estructural (SCM), pero los esquemas son escritos por un LLM para asegurar que las correlaciones reflejen conocimiento del mundo. Este enfoque personalizado se denomina WorldSCM, distinguiéndolo de los SCM generados aleatoriamente (RandomSCM).</p>
+<p>El contexto relevante no se limita a los nombres de columnas y categorías. La mayor parte del conocimiento relevante aparece como instrucciones del usuario, descripciones de la tarea y documentación de contexto. Un LLM genera una descripción rica para acompañar cada tabla de entrenamiento. La relevancia se logra dando al LLM acceso al SCM, acceso a una muestra de datos más grande, o introduciendo artificialmente un desplazamiento de etiquetado entre los datos de entrenamiento y test. En todos los casos, el texto de la descripción contiene información no presente en la tabla sola, entrenando al modelo para combinar ambas fuentes.</p>
+<p>El modelo fue entrenado durante 10.000 pasos con más de 1 millón de ejemplos generados.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Configuración de evaluación</h3>
+<p>Kumo-Labs TLP fue evaluado frente a su TFM y LLM componentes sobre 31 conjuntos de datos compilados de los populares benchmarks tabulares TabArena, BeyondArena y STRABLE. Estos benchmarks están diseñados para clasificación de hasta 8 clases y soportan hasta 8192 filas de contexto. Los prompts fueron creados de forma agéntica con descripciones de texto fundamentadas en fuentes publicadas de los benchmarks.</p>
+<h3>Resultados clave</h3>
+<p><strong>Clasificación binaria (AUROC):</strong> Con tamaños de contexto bajos en filas, TLP supera tanto al TFM como al LLM. El TFM requirió 64–256 filas de contexto para igualar el rendimiento de TLP con solo 2 filas. Con tamaños de contexto bajos, TLP mejora el AUROC frente al TFM hasta en un 22 %, y frente al LLM en un 12 %. Con tamaños de contexto más altos, el LLM se queda sin contexto y degrada su rendimiento muy por debajo del TFM. TLP se mantiene por delante o dentro del error de su TFM componente, con la brecha reduciéndose a medida que aumenta el número de filas.</p>
+<p><strong>Clasificación multiclase (log-verosimilitud negativa):</strong> El rendimiento del LLM está por debajo del TFM en todo tamaño de contexto. TLP mantiene una ventaja significativa sobre ambos componentes, reduciéndola frente al TFM a medida que aumenta el tamaño de contexto.</p>
+<p><strong>Tiempo de ejecución en inferencia:</strong> En el tamaño de contexto más grande donde el LLM aún funciona, TLP demuestra una inferencia 15 veces más rápida. Con recuentos bajos de filas, el paso forward del LLM domina el coste de ejecución. Dado que la longitud del prompt de TLP no aumenta con el número de filas, su tiempo de ejecución se mantiene aproximadamente constante antes de acercarse al tiempo de ejecución del TFM en tamaños de contexto más altos.</p>
+<h3>Limitaciones</h3>
+<ul class="lista">
+<li>TLP está entrenado solo para tareas de clasificación, con hasta 10 clases objetivo.</li>
+<li>Se deben suministrar descripciones de texto de la tabla y las columnas para que el modelo rinda bien.</li>
+<li>En entrenamiento y resultados principales, TLP vio al menos 1 ejemplo de cada clase en sus filas de contexto tabular.</li>
+<li>El texto que acompaña a las tablas está sujeto a los mismos límites de contexto que el LLM subyacente: 262k tokens para Nemotron 3 Nano.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Kumo-Labs TLP está diseñado para tareas de predicción sobre datos tabulares donde existe conocimiento de dominio fuera de la tabla. Es adecuado para escenarios donde los ejemplos etiquetados son escasos pero la experiencia en el tema puede expresarse como texto. El modelo está disponible a través de la biblioteca de código abierto de NVIDIA bajo la licencia OpenMDW-1.1 para uso comercial. Los pesos del modelo están en Hugging Face y el código del modelo está en GitHub.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Puedes ejecutar TLP sobre el clásico conjunto de datos iris usando la biblioteca <code>structured-data-models</code>. La biblioteca descarga los pesos desde el hub en el primer uso y proporciona preprocesamiento, construcción del prompt e inferencia del modelo.</p>
+<pre><code>import sdm  # structured-data-models
+
+table = sdm.TableTensor.from_pandas(
+    df=df,  # el conjunto de datos iris con la especie en una columna 'target'.
+    stypes=sdm.infer_stypes(df, overrides={"target": "categorical"}),
+    device=device,
+)
+
+model = sdm.models.kumo.KumoLabsTLP(device=device)
+
+probs = model(
+    x_context=table[:15].drop_columns("target"),
+    y_context=table[:15, "target"],
+    x_query=table[15:47].drop_columns("target"),
+    description="Flower measurements of iris plants",
+    column_descriptions={
+        "sepal length (cm)": "Length of the sepal in centimeters",
+        "sepal width (cm)": "Width of the sepal in centimeters",
+        "petal length (cm)": "Length of the petal in centimeters",
+        "petal width (cm)": "Width of the petal in centimeters",
+        "target": "Iris species",
+    }
+)
+</code></pre>
+<p>Este ejemplo usa 15 filas etiquetadas como contexto y predice la especie para las filas 15 a 47. Suministra descripciones de columna significativas para mejorar la precisión, especialmente cuando los ejemplos etiquetados son limitados.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-memforage-aprendizaje-por-refuerzo-para-explorar-mem.html"><span>Anterior, edición del 16 de diciembre</span><b>MemForage: aprendizaje por refuerzo para explorar memoria estructurada en diálogos de largo horizonte</b></a>
+      <a class="siguiente" href="2026-12-16-comparativa-de-costes-autoalojar-deepseek-v4-1-flash.html"><span>Siguiente, edición del 16 de diciembre</span><b>Comparativa de costes: autoalojar DeepSeek V4.1 Flash en GPUs B300 vs usar la API</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

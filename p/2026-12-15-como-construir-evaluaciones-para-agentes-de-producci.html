@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo construir evaluaciones para agentes de producción. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="1319939dbeb2" data-version="1" data-id="1319939dbeb2" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">3</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 3 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo construir evaluaciones para agentes de producción</h1>
+      <p class="titulo-original" lang="en">How we build evals for Deep Agents</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/how-we-build-evals-for-deep-agents">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="1319939dbeb2" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="1319939dbeb2" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="1319939dbeb2" data-titulo="Cómo construir evaluaciones para agentes de producción" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-como-construir-evaluaciones-para-agentes-de-producci">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Trece cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los desarrolladores de agentes se enfrentan a la tentación de añadir cientos o miles de pruebas de eval para demostrar progreso. Esto crea una ilusión de mejora. Obtener buenas puntuaciones en un suite de <button type="button" class="glosario-termino" data-termino="evals" aria-expanded="false">evals</button> inflado puede no reflejar comportamientos que importan en producción.</p>
+<p>Cada eval actúa como un vector que desplaza el comportamiento del agente con el tiempo. Si un eval de lectura eficiente de archivos falla, los desarrolladores ajustan el prompt del sistema o las descripciones de herramientas para empujar el comportamiento hasta que pase. Cada eval retenido aplica una presión acumulativa sobre el sistema global.</p>
+<p>Sin una curación cuidadosa, los equipos desperdician recursos de cómputo ejecutando muchos modelos sobre evals irrelevantes. El resultado son costes más altos sin mejoras significativas en la precisión o fiabilidad del agente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Curación de datos</h3>
+<p>El equipo obtiene evals a través de tres canales:</p>
+<ul class="lista">
+<li><strong>Trazas de dogfooding.</strong> Cada interacción con agentes como Open SWE queda trazada. Los errores encontrados en trazas de producción se convierten en evals para prevenir regresiones. Las trazas se analizan a escala mediante agentes integrados o herramientas CLI.</li>
+<li><strong>Benchmarks externos adaptados.</strong> Tareas seleccionadas de benchmarks como Terminal Bench 2.0 o BFCL se extraen y ajustan a contextos específicos del agente. Para tareas de programación, se integran con Harbor para ejecutar entornos sandbox.</li>
+<li><strong>Evals escritos a mano.</strong> Pruebas unitarias artesanales se escriben desde cero para comportamientos aislados, como probar una herramienta <code>read_file</code>.</li>
+</ul>
+<p>Las pruebas unitarias e integración del SDK se mantienen separadas de los evals de capacidad del modelo. Cualquier modelo pasa esas pruebas, por lo que incluirlas en la puntuación no añade señal.</p>
+<h3>Taxonomía de evals</h3>
+<p>Los evals se agrupan por categoría (p. ej., <code>tool_use</code>, <code>file_operations</code>) para ofrecer una vista intermedia del rendimiento del agente. Esto permite ejecutar subconjuntos dirigidos. La estructura de los evals es intencionadamente diversa: algunas tareas se completan en un solo paso, mientras que otras requieren más de 10 turnos con un usuario simulado.</p>
+<p>Cada eval incluye un docstring que explica cómo mide una capacidad del agente, haciendo que cada eval sea autodocumentado.</p>
+<h3>Métricas</h3>
+<p>El equipo mide dos dimensiones:</p>
+<ol class="lista">
+<li><strong>Corrección.</strong> La mayoría de los evals internos usan aserciones personalizadas (p. ej., "¿el agente paralelizó las llamadas a herramientas?"). Los benchmarks externos usan coincidencia exacta. La corrección semántica usa LLM-as-a-judge.</li>
+<li><strong>Eficiencia.</strong> Dos modelos pueden resolver la misma tarea con comportamientos muy diferentes. Las diferencias se manifiestan como mayor latencia, mayor coste y peor experiencia de usuario.</li>
+</ol>
+<p>La eficiencia se mide mediante una <strong>trayectoria ideal</strong> — una secuencia de pasos que produce un resultado correcto sin acciones innecesarias. Para tareas simples, el camino óptimo es obvio. Para tareas abiertas, el modelo con mejor rendimiento observado hasta el momento sirve como línea base aproximada.</p>
+<h3>Ejemplo: trayectoria ideal vs. ineficiente</h3>
+<p>Para la solicitud "¿Cuál es la hora actual y el clima donde vivo?":</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Trayectoria ideal</th>
+<th>Trayectoria ineficiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pasos</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Llamadas a herramientas</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Duración</td>
+<td>~8 segundos</td>
+<td>~14 segundos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ambas ejecuciones son correctas. La ejecución ineficiente incluye una llamada a herramienta innecesaria y no paraleliza llamadas independientes, lo que incrementa la latencia y el coste.</p>
+<h3>Proceso de selección de modelos</h3>
+<ol class="lista">
+<li>Verificar la corrección primero: ¿qué modelos son lo suficientemente precisos en las tareas que te importan?</li>
+<li>Comparar eficiencia: entre los modelos que superan el listón de corrección, ¿cuál ofrece el mejor equilibrio entre corrección, latencia y coste?</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>Los evals son ejecuciones end-to-end de un agente sobre una tarea, no pruebas unitarias aisladas.</li>
+<li>El equipo cataloga comportamientos específicos de producción que importan, como recuperar contenido a través de múltiples archivos en el sistema de archivos o componer con precisión más de 5 llamadas a herramientas en secuencia.</li>
+<li>Todas las ejecuciones de evals se trazan a un proyecto LangSmith compartido, lo que permite el análisis de modos de fallo a nivel de equipo.</li>
+<li>Ejecutar subconjuntos dirigidos de evals ahorra dinero en comparación con ejecutar el suite completo en cada cambio.</li>
+<li>Las trayectorias ideales son aproximaciones que se revisan a medida que los modelos y los harnesses mejoran.</li>
+<li>El enfoque separa explícitamente los evals de capacidad del modelo de las pruebas de integración del SDK para evitar inflar las puntuaciones con pruebas que se pasan trivialmente.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este enfoque aplica a cualquier equipo que construya sistemas agénticos y quiera medir y mejorar la fiabilidad del agente. La arquitectura de evals y la implementación están disponibles como código abierto en el repositorio de Deep Agents.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio de Deep Agents</strong> y revisa la estructura de evals en el directorio <code>tests/evals</code>.</li>
+<li><strong>Inspecciona los docstrings y etiquetas de los evals.</strong> Observa cómo cada eval documenta el comportamiento que mide y cómo se asignan categorías como <code>file_operations</code> o <code>tool_use</code>.</li>
+<li><strong>Ejecuta un subconjunto dirigido.</strong> Configura tu API key y ejecuta evals filtrados por categoría:</li>
+</ol>
+<pre><code>export LANGSMITH_API_KEY="lsv2_..."
+uv run pytest tests/evals --eval-category file_operations --eval-category tool_use --model baseten:nvidia/zai-org/GLM-5
+</code></pre>
+<ol start="4" class="lista">
+<li><strong>Revisa las trazas.</strong> Abre el proyecto LangSmith compartido y examina cómo el agente gestionó cada tarea. Identifica modos de fallo y compara el número de pasos frente a las trayectorias ideales.</li>
+<li><strong>Escribe un nuevo eval.</strong> Elige un comportamiento que tu agente hace mal. Escribe una prueba enfocada con un docstring, etiqúetala con una categoría relevante y verifica que falla antes de tu corrección y pasa después.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html">El estado de la evaluación de IA: modelos, agentes, productos e IA física</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-effiapi-benchmark-de-eficiencia-de-apis-en-codigo-ge.html">EffiAPI: benchmark de eficiencia de APIs en código generado por LLMs</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-18-como-usar-evals-para-que-github-copilot-sea-mas-efec.html">Cómo usar evals para que GitHub Copilot sea más efectivo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-como-harbor-se-convirtio-en-el-estandar-para-evaluar.html">Cómo Harbor se convirtió en el estándar para evaluar agentes de IA</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-checklist-de-preparacion-para-evaluar-agentes-analis.html">Checklist de preparación para evaluar agentes: análisis de errores, datasets y readiness</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-checklist-de-preparacion-para-evaluar-agentes-analis.html">Checklist de preparación para evaluar agentes: análisis de errores, datasets y readiness</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-verificacion-independiente-de-las-demostraciones-lea.html"><span>Anterior, edición del 15 de diciembre</span><b>Verificación independiente de las demostraciones Lean del teorema de subespacio invariante asistidas por Claude</b></a>
+      <a class="siguiente" href="2026-12-15-delta-softmax-attention-borrado-selectivo-de-claves.html"><span>Siguiente, edición del 15 de diciembre</span><b>Delta-Softmax Attention: borrado selectivo de claves con memoria constante para contexto largo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

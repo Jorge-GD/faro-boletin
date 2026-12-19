@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fine-tuning de NVIDIA Nemotron 3.5 para decisiones de traspaso entre agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="59f1bf3e6f68" data-version="1" data-id="59f1bf3e6f68" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">17</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 17 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Fine-tuning de NVIDIA Nemotron 3.5 para decisiones de traspaso entre agentes</h1>
+      <p class="titulo-original" lang="en">Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/nvidia/nemotron-decide-handoff">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="59f1bf3e6f68" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="59f1bf3e6f68" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="59f1bf3e6f68" data-titulo="Fine-tuning de NVIDIA Nemotron 3.5 para decisiones de traspaso entre agentes" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-fine-tuning-de-nvidia-nemotron-3-5-para-decisiones-d">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>98 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de código impulsados por grandes modelos de lenguaje pueden resolver tareas complejas, pero cada llamada a herramienta genera costes de API proporcionales al tamaño del modelo. Un modelo capaz puede resolver los pasos de razonamiento más difíciles al inicio de una tarea, sin embargo continúa gestionando trabajo rutinario de seguimiento a precio completo. Esto desperdicia presupuesto en turnos que un modelo más pequeño y barato podría completar igual de bien.</p>
+<p>Considérese la tarea fix-git de Terminal-Bench 2.1. Un desarrollador perdió ediciones recientes del sitio web tras cambiar de rama. El modelo capaz localizó el commit perdido con <code>git reflog</code>. Después de ese paso clave, el trabajo restante —resolver un conflicto de fusión y restaurar ediciones— no requería el mismo nivel de razonamiento. Sin embargo, sin un mecanismo de traspaso, el modelo capaz gestionaría cada turno posterior.</p>
+<p>El desafío central es la temporización: ¿cuándo debería el agente cambiar del modelo caro al modelo barato? Hacer el traspaso demasiado pronto arriesga el fallo porque la tarea aún contiene incertidumbre sin resolver. Hacerlo demasiado tarde desperdicia dinero. El objetivo es un único traspaso bien temporizado que preserve la precisión mientras reduce el coste.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura: enrutamiento con Switchyard</h3>
+<p>Switchyard orquesta el traspaso. El modelo capaz inicia cada tarea. Después de cada turno de herramienta, Switchyard envía a Nemotron 3.5 Decision la tarea original, todas las llamadas a herramientas y resultados hasta el momento, y cualquier decisión NOT_READY previa. El modelo de decisión entonces puntúa dos opciones:</p>
+<ul class="lista">
+<li><strong>NOT_READY</strong> — el modelo capaz debería seguir investigando.</li>
+<li><strong>READY</strong> — el agente ha resuelto las principales incertidumbres técnicas y encontrado un enfoque que el modelo eficiente puede seguir.</li>
+</ul>
+<p>Cuando la probabilidad de READY supera un umbral configurable, Switchyard enruta la siguiente solicitud al modelo eficiente. El traspaso es unidireccional: el modelo eficiente gestiona todas las solicitudes restantes con el historial completo de la conversación y acceso a las mismas herramientas.</p>
+<h3>Generación de datos de entrenamiento</h3>
+<p>Investigadores recogieron 1.727 trayectorias de código en 1.338 tareas de SWE-rebench, incluyendo ejecuciones exitosas y fallidas de varios LLMs y harnesses de agentes. Un modelo de lenguaje más grande sirvió como maestro. Para cada trayectoria, el maestro revisó la ejecución completa e identificó el turno más temprano en el que un modelo más pequeño podría tomar el control.</p>
+<p>Cada turno de herramienta produjo un ejemplo de entrenamiento separado. El turno elegido por el maestro dividió la trayectoria en etiquetas NOT_READY (antes) y etiquetas READY (después). Si ningún turno calificaba, cada turno recibió una etiqueta NOT_READY. Cada ejemplo contenía solo el historial disponible en ese punto, simulando una sesión en vivo. Las decisiones anteriores en la entrada siempre fueron NOT_READY, lo que enseñó al modelo a reconocer un traspaso adecuado incluso si había perdido la primera oportunidad.</p>
+<p>El conjunto de datos resultante contenía más de 98.000 decisiones etiquetadas. Tras dividir por tarea y filtrar por longitud de contexto, el conjunto de entrenamiento final contenía 52.260 ejemplos, mitad READY y mitad NOT_READY.</p>
+<h3>Enfoque de fine-tuning</h3>
+<p>Nemotron 3.5 Decision usa el modo de precisión, donde el modelo evalúa una pregunta a la vez. Su codificador bidireccional procesa el historial completo de ejecución y puntúa ambas opciones en una sola pasada hacia adelante, con soporte para entradas de hasta 128K <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>.</p>
+<p>Investigadores aplicaron adaptación de bajo rango (<button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button>) a las capas de atención y feed-forward, manteniendo congelados los pesos preentrenados y la cabeza de decisión. El entrenamiento usó rank 16, alpha 32, dropout cero, una tasa de aprendizaje de 1 × 10⁻⁵ y un tamaño de batch global de 32.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>La precisión de decisión mejoró sustancialmente</h3>
+<p>En un conjunto de validación de 13.367 decisiones, el <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> elevó la precisión del 76,00 % al 86,95 % y el Macro F1 de 0,748 a 0,859. La precisión de READY mejoró del 86,57 % al 91,98 %, y el recall de READY del 74,90 % al 87,67 %. La tasa de falso READY cayó del 21,9 % al 14,4 %.</p>
+<h3>Resultados de benchmarks</h3>
+<p><strong>Terminal-Bench 2.1</strong> (umbral READY 0,5): A lo largo de dos pasadas, la política con fine-tuning resolvió un promedio de 70 de 89 tareas, frente a 69 del modelo capaz solo. El gasto de API del actor por pasada cayó un 44,2 %, de $51,58 a $28,79. El fine-tuning retrasó el traspaso mediano del turno 6 a los turnos 10–11, dando al modelo capaz más tiempo de investigación.</p>
+<p><strong>DeepSWE 1.1</strong> (113 tareas, cinco umbrales probados): En el umbral más alto de 0,9, Switchyard resolvió el 66,08 % de las tareas frente al 69,03 % del modelo capaz solo —una caída de 2,95 puntos porcentuales— mientras reducía el gasto de API del actor un 39,0 %. El modelo eficiente gestionó el 72,9 % de las solicitudes de código pero representó solo el 15,4 % de los costes de API. Elevar el umbral de 0,5 a 0,9 movió el traspaso mediano del turno de herramienta 12 al turno 20.</p>
+<h3>Coste y compromisos</h3>
+<ul class="lista">
+<li>La carga de inferencia del modelo de decisión crece con la longitud de la tarea. En el umbral 0,9, los tokens de entrada promedio por ejecución casi se triplicaron de 261.000 a 733.000 en comparación con el umbral 0,5.</li>
+<li>La puntuación READY es un umbral ajustable, no una probabilidad calibrada de corrección.</li>
+<li>El maestro puede equivocarse. Incluso tras revisar una trayectoria completa, el maestro solo podía estimar si un modelo más pequeño habría tenido éxito.</li>
+<li>El mejor umbral depende de la carga de trabajo y del par de modelos.</li>
+</ul>
+<h3>Ejemplo: tarea fix-git</h3>
+<p>En la tarea fix-git de Terminal-Bench 2.1, el traspaso redujo el coste promedio de API de $0,22 a $0,08 por ejecución, una reducción del 65 %, mientras resolvió la tarea en ambas ejecuciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este enfoque resulta adecuado para equipos que ejecutan agentes de código a escala donde los costes de API importan. Funciona mejor cuando las tareas tienen una fase clara de "razonamiento difícil" seguida de ejecución rutinaria. El diseño de traspaso unidireccional implica que el modelo eficiente debe ser lo suficientemente capaz como para terminar de forma independiente.</p>
+<p>Casos de uso clave incluyen:</p>
+<ul class="lista">
+<li>Depuración multinivel donde el análisis de causa raíz es costoso pero las correcciones son mecánicas.</li>
+<li>Tareas de generación de código donde la planificación requiere razonamiento fuerte pero la implementación no.</li>
+<li>Cualquier flujo de trabajo de agente donde un modelo capaz concentra la investigación al inicio antes de delegar la ejecución.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura Switchyard</strong> con un modelo capaz y un modelo más barato del mismo proveedor.</li>
+<li><strong>Configura el modelo de decisión</strong> usando la ficha del modelo Nemotron 3.5 Decision 8B y el adaptador LoRA de la receta de fine-tuning.</li>
+<li><strong>Define tu prompt de traspaso</strong> con la descripción de la tarea y el historial de herramientas como estado, y la pregunta "¿Ha resuelto el agente suficiente incertidumbre para que el modelo más pequeño tome el control?"</li>
+<li><strong>Ejecuta algunas tareas</strong> con un umbral READY de 0,5 y observa el turno mediano de traspaso.</li>
+<li><strong>Ajusta el umbral</strong> al alza (p. ej., 0,7, 0,9) para retrasar el traspaso y compara tasas de resolución y costes.</li>
+<li><strong>Mide</strong> el gasto de API del actor por pasada y la tasa de finalización de tareas en múltiples ejecuciones para encontrar el umbral de menor coste que alcance tu tasa de resolución objetivo.</li>
+</ol>
+<p>Para mayor exploración, revisa el artículo AgentBaton sobre la investigación detrás del enrutamiento con traspaso único, y sigue la receta de fine-tuning de NVIDIA NeMo AutoModel para adaptar Nemotron Decision a tu propio conjunto de datos.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-09-copilot-fusion-agentes-de-codigo-a-un-tercio-del-cos.html">Copilot Fusion: agentes de código a un tercio del coste</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-04-elegir-modelo-por-turno-segun-el-residuo-de-ejecucio.html">Elegir modelo por turno según el residuo de ejecución en agentes de terminal</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-18-smolswarm-aprender-a-colaborar-mediante-auto-destila.html">SmolSwarm: aprender a colaborar mediante auto-destilación</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-10-costa-enrutado-de-modelos-segun-el-estado-de-la-conv.html">CoSTA: enrutado de modelos según el estado de la conversación multi-turno</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-no-dejes-que-una-npu-frene-tu-cluster-moe-asincrono.html"><span>Anterior, edición del 18 de diciembre</span><b>No dejes que una NPU frene tu clúster MoE: asíncrono EPLB en vLLM Ascend</b></a>
+      <a class="siguiente" href="2026-12-18-martin-fowler-domina-la-narrativa-y-delega-los-visua.html"><span>Siguiente, edición del 18 de diciembre</span><b>Martin Fowler: domina la narrativa y delega los visuales a la IA</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

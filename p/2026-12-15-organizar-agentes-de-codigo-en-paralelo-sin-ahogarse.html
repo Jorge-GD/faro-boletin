@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Organizar agentes de código en paralelo sin ahogarse en revisiones. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="00594bdd92ae" data-version="1" data-id="00594bdd92ae" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 1 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Organizar agentes de código en paralelo sin ahogarse en revisiones</h1>
+      <p class="titulo-original" lang="en">Organizing Parallel Coding Agents Without Drowning in Reviews</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/tomerbendavid/organizing-parallel-coding-agents-without-drowning-in-reviews-3ke2">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="00594bdd92ae" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="00594bdd92ae" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="00594bdd92ae" data-titulo="Organizar agentes de código en paralelo sin ahogarse en revisiones" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-organizar-agentes-de-codigo-en-paralelo-sin-ahogarse">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cero cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un único desarrollador usando herramientas como Claude Code, Codex, OpenCode o Antigravity puede lanzar seis ramas antes del almuerzo. En una hora, la generación de código ya no es el cuello de botella: la coordinación lo es.</p>
+<p>El paralelismo sin estructura falla de tres formas concretas:</p>
+<ul class="lista">
+<li><strong>Colisiones de recursos.</strong> Los <button type="button" class="glosario-termino" data-termino="worktree" aria-expanded="false">worktrees</button> aíslan archivos, no la máquina. Dos agentes ejecutando suites de integración simultáneamente colisionan en puertos de localhost, esquemas de test compartidos de Postgres y números de migración. Código sano se convierte en ruido intermitente.</li>
+<li><strong>Conflictos semánticos de merge.</strong> Cada merge invalida cada otra rama abierta. Git puede fusionar dos ramas limpiamente a nivel de texto mientras las rompe semánticamente: una rama cambia una interfaz que otra rama invoca.</li>
+<li><strong>Puntos ciegos en tests automatizados.</strong> Un toggle de modo oscuro puede pasar todos los tests unitarios y de snapshot mientras recorta un botón de la barra lateral o lava el contraste en una pantalla real. Los tests verifican corrección, no criterio ni experiencia de usuario.</li>
+</ul>
+<p>Una objeción común es que si la revisión humana se convierte en el cuello de botella, tus tests o especificaciones son demasiado débiles. Una mejor automatización genuinamente reduce la superficie de revisión. Sin embargo, las especificaciones rara vez capturan cada matiz del juicio de producto, la sensación del usuario o si un flujo terminado coincide con la intención. El objetivo no es eliminar a los humanos del circuito, sino hacer que la revisión humana sea rápida, acotada y centrada en decisiones que la automatización no puede tomar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Cuatro patrones cubren la mayor parte del trabajo diario de ingeniería con agentes en paralelo, cada uno con un intercambio claro.</p>
+<h3>Patrón 1: Un worktree por tarea con un límite estricto de concurrencia</h3>
+<p>Cada tarea recibe su propio worktree de git y su propio agente: una carpeta para <code>fix/checkout-flake</code>, otra para <code>feat/rate-limiter</code>. Esto funciona cuando las tareas tocan partes completamente separadas del repositorio.</p>
+<p><strong>Salvaguardas:</strong></p>
+<ul class="lista">
+<li>Mantén los worktrees activos limitados a tres o cuatro.</li>
+<li>Rechaza iniciar la siguiente rama hasta que una se fusione o se cierre.</li>
+<li>Asigna a cada worktree puertos aislados o su propia base de datos de test.</li>
+<li>Trata los tests automatizados como un piso mínimo, no como un sello de aprobación. Revisa cada pull request de IA en busca de sorpresas estructurales y ejecuta una verificación humana rápida antes de fusionar.</li>
+</ul>
+<h3>Patrón 2: Divide las sesiones por etapa del flujo de trabajo en lugar de por tarea</h3>
+<p>Cuando un repositorio acumula veinte o treinta pull requests abiertos, una sesión de agente activa por rama genera un desorden masivo. Invierte el eje y organiza por etapa:</p>
+<ul class="lista">
+<li><strong>Worktrees de construcción</strong> son de vida corta. Implementan un único cambio acotado, ejecutan verificaciones locales, suben un pull request en borrador y se cierran.</li>
+<li><strong>Una sesión de revisión</strong> recorre la cola de pull requests abiertos secuencialmente, ejecutando revisiones de código con IA independientes, comprobando casos límite y publicando notas de corrección concretas.</li>
+<li><strong>Una sesión de cierre</strong> gestiona el rebase sobre main, la resolución de conflictos de merge, la ejecución de verificaciones humo finales y la integración de ramas aprobadas.</li>
+</ul>
+<p>Esto convierte el multitarea caótico en un pipeline tirado por demanda. La atención se mantiene en un solo modo mental a la vez. El intercambio es la profundidad de contexto: una sesión de etapa compartida no conservará los matices del hilo que escribió el código original.</p>
+<h3>Patrón 3: Ancla el trabajo a tickets para que las sesiones sean desechables</h3>
+<p>Cuando las tareas se extienden durante varios días, la proliferación de sesiones sobrevive más que el código. Una única funcionalidad puede implicar una sesión de Claude Code para la implementación, una sesión de Codex para una segunda revisión y un chat de navegador para una consulta sobre el esquema. Nadie quiere rastrear veinte terminales muertos para averiguar por qué existe una restricción.</p>
+<p>La solución duradera: trata el ticket o el pull request como fuente de verdad y haz que las sesiones del agente sean desechables. Antes de cerrar una sesión, pide al agente que añada una breve nota de decisión al issue o pull request cubriendo qué se intentó, qué falló y qué intercambios se realizaron. La continuidad vive en el rastreador y en el historial de git, no en el scroll del terminal.</p>
+<h3>Patrón 4: Ejecuta dos velocidades de revisión según el radio de impacto</h3>
+<p>La mayoría de los equipos se estancan porque cada rama de agente pasa por la misma puerta de revisión. Separa el trabajo por radio de impacto:</p>
+<ul class="lista">
+<li><strong>Carril rápido.</strong> Trabajo de bajo riesgo: añadir tests de regresión, limpiar mensajes de error, actualizar scripts de build internos. Inspecciona el diff, revisa rápidamente los archivos modificados y fusiona antes de que se acumulen conflictos.</li>
+<li><strong>Carril cuidadoso.</strong> Trabajo de alto riesgo: migraciones que tocan tablas de facturación, comprobaciones de autenticación, reescrituras del limitador de tasa, cambios de interfaz visibles para el usuario. Ejecuta como máximo una o dos en paralelo. Inspecciona directamente los diffs semánticos de funciones y verifica tú mismo la UI real o la ejecución en seco de la migración.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El artículo presenta patrones de ingeniería prácticos en lugar de resultados de investigación formales. Afirmaciones clave y sus matices:</p>
+<ul class="lista">
+<li><strong>Los límites de concurrencia importan.</strong> Mantener los worktrees activos en tres o cuatro previene la proliferación de terminales y las colisiones de recursos. No se da un umbral formal: la cifra se presenta como una guía práctica.</li>
+<li><strong>Las sesiones por etapa intercambian contexto por claridad.</strong> Separar los roles de construcción, revisión y cierre reduce la carga cognitiva pero pierde matices arquitectónicos para pull requests complejos que necesitan exploración extendida.</li>
+<li><strong>La continuidad anclada a tickets es una disciplina de proceso, no una garantía de herramienta.</strong> El artículo señala que Rex Terminal IDE apoya parcialmente este flujo de trabajo: con una lista de sesiones siempre visible agrupada por repositorio, diffs de pull requests en pantalla e insights automáticos de revisión de código. El enlace completo ticket-sesión y la reanudación de terminales activos tras reiniciar la aplicación no están terminados y siguen en la hoja de ruta.</li>
+<li><strong>Tres salvaguardas previenen la degradación de ramas:</strong></li>
+<li>Trata los worktrees rotos como desechables. Elimínalos y reinicia desde un prompt más preciso en lugar de desenredar un diff confuso.</li>
+<li>Exige pruebas antes de la revisión. Cada agente constructor debe dejar en la descripción del pull request los comandos exactos de verificación, resultados de tests o pasos de comprobación de UI.</li>
+<li>Haz rebase y vuelvas a testear tras cada merge de interfaz compartida. Cada vez que un cambio de esquema o una utilidad central se integra en main, haz rebase de los worktrees activos restantes y vuelve a ejecutar sus suites inmediatamente.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Estos patrones se aplican a cualquier equipo que ejecute múltiples agentes de codificación con IA en paralelo, ya sea mediante Claude Code, Codex, OpenCode o herramientas similares. El objetivo son equipos que han superado los flujos de trabajo con un solo agente y necesitan coordinar trabajo concurrente sin perder calidad ni velocidad.</p>
+<p>Los patrones son más valiosos cuando:</p>
+<ul class="lista">
+<li>Rutinariamente tienes más de tres ramas concurrentes abiertas.</li>
+<li>Estás viendo tests intermitentes causados por contención de recursos.</li>
+<li>La revisión humana se ha convertido en un cuello de botella debido a la salida no estructurada de los agentes.</li>
+<li>El contexto de sesión se pierde al cambiar entre tareas.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Audita tus worktrees actuales.</strong> Lista cada worktree de git y terminal activo. Si tienes más de cuatro, cierra o fusiona al menos uno inmediatamente.</li>
+<li><strong>Asigna recursos aislados.</strong> Para cada worktree restante, asigna un puerto de localhost único y una base de datos de test separada. Ejecuta la suite de tests en dos worktrees simultáneamente y confirma que no ocurren colisiones.</li>
+<li><strong>Añade una nota de decisión.</strong> Elige un pull request abierto. Antes de cerrar su sesión de agente, añade una nota breve a la descripción del PR: qué se intentó, qué falló y qué intercambios se realizaron.</li>
+<li><strong>Clasifica tus PRs abiertos por radio de impacto.</strong> Etiqueta cada uno como carril rápido o carril cuidadoso. Fusiona primero los elementos del carril rápido. Para los elementos del carril cuidadoso, inspecciona el diff semántico tú mismo antes de aprobar.</li>
+<li><strong>Mide la diferencia.</strong> Tras un día trabajando con concurrencia limitada y carriles por radio de impacto, compara tu rendimiento de merge y tu tasa de tests intermitentes frente a tu configuración anterior sin estructura.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-tutorial-completo-construir-una-fabrica-de-software.html">Tutorial completo: construir una fábrica de software con agentes de IA en cola</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-14-escalando-el-juicio-de-ingenieria-en-roblox-autonomi.html">Escalando el juicio de ingeniería en Roblox: autonomía segura en revisión de código con IA</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-quitar-estructura-a-los-arneses-de-agentes-anti-patr.html">Quitar estructura a los arneses de agentes: anti-patrones que frenan a los modelos de frontera</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-pueden-los-agentes-de-codigo-verificar-sus-propios-d.html"><span>Anterior, edición del 14 de diciembre</span><b>¿Pueden los agentes de código verificar sus propios diagnósticos?</b></a>
+      <a class="siguiente" href="2026-12-15-verificacion-independiente-de-las-demostraciones-lea.html"><span>Siguiente, edición del 15 de diciembre</span><b>Verificación independiente de las demostraciones Lean del teorema de subespacio invariante asistidas por Claude</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

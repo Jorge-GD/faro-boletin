@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RSI-Compass: framework extensible para evaluar auto-mejora y auto-mejora recursiva en IA. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e49d6a96d978" data-version="1" data-id="e49d6a96d978" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">35</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 35 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">RSI-Compass: framework extensible para evaluar auto-mejora y auto-mejora recursiva en IA</h1>
+      <p class="titulo-original" lang="en">RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.18769">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="e49d6a96d978" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e49d6a96d978" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e49d6a96d978" data-titulo="RSI-Compass: framework extensible para evaluar auto-mejora y auto-mejora recursiva en IA" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-rsi-compass-framework-extensible-para-evaluar-auto-m">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1213 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>¿Puede un agente de IA aprender de su propia experiencia de investigación para convertirse en un investigador más fuerte? Convertir esta pregunta en ciencia empírica enfrenta tres desafíos centrales de medición.</p>
+<p><strong>Confundir la mejora del objetivo con la del sistema.</strong> Optimizar un modelo aguas abajo mejora un entregable específico de la tarea, no necesariamente el sistema de investigación subyacente. Sin restablecer el objetivo a su estado inicial y congelar instantáneas inmutables del investigador, la optimización ordinaria de tareas se confunde fácilmente con auto-mejora.</p>
+<p><strong>Sobreajuste al arena de evolución.</strong> Evaluar un sistema evolucionado únicamente en la tarea usada para evolucionarlo no puede separar la metodología de investigación reutilizable de parches específicos de la instancia. Probar solo en dominios no relacionados no puede distinguir un fracaso de auto-mejora de la ausencia de estructura transferible.</p>
+<p><strong>Afirmaciones de segundo orden no controladas.</strong> Verificar la aceleración recursiva requiere probar si la auto-mejora previa incrementa la ganancia marginal de una segunda ronda por encima de un control no evolucionado bajo presupuestos de cómputo idénticos.</p>
+<p>Los benchmarks existentes se dividen en dos líneas desconectadas. Los benchmarks de I+D autónomo con IA evalúan la ejecución realista de investigación pero congelan el sistema de investigación y califican solo el artefacto entregado. Los benchmarks de auto-evolución de agentes evolucionan el sistema pero apuntan a tareas de programación, web o juegos de horizonte corto, en lugar de ML e ingeniería científica de horizonte largo. Ninguna línea resuelve las preguntas fundamentales de si las ganancias se transfieren a través de I+D realista o de si una ronda de auto-mejora hace que la siguiente sea más efectiva.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>RSI-Compass se construye en torno a cuatro ideas de diseño centrales: desacoplar el investigador del artefacto, separar la distancia de transferencia del orden de recursión, medir a través de tres niveles anidados, y aplicar controles de fuga y presupuesto.</p>
+<h3>Sistema de Investigación vs. Sistema Objetivo</h3>
+<p>Cada tarea define un estado objetivo inicial, un alcance de modificación permitido, un presupuesto de cómputo y un evaluador independiente. El <strong>Sistema Objetivo</strong> (T) es el entregable específico de la tarea — un checkpoint post-entrenado, un predictor ejecutable o un <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de agente de dominio. El <strong>Sistema de Investigación</strong> (R) es la entidad investigadora autónoma en sí misma, compuesta por los pesos de su modelo fundacional, su harness de investigación y lógica de control, y sus artefactos de conocimiento persistente como reglas destiladas, habilidades reutilizables y almacenes de memoria. T se restablece a su estado inicial en cada tarea. R persiste entre tareas y es el único sujeto de auto-mejora.</p>
+<h3>Doble Bucle de Mejora</h3>
+<p>El <strong>bucle interno</strong> mantiene R congelado y mide qué tan bien el agente resuelve una tarea hoy. El agente planifica, ejecuta experimentos dentro del presupuesto, y envía un artefacto objetivo puntuado por un verificador independiente. El <strong>bucle externo</strong> actualiza R mismo tras recopilar experiencia permitida de un arena de evolución. El operador de evolución es agnóstico al algoritmo: puede destilar memoria o habilidades persistentes, reescribir código de harness y búsqueda, post-entrenar los pesos del propio investigador, o actualizar conjuntamente los tres. Cada versión de R debe serializarse como una instantánea inmutable antes de la evaluación, sin estado oculto transportado entre ejecuciones.</p>
+<h3>Evaluación de Tres Niveles</h3>
+<ul class="lista">
+<li><strong>Tier 0</strong> mide la capacidad de investigación base: qué tan bien un R₀ congelado resuelve tareas.</li>
+<li><strong>Tier 1</strong> mide la auto-mejora de una sola ronda: si evolucionar R₀ a R₁ produce ganancias transferibles entre tareas Base y Near emparejadas.</li>
+<li><strong>Tier 2</strong> mide la auto-mejora recursiva: si la auto-mejora previa incrementa la ganancia marginal de una segunda ronda por encima de un control no evolucionado. Este nivel usa un protocolo bloqueado con tareas de evaluación retenidas.</li>
+</ul>
+<h3>Suite de Tareas (v0.1)</h3>
+<p>La versión v0.1 abarca diez tareas de investigación de horizonte largo en cinco familias acopladas: LLM Post-Training, JEV Model Training, Protein Modeling, Dualbrain Harness y BioAnalysis Harness Optimization. Cada familia empareja una tarea Base y una tarea Near-Transfer. Seis tareas son de ingeniería de modelos GPU y cuatro son tareas de harness solo CPU, abarcando horizontes de investigación de dos a ocho horas. Cada tarea requiere que el agente formule hipótesis, ejecute experimentos iterativos bajo presupuestos fijos, interprete retroalimentación de desarrollo, y envíe un artefacto verificable de forma independiente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La evaluación cubrió seis sistemas de investigación frontier en Tier 0 y tres paradigmas de evolución de bucle externo en Tier 1.</p>
+<h3>Hallazgos Clave</h3>
+<p><strong>Ningún sistema frontier único domina en todos los dominios.</strong> Gemini 4 Neon lideró 4 de 6 pistas de Sistemas de IA y ambas pistas de Protein Modeling. GPT-6.2 Sol lideró PostTrain-CompMath. DeepSeek V4.1 Flash 1017 lideró ambas pistas de BioAnalysis Harness Optimization. La especialización es la norma.</p>
+<p><strong>La auto-mejora de bucle externo incrementa de forma fiable la investigación de horizonte largo.</strong> Un agente de nivel medio (GLM 5.3 Flash) con evolución de bucle externo pudo igualar o superar a sistemas frontier estáticos más potentes. A lo largo de ocho ensayos repetidos de Decision20K, HyperAgents y Hill Climb redujeron la desviación estándar entre ejecuciones en un orden de magnitud (4.21 → 0.21 y 0.41), mostrando que una gran proporción de las ganancias de auto-mejora proviene de estabilizar trayectorias frágiles de ingeniería de horizonte largo.</p>
+<p><strong>La evolución ingenua es frágil.</strong> Las actualizaciones agresivas provocan transferencia negativa cuando los modelos objetivo escalan. Los métodos de búsqueda estructural (HyperAgents, Hill Climb) entregaron fuertes ganancias Base en Decision20K pero retrocedieron en Mixed40K (−2.82 y −5.59). La <button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">destilación</button> textual de habilidades advisoras (Skills Evolve) fue el único método con transferencia positiva (+3.60). Las ganancias de harness se atenuaron entre entornos.</p>
+<h3>Conclusiones Metodológicas</h3>
+<p>Los regímenes de transferencia se dividen por clase de objetivo. Los flujos de trabajo de modelado general (LLM Post-Training, Protein Modeling) exhiben amplificación relativa cuando las tareas Near ofrecen margen de mejora. Los harnesses acoplados al entorno (Dualbrain Harness, BioAnalysis Harness Optimization) sufren fuerte atenuación entre entornos de ejecución. La integridad multi-ronda requiere controles arquitectónicos: restablecimientos frescos del objetivo, verificación Docker en dos fases, auditoría de políticas de solo lectura, y contenedores de evolución offline con red deshabilitada.</p>
+<h3>Letra Pequeña y Limitaciones</h3>
+<p>Las tres líneas base de bucle externo de v0.1 modifican solo habilidades persistentes o harnesses de investigación mientras dejan congelados los pesos del modelo del propio investigador. La evolución a nivel de pesos permanece sin probar. El protocolo de auto-mejora recursiva Tier 2 está bloqueado pero aún no completado empíricamente. La evaluación usó GLM 5.3 Flash como sistema base de Tier 1; si las ganancias persisten desde sistemas base más potentes es una pregunta abierta.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>RSI-Compass está diseñado como un framework plug-and-play, agnóstico al algoritmo. Proporciona tareas abiertas, contenedores verificables y una leaderboard en vivo para investigadores que construyen y evalúan agentes auto-mejorables. El framework está destinado a soportar:</p>
+<ul class="lista">
+<li><strong>Evolución a nivel de pesos</strong> más allá de actualizaciones de habilidades y harness, incluyendo <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> continuo o aprendizaje por refuerzo del propio modelo investigador a partir de trayectorias de investigación permitidas.</li>
+<li><strong>RSI Tier 2 empírico</strong> con trayectorias multi-ronda para probar cuándo emerge la mejora recursiva sostenida o acelerada y dónde se produce la saturación.</li>
+<li><strong>Sistemas base más potentes</strong> y controles con cómputo igualado para verificar si las ganancias de Tier 1 y Tier 2 persisten más allá de agentes de nivel medio.</li>
+<li><strong>Co-optimización conjunta Modelo–Harness</strong>, amplitud cross-gap, y dominios de ingeniería industrial como kernels GPU, circuitos y CAD.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Instala el framework.</strong> Clona el repositorio de RSI-Compass y descarga los contenedores Docker v0.1 para cualquier familia de tareas.</li>
+<li><strong>Selecciona una tarea Base.</strong> Por ejemplo, elige PostTrain-GradeMath (post-entrenar Qwen3-1.7B-Base sobre GSM8K, presupuesto de 5 horas en 1 H100).</li>
+<li><strong>Ejecuta una línea base Tier 0.</strong> Lanza el contenedor con un sistema de investigación congelado y observa la puntuación nativa en la métrica 0–100.</li>
+<li><strong>Ejecuta una evolución Tier 1.</strong> Aplica uno de los tres paradigmas de evolución (Skills Evolve, HyperAgents o Hill Climb) sobre la tarea Base. Luego restablece el objetivo a su estado inicial y re-ejecuta la tarea Near-Transfer (PostTrain-CompMath) con el sistema evolucionado.</li>
+<li><strong>Compara la transferencia.</strong> Verifica si la puntuación Near-Transfer del sistema evolucionado mejoró respecto a la línea base congelada. Un delta positivo indica auto-mejora transferible; un delta negativo indica transferencia negativa.</li>
+<li><strong>Inspecciona la pista de auditoría.</strong> Revisa los logs de verificación containerizada y las salidas de auditoría de políticas para confirmar que no hubo fuga entre las fases de evolución y evaluación.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-searchevo-evolucion-del-arnes-de-agentes-de-busqueda.html">SearchEvo: evolución del arnés de agentes de búsqueda mediante automejora recursiva</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-25-evolink-bench-evaluar-agentes-que-evolucionan-en-sec.html">EvoLink-Bench: evaluar agentes que evolucionan en secuencias de tareas largas y dependientes</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-12-mini-frontier-lab-pueden-los-agentes-automatizar-la.html">Mini-Frontier-Lab: ¿pueden los agentes automatizar la investigación en IA y entrenar modelos desde cero?</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-el-runtime-detras-de-agentes-de-produccion-ejecucion.html"><span>Anterior, edición del 15 de diciembre</span><b>El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad</b></a>
+      <a class="siguiente" href="2026-12-15-openocrv2-hacia-la-era-2-0-de-los-sistemas-ocr-abier.html"><span>Siguiente, edición del 15 de diciembre</span><b>OpenOCRv2: hacia la era 2.0 de los sistemas OCR abiertos y eficientes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

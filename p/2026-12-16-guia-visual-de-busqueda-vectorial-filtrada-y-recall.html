@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guía visual de búsqueda vectorial filtrada y recall semántico con QBAT y SCaNN en AlloyDB. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="c11d6bc0ac21" data-version="1" data-id="c11d6bc0ac21" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">37</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 37 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Guía visual de búsqueda vectorial filtrada y recall semántico con QBAT y SCaNN en AlloyDB</h1>
+      <p class="titulo-original" lang="en">A Visual Guide to Query-Aware Filtered Vector Search &amp; Semantic Recall on AlloyDB Express &amp; SCaNN</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/gde/a-visual-guide-to-query-aware-filtered-vector-search-semantic-recall-on-alloydb-express-scann-f4p">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="c11d6bc0ac21" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="c11d6bc0ac21" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="c11d6bc0ac21" data-titulo="Guía visual de búsqueda vectorial filtrada y recall semántico con QBAT y SCaNN en AlloyDB" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-guia-visual-de-busqueda-vectorial-filtrada-y-recall">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>53 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los equipos de plataforma y FinOps revisan cada mes decenas de diagramas de arquitectura de sistemas emparejados con hojas de cálculo de costes. Dos fallos recurrentes minan estas revisiones.</p>
+<p><strong>Puntos ciegos entre modalidades.</strong> Un diagrama puede mostrar una topología multi-región active-active mientras la hoja de cálculo cobra por error 24 horas en lugar de 720 horas al mes. Esto produce una cifra de $64.80 cuando el coste real es $1.944/mes — un error de facturación de 30× que pasa desapercibido.</p>
+<p><strong>Amnesia institucional.</strong> Los equipos carecen de una memoria consultable de diseños rechazados en el pasado. El mismo error de facturación o patrón de caída se cuela de nuevo meses después porque nadie recuerda la decisión previa.</p>
+<p>El reto central es que un agente de AI necesita más que búsqueda vectorial. Requiere filtros relacionales (p. ej., <code>WHERE status = 'rejected'</code>, <code>monthly_cost_usd &gt; 1000</code>) combinados con recuperación semántica (<code>embedding &lt;=&gt; $1</code>) en una única transacción ACID. Los stacks tradicionales obligan a los equipos a gestionar una base de datos relacional gestionada, una base de datos vectorial independiente, un worker ETL en Python y un clúster siempre activo que factura 24/7 mientras está ocioso.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>PostgreSQL con escala a cero y capacidades vectoriales y de AI integradas</h3>
+<p>AlloyDB Express es 100 % compatible con PostgreSQL. Arranca en menos de 2 segundos, se pausa automáticamente tras 15 minutos de inactividad e incluye 50 CUs gratis al mes. Integra el índice vectorial alloydb_scann de Google y el AI Query Engine nativo en SQL dentro de PostgreSQL estándar.</p>
+<h3>Diseño de esquema con fallback progresivo</h3>
+<p>El esquema usa una única tabla de PostgreSQL (<code>architecture_reviews</code>) que almacena metadatos estructurados, un <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embedding</button> de 768 d y el estado de la revisión. Un bloque <code>DO</code> intenta crear la extensión <code>alloydb_scann</code> y recurre a pgvector HNSW en PostgreSQL local con Docker. Esto permite a los desarrolladores ejecutar su suite completa de pytest localmente y luego cambiar una variable de entorno (<code>DATABASE_URL</code>) para apuntar a AlloyDB Express.</p>
+<h3>AlloyDB SCaNN para búsqueda vectorial con filtros</h3>
+<p>El pgvector HNSW estándar construye un grafo de navegación denso. Cuando se añade un filtro SQL como <code>WHERE status = 'rejected'</code>, HNSW a menudo recorre amplias porciones del grafo para encontrar suficientes vecinos coincidentes. AlloyDB SCaNN particiona el espacio vectorial en hojas de árbol, comprime vectores con <button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">cuantización</button> anisotrópica SQ8 y sondea solo los clústeres principales según <code>num_leaves_to_search</code>. El índice se configura con <code>num_leaves = 10</code> y <code>num_leaves_to_search = 5</code>.</p>
+<h3>Razonamiento AI nativo en SQL mediante el AI Query Engine</h3>
+<p>Los operadores de Gemini (<code>ai.if()</code>, <code>ai.classify()</code>, <code>ai.rank()</code>) se ejecutan directamente dentro de PostgreSQL con Smart Batching automático. Esto elimina el pipeline tradicional de exportación → script ETL en Python → bucle LLM con límite de tasa → reingesta de resultados.</p>
+<h3>El bucle de memoria institucional</h3>
+<p>El sistema completo opera en cuatro pasos:</p>
+<ol class="lista">
+<li><strong>Ingesta:</strong> Se carga un nuevo diagrama de arquitectura de pizarra blanca y un CSV de FinOps.</li>
+<li><strong>Razonamiento y embedding:</strong> Gemini 4 Carbon verifica las matemáticas entre modalidades y crea un embedding de 768 d.</li>
+<li><strong>Recuperación (&lt;15 ms):</strong> AlloyDB SCaNN consulta precedentes rechazados anteriores con filtros SQL.</li>
+<li><strong>Alerta y persistencia:</strong> El revisor recibe una advertencia instantánea y guarda la decisión de vuelta en AlloyDB.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados de rendimiento</h3>
+<ul class="lista">
+<li>La recuperación vectorial con filtros mediante alloydb_scann logra latencia inferior a 15 ms con una fracción de la huella de RAM comparada con HNSW.</li>
+<li>Una consulta SCaNN filtrada en vivo devolvió los precedentes de arquitectura rechazados más coincidentes: ARB-2026-001 con similitud 0.9986 y ARB-2026-002 con similitud 0.9947, en una única consulta SQL.</li>
+</ul>
+<h3>Afirmaciones de coste y escalado</h3>
+<ul class="lista">
+<li>El coste en reposo entre ciclos de revisión es $0 gracias al comportamiento de escala a cero.</li>
+<li>El nivel gratuito proporciona 50 CUs al mes.</li>
+<li>La migración a un clúster AlloyDB completo se describe como una actualización con 1 clic y cero cambios de código.</li>
+</ul>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El artículo está construido para #AlloyDBSprint (noviembre de 2026), lo que indica un contexto de hackathon o sprint más que un estudio revisado por pares.</li>
+<li>La detección del error de facturación de 30× se demuestra con un ejemplo específico ($64.80 vs. $1.944/mes), sin benchmark sobre un conjunto de datos.</li>
+<li>La cifra de menos de 15 ms se declara sin una metodología de benchmark formal ni divulgación del tamaño del conjunto de datos.</li>
+<li>La disponibilidad de la extensión <code>alloydb_scann</code> es condicional — el esquema usa manejo de excepciones para recurrir a pgvector cuando la extensión no está disponible.</li>
+<li>No se proporciona ninguna comparación de latencia o precisión entre Gemini 4 Carbon y otros modelos.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Caso de uso objetivo</h3>
+<p>Esta arquitectura es adecuada para equipos que necesitan un agente de AI con memoria estructurada y vectorial combinada — por ejemplo, Architecture Review Boards, sistemas de auditoría FinOps o cualquier flujo de trabajo que requiera filtros relacionales junto con búsqueda de similitud semántica. El modelo de escala a cero lo hace rentable para cargas de trabajo intermitentes.</p>
+<h3>Ventajas clave frente a stacks tradicionales</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Herramienta</th>
+<th>Por qué importa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desarrollo local</td>
+<td>Docker PostgreSQL + pgvector</td>
+<td>Cero fricción con la nube; SQL estándar y pytest</td>
+</tr>
+<tr>
+<td>Prototipo en la nube</td>
+<td>AlloyDB Express (PG 18)</td>
+<td>Arranque en 2 segundos, 50 CUs gratis/mes, escala a cero ($0 en reposo)</td>
+</tr>
+<tr>
+<td>Recuperación filtrada rápida</td>
+<td>alloydb_scann</td>
+<td>Particionado en árbol + cuantización SQ8 → búsqueda filtrada &lt;15 ms</td>
+</tr>
+<tr>
+<td>Razonamiento en la BD</td>
+<td>AlloyDB AI Query Engine</td>
+<td>ai.if() y ai.classify() directamente en SQL (sin pegamento ETL)</td>
+</tr>
+<tr>
+<td>Escala empresarial</td>
+<td>Clúster AlloyDB completo</td>
+<td>Actualización con 1 clic y cero cambios de código</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Arranca AlloyDB Express</strong> en Google Cloud Console (en menos de 2 segundos).</li>
+<li><strong>Ejecuta el script de creación del esquema</strong> — el bloque <code>DO</code> activará <code>alloydb_scann</code> automáticamente en AlloyDB Express.</li>
+<li><strong>Inserta revisiones de arquitectura de ejemplo</strong> con embeddings generados por Gemini 4 Carbon (vectores de 768 d).</li>
+<li><strong>Crea el índice SCaNN:</strong>
+   <code>sql
+   CREATE INDEX idx_arch_reviews_scann
+   ON architecture_reviews
+   USING scann (embedding cosine)
+   WITH (num_leaves = 10);
+   SET scann.num_leaves_to_search = 5;</code></li>
+<li><strong>Ejecuta una consulta de recuperación filtrada</strong> combinando un filtro SQL con similitud vectorial:
+   <code>sql
+   SELECT review_code, project_name, monthly_cost_usd, bug_summary
+   FROM architecture_reviews
+   WHERE status = 'rejected'
+   ORDER BY embedding &lt;=&gt; $1::vector
+   LIMIT 3;</code></li>
+<li><strong>Prueba el razonamiento AI nativo en SQL</strong> con <code>ai.classify()</code> para etiquetar revisiones por categoría de gobernanza.</li>
+<li><strong>Verifica la escala a cero</strong> esperando 15 minutos y confirmando que la instancia se pausa automáticamente.</li>
+</ol>
+<p>El código open-source, los scripts SQL, el <code>docker-compose.yml</code> y las pruebas automatizadas están disponibles en el repositorio de GitHub asociado.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-02-ha-muerto-rag-contexto-largo-grep-y-el-fin-de-la-bas.html">¿Ha muerto RAG? Contexto largo, grep y el fin de la base de datos vectorial obligatoria</a> <span class="rotulo">Esta pieza la contradice. Sin revisar.</span></li>
+          <li><a href="2026-12-15-el-runtime-detras-de-agentes-de-produccion-ejecucion.html">El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-como-meesho-usa-ia-para-aprobar-pull-requests-de-baj.html"><span>Anterior, edición del 16 de diciembre</span><b>Cómo Meesho usa IA para aprobar pull requests de bajo riesgo</b></a>
+      <a class="siguiente" href="2026-12-16-spillkv-cache-hibrida-con-memoria-gpu-constante-para.html"><span>Siguiente, edición del 16 de diciembre</span><b>SpillKV: caché híbrida con memoria GPU constante para contextos ilimitados</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

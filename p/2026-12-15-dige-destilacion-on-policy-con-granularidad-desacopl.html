@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DIGE: destilación on-policy con granularidad desacoplada para tareas de razonamiento. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b1658c5a22c2" data-version="1" data-id="b1658c5a22c2" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">27</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 27 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">DIGE: destilación on-policy con granularidad desacoplada para tareas de razonamiento</h1>
+      <p class="titulo-original" lang="en">DIGE: Granularity-Decoupled On-Policy Distillation for Reasoning Tasks</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.20878v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="b1658c5a22c2" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b1658c5a22c2" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b1658c5a22c2" data-titulo="DIGE: destilación on-policy con granularidad desacoplada para tareas de razonamiento" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-dige-destilacion-on-policy-con-granularidad-desacopl">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>549 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La <button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">destilación</button> on-policy (OPD) entrena un modelo estudiante sobre sus propios rollouts generados mientras recibe supervisión densa a nivel de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> por parte de un teacher. Esto mitiga el sesgo de exposición de la destilación de conocimiento convencional. Sin embargo, la señal del teacher está condicionada a prefijos producidos por el estudiante, lo que la hace <strong>local</strong>: evalúa si el token actual es una continuación plausible, pero ofrece una orientación limitada sobre cómo ese token contribuye a la respuesta final.</p>
+<p>Métodos recientes de OPD privilegiada inyectan información adicional (p. ej., la respuesta de referencia) durante el entrenamiento. Aun así, se enfrentan a tres limitaciones clave:</p>
+<ol class="lista">
+<li><strong>Dilema de granularidad.</strong> Optimizar señales heterogéneas del teacher en una única granularidad es problemático. La optimización a nivel de token concentra el crédito orientado a la respuesta en tokens aislados, infravalorando los tokens de soporte dentro de la misma unidad de razonamiento. La optimización a nivel de paso, por el contrario, diluye las discrepancias de imitación específicas de cada token entre los tokens de andamiaje, degradando la imitación del teacher.</li>
+<li><strong>Sin asignación de crédito aguas abajo.</strong> La generación autorregresiva es unidireccional. El teacher no proporciona ningún mecanismo directo para asignar crédito de información desde estados de razonamiento posteriores hacia estados anteriores.</li>
+<li><strong>Beneficio decreciente del teacher.</strong> Un teacher fijo proporciona supervisión de alineación de distribución en lugar de optimizar directamente la corrección de la respuesta. Su beneficio marginal puede disminuir a medida que el estudiante se alinea cada vez más con él.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>DIGE aborda estas limitaciones mediante un marco de dos etapas.</p>
+<h3>Descomposición de la señal</h3>
+<p>La recompensa de destilación privilegiada se descompone en dos términos complementarios:</p>
+<ul class="lista">
+<li><strong>Señal de imitación</strong> $r_t^{\text{im}}$: mide el log-ratio entre la probabilidad de token del teacher y la política de comportamiento del estudiante. Captura la discrepancia distribucional en cada posición de token.</li>
+<li><strong>Señal de información</strong> $r_t^{\text{info}}$: mide cuánto cambia la información privilegiada (la respuesta de referencia) la creencia del teacher sobre el token actual. Bajo un condicionamiento ideal a la respuesta, equivale al incremento en el log-probabilidad que el teacher asigna a la respuesta de referencia tras ver el token $y_t$.</li>
+</ul>
+<p>La señal de información requiere únicamente una pasada forward adicional del teacher por rollout.</p>
+<h3>Etapa I: Optimización con desacoplamiento de granularidad</h3>
+<p>La Etapa I optimiza las dos señales en <strong>granularidades diferentes</strong>:</p>
+<ul class="lista">
+<li>La señal de imitación se optimiza a nivel de <strong>token</strong>, preservando la guía densa del teacher.</li>
+<li>La señal de información se agrega a nivel de <strong>paso de razonamiento</strong>, tratando cada paso como una unidad semántica temporalmente extendida para una asignación de crédito coherente.</li>
+</ul>
+<p>Para abordar la falta de crédito aguas abajo, DIGE utiliza <strong>retornos de información futura con descuento</strong>. Estos propagan el crédito desde pasos de razonamiento posteriores hacia los anteriores, de modo que los pasos que posibilitan un razonamiento correcto aguas abajo reciben señales positivas apropiadas.</p>
+<p>El estudiante se optimiza mediante un objetivo de gradiente de política con recorte estilo DAPO y recorte asimétrico (umbral superior 0.28, umbral inferior 0.2).</p>
+<h3>Etapa II: Aprendizaje por refuerzo sin teacher</h3>
+<p>La Etapa II elimina completamente el teacher y continúa la auto-mejora mediante aprendizaje por refuerzo con recompensas verificables (RLVR). Esto proporciona un objetivo complementario orientado a la corrección que no está limitado por la distribución del teacher.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados clave</h3>
+<p>En nueve benchmarks de razonamiento (AIME 2024–2026, AMC 2023, GPQA-Diamond, HMMT February 2025, MATH-500, MMLU-Pro, LiveCodeBench v6):</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Ganancia Etapa I</th>
+<th>Ganancia Etapa II (total)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-4B (non-thinking)</td>
+<td>+21.02 pp</td>
+<td>+24.33 pp</td>
+</tr>
+<tr>
+<td>Qwen3-8B (non-thinking)</td>
+<td>+19.69 pp</td>
+<td>+21.77 pp</td>
+</tr>
+</tbody>
+</table></div>
+<p>DIGE alcanza el mayor rendimiento promedio entre todos los baselines de post-entrenamiento evaluados para ambos tamaños de modelo. Los modelos non-thinking resultantes alcanzan un rendimiento comparable al de sus equivalentes en modo thinking (p. ej., Qwen3-4B en modo thinking promedia 63.44 %; DIGE Etapa II sobre Qwen3-4B non-thinking promedia 63.60 %).</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>La información privilegiada se instancia como la respuesta de referencia mediante una plantilla in-context, que sirve como proxy computable y no como acceso exacto a la distribución condicional ideal.</li>
+<li>El marco requiere un operador de segmentación ordenada para particionar los rollouts en pasos de razonamiento. En la práctica, se indica al estudiante que produzca soluciones separadas por pasos.</li>
+<li>El entrenamiento utiliza DeepMath en Nivel 6 o superior, con 8 rollouts por problema y una longitud máxima de generación de 16,384 tokens.</li>
+<li>La evaluación se realiza en modo non-thinking sin utilizar información privilegiada durante la inferencia.</li>
+<li>La instancia actual está limitada a razonamiento de un solo turno con respuestas verificables.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>DIGE está diseñado para el post-entrenamiento de modelos pequeños de lenguaje en tareas de razonamiento. Es aplicable cuando:</p>
+<ul class="lista">
+<li>Se dispone de un modelo teacher más potente con acceso a las respuestas de referencia durante el entrenamiento.</li>
+<li>El objetivo es mejorar un modelo non-thinking (o ligero) para que se acerque al rendimiento del modo thinking.</li>
+<li>Se pueden definir recompensas verificables para el dominio objetivo.</li>
+</ul>
+<p>El marco es complementario a los métodos existentes: la Etapa I proporciona una base más sólida para la Etapa II, y la Etapa II mejora aún más sobre la Etapa I en todos los pares modelo-benchmark reportados.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Para reproducir la configuración básica:</p>
+<ol class="lista">
+<li><strong>Modelos.</strong> Usa Qwen3-4B o Qwen3-8B en modo non-thinking como estudiante. Usa Qwen3-30B-A3B-Instruct-2507 como teacher.</li>
+<li><strong>Datos de entrenamiento.</strong> Muestrea de DeepMath en Nivel 6 o superior. Genera 8 rollouts por problema con una longitud máxima de 16,384 tokens.</li>
+<li><strong>Hiperparámetros de la Etapa I.</strong> Establece el número de pasos $\mathcal{L}=10$, el factor de descuento $\gamma=0.3$ y el peso de señal $\alpha=1.0$. Usa umbrales de recorte DAPO de 0.28 (superior) y 0.2 (inferior).</li>
+<li><strong>Etapa II.</strong> Elimina el teacher y continúa el entrenamiento con RLVR utilizando retroalimentación del verificador sobre la corrección de la respuesta.</li>
+<li><strong>Evaluación.</strong> Evalúa en AIME, MATH-500, GPQA-Diamond, MMLU-Pro y LiveCodeBench v6 en modo non-thinking. Reporta Avg@16 para benchmarks pequeños con el fin de reducir la varianza.</li>
+<li><strong>Hardware.</strong> Los experimentos originales utilizaron 16 GPUs NVIDIA H100.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-14-bdrl-aprendizaje-por-refuerzo-con-distribucion-de-pr.html">BDRL: aprendizaje por refuerzo con distribución de presupuesto para éxito esperado bajo muestreo variable</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-qwen-image-2-1-modelo-abierto-unificado-para-generac.html">Qwen-Image-2.1: modelo abierto unificado para generación y edición de imágenes</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-sens-auto-evolucion-de-llms-mediante-sintesis-dirigi.html">SENS: auto-evolución de LLMs mediante síntesis dirigida por necesidades detectadas</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-lingsante-3-1-flash-modelo-abierto-moe-de-560b-para.html">LingSante-3.1-flash: modelo abierto MoE de 560B para razonamiento médico</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-artrl-adaptively-rewriting-tasks-online-for-agentic.html">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-agentes-autonomos-de-post-entrenamiento-pasan-gates.html"><span>Anterior, edición del 15 de diciembre</span><b>Agentes autónomos de post-entrenamiento pasan gates de seguridad pero pierden robustez ante ataques no medidos</b></a>
+      <a class="siguiente" href="2026-12-15-calculadora-de-memoria-de-modelos-llm-por-arquitectu.html"><span>Siguiente, edición del 15 de diciembre</span><b>Calculadora de memoria de modelos LLM por arquitectura (Sebastian Raschka)</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

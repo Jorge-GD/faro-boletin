@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CoKV: aceleración de serving multi-agente mediante propiedad de páginas KV. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="68fc91a1f63e" data-version="1" data-id="68fc91a1f63e" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">24</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 24 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">CoKV: aceleración de serving multi-agente mediante propiedad de páginas KV</h1>
+      <p class="titulo-original" lang="en">CoKV: Accelerating Multi-Agent Serving with KV Page Ownership</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.23532v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="68fc91a1f63e" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="68fc91a1f63e" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="68fc91a1f63e" data-titulo="CoKV: aceleración de serving multi-agente mediante propiedad de páginas KV" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-cokv-aceleracion-de-serving-multi-agente-mediante-pr">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>469 cifras coinciden con la fuente. Sin respaldo en la fuente: 8x.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La programación agéntica se ha convertido en una carga de trabajo importante para el serving de LLMs. Un agente de programación invoca el modelo repetidamente, añadiendo salidas de herramientas y respuestas a un contexto acumulativo. Los entornos de ejecución modernos coordinan múltiples <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> en una sola tarea, generando ráfagas de solicitudes de contexto largo.</p>
+<p>Las pilas de serving en producción despliegan atención en paralelo de datos (DP) con paralelismo de expertos (EP) para escalar el rendimiento. Sin embargo, cada rank DP gestiona su KVCache de forma privada. Esto crea tres problemas concretos:</p>
+<ul class="lista">
+<li><strong>Cuello de botella de enlace único.</strong> Cuando un rank no encuentra un prefijo en caché, debe restaurar las páginas desde memoria del host o almacenamiento a través de un único enlace PCIe (PCIe Gen5 transporta 64 GB/s por dirección). Los enlaces PCIe de los demás ranks permanecen inactivos.</li>
+<li><strong>Bloqueo en paso sincronizado.</strong> Dado que todos los ranks DP avanzan por cada capa <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> en paso sincronizado, el retraso por fallo de caché en un rank detiene toda la instancia.</li>
+<li><strong>Bloqueo por afinidad de caché.</strong> Los planificadores deben mantener una sesión en el rank que posee su prefijo, dejando solicitudes en cola en un rank ocupado mientras otros ranks tienen capacidad de cómputo disponible. Las copias duplicadas de prefijos entre ranks reducen aún más la capacidad efectiva de caché.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>CoKV se basa en tres principios de diseño:</p>
+<h3>Agrupar el ancho de banda entre rutas de transferencia</h3>
+<p>Un hash determinista asigna cada página KV a un rank propietario único. Las páginas de un prefijo compartido se distribuyen de forma aproximadamente uniforme entre todos los ranks. Cuando un prefijo debe cargarse, cada propietario lee su porción en paralelo a través de su propio enlace PCIe, y luego envía las páginas cargadas al ejecutor mediante el interconectado de escala-up entre GPUs (por ejemplo, NVLink). Esto agrupa el ancho de banda PCIe agregado de todas las GPUs.</p>
+<h3>Deduplicar el almacenamiento de KVCache</h3>
+<p>Cada página se almacena una sola vez en su propietario a través de los niveles de GPU, CPU y almacenamiento. Se eliminan las cachés privadas de cada rank que almacenan copias duplicadas de prefijos compartidos. Esto aumenta la capacidad efectiva de caché y reduce futuros fallos de caché.</p>
+<h3>Desacoplar la planificación de la afinidad de caché</h3>
+<p>Cada rank mantiene una réplica consistente de un directorio global de páginas. Cualquier rank puede encontrar el prefijo más largo almacenado en caché en la instancia e identificar qué propietario posee cada página. El planificador puede entonces despachar cada solicitud al rank menos cargado sin preocuparse por dónde reside su prefijo.</p>
+<h3>Pipeline por capas</h3>
+<p>CoKV aplica pipeline de transferencias KV entre capas del transformer. Reúne solo las capas necesarias para la computación en curso, superponiendo el movimiento de datos con el cómputo de atención. Esto oculta la latencia de transferencia y reduce el uso temporal de memoria GPU sin materializar el prefijo completo en todas las capas en el ejecutor.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados clave</h3>
+<p>Evaluado en ocho GPUs NVIDIA B200 sirviendo GLM-5.3 con atención en paralelo de datos de ocho vías y paralelismo de expertos, reproduciendo sesiones reales de agentes de programación de TraceLab y AgentX:</p>
+<ul class="lista">
+<li><strong>Hasta un 37 % más de rendimiento de prefill</strong> en comparación con SGLang HiCache y LMCache emulado.</li>
+<li><strong><button type="button" class="glosario-termino" data-termino="ttft" aria-expanded="false">TTFT</button> del percentil 95 cinco veces menor</strong> bajo las mismas condiciones.</li>
+</ul>
+<h3>Detalles de implementación</h3>
+<p>CoKV está implementado en SGLang con 3.700 líneas de Python y 340 líneas de CUDA C++. Reemplaza SGLang HiCache con una caché distribuida, añade kernels CUDA para transferencias entre GPUs vía CUDA IPC, y extiende el planificador para despacho dirigido por carga computacional y admisión de prefill.</p>
+<h3>Configuración del banco de pruebas</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Plataforma</th>
+<th>GPUs</th>
+<th>CPU</th>
+<th>Memoria</th>
+<th>Ancho de banda NVLink/GPU</th>
+<th>PCIe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B200</td>
+<td>8× NVIDIA B200</td>
+<td>2× Intel Xeon Platinum 8570 de 56 núcleos</td>
+<td>2 TiB DDR5</td>
+<td>900 GB/s</td>
+<td>PCIe 5.0 ×16 (~64 GB/s) <em>cifra no hallada en la fuente</em></td>
+</tr>
+<tr>
+<td>H200</td>
+<td>8× NVIDIA H200</td>
+<td>2× AMD EPYC 9534 de 64 núcleos</td>
+<td>1,5 TiB DDR5</td>
+<td>450 GB/s</td>
+<td>PCIe 5.0 ×16 (~64 GB/s) <em>cifra no hallada en la fuente</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>Con carga baja, el enrutamiento pegajoso de HiCache puede lograr un TTFT ligeramente menor que CoKV porque sirve los aciertos de caché GPU localmente sin la sobrecarga de reunión vía NVLink.</li>
+<li>Las líneas base (HiCache y LMCache emulado) también superponen la carga de KVCache por capas con la computación forward.</li>
+<li>La integración con el nivel de almacenamiento de HiCache sigue siendo trabajo futuro.</li>
+<li>La evaluación despliega una única instancia de prefill y emula decode a 100 <button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tokens/s</button>.</li>
+<li>Se utiliza FP8 E4M3 para el KVCache; las capacidades de caché se igualan entre sistemas en cada plataforma.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>CoKV está dirigido a sistemas de serving de LLMs en producción que ejecutan cargas de trabajo de programación multi-agente con atención en paralelo de datos. Es aplicable siempre que:</p>
+<ul class="lista">
+<li>Múltiples sesiones concurrentes compartan estructura de prefijos (por ejemplo, subagentes que heredan el contexto del padre).</li>
+<li>La instancia de serving utilice atención DP entre GPUs conectadas por un interconectado de escala-up rápido.</li>
+<li>Las restricciones de afinidad de caché limiten actualmente la flexibilidad de balanceo de carga.</li>
+</ul>
+<p>El sistema complementa las políticas de planificación conscientes del agente (por ejemplo, Parrot, KVFlow) al permitir que cualquier solicitud se ejecute en cualquier rank DP reutilizando prefijos producidos en otro rank.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno.</strong> Instala SGLang y aplica los parches de CoKV (3.700 líneas de Python, 340 líneas de CUDA C++). Asegúrate de disponer de ocho GPUs con conectividad NVLink y enlaces PCIe 5.0 al host.</p>
+</li>
+<li>
+<p><strong>Despliega el modelo.</strong> Sirve GLM-5.3 (753B) con atención en paralelo de datos de ocho vías y paralelismo de expertos de ocho vías. Usa BF16 como dtype predeterminado con FP8 por bloques para pesos densos y MXFP4 para pesos de expertos enrutados.</p>
+</li>
+<li>
+<p><strong>Reproduce una traza de agente de programación.</strong> Usa trazas de TraceLab o AgentX para generar sesiones de programación multi-turno. Configura el cliente para reconstruir los prompts a partir de las longitudes de entrada registradas, preservar el fan-out de subagentes y emular decode a 100 tokens/s.</p>
+</li>
+<li>
+<p><strong>Compara políticas de enrutamiento.</strong> Ejecuta CoKV con enrutamiento balanceado por carga (despacho al rank menos cargado) frente a enrutamiento pegajoso (sesión fijada al mismo rank). Mide el rendimiento agregado de prefill (solicitudes/s) y el TTFT p95 a medida que escalas el número de sesiones concurrentes.</p>
+</li>
+<li>
+<p><strong>Inspecciona la utilización del ancho de banda.</strong> Monitorea el tráfico PCIe por GPU durante las cargas de prefijos. Con CoKV, los ocho enlaces PCIe deberían mostrar actividad paralela en lugar de un único enlace saturado. Compara con el enrutamiento pegajoso de HiCache, donde solo el enlace PCIe de un rank transporta el tráfico de restauración.</p>
+</li>
+<li>
+<p><strong>Verifica la deduplicación de caché.</strong> Rastrea el uso de memoria del host para prefijos compartidos entre subagentes. CoKV debería almacenar cada página una sola vez, mientras que las cachés privadas de cada rank conservan duplicados.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-just-redefine-the-portal-freeing-agent-context-manag.html">Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-escalado-de-kimi-k3-1-pro-en-amd-mi355x-con-inferenc.html">Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-como-github-copilot-fusion-ahorra-un-41-de-energia-e.html"><span>Anterior, edición del 16 de diciembre</span><b>Cómo GitHub Copilot Fusion ahorra un 41 % de energía en tareas de agente de código</b></a>
+      <a class="siguiente" href="2026-12-16-pull-request-artifacts-are-now-in-public-preview.html"><span>Siguiente, edición del 16 de diciembre</span><b>Pull request artifacts are now in public preview</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

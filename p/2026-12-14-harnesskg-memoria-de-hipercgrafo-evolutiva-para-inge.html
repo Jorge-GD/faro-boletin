@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HarnessKG: Memoria de hipercgrafo evolutiva para ingeniería de contexto en LLMs. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="714dc2c9fa2f" data-version="1" data-id="714dc2c9fa2f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">5</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 5 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">HarnessKG: Memoria de hipercgrafo evolutiva para ingeniería de contexto en LLMs</h1>
+      <p class="titulo-original" lang="en">HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.19018v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="714dc2c9fa2f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="714dc2c9fa2f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="714dc2c9fa2f" data-titulo="HarnessKG: Memoria de hipercgrafo evolutiva para ingeniería de contexto en LLMs" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-harnesskg-memoria-de-hipercgrafo-evolutiva-para-inge">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>465 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los grandes modelos de lenguaje no aprenden de forma continua ni mantienen una memoria persistente de forma inherente. Su razonamiento puede ser limitado y difícil de auditar. El rendimiento de los sistemas basados en LLM depende tanto de los pesos del modelo como del <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> — el conjunto de mecanismos que determina qué información se almacena, se recupera y se presenta al modelo en el momento de la inferencia.</p>
+<p>La mayoría de los harnesses se diseñan a mano. Sistemas recientes como ACE, GEPA, MCE y Meta-Harness automatizan el diseño del harness, pero comparten una restricción: cada candidato cuesta llamadas al modelo, por lo que los presupuestos de búsqueda son pequeños y el sobreajuste a datos de desarrollo limitados es un riesgo. Estos métodos optimizan prompts, playbooks, archivos o procedimientos — pero tratan el contexto persistente como texto.</p>
+<p>Los sistemas de generación aumentada por recuperación (<button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button>) basados en grafos e hipografos tratan la construcción como un paso de preprocesamiento fijo. Optimizan la recuperación o la generación sobre el resultado, no el grafo de memoria en sí contra el rendimiento predictivo posterior. La recuperación de pasajes trata en gran medida la evidencia como segmentos independientes, mientras que los hipografos pueden mantener las relaciones n-arias intactas como hiparistas individuales y preservar la evidencia estructurada.</p>
+<p>La brecha es clara: ningún método anterior optimiza directamente la memoria externa estructurada como objetivo de búsqueda contra el rendimiento en la tarea.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>HarnessKG optimiza la memoria externa no paramétrica para un ejecutor de modelo de lenguaje congelado en tres etapas.</p>
+<p><strong>Etapa 1 — Redacción de especificaciones tipadas.</strong> Un LLM builder (Claude Sonnet 5) lee la partición de entrenamiento y redacta una especificación tipada. Esta especificación codifica la semántica de las etiquetas, señales discriminativas, relaciones entre etiquetas, reglas de desambiguación, instancias representativas y correcciones derivadas de errores de ejecución.</p>
+<p><strong>Etapa 2 — Compilación determinista.</strong> Un compilador determinista convierte la especificación tipada en un hipergrafo de conocimiento. El artefacto de memoria es una terna M = (G, ρ, ℓ): un grafo de memoria G con nodos tipados y relaciones con cualificadores, un operador de recuperación ρ que devuelve un subgrafo relevante para la consulta y un renderer ℓ que serializa ese subgrafo a texto.</p>
+<p><strong>Etapa 3 — Búsqueda evolutiva.</strong> Los grafos candidatos se puntúan sobre los datos de validación a través del ejecutor congelado. Las predicciones del ejecutor puntúan cada candidato, y sus trazas de evaluación guían revisiones posteriores. Los candidatos de memoria se modifican, se evalúan por el propio modelo y se seleccionan solo cuando hay evidencia empírica de que el cambio mejora el rendimiento. La búsqueda está restringida por dos presupuestos: un presupuesto de contexto por consulta L sobre la memoria renderizada y un presupuesto de búsqueda B en evaluaciones de ítems del ejecutor.</p>
+<p>Para cada consulta, el contexto renderizado se concatena con la entrada y el ejecutor congelado produce una llamada de predicción. La puntuación de validación es la métrica media a nivel de ítem en el conjunto de validación. El artefacto seleccionado se congela antes del test y se usa en una llamada de recuperar–renderizar–responder por consulta.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Resultados principales.</strong> Todas las líneas base se reejecutaron bajo un protocolo compartido con el mismo ejecutor congelado (gpt-oss-120b) en un solo carril de serving. HarnessKG mejoró respecto a ACE en las tres tareas (media +11.4 pp, cada intervalo pareado excluye el cero) y alcanzó la mayor media en las tres tareas (54.0 ± 1.7 % frente al 51.4 ± 0.6 % de MCE). Frente a MCE, la ganancia en S2D fue clara (+6.4 pp, prueba de signo a nivel de ítem p &lt; 0.001), mientras que USPTO (−2.3 pp) y LawBench (+3.7 pp) fueron estadísticamente indistinguibles.</p>
+<p><strong>Líneas base de recuperación.</strong> HarnessKG (offline) alcanzó la mayor precisión observada en cada benchmark entre los métodos de recuperación evaluados: 88.7 % en S2D, 24.0 % en USPTO y 55.0 % en LawBench (semilla 42).</p>
+<p><strong>Ablaciones.</strong> La eliminación de la memoria seleccionada causó grandes caídas en todas las tareas (109/7 discordantes agrupados vs. sin memoria, McNemar p ≈ 1.2×10⁻²⁴). La contribución estructural del recorrido por grafo sobre la serialización plana se limitó a LawBench (+3.5 pp), la única tarea con objetivos de tipo conjunto. Un control de memoria en texto mostró que HarnessKG superó la memoria de texto plana en +6.3 pp agrupados (p ≈ 6.9×10⁻⁵).</p>
+<p><strong>Transferencia.</strong> Los hipografos de conocimiento seleccionados mejoraron la precisión media de un segundo modelo congelado al transferirse sin cambios, lo que muestra que el conocimiento de tarea adquirido mediante la experiencia puede inspeccionarse y reutilizarse entre modelos.</p>
+<p><strong>Letra pequeña.</strong> El estudio se basa en tres semillas de redacción en un solo carril. Meta-Harness sigue siendo un ancla de una sola semilla. Las diferencias en USPTO y LawBench frente a MCE no están resueltas. Los operadores no se ablan individualmente. El control de memoria en texto usa una sola semilla. El builder (Claude Sonnet 5) es más débil que el optimizador usado por MCE y Meta-Harness (Claude Opus 4.8), lo que favorece a las líneas base. El estudio cubre tareas de predicción con una sola llamada con un ejecutor principal y un builder propietario.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>HarnessKG está diseñado para tareas de clasificación de texto donde la información discriminativa depende de distinciones explícitas entre etiquetas que la recuperación por sí sola tiene dificultades para recuperar. El hipergrafo evolucionado es inspeccionable: cada regla es un nodo del grafo que puede auditarse o eliminarse. El artefacto congelado se transfiere entre ejecutores sin reconstrucción. La búsqueda no requiere retroalimentación humana ni gradientes.</p>
+<p>El método es aplicable siempre que un LLM congelado deba clasificar entradas en conjuntos de etiquetas estructurados — diagnóstico médico, predicción de reacciones químicas, clasificación de cargos legales, o cualquier dominio donde la semántica de las etiquetas y las relaciones entre etiquetas lleven señal discriminativa. El builder también puede redactar su propia memoria, lo que demuestra que la memoria de grafo evolucionada es un eje de mejora práctico junto a las actualizaciones de pesos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige una tarea de clasificación</strong> con un conjunto pequeño de etiquetas y una partición entrenamiento/validación/test (p. ej., 200/50/212 como en S2D).</li>
+<li><strong>Redacta una especificación tipada</strong> usando un LLM builder. Describe la semántica de cada etiqueta, las señales discriminativas y las relaciones entre etiquetas. Incluye reglas de desambiguación e instancias representativas de la partición de entrenamiento.</li>
+<li><strong>Compila la especificación en un hipergrafo.</strong> Codifica las etiquetas como nodos tipados, las relaciones como hiparistas y los cualificadores como atributos en las aristas.</li>
+<li><strong>Configura la recuperación y el renderizado.</strong> Define un operador de recuperación ρ que devuelva un subgrafo relevante para la consulta, y un renderer ℓ que lo serialice a texto dentro de un presupuesto de contexto (p. ej., L = 9,000 caracteres).</li>
+<li><strong>Ejecuta el bucle evolutivo.</strong> Genera grafos candidatos, puntúalos sobre los datos de validación usando el ejecutor congelado (una llamada por ítem a <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> 0) y retén solo los cambios con evidencia empírica de mejora. Presupuesto B = 9|V| evaluaciones de ítems.</li>
+<li><strong>Congela y prueba.</strong> Selecciona el mejor artefacto, congélalo y evalúalo sobre datos de test reservados con una llamada de recuperar–renderizar–responder por consulta. Compara contra una línea base sin memoria y un control de memoria de texto plana para aislar la contribución de la estructura de grafo.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-searchevo-evolucion-del-arnes-de-agentes-de-busqueda.html">SearchEvo: evolución del arnés de agentes de búsqueda mediante automejora recursiva</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-agentes-con-memoria-logran-mejora-continua-en-cienci.html">Agentes con memoria logran mejora continua en ciencia biomédica</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-t2-cache-memoria-procedimental-selectiva-para-agente.html">T²-Cache: memoria procedimental selectiva para agentes de búsqueda</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-11-assay-probar-las-ediciones-del-arnes-del-agente-dond.html">ASSAY: probar las ediciones del arnés del agente donde falla</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html">AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-incertidumbre-localizada-en-codigo-generado-por-llm.html"><span>Anterior, edición del 14 de diciembre</span><b>Incertidumbre localizada en código generado por LLM: señales de estado oculto para detectar alucinaciones</b></a>
+      <a class="siguiente" href="2026-12-14-escalando-el-juicio-de-ingenieria-en-roblox-autonomi.html"><span>Siguiente, edición del 14 de diciembre</span><b>Escalando el juicio de ingeniería en Roblox: autonomía segura en revisión de código con IA</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

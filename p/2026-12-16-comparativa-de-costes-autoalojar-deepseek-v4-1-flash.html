@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparativa de costes: autoalojar DeepSeek V4.1 Flash en GPUs B300 vs usar la API. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0f84c740cf51" data-version="1" data-id="0f84c740cf51" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 4 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Comparativa de costes: autoalojar DeepSeek V4.1 Flash en GPUs B300 vs usar la API</h1>
+      <p class="titulo-original" lang="en">I priced out self-hosting DeepSeek V4.1 Flash on B300 GPUs vs just using the API</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/sivarampg/i-priced-out-self-hosting-deepseek-v41-flash-on-b300-gpus-vs-just-using-the-api-2b6f">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="0f84c740cf51" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0f84c740cf51" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0f84c740cf51" data-titulo="Comparativa de costes: autoalojar DeepSeek V4.1 Flash en GPUs B300 vs usar la API" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-comparativa-de-costes-autoalojar-deepseek-v4-1-flash">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>229 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>DeepSeek lanzó V4.1-Flash-1214 el 14 de diciembre. En un día, el CTO de Vercel publicó que el modelo rompió el dominio absoluto de los modelos de OpenAI en DeepSecBench y supera a todos los modelos de Anthropic. El modelo es de pesos abiertos, licencia MIT, y la API oficial es agresivamente barata con caché de contexto automática.</p>
+<p>Esto plantea una pregunta práctica: ¿deberías hacer self-hosting de este modelo en GPUs B300 alquiladas (disponibles a $9.29/hr en RunPod), o simplemente usar la API? La respuesta depende de la forma de la carga de trabajo, la concurrencia y — críticamente — de tu tasa de acierto de caché de prefijo.</p>
+<p>La escala del modelo hace que la pregunta no sea trivial. Tiene ~763B parámetros totales (552B backbone), 384 expertos enrutados con top-6 activos más un experto compartido, 40 capas, y una <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> de 1.048.576 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. El checkpoint ocupa 510.286 GB (475.24 GiB) en 48 shards safetensors.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura del modelo y distribución de memoria</h3>
+<p>El checkpoint upstream ya viene <button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">cuantizado</button>. No hay ninguna decisión entre "FP8 completo vs. cuantizado" — la versión oficial usa FP8 por bloques para las partes dense/attention/Engram y FP4 para los expertos enrutados. El desglose a nivel de tensor:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Componente</th>
+<th>Tamaño</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expertos <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> (FP4 empaquetado) + escalas</td>
+<td>277.6 GiB</td>
+</tr>
+<tr>
+<td>Tablas n-gram Engram (FP8)</td>
+<td>189.1 GiB</td>
+</tr>
+<tr>
+<td>Backbone attention/dense</td>
+<td>5.5 GiB</td>
+</tr>
+<tr>
+<td><button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">Embeddings</button>/cabeza LM</td>
+<td>2.6 GiB</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>475.24 GiB</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Por qué una sola B300 no puede contener el modelo</h3>
+<p>La B300 anuncia 288 GB de HBM3e. La receta de vLLM descarga las 189.1 GiB de tablas Engram a la RAM del host, dejando ~286 GiB (~307 GB) de expertos y backbone que deben residir en la GPU. La HBM visible por software es de ~268.6 GiB por GPU, y aún necesitas espacio para caché KV, activaciones y CUDA graphs. 307 GB en 288 GB no cabe. Las recetas oficiales lo confirman: la receta verificada de vLLM para B300 empieza en 2× B300 TP2, y la de SGLang en 4× B300 TP4.</p>
+<h3>Coste de arranque en frío</h3>
+<p>Descargar 510 GB de pesos a 200–1000 MB/s toma 8.5–42.5 minutos. Eso son $2.63–$13.17 de tiempo GPU quemado antes de la primera petición, más la descarga de imagen, carga de pesos, compilación de kernels y captura de CUDA graphs. Presupuesta 30–60+ minutos para el primer arranque.</p>
+<h3>Precios de la API</h3>
+<p>El precio oficial de DeepSeek para deepseek-flash (el build 1214):</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Tipo de token</th>
+<th>Fuera de pico</th>
+<th>En pico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entrada, acierto de caché</td>
+<td>$0.003</td>
+<td>$0.006</td>
+</tr>
+<tr>
+<td>Entrada, fallo de caché</td>
+<td>$0.15</td>
+<td>$0.30</td>
+</tr>
+<tr>
+<td>Salida</td>
+<td>$0.60</td>
+<td>$1.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>La caché de contexto es automática. Los aciertos de caché cuestan uno o dos centésimas del precio de los fallos. Proveedores de terceros en OpenRouter por debajo de esto — uno vendía salida a $0.20/M tokens.</p>
+<h3>Modelo de coste a escala</h3>
+<p>Usando los datos de rendimiento medidos por SemiAnalysis para 2× B300 a $18.58/hr (Secure Cloud):</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Concurrencia</th>
+<th><button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tok/s</button> por stream</th>
+<th>tok/s de salida agregados</th>
+<th>Self-host $/1k peticiones</th>
+<th>API fuera de pico $/1k peticiones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>355</td>
+<td>444</td>
+<td>$13.37</td>
+<td>$1.68</td>
+</tr>
+<tr>
+<td>32</td>
+<td>263</td>
+<td>1,372</td>
+<td>$3.92</td>
+<td>$1.70</td>
+</tr>
+<tr>
+<td>64</td>
+<td>167</td>
+<td>3,108</td>
+<td>$1.68</td>
+<td>$1.61</td>
+</tr>
+<tr>
+<td>128</td>
+<td>112</td>
+<td>5,125</td>
+<td>$1.05</td>
+<td>$1.61</td>
+</tr>
+<tr>
+<td>192</td>
+<td>77</td>
+<td>6,523</td>
+<td>$0.81</td>
+<td>$1.63</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con 8–32 peticiones concurrentes el pod cuesta hasta 8× más que la API. Con 64 alcanza paridad aproximada. Con 128–192 la economía agregada gana, pero el rendimiento por stream cae a 77–112 tok/s.</p>
+<h3>La trampa de integración del esfuerzo de razonamiento</h3>
+<p>Existen tres trampas silenciosas al conectar este modelo a un <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de agente:</p>
+<ol class="lista">
+<li><strong>xhigh se recorta silenciosamente.</strong> El harness usa por defecto el nivel de pensamiento xhigh. Sin un mapeo explícito, los niveles no soportados se recortan al más cercano soportado — tu escaneo "xhigh" se ejecuta a high sin ninguna advertencia.</li>
+<li><strong>Los niveles de esfuerzo difieren entre la API y los pesos abiertos.</strong> La API mapea low/high/max → esfuerzo 50/75/100. El codificador de prompts open-source mapea low/high/xhigh/max → 25/50/75/100. Una petición ajustada a "high" en la API se ejecuta con esfuerzo 50 en self-hosting.</li>
+<li><strong>La solución requiere una configuración no documentada.</strong> La solución funcional usa <code>samplingParamsByThinkingLevel</code> para inyectar valores enteros de <code>reasoning_effort</code> vía <code>chat_template_kwargs</code>, evitando el mapa de nivel de pensamiento solo de cadenas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Hallazgos clave:</strong></p>
+<ul class="lista">
+<li>Una sola B300 no puede contener el modelo — no es "no lo contiene bien", es que no lo contiene ni siquiera en papel.</li>
+<li>El checkpoint oficial ya es FP8/FP4 mixto. Usarlo tal cual es la configuración comparable.</li>
+<li>Para cargas de trabajo típicas, la API gana de forma decisiva. Un escaneo de DeepSecBench cuesta $8–11 a través de la API; el mismo tiempo real en un pod 2× B300 cuesta $12.54–$29.84 antes de que el pod termine siquiera de arrancar.</li>
+<li>El self-hosting alcanza paridad de coste aproximada solo alrededor de 64 peticiones concurrentes agénticas intensivas en caché.</li>
+<li>La respuesta económica está controlada casi enteramente por un número: tu tasa de acierto de caché de prefijo.</li>
+</ul>
+<p><strong>Letra pequeña:</strong></p>
+<ul class="lista">
+<li>La paridad de coste asume ~97 % de tasa de acierto de caché de prefijo. Con 0 % de aciertos de caché, las mismas 1k peticiones cuestan ~$22.14 fuera de pico vía API, y el punto de equilibrio se desplaza drásticamente.</li>
+<li>Para tráfico dominado por salida, igualar el precio de salida fuera de pico requiere sostener 8,602 tok/s de salida en 2× B300. El mejor punto medido es 6,523.</li>
+<li>La amortización del arranque en frío y los costes de almacenamiento no están incluidos en el cálculo de paridad.</li>
+<li>Los precios de API de terceros cambian cada hora y pueden reflejar cuantización y enrutamiento diferentes.</li>
+<li>Todas las cifras están documentadas y datadas el 15 de diciembre de 2026 — los precios de API, tablas de proveedores y leaderboards derivan.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p><strong>Usa la API si:</strong> estás haciendo un escaneo, una sesión de agente, uso interactivo, o unos pocos millones de tokens. Prefiere horas fuera de pico o un proveedor de terceros con benchmark.</p>
+<p><strong>Haz self-hosting si:</strong> quieres datos reales de rendimiento en B300, puedes distribuir 32–64+ workers agénticos concurrentes, estás escaneando muchos repositorios privados, necesitas pesos fijados e independencia del proveedor, o quieres la experiencia de aprendizaje de infraestructura.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>No necesitas arrancar GPUs para validar la ruta de integración. Aquí tienes una secuencia de validación rápida:</p>
+<ol class="lista">
+<li>
+<p><strong>Verifica la distribución del checkpoint.</strong> Descarga la ficha del modelo y la configuración del repositorio upstream. Confirma los 48 shards safetensors y el tamaño total de 510.286 GB. Comprueba que la configuración declara 384 expertos enrutados, enrutamiento top-6 y 40 capas.</p>
+</li>
+<li>
+<p><strong>Confirma la matemática de memoria en papel.</strong> Ejecuta <code>nvidia-smi</code> en una instancia B300 para verificar la HBM visible por software (~275,040 MiB). Resta el offload de Engram (189.1 GiB) del total de pesos (475.24 GiB). Confirma que el resto excede la capacidad de una sola GPU.</p>
+</li>
+<li>
+<p><strong>Prueba el mapeo de esfuerzo de razonamiento.</strong> Apunta el harness Pi a cualquier endpoint compatible con OpenAI y barato. Registra el modelo con la receta <code>samplingParamsByThinkingLevel</code> del código fuente. Envía una petición de prueba a "high" e inspecciona el payload en la red — confirma que <code>reasoning_effort: 75</code> aparece en <code>chat_template_kwargs</code>. Sin esto, estás ejecutando con la mitad del presupuesto previsto.</p>
+</li>
+<li>
+<p><strong>Haz benchmark del coste de API para tu carga de trabajo.</strong> Ejecuta un escaneo de DeepSecBench vía API durante horas fuera de pico. Anota la ratio de aciertos de caché de los metadatos de la respuesta. Multiplica tu volumen mensual esperado de escaneos por el precio de acierto de caché fuera de pico ($0.003/M entrada) para obtener tu verdadera línea base de API.</p>
+</li>
+<li>
+<p><strong>Compara contra el coste de self-hosting.</strong> Si tu carga de trabajo sostiene 64+ peticiones concurrentes con &gt;97 % de tasa de acierto de caché de prefijo, modela el coste de 2× B300 a $18.58/hr. Añade 30–60 minutos de tiempo de arranque por sesión. Si el total excede tu coste de API, la API gana.</p>
+</li>
+</ol>
+<p>La línea base correcta para self-hosting es 2× B300 + el checkpoint upstream + vLLM TP2. La integración deepsec/Pi necesita la receta exacta de <code>models.json</code> con valores enteros de esfuerzo en <code>samplingParamsByThinkingLevel</code>, o tus resultados no serán comparables con el leaderboard.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-primeras-impresiones-de-deepseek-v4-1-flash-1214-tra.html">Primeras impresiones de DeepSeek v4.1 Flash 1214 tras una hora de uso</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-15-sirviendo-deepseek-v4-1-flash-en-atlas-950-superpod.html">Sirviendo DeepSeek-V4.1-Flash en Atlas 950 SuperPoD con vLLM Ascend: benchmarks de decodificación</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-resumen-semanal-de-artefactos-abiertos-kimi-k3-1-pro.html">Resumen semanal de artefactos abiertos: Kimi K3.1 Pro, Qwen 4 y nuevos modelos ligeros</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-nvidia-kumo-labs-modelo-de-prediccion-de-lenguaje-pa.html"><span>Anterior, edición del 16 de diciembre</span><b>NVIDIA Kumo-Labs: modelo de predicción de lenguaje para datos tabulares</b></a>
+      <a class="siguiente" href="2026-12-16-tutorial-completo-construir-una-fabrica-de-software.html"><span>Siguiente, edición del 16 de diciembre</span><b>Tutorial completo: construir una fábrica de software con agentes de IA en cola</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

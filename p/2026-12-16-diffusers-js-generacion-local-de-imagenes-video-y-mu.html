@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diffusers.js: generación local de imágenes, vídeo y música en el navegador. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="1c1029e3ac6a" data-version="1" data-id="1c1029e3ac6a" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">7</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 7 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Diffusers.js: generación local de imágenes, vídeo y música en el navegador</h1>
+      <p class="titulo-original" lang="en">Introducing Diffusers.js: local image, video and music generation in your browser</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/diffusersjs">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="1c1029e3ac6a" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="1c1029e3ac6a" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="1c1029e3ac6a" data-titulo="Diffusers.js: generación local de imágenes, vídeo y música en el navegador" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-diffusers-js-generacion-local-de-imagenes-video-y-mu">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>215 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Ejecutar modelos de difusión localmente en un navegador ha estado bloqueada durante mucho tiempo por tres barreras. Primera: los modelos de difusión son grandes — a menudo varios gigabytes por checkpoint. Segunda: cada modelo requería previamente una conversión de formato antes de poder ejecutarse en un entorno web. Tercera: la capacidad de cómputo GPU disponible para los navegadores no era lo bastante rápida para el trabajo que exige una sola imagen.</p>
+<p>Estas restricciones obligaban a los desarrolladores a depender de inferencia en el servidor, introduciendo latencia, coste, preocupaciones de privacidad y gestión de API keys. Los usuarios no tenían forma de generar imágenes, vídeos o música sin enviar prompts y datos a un servicio remoto. Transformers.js, lanzado en febrero de 2023, llevó modelos transformer a la web y fue descargado más de 24,5 millones de veces solo en octubre de 2026 en npm. Diffusers siempre fue lo siguiente en la lista, pero la tecnología no estaba lista hasta ahora.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Diffusers.js ejecuta modelos de difusión del estado del arte localmente en el navegador, impulsado por kernels WebGPU personalizados publicados como <code>@huggingface/kernels</code>. Hay 257 kernels optimizados disponibles, probados y evaluados en dispositivos reales. Cada modelo está implementado directamente en JavaScript, por lo que la librería lee los mismos archivos checkpoint que Python.</p>
+<p><strong>Sin paso de conversión.</strong> Los modelos se cargan directamente desde el Hugging Face Hub en los formatos en que sus autores los publicaron: safetensors, <button type="button" class="glosario-termino" data-termino="gguf" aria-expanded="false">GGUF</button>, MLX e incluso bitsandbytes NF4.</p>
+<p><strong>Ocho familias de modelos, ejecutándose localmente:</strong></p>
+<ul class="lista">
+<li><strong>Imágenes:</strong> Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image y Kandinsky ImageSR 2.0</li>
+<li><strong>Vídeo:</strong> Wan 2.1</li>
+<li><strong>Música:</strong> ACE-Step 1.5</li>
+</ul>
+<p><strong>Paridad de API con Python Diffusers.</strong> La librería replica la API de Python: <code>from_pretrained</code> carga un checkpoint y luego se llama al pipeline. Los argumentos con nombre se convierten en un único objeto de opciones. Todo lo que carga o ejecuta se espera con <code>await</code>. Los nombres conservan la ortografía de Python.</p>
+<p><strong>Características clave:</strong></p>
+<ul class="lista">
+<li><strong>Adaptadores <button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button>:</strong> <code>load_lora_weights</code> carga un adaptador desde el Hub; <code>set_adapters</code> ajusta su intensidad.</li>
+<li><strong>CPU offload:</strong> <code>enable_model_cpu_offload()</code> mantiene solo un componente en la GPU a la vez para dispositivos con menos memoria.</li>
+<li><strong>Semillas reproducibles:</strong> <code>new Generator().manual_seed(42)</code> genera el mismo ruido inicial que el generador CPU de PyTorch.</li>
+<li><strong>Previsualizaciones en vivo:</strong> <code>callback_on_step_end</code> devuelve los latentes tras cada paso; <code>pipe.decode_latents</code> los convierte en una imagen de forma económica.</li>
+<li><strong>Progreso y cancelación:</strong> <code>progress_callback</code> informa de las descargas y de cada paso de denoising; un <code>AbortSignal</code> detiene una llamada entre pasos.</li>
+<li><strong>Pipelines modulares:</strong> Cada modelo también se carga a través de <code>ModularPipeline</code>, la API componible más reciente de Diffusers.</li>
+</ul>
+<p><strong>Instalación:</strong></p>
+<pre><code>npm install @huggingface/diffusers@preview
+</code></pre>
+<p>O vía CDN:</p>
+<pre><code>&lt;script type="module"&gt;
+  import { DiffusionPipeline, Generator } from "https://cdn.jsdelivr.net/npm/@huggingface/diffusers@0.0.1-preview.1";
+&lt;/script&gt;
+</code></pre>
+<p>La librería requiere un navegador con soporte de WebGPU. Se recomiendan Chrome o Edge (u otros navegadores basados en Chromium). Para obtener el mejor rendimiento, activa <code>chrome://flags/#enable-unsafe-webgpu</code> para habilitar funciones experimentales como matrices de subgroup.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Modelos y tamaños admitidos:</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Tarea</th>
+<th>Formato</th>
+<th>Descarga</th>
+<th>Licencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen-Image 2.1</td>
+<td>Texto-a-imagen, edición de imágenes</td>
+<td>GGUF</td>
+<td>9.3 GB</td>
+<td>Investigación Qwen</td>
+</tr>
+<tr>
+<td>FLUX.3 Klein</td>
+<td>Texto-a-imagen</td>
+<td>GGUF</td>
+<td>13.1 GB</td>
+<td>FLUX Kommunity License</td>
+</tr>
+<tr>
+<td>Ideogram 4.6</td>
+<td>Texto-a-imagen</td>
+<td>bitsandbytes NF4</td>
+<td>9.7 GB</td>
+<td>No comercial (gated)</td>
+</tr>
+<tr>
+<td>DreamLite</td>
+<td>Texto-a-imagen</td>
+<td>safetensors</td>
+<td>3.6 GB</td>
+<td>CC BY-NC 4.0</td>
+</tr>
+<tr>
+<td>Bonsai Image</td>
+<td>Texto-a-imagen</td>
+<td>MLX 2-bit</td>
+<td>3.9 GB</td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td>Kandinsky ImageSR 2.0</td>
+<td>Escalado (2×, 4×)</td>
+<td>GGUF</td>
+<td>4.4 GB</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Wan 2.1 1.3B</td>
+<td>Texto-a-vídeo</td>
+<td>safetensors + GGUF</td>
+<td>6.7 GB</td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td>ACE-Step 1.5 XL Turbo</td>
+<td>Texto-a-música</td>
+<td>safetensors</td>
+<td>10.8 GB</td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verificación frente a Python.</strong> Antes de que un checkpoint aparezca en la lista, el equipo compara una ejecución con semilla en el navegador contra el pipeline de Python Diffusers. Algunos formatos (los pesos MLX 2-bit de Bonsai Image, los pesos NF4 de Ideogram 4.6) no pueden cargarse en Python Diffusers en absoluto, por lo que esas comparaciones utilizan ejecuciones de referencia alternativas.</p>
+<p><strong>Rendimiento.</strong> Para cada benchmark, se omitió el primer paso y se tomó el tiempo mediano de los pasos restantes. Esto excluye la carga del modelo, la compilación de shaders, la codificación del prompt y el decodificado. En Wan, Diffusers.js tardó 6,61 s y 6,65 s por paso, mientras que PyTorch tardó 6,72 s y 6,55 s — cada backend fue más rápido en una de las dos comparaciones. Las pequeñas diferencias pueden caer dentro de la variación entre ejecuciones.</p>
+<p><strong>Limitaciones:</strong></p>
+<ul class="lista">
+<li><strong>Solo modelos curados.</strong> <code>from_pretrained</code> carga únicamente repositorios listados en <code>SUPPORTED_MODELS</code>. Otros checkpoints, incluso de las mismas arquitecturas, aún no se aceptan.</li>
+<li><strong>Descargas grandes.</strong> La primera ejecución descarga varios gigabytes de pesos. Las visitas posteriores los leen desde la caché del navegador.</li>
+<li><strong>Memoria GPU.</strong> Los navegadores no informan de cuánta memoria GPU está disponible, y los modelos más grandes necesitan una GPU de gama alta. <code>checkAvailability</code> y el CPU offload ayudan.</li>
+<li><strong>Una salida por llamada.</strong> Cada llamada toma un prompt y genera una imagen, un vídeo o una canción. Un pipeline ejecuta una llamada a la vez.</li>
+<li><strong>Estado preview.</strong> La API puede cambiar entre versiones. Se recomienda fijar la versión exacta.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Diffusers.js permite a los desarrolladores construir aplicaciones de IA generativa basadas en navegador sin ninguna infraestructura de servidor. Los casos de uso incluyen demos interactivas, herramientas creativas, aplicaciones con capacidad offline y flujos de trabajo sensibles a la privacidad donde los prompts no deben salir nunca del dispositivo. La librería es de código abierto en <code>huggingface/diffusers.js</code>.</p>
+<p><strong>Ejemplo básico de generación de imágenes:</strong></p>
+<pre><code>import { DiffusionPipeline, Generator } from "@huggingface/diffusers";
+
+const model_id = "prism-ml/bonsai-image-ternary-4B-mlx-2bit";
+const { ok, reason } = await DiffusionPipeline.checkAvailability(model_id);
+if (!ok) throw new Error(reason);
+
+const pipe = await DiffusionPipeline.from_pretrained(model_id);
+const { images } = await pipe({
+  prompt: "An icy Bonsai tree, in a rainy forest with snowy mountains in the background, photo realistic",
+  height: 1024,
+  width: 1024,
+  num_inference_steps: 4,
+  generator: new Generator().manual_seed(0),
+});
+
+document.querySelector("img").src = URL.createObjectURL(await images[0].toBlob());
+</code></pre>
+<p><strong>Ejemplo LoRA — Qwen-Image en dos pasos:</strong></p>
+<pre><code>import { FlowMatchEulerDiscreteScheduler, Generator, QwenImage21Pipeline } from "@huggingface/diffusers";
+
+const pipe = await QwenImage21Pipeline.from_pretrained("unsloth/Qwen-Image-2.1-GGUF");
+await pipe.load_lora_weights("linoyts/Qwen-Image-2.1-DMD2-2steps", {
+  weight_name: "pytorch_lora_weights_v1_5.safetensors",
+  adapter_name: "dmd2",
+});
+pipe.scheduler = FlowMatchEulerDiscreteScheduler.from_config(pipe.scheduler.config, {
+  use_dynamic_shifting: false,
+  shift: 1,
+  shift_terminal: null,
+});
+
+const { images } = await pipe({
+  prompt: "A photorealistic photograph of the motor yacht from the input sketch...",
+  image: sketch,
+  height: 768,
+  width: 1344,
+  num_inference_steps: 2,
+  generator: new Generator().manual_seed(0),
+});
+</code></pre>
+<p><strong>CPU offload para dispositivos con memoria limitada:</strong></p>
+<pre><code>pipe.enable_model_cpu_offload();
+pipe._exclude_from_cpu_offload = ["text_encoder"]; // mantener el text encoder en la GPU
+</code></pre>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Prepara el proyecto.</strong> Crea un nuevo directorio e instala la librería:
+   <code>bash
+   mkdir diffusers-demo &amp;&amp; cd diffusers-demo
+   npm init -y
+   npm install @huggingface/diffusers@preview --save-exact</code></p>
+</li>
+<li>
+<p><strong>Crea una página HTML.</strong> Escribe un <code>index.html</code> mínimo con una etiqueta <code>&lt;img&gt;</code> y un script de módulo que importe <code>DiffusionPipeline</code> y <code>Generator</code> del paquete instalado.</p>
+</li>
+<li>
+<p><strong>Comprueba la disponibilidad.</strong> Llama a <code>DiffusionPipeline.checkAvailability(model_id)</code> antes de descargar nada. Esto verifica que tu navegador y GPU pueden ejecutar el modelo.</p>
+</li>
+<li>
+<p><strong>Carga un modelo pequeño.</strong> Empieza con DreamLite (3.6 GB) o Bonsai Image (3.9 GB) para la primera ejecución más rápida. Llama a <code>DiffusionPipeline.from_pretrained(model_id)</code>.</p>
+</li>
+<li>
+<p><strong>Genera una imagen.</strong> Llama al pipeline con un prompt, <code>height: 1024</code>, <code>width: 1024</code>, <code>num_inference_steps: 4</code> y un generador con semilla. Convierte el resultado a una blob URL y asígnala como <code>src</code> de tu elemento <code>&lt;img&gt;</code>.</p>
+</li>
+<li>
+<p><strong>Sirve localmente.</strong> Usa cualquier servidor de archivos estáticos (p. ej., <code>npx serve .</code>) y abre la página en Chrome o Edge con WebGPU habilitado.</p>
+</li>
+<li>
+<p><strong>Experimenta con LoRAs.</strong> Carga un LoRA DMD2 sobre Qwen-Image 2.1 para reducir la inferencia de múltiples pasos a 2. Ajusta la intensidad del adaptador con <code>pipe.set_adapters("dmd2", 0.8)</code>.</p>
+</li>
+<li>
+<p><strong>Prueba el CPU offload.</strong> Si tu dispositivo tiene memoria GPU limitada, llama a <code>pipe.enable_model_cpu_offload()</code> antes de generar. Esto mantiene solo un componente en la GPU a la vez.</p>
+</li>
+<li>
+<p><strong>Llama a <code>pipe.dispose()</code></strong> cuando hayas terminado para liberar memoria GPU.</p>
+</li>
+<li>
+<p><strong>Explora la demo.</strong> Visita la demo oficial para ver imágenes, vídeos y canciones generados íntegramente en tu navegador.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-phonon-se-reduce-tres-modelos-open-source-de-texto-a.html">Phonon se reduce: tres modelos open-source de texto a voz de 12 a 22 MB</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-phonon-se-reduce-tres-modelos-open-source-de-texto-a.html">Phonon se reduce: tres modelos open-source de texto a voz de 12 a 22 MB</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-se-pueden-fiar-las-descargas-de-hugging-face-como-me.html">¿Se pueden fiar las descargas de Hugging Face como métrica de éxito?</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-metr-mide-la-capacidad-de-la-ia-para-ocultar-accione.html"><span>Anterior, edición del 16 de diciembre</span><b>METR mide la capacidad de la IA para ocultar acciones fuera de tarea y la detección por monitores</b></a>
+      <a class="siguiente" href="2026-12-16-openai-skydive-logra-uso-de-ordenador-en-tiempo-real.html"><span>Siguiente, edición del 16 de diciembre</span><b>OpenAI Skydive logra uso de ordenador en tiempo real 10-26 veces más rápido</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

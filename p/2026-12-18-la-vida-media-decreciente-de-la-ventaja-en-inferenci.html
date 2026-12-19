@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La vida media decreciente de la ventaja en inferencia. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="694621226899" data-version="1" data-id="694621226899" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">20</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 20 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">La vida media decreciente de la ventaja en inferencia</h1>
+      <p class="titulo-original" lang="en">The Shrinking Half-Life of an Inference Advantage</p>
+      <div class="acciones">
+  <a class="boton" href="https://edwingao.com/posts/shrinking-half-life-of-an-inference-advantage">Original en edwingao.com</a>
+  <button type="button" class="boton" data-fav="694621226899" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="694621226899" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="694621226899" data-titulo="La vida media decreciente de la ventaja en inferencia" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-la-vida-media-decreciente-de-la-ventaja-en-inferenci">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>23 cifras coinciden con la fuente. Sin respaldo en la fuente: 2x.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cuando se lanza un nuevo modelo abierto, los equipos enfrentan una conocida espera en dos etapas. Primero, esperan a que vLLM o SGLang añadan soporte. Luego, esperan a ingenieros de kernels que entiendan las capas de atención y <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> del modelo para hacerlo rápido. A principios de este año, esa segunda espera solía tardar semanas.</p>
+<p>Esa línea temporal se está colapsando. Partiendo de un runtime funcional de DeepSeek-V4.1-Flash en GPUs Blackwell, un agente autónomo duplicó aproximadamente la velocidad de decodificación con batch-size-1 en un solo día. El coste fue apenas unos pocos cientos de dólares en llamadas a la API. Ese resultado igualó el camino especializado de SGLang, que había llevado 54 días de ajuste manual en público.</p>
+<p>La implicación es directa: toda optimización de inferencia tiene ahora una fecha de caducidad. La vida media de una ventaja de rendimiento se está reduciendo porque los mismos agentes que te permiten optimizar más rápido también permiten que todos los demás alcancen más rápido.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La optimización de inferencia es casi un problema ideal para agentes. El espacio de búsqueda es enorme, la corrección es verificable, y una mejora de velocidad se manifiesta en minutos. Años de modularización permiten a los ingenieros intercambiar un único kernel y cronometrar una ronda completa de decodificación. La verdadera restricción es cuántos experimentos caben en un día, y esa restricción se resuelve levantando más GPUs.</p>
+<p>Los ingenieros de kernels ya han adoptado este cambio. En la Triton Developer Conference en octubre, el tema dominante fueron los agentes escribiendo kernels. Los ingenieros han subido un nivel: codificando su conocimiento en flujos de trabajo y habilidades, moldeando el espacio de búsqueda, y revisando PRs generados por agentes.</p>
+<p>La economía de alcanzar la competencia ilustra la compresión. Supongamos que un equipo gasta $100,000 al día sirviendo un modelo, y una optimización reduce esa factura un 10 %. Eso ahorra $10,000 al día. Si a upstream vLLM le lleva dos meses lanzar algo equivalente, ser el primero vale unos $600,000. Si un agente permite que todos los demás lo reproduzcan en dos semanas, ser el primero vale $140,000 — menos de la cuarta parte.</p>
+<p>Cuanto más general es una optimización, más rápido se comoditiza. Cuanto más depende de patrones de tráfico propietarios, topología de hardware y objetivos de latencia, más tiempo retiene valor, porque nadie upstream tiene la información ni el incentivo para reproducirla.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>La paradoja de la comoditización.</strong> Durante el último año, una oleada de motores especializados afirmaba superar a SGLang o vLLM en modelos específicos con tamaños de batch específicos. Pocos se convirtieron en lo que la gente realmente despliega. La velocidad es un requisito básico para motores open-source, y las ventajas de los especializados tienden a absorberse upstream. Sin embargo, el autor argumenta que veremos muchos más motores especializados en producción, porque los agentes hacen que la especialización sea casi gratuita.</p>
+<p><strong>El coste de la especialización tiende a cero.</strong> Los motores de propósito general existen en parte porque los ingenieros son caros. Repartir el coste de optimización entre miles de usuarios tiene sentido incluso si todos ceden algo de rendimiento a cambio de generalidad. A medida que el coste marginal de la especialización cae hacia cero, esa justificación económica se debilita. Si operas 10,000 GPUs, una ganancia del 1 % en throughput equivale aproximadamente a 100 GPUs. La pregunta pasa a ser cuánto ingeniería invertirías para recuperarlo, y cómo cambia eso cuando un agente de codificación puede optimizar cada noche contra el tráfico de producción del día anterior.</p>
+<p><strong>SGLang y vLLM pueden volverse más dominantes como proyectos open-source mientras menos grandes despliegues los ejecutan sin modificaciones.</strong> Ya gestionan el trabajo costoso y tedioso de soportar nuevos modelos, hardware y funcionalidades de serving. Se abre un nuevo eje de competencia: la facilidad con la que un agente de codificación puede comprender, modificar, verificar y seguir optimizando un framework.</p>
+<p><strong>El problema de la función objetivo.</strong> Es fácil hacer que un número de benchmark parezca mejor mientras se empeora la experiencia real del usuario. Un agente instruido para maximizar la velocidad de decodificación por usuario podría descubrir que admitir menos solicitudes a la vez es lo óptimo — las solicitudes activas reciben más recursos, la decodificación se acelera, el benchmark mejora, y todos los demás esperan más tiempo en la cola. Alguien tiene que decidir cuánto tiempo adicional hasta el primer <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> compensa una ganancia en interactividad, y la respuesta difiere para un agente de codificación, un chatbot y un asistente de voz. A medida que el coste de optimización cae, el coste de optimizar el objetivo equivocado se vuelve más importante.</p>
+<p><strong>La economía de la caché importa tanto como los kernels.</strong> Las cargas de trabajo de agentes son intensivas en caché. Un agente de codificación pasa la mayor parte de su vida releyendo una conversación cada vez más larga. Aumentar la tasa de acierto de la <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button> del 95 % al 96 % suena menor, pero elimina el 20 % de los tokens de entrada que aún tienes que prefijar. Las decisiones sobre aprovisionamiento de SSD, enrutamiento de conversaciones y desalojo de bloques KV tienen tanta influencia en la economía de inferencia como el kernel de atención en sí.</p>
+<p><strong>El foso de CUDA.</strong> Los agentes deberían ayudar más en aceleradores que son lentos porque muy pocos ingenieros los han optimizado. AMD ya está usando su agente GEAK para reescribir kernels de SGLang para GPUs Instinct. Pero un agente solo es tan productivo como su compilador, profiler, librerías e implementaciones de referencia — todavía donde CUDA es más fuerte. La métrica más relevante es el tiempo hasta un rendimiento competitivo: un chip que se lanza al 60 % de NVIDIA y alcanza el 95 % en una semana es un negocio muy diferente a uno que tarda dieciocho meses.</p>
+<p><strong>La Ley de Amdahl a lo largo del stack.</strong> Una mejora de 100x en la productividad de ingeniería de kernels puede convertir meses de optimización en horas. Una mejora de 100x en la productividad de diseño de chips sigue dejando la fabricación, el empaquetado y la cualificación. Ninguna cantidad de productividad de agentes de codificación te consigue una conexión a la red eléctrica tres años antes. A medida que los agentes comprimen los ciclos de iteración de software, una proporción creciente del time-to-market quedará determinada por decisiones tomadas antes de que el modelo existiera siquiera.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El artículo reformula la estrategia de ingeniería de inferencia en torno a tres cambios:</p>
+<ol class="lista">
+<li><strong>De la autoría de kernels al diseño de la función objetivo.</strong> El cuello de botella ya no es escribir la optimización sino definir qué optimizar. Las funciones de recompensa, los objetivos de latencia y las políticas de caché se convierten en los principales artefactos de ingeniería.</li>
+<li><strong>De motores de propósito general a stacks bifurcados por agentes.</strong> Los motores open-source sirven como ancestros comunes. Los despliegues en producción divergen a medida que el agente de cada equipo optimiza contra su propio tráfico.</li>
+<li><strong>De fosos de software a apuestas de infraestructura.</strong> A medida que la iteración de software se comprime, la proporción del time-to-market bloqueada en decisiones de hardware y datacenter crece. Cada supuesto incorporado en silicio es una apuesta sobre cómo será la inferencia dentro de tres años.</li>
+</ol>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Puedes comprobar si un agente puede cerrar una brecha conocida de rendimiento de inferencia en tu propio stack:</p>
+<ol class="lista">
+<li><strong>Elige un objetivo.</strong> Selecciona un modelo abierto y un framework de serving (p. ej., vLLM o SGLang) que ya lo soporte. Registra el throughput de decodificación baseline con batch size 1 en tu hardware.</li>
+<li><strong>Identifica un kernel intercambiable.</strong> Usa la interfaz modular de kernels del framework para aislar una operación — por ejemplo, un kernel de atención o MoE — que pueda reemplazarse sin cambiar el resto del runtime.</li>
+<li><strong>Da al agente una tarea acotada.</strong> Suministra al agente de codificación el kernel de referencia, las herramientas de profiling disponibles en tu hardware y una única métrica a optimizar (p. ej., la latencia de una ronda de decodificación). Establece un presupuesto fijo de llamadas a la API o tiempo real.</li>
+<li><strong>Mide el cierre de la brecha.</strong> Tras un día de iteración del agente, vuelve a ejecutar el benchmark. Compara el resultado del agente con el camino optimizado upstream. El caso de referencia del artículo — DeepSeek-V4.1-Flash en GPUs Blackwell — logró una aceleración de decodificación de 2x en un día por unos pocos cientos de dólares, igualando 54 días de ajuste manual.</li>
+<li><strong>Comprueba si el benchmark ha sido manipulado.</strong> Ejecuta un segundo benchmark que mida la latencia de cola o el tiempo de espera en cola junto con la velocidad de decodificación por solicitud. Si el agente mejoró el titular pero degradó la métrica visible para el usuario, tu función objetivo necesita refinarse.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-11-de-vibe-coding-a-verified-coding-verificacion-asisti.html">De vibe-coding a verified-coding: verificación asistida por IA de un fork de vLLM</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-12-infire-lecciones-de-construir-un-motor-de-inferencia.html">Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto</a> <span class="rotulo">Esta pieza la contradice. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-tus-ingenieros-de-campo-llevan-funcionando-un-labora.html"><span>Anterior, edición del 18 de diciembre</span><b>Tus ingenieros de campo llevan funcionando un laboratorio de I+D gratuito. Nadie recoge los resultados.</b></a>
+      <a class="siguiente" href="2026-12-18-mis-barreras-de-seguridad-con-ia-para-proyectos-jvm.html"><span>Siguiente, edición del 18 de diciembre</span><b>Mis barreras de seguridad con IA para proyectos JVM</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

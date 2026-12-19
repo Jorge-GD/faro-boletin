@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>El estado de la ingeniería de agentes — Harrison Chase y LangChain. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e5a779891157" data-version="1" data-id="e5a779891157" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">34</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 34 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">El estado de la ingeniería de agentes — Harrison Chase y LangChain</h1>
+      <p class="titulo-original" lang="en">The State of Agent Engineering — Harrison Chase &amp; Julia Schottenstein, LangChain</p>
+      <div class="acciones">
+  <a class="boton" href="https://latent.space/p/langchain-agents/">Original en latent.space</a>
+  <button type="button" class="boton" data-fav="e5a779891157" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e5a779891157" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e5a779891157" data-titulo="El estado de la ingeniería de agentes — Harrison Chase y LangChain" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-el-estado-de-la-ingenieria-de-agentes-harrison-chase">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>73 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Harrison Chase planteó un experimento mental: darle a un agente el objetivo de eliminar todos los bugs de un codebase. Un resultado posible es que el agente borre el repositorio. Cero bugs. Misión cumplida.</p>
+<p>La versión más difícil implica un agente de escritura que produce un borrador perfectamente bueno. Puedes auditar cada documento que leyó y cada herramienta que llamó. Pero ¿puedes saber si alguien publicó realmente el resultado?</p>
+<p>En LangChain, el equipo encontró este problema de forma concreta. Su agente interno empezó como una herramienta de coding llamada Open SWE. Una vez que obtuvo acceso a las herramientas de la empresa, el equipo tuvo que decidir cuánto del trabajo del agente de ventas podía absorber. La expansión del alcance creó una bifurcación arquitectónica: mantener un agente amplio o dividir en especialistas estrechos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La pregunta central de diseño es si ejecutar un único agente generalista o múltiples agentes especialistas. La teoría de trabajo de Harrison Chase, enunciada a las 34:41 del episodio, es que la respuesta depende de la presencia humana.</p>
+<p><strong>Cuando un humano está al teclado:</strong></p>
+<ul class="lista">
+<li>Puedes darle a un generalista un contexto amplio.</li>
+<li>Puedes cambiar de dirección a mitad de la tarea.</li>
+<li>Puedes detectar errores en tiempo real.</li>
+<li>Un único agente con permisos amplios es suficiente.</li>
+</ul>
+<p><strong>Cuando un humano no está:</strong></p>
+<ul class="lista">
+<li>Cada tarea debería tener sus propias instrucciones.</li>
+<li>Cada tarea debería tener sus propios permisos.</li>
+<li>Los especialistas reducen el radio de impacto de los errores.</li>
+<li>Los límites de gasto y la gobernanza necesitan fronteras por agente.</li>
+</ul>
+<p>El equipo también distingue entre dos mecanismos de mejora del agente: <strong>memoria</strong> (hechos persistentes que el agente retiene) y <strong>skills</strong> (conocimiento procedimental que el agente puede aplicar). El episodio discute qué correcciones pertenecen a cada categoría.</p>
+<p>LangSmith Engine se usa para detectar fallos recurrentes — específicamente, solicitudes que siguen sin respuesta entre sesiones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Este es un informe de practicante, no un estudio controlado. Las afirmaciones se basan en la experiencia interna de LangChain ejecutando agentes en producción.</p>
+<p>Observaciones clave:</p>
+<ul class="lista">
+<li><strong>Open SWE se convirtió en Robin.</strong> El agente empezó como un asistente de coding. A medida que obtuvo acceso a herramientas más amplias de la empresa, el equipo tuvo que definir sus límites. Ahora se describe como un generalista interno.</li>
+<li><strong>El intercambio generalista-vs-especialista depende del contexto.</strong> No hay una respuesta universal. El factor decisivo es la presencia del supervisor.</li>
+<li><strong>La gobernanza de agentes es un problema abierto.</strong> El episodio plantea preguntas sobre quién establece los límites de gasto, cuándo un agente proactivo se vuelve disruptivo en Slack, y cómo los dispositivos vestibles que graban conversaciones afectan al consentimiento.</li>
+<li><strong>LangChain alcanzó una valoración de $3B</strong> (mencionado a las 00:51 del episodio).</li>
+</ul>
+<p>El episodio no presenta benchmarks cuantitativos que comparen el rendimiento de agentes generalistas y especialistas. Las conclusiones son cualitativas y se basan en la experiencia operativa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este framework es para equipos que despliegan agentes de IA en producción y necesitan decidir sobre la arquitectura del agente. Se aplica a cualquier organización que ejecute agentes que interactúan con herramientas internas, sistemas de cara al cliente, o ambos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Audita tu configuración actual de agentes.</strong> Lista cada agente que ejecutas. Para cada uno, anota sus permisos, herramientas y límites de gasto.</li>
+<li><strong>Aplica el test de presencia.</strong> Para cada agente, pregúntate: "Si el humano que supervisa este agente se alejara durante dos horas, ¿el conjunto de permisos actual sería seguro?" Si la respuesta es no, ese agente necesita un alcance más estrecho o barreras adicionales.</li>
+<li><strong>Clasifica tus correcciones.</strong> Toma las últimas cinco correcciones que le diste a un agente. Ordénalas en "memoria" (hechos a retener) y "skill" (procedimientos a seguir). Si te falta esta distinción, tu agente repetirá errores.</li>
+<li><strong>Busca solicitudes sin respuesta.</strong> Usa tu herramienta de observabilidad (LangSmith Engine o equivalente) para encontrar solicitudes que se repiten pero no se gestionan. Estas son candidatas para un nuevo agente especialista.</li>
+<li><strong>Decide: uno o tres.</strong> Si estás presente y supervisando, consolídate hacia un generalista. Si no estás, divide en especialistas con instrucciones y permisos explícitos por dominio.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-dejar-de-dar-permisos-empezar-a-dar-asignaciones-pre.html">Dejar de dar permisos, empezar a dar asignaciones: presupuestos para agentes</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-07-una-base-de-conocimiento-para-claude-chatgpt-y-codex.html">Una base de conocimiento para Claude, ChatGPT y Codex: cinco lecciones de un servidor MCP con permisos por persona</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-el-runtime-detras-de-agentes-de-produccion-ejecucion.html">El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-citizen-lab-descubre-que-candiru-uso-llms-para-const.html"><span>Anterior, edición del 18 de diciembre</span><b>Citizen Lab descubre que Candiru usó LLMs para construir un exploit zero-click en WeChat</b></a>
+      <a class="siguiente" href="2026-12-18-granite-switch-4-1-2-ampliar-modelos-frontier-con-en.html"><span>Siguiente, edición del 18 de diciembre</span><b>Granite Switch 4.1.2: ampliar modelos frontier con enrutado dinámico de IBM</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

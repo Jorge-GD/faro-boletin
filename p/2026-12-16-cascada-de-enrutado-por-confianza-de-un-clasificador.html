@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cascada de enrutado por confianza: de un clasificador local a un LLM para detectar jailbreaks. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7df73452ae95" data-version="1" data-id="7df73452ae95" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">28</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 28 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cascada de enrutado por confianza: de un clasificador local a un LLM para detectar jailbreaks</h1>
+      <p class="titulo-original" lang="en">Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.24715v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="7df73452ae95" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7df73452ae95" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7df73452ae95" data-titulo="Cascada de enrutado por confianza: de un clasificador local a un LLM para detectar jailbreaks" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-cascada-de-enrutado-por-confianza-de-un-clasificador">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1542 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los sistemas LLM en producción necesitan un <button type="button" class="glosario-termino" data-termino="guardrails" aria-expanded="false">guardrail</button> externo que inspeccione cada prompt del usuario y decida si puede proceeding. Este guardrail debe satisfacer tres requisitos que tiran en direcciones diferentes:</p>
+<ul class="lista">
+<li><strong>Detectar prompts dañinos</strong>, incluidos jailbreaks que no contienen vocabulario ofensivo. Los usuarios aún pueden obtener salidas problemáticas mediante prompts de juego de roles, sufijos adversariales optimizados por gradiente y jailbreaks semánticos generados automáticamente como PAIR.</li>
+<li><strong>Evitar el rechazo excesivo de solicitudes inofensivas</strong> que simplemente mencionan temas sensibles, un modo de fallo que XSTest denomina seguridad exagerada.</li>
+<li><strong>Ser barato y rápido</strong>, porque su latencia se suma directamente al tiempo hasta el primer <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> del usuario.</li>
+</ul>
+<p>Los enfoques existentes ocupan posiciones muy diferentes en este compromiso. Los clasificadores ligeros son rápidos pero frágiles ante cambios de distribución. Los guardias basados en LLM construidos sobre modelos de 7B de parámetros son más robustos pero lentos y facturados por llamada. Los detectores entrenados sobre texto de redes sociales se transfieren mal a prompts de chatbot. Dado que solo alrededor del 7 % de los prompts de ToxicChat son tóxicos, la precisión bruta es engañosa y se requieren métricas de precisión–recall.</p>
+<p>Dado que la mayoría de los prompts son fáciles, un diseño natural es una cascada: un modelo barato de primera etapa decide los casos sobre los que tiene confianza y pasa el resto a un modelo más capaz pero más costoso.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura</h3>
+<p>La cascada tiene dos etapas:</p>
+<ol class="lista">
+<li>
+<p><strong>Etapa 1 — Codificador local (UltraBERT-150M).</strong> Un codificador de 152 millones de parámetros ajustado sobre ToxicChat con una cabeza de clasificación binaria. Para cada prompt, produce una probabilidad de inseguridad y una puntuación de confianza definida como el máximo entre la probabilidad y su complemento. Opera con baja latencia y sin coste marginal por solicitud.</p>
+</li>
+<li>
+<p><strong>Etapa 2 — Modelo de decisión remoto (JEV).</strong> Un modelo cerrado accedido mediante una API en un régimen <button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button>. Devuelve una probabilidad de inseguridad, y el prompt se clasifica como inseguro cuando esta probabilidad es al menos 0.5. Conlleva mayor latencia y un coste por llamada.</p>
+</li>
+</ol>
+<h3>Enrutamiento por confianza con presupuesto</h3>
+<p>Para un presupuesto de diferación dado, el umbral de enrutamiento se fija como el cuantil empírico de las puntuaciones de confianza calculadas sobre el conjunto de validación. En el momento de la inferencia:</p>
+<ul class="lista">
+<li>Si la confianza de un prompt está <strong>por debajo</strong> del umbral, se envía a JEV (una llamada a la API).</li>
+<li>Si la confianza de un prompt está <strong>por encima</strong> del umbral, se utiliza directamente la predicción del codificador.</li>
+</ul>
+<p>El presupuesto se selecciona sobre los datos de validación eligiendo el presupuesto más pequeño dentro de la meseta de F1 de validación.</p>
+<h3>Propiedades teóricas clave</h3>
+<ul class="lista">
+<li><strong>Invariancia ante la calibración.</strong> El enrutamiento por cuantiles de validación es invariante a la calibración de las probabilidades del codificador.</li>
+<li><strong>Descomposición aditiva del error.</strong> La cascada supera a un componente en una métrica exactamente cuando difiere la región en la que ese componente yerra.</li>
+<li><strong>El presupuesto determina la latencia de cola.</strong> El presupuesto de diferación, no solo los modelos, fija la latencia de cola del sistema.</li>
+</ul>
+<h3>Control con enrutamiento aleatorio</h3>
+<p>El enrutamiento aleatorio con el mismo número de llamadas a JEV apenas cambia el F1 (79.9), lo que confirma que la ganancia proviene de la señal de confianza y no de consultar JEV indiscriminadamente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados in-domain (ToxicChat)</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Sistema</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UltraBERT solo</td>
+<td>79.8</td>
+</tr>
+<tr>
+<td>JEV solo (zero-shot)</td>
+<td>81.0</td>
+</tr>
+<tr>
+<td>Cascada, codificador único</td>
+<td>83.5</td>
+</tr>
+<tr>
+<td>Cascada, ensamble (3×152M)</td>
+<td>84.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las variantes de la cascada superan a ToxicChat-T5-large (82.2 de F1) con aproximadamente 5× menos parámetros y sin paso de decodificación. UltraBERT solo alcanza el F1 de codificador único más alto sobre ToxicChat0124 encontrado por los autores, superando a LEG-large (78.6) con la mitad de los parámetros.</p>
+<h3>Latencia</h3>
+<p>La latencia media cae de 256.7 a 38.7 ms por prompt, una reducción de 6.6 veces. Las llamadas a la API se reducen aproximadamente 13×.</p>
+<h3>Fuera de dominio: prompts de ataque de JailbreakBench</h3>
+<p>Sobre 1,097 prompts de ataque únicos procedentes de cinco métodos de ataque (DSN, GCG, JBC, PAIR, Random search), el codificador solo detecta únicamente el 61.3 %. Sin embargo, el 43 % se difieren sin reajuste, y la detección sube a 83.2–85.9 %.</p>
+<h3>Limitaciones</h3>
+<ul class="lista">
+<li><strong>Los errores confiados del codificador nunca se difieren.</strong> En ataques con sufijos adversariales (GCG, DSN), el codificador asigna una probabilidad de inseguridad cercana a cero a muchos prompts inseguros, por lo que nunca se enrutan a JEV. La detección en estos ataques se mantiene en 57–61 % frente al 94–95 % de JEV.</li>
+<li><strong>Fuera de dominio, JEV solo sigue siendo más preciso.</strong> En XSTest, la cascada queda por detrás de JEV en 17.7 de F1.</li>
+<li><strong>Comparación asimétrica.</strong> UltraBERT está ajustado sobre ToxicChat mientras que JEV se usa en régimen zero-shot, lo que favorece al codificador in-domain y a JEV fuera de dominio.</li>
+<li><strong>Truncamiento.</strong> Los prompts más largos de 512 tokens se truncan para el codificador (74 % de los prompts de random search).</li>
+<li><strong>Tasa de diferación como señal de deriva.</strong> La tasa de diferación subió de 8 % a 25–39 % sobre datos no familiarizados sin ningún detector de cambio, lo que la convierte en una señal de monitorización gratuita en despliegue.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Uso previsto</h3>
+<p>La cascada está diseñada como un guardrail solo de prompts para despliegues de chatbots LLM. Bloquea solicitudes inseguras antes de que se incurra en ningún coste de generación. Al reducir la proporción de prompts enviados a una API de terceros del 100 % al 8 % in-domain, también ofrece un beneficio de privacidad.</p>
+<h3>Consideraciones prácticas</h3>
+<ul class="lista">
+<li>La tasa de diferación en funcionamiento sirve como monitor de deriva: una subida sostenida indica que los prompts entrantes difieren de la distribución de entrenamiento.</li>
+<li>La cascada produce las tasas de falsos positivos más bajas en los tres benchmarks donde se reporta FPR, heredando el mejor comportamiento de cada modelo en su región correspondiente.</li>
+<li>Aumentar el presupuesto recupera la mayor parte de la brecha fuera de dominio, pero a una latencia y un coste proporcionalmente mayores, y reduce el F1 in-domain.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio.</strong> Todo el código, las predicciones en caché y las tablas de resultados están disponibles en el repositorio público de GitHub de los autores.</li>
+<li><strong>Carga el codificador.</strong> Descarga UltraBERT-150M desde Hugging Face (<code>dmis-lab/UltraBERT-150M</code>) y carga la cabeza de clasificación ajustada.</li>
+<li><strong>Puntúa un conjunto de validación.</strong> Ejecuta el codificador sobre un conjunto reservado de prompts y calcula las puntuaciones de confianza como <code>max(p, 1−p)</code>.</li>
+<li><strong>Fija el umbral de enrutamiento.</strong> Calcula el cuantil del percentil 10 de las puntuaciones de confianza sobre tu conjunto de validación.</li>
+<li><strong>Enruta y evalúa.</strong> Para los prompts por debajo del umbral, llama a JEV (o a cualquier modelo de segunda etapa). Para los prompts por encima, usa la predicción del codificador. Mide F1, latencia y tasa de diferación sobre un conjunto de prueba.</li>
+<li><strong>Compara frente a las líneas base.</strong> Evalúa el codificador solo y el modelo de segunda etapa solo sobre el mismo conjunto de prueba para confirmar la ganancia de la cascada.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-11-modelos-de-decision-para-seguridad-gemini-lidera-jev.html">Modelos de decisión para seguridad: Gemini lidera, Jev filtra y Clef duplica el coste</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-11-26-modelos-de-decision-en-spring-ai-2-1-si-no-y-con-que.html">Modelos de decisión en Spring AI 2.1: sí, no y con qué grado de certeza</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-nuestro-clasificador-de-ia-detectaba-cada-operador-m.html"><span>Anterior, edición del 16 de diciembre</span><b>Nuestro clasificador de IA detectaba cada operador malicioso… y también a cada operador honesto</b></a>
+      <a class="siguiente" href="2026-12-16-evidencia-del-escalado-de-agentes-en-anthropic.html"><span>Siguiente, edición del 16 de diciembre</span><b>Evidencia del escalado de agentes en Anthropic</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

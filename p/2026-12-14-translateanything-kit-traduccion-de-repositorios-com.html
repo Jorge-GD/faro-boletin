@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TranslateAnything Kit: traducción de repositorios completos usando documentación como representación intermedia. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="8cebe0b0c501" data-version="1" data-id="8cebe0b0c501" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">8</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 8 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">TranslateAnything Kit: traducción de repositorios completos usando documentación como representación intermedia</h1>
+      <p class="titulo-original" lang="en">TranslateAnything Kit: Any-to-Any Repository Code Translation via Documentation as Intermediate Representation</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2605.14634">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="8cebe0b0c501" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="8cebe0b0c501" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="8cebe0b0c501" data-titulo="TranslateAnything Kit: traducción de repositorios completos usando documentación como representación intermedia" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-translateanything-kit-traduccion-de-repositorios-com">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>718 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Agentes de codificación LLM de propósito general como Claude Code y Codex gestionan ingeniería de software multi-fichero a lo largo de horizontes temporales extensos. Sin embargo, migrar un repositorio completo a otro lenguaje de programación sigue siendo un reto abierto. Esta tarea es una prioridad para los esfuerzos de seguridad de memoria y modernización de código legado.</p>
+<p>Hoy, los agentes de codificación suelen intentar la migración de un repositorio en una única sesión larga, traduciendo el código fuente directamente al código destino. Esto acopla tres actividades distintas — comprensión del origen, diseño del destino y porting de sintaxis — dentro de una sola <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> que se expande. A medida que el contexto se llena y se compacta repetidamente, los modelos de lenguaje pierden fidelidad de recuperación. Los agentes de codificación entonces se degradan estructuralmente o se detienen prematuramente.</p>
+<p>Tres modos de fallo recurrentes emergen en reescrituras de repositorio completo:</p>
+<ul class="lista">
+<li><strong>Porting literal.</strong> El agente copia las sentencias e idioms del origen verbatim en lugar de rediseñar para el lenguaje destino.</li>
+<li><strong>Interfaces y empaquetado rotos.</strong> Las APIs públicas, los árboles de build y los artefactos de instalación se alteran o quedan incompletos.</li>
+<li><strong>Parada prematura.</strong> El agente deja bugs sin resolver o ficheros monolíticos.</li>
+</ul>
+<p>Dado que un reemplazo directo requiere que cada build, interfaz y comprobación de comportamiento pase, los ports que superan el 99 % de los tests aún fallan end-to-end. Los baselines standalone reproducen este "acantilado del último 1 %": entre las ejecuciones que pasan la Stage-1, el 58 % alcanza el 99 % de las comprobaciones fijas y el 36 % alcanza el 99.9 %, pero solo el 26 % alcanza el 100 %. Los near-misses en el rango [99 %, 100 %) fallan una mediana de 12.5 comprobaciones, cada una representando una regresión que rompe a los consumidores downstream.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>La analogía con los compiladores</h3>
+<p>Los compiladores evitan la traducción directa AST de origen a destino trabajando a través de una representación intermedia (IR). TAK adapta este principio a la traducción a nivel de repositorio mediante <strong>Documentation as Intermediate Representation (Doc-IR)</strong>: una capa persistente y legible por humanos que compila la comprensión del origen en documentación estructurada antes de que comience la codificación.</p>
+<h3>El Doc-IR de dos niveles</h3>
+<p>Doc-IR consta de dos niveles conectados por un test oracle de solo lectura:</p>
+<ol class="lista">
+<li><strong>Documentación de Módulos (𝒟).</strong> Una descripción jerárquica y agnóstica del lenguaje de los módulos fuente y sus responsabilidades sobre el código activo y los tests.</li>
+<li><strong>Plan de Arquitectura Destino (𝒞).</strong> Un blueprint del lenguaje destino que especifica reemplazos de librerías de terceros, propiedad de ficheros no superpuesta para codificación paralela, y la API pública y las interfaces de empaquetado de cada módulo.</li>
+<li><strong>Test Oracle de Solo Lectura (𝒪).</strong> Registros de entrada-salida de ground-truth recopilados ejecutando el código fuente sin modificar sobre sus suites de tests y entradas generadas. El oracle está bloqueado en solo lectura para que los agentes de reparación no puedan alterar el comportamiento de referencia.</li>
+</ol>
+<h3>El pipeline de cuatro fases</h3>
+<p>TAK transforma un repositorio fuente de solo lectura R_S (lenguaje X) en un repositorio destino verificado R_T (lenguaje Y) a través de cuatro fases:</p>
+<ul class="lista">
+<li><strong>Fase 1 — Comprensión y Oracle.</strong> Analiza una copia de solo lectura de R_S bajo un perfil de lenguaje X→Y componible. Construye 𝒟, mapeos de dependencias verificados y 𝒪. El parsing con Tree-sitter se combina con un agente analista para aislar los ficheros de producto y clasificar las suites de tests existentes.</li>
+<li><strong>Fase 2 — Planificación.</strong> Compila 𝒟 de arriba abajo en el plan 𝒞 usando contextos locales acotados.</li>
+<li><strong>Fase 3 — Implementación.</strong> Genera un esqueleto compilable a partir de 𝒞, implementa los módulos en workers paralelos bajo ventanas de contexto aisladas y revisa la completitud.</li>
+<li><strong>Fase 4 — Verificación y Reparación.</strong> Construye suites de tests guiadas por 𝒟/𝒞, verifica R_T contra 𝒪 y ejecuta reparación con enrutamiento unitario bajo guardas anti-tampering.</li>
+</ul>
+<h3>Por qué la documentación funciona como IR</h3>
+<p>Los transpiladores AST basados en reglas requieren una ingeniería pesada por par de lenguajes y a menudo emiten código literal y no idiomático. Los agentes de codificación standalone evitan las reglas por par pero acoplan comprensión, diseño y porting en un único contexto que se expande. Dado que la documentación en prosa es nativa para los LLMs y no necesita reglas AST específicas por par, Doc-IR generaliza entre pares de lenguajes sin cambiar los pesos del modelo ni los runtimes del agente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Configuración del benchmark</h3>
+<p>La evaluación utiliza SWE-Refactor-Bench, que prueba la preparación para reemplazo directo end-to-end en siete tareas de reescritura cross-language que abarcan 71,362 LOC de origen y 59,771 comprobaciones ocultas de Stage-2. Los siete pares de lenguajes incluyen C→Rust, C→Java, Py→Go, JS→Rust, Go→Zig, C++→C# y JS→TS.</p>
+<p>La puntuación sigue una escalera estricta de tres etapas:</p>
+<ul class="lista">
+<li><strong>Stage 1 (Idiomaticity Gate).</strong> Tres votos independientes de LLM inspeccionan el código origen y destino para verificar el reemplazo completo del stack fuente y el código idiomático. Suspender cualquier gate por mayoría fija la puntuación en 0.</li>
+<li><strong>Stage 2 (Hidden Suite, 40 pts).</strong> Evaluadores deterministas reconstruyen la submission en un contenedor limpio y aislado de red y ejecutan todas las comprobaciones de build, layout, API y comportamiento. Superar el 100 % otorga 40 puntos; cualquier fallo puntúa 0.</li>
+<li><strong>Stage 3 (Adversarial Bug Hunting, 60 pts).</strong> Seis agentes adversarios independientes dedican una hora cada uno a crear tests diferenciales out-of-distribution.</li>
+</ul>
+<h3>Resultados en la celda frontier</h3>
+<p>En <strong>GPT-6.1-Sol</strong> (Codex, High), TAK eleva la puntuación media de 12.86 a 64.29 (5.0×), ganando 5/7 tareas con cero regresiones. En <strong>Claude Sonnet 5.5</strong> (Claude Code, High), TAK eleva la media de 61.43 a 80.00, ganando 4/7 tareas y empatando 3/7. Ambas celdas avanzan de 0/7 a 3/7 entregas sin defectos (100/100) sobre los mismos tres repositorios (cmark, go-yaml, jsonata).</p>
+<p>En Stage 1, ambos baselines fallan sqlparse por porting literal de Python a Go, mientras que TAK pasa Stage 1 en 7/7 tareas en ambas celdas. TAK cierra cuatro de cinco brechas del "último 1 %" en GPT-6.1-Sol (1/7 → 5/7 en Stage 2) y eleva Claude Sonnet 5.5 a 6/7 en Stage 2.</p>
+<h3>Resultados en la celda budget</h3>
+<p>En <strong>DeepSeek V4 Flash</strong> (Claude Code, max effort), TAK reduce las comprobaciones Stage-2 fallidas de 3,235 a 2,206 (−31.8 %), mejorando 6/7 tareas pese a una regresión. A $6.65/tarea, TAK coloca las seis tareas mejoradas en el top 8 del leaderboard público de 26 entradas, igualando o superando a baselines 4–6× más caros en múltiples tareas y acercándose a un baseline 20× más caro en sqlparse.</p>
+<h3>Reducción de defectos de causa raíz</h3>
+<p>En las tres etapas, TAK reduce los defectos de causa raíz de traducción un 50 % en GPT-6.1-Sol (16 → 8) y un 70 % en Claude Sonnet 5.5 (10 → 3). Los defectos de interfaz y empaquetado caen a cero en ambas celdas. Los rechazos por porting literal en Stage-1 pasan de 1 a 0 en ambas celdas en sqlparse.</p>
+<h3>Mejora del layout destino</h3>
+<p>TAK reduce la concentración de LOC en el top-3 de ficheros respecto al baseline en 6 de 7 tareas en ambas celdas. En go-yaml (Go→Zig), el baseline fusiona 5,360 de 6,409 líneas (84 %) en un único fichero monolítico, mientras que TAK distribuye 5,290 líneas de producción entre 20 ficheros más tests.</p>
+<h3>Overhead de coste</h3>
+<p>El overhead de coste de la API listado se mantiene dentro de 1.09–1.26× en las tres celdas: 1.24× en GPT-6.1-Sol, 1.26× en Claude Sonnet 5.5 y 1.09× en DeepSeek V4 Flash.</p>
+<h3>Letra pequeña y limitaciones</h3>
+<ul class="lista">
+<li><strong>Sin ablation.</strong> TAK se evalúa como un sistema unificado. La contribución marginal de Doc-IR frente a los perfiles de lenguaje, la revisión de completitud, la verificación del oracle de solo lectura y las comprobaciones de entrega de forma individual sigue siendo trabajo futuro.</li>
+<li><strong>Amortización del coste.</strong> El overhead fijo se amortiza mal en repositorios pequeños. En Claude Sonnet 5.5, la ratio de coste oscila desde 4.30× en sqlparse de 3.0k-LOC hasta 0.54× en zlib de 17.4k-LOC.</li>
+<li><strong>Brechas restantes.</strong> En sqlparse, TAK puntúa 0 debido a un bug de formateo de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> agrupados en GPT-6.1-Sol y 57 comprobaciones fallidas en Claude Sonnet 5.5. En GPT-6.1-Sol, jsonnet falla una comprobación de mensaje de error de directorio (99.96 %, 0 puntos). Stage-3 mantiene un hallazgo en zlib y cuatro en acorn.</li>
+<li><strong>Discrepancias del entorno host.</strong> Algunos hallazgos de Stage-3 en acorn involucran discrepancias del entorno host fuera del código traducido, pero siguen restándose en las puntuaciones reportadas.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Uso previsto</h3>
+<p>TAK está orientado a la migración cross-language de repositorio completo — una tarea impulsada por mandatos de seguridad de memoria, programas de modernización de legado y transiciones de plataforma. Está diseñado para ser agnóstico del <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>: funciona con cualquier agente de codificación o backend LLM sin modificar los pesos del modelo ni los runtimes del agente. El framework es open-source en GitHub.</p>
+<p>Los escenarios de aplicación clave incluyen:</p>
+<ul class="lista">
+<li><strong>Reescrituras memory-safe.</strong> Migrar codebases C/C++ a Rust u otros lenguajes memory-safe.</li>
+<li><strong>Modernización de legado.</strong> Traducir lenguajes antiguos (p. ej., Go) a lenguajes más recientes (p. ej., Zig).</li>
+<li><strong>Transiciones de plataforma.</strong> Mover proyectos JavaScript a TypeScript o proyectos Python a Go.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio.</strong> Descarga el framework TAK open-source desde GitHub.</li>
+<li><strong>Selecciona un repositorio fuente pequeño.</strong> Elige un proyecto open-source compacto en un lenguaje del que quieras migrar (p. ej., una librería Python pequeña).</li>
+<li><strong>Define un perfil de lenguaje.</strong> Especifica el par de lenguajes X→Y y cualquier mapeo de librerías de terceros.</li>
+<li><strong>Ejecuta la Fase 1.</strong> Deja que TAK genere la documentación de módulos (𝒟) y un test oracle de solo lectura (𝒪) a partir del repositorio fuente. Inspecciona la documentación generada para verificar la completitud.</li>
+<li><strong>Ejecuta la Fase 2.</strong> Compila 𝒟 en un plan de arquitectura destino (𝒞). Revisa el mapa de propiedad de ficheros y las interfaces públicas tipadas.</li>
+<li><strong>Ejecuta la Fase 3.</strong> Genera el esqueleto e implementa los módulos en paralelo. Compara la estructura de ficheros resultante frente a un baseline monolítico.</li>
+<li><strong>Ejecuta la Fase 4.</strong> Verifica el repositorio destino contra 𝒪. Comprueba si todas las comprobaciones de comportamiento ocultas pasan.</li>
+<li><strong>Compara contra un baseline standalone.</strong> Ejecuta el mismo repositorio fuente en una única sesión de agente de codificación sin Doc-IR. Mide el número de comprobaciones fallidas, la concentración de ficheros y la idiomaticidad para cuantificar el impacto del framework.</li>
+</ol>
+<p>Para una evaluación más rigurosa, replica la configuración de SWE-Refactor-Bench: utiliza las siete tareas de reescritura cross-language, aplica la puntuación de shippability de tres etapas (idiomaticity gate, hidden suite, adversarial bug hunting) y compara las puntuaciones medias y las tasas de entrega sin defectos frente a un baseline de agente de codificación standalone.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-searchevo-evolucion-del-arnes-de-agentes-de-busqueda.html">SearchEvo: evolución del arnés de agentes de búsqueda mediante automejora recursiva</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-compactacion-de-contexto-y-continuidad-de-tareas-en.html">Compactación de contexto y continuidad de tareas en agentes de código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-un-lenguaje-para-nadie-los-agentes-ya-construyen-sus.html">Un lenguaje para nadie: los agentes ya construyen sus propios lenguajes</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-un-lenguaje-para-nadie-los-agentes-ya-construyen-sus.html">Un lenguaje para nadie: los agentes ya construyen sus propios lenguajes</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-lo-que-realmente-cuesta-construir-sobre-la-segunda-f.html"><span>Anterior, edición del 14 de diciembre</span><b>Lo que realmente cuesta construir sobre la segunda frontera de la inteligencia</b></a>
+      <a class="siguiente" href="2026-12-14-a-a-benchmark-de-interaccion-multi-agente-en-economi.html"><span>Siguiente, edición del 14 de diciembre</span><b>AτA: Benchmark de interacción multi-agente en economías agénticas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

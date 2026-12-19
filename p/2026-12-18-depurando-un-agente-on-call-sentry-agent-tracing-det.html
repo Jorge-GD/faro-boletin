@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Depurando un agente on-call: Sentry Agent Tracing detectó una explosión de tokens del 99 % y un bucle de reintentos silencioso. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="80b1fd37a749" data-version="1" data-id="80b1fd37a749" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">22</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 22 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Depurando un agente on-call: Sentry Agent Tracing detectó una explosión de tokens del 99 % y un bucle de reintentos silencioso</h1>
+      <p class="titulo-original" lang="en">Debugging the On-Call Agent: How Sentry Agent Tracing Caught a 99 % Token Explosion and Silent Retry Loop</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/robinamirbahar/debugging-the-on-call-agent-how-sentry-agent-tracing-caught-a-99-token-explosion-and-silent-retry-1ig7">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="80b1fd37a749" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="80b1fd37a749" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="80b1fd37a749" data-titulo="Depurando un agente on-call: Sentry Agent Tracing detectó una explosión de tokens del 99% y un bucle de reintentos silencioso" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-depurando-un-agente-on-call-sentry-agent-tracing-det">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>182 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de IA en producción fallan en silencio. El monitoreo de errores tradicional —seguimiento de excepciones, códigos de estado HTTP, alertas por nivel de log— ve un sistema completamente saludable mientras el agente quema <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, entra en bucles de tool-calls y serializa trabajo que podría ejecutarse en paralelo.</p>
+<p>IncidentLens simula exactamente este escenario. Es un agente de triaje on-call construido para SREs e ingenieros de backend. Cuando se dispara una alerta en producción (DB Connection Pool Exhaustion, Bad Deploy Regex Backtracking o Redis Cache Stampede), el agente investiga a través de cuatro herramientas de diagnóstico: logs de servicio, métricas de series temporales, historial de despliegues y runbooks de incidentes. Luego produce un análisis estructurado de causa raíz, un plan de rollback y una actualización para Slack.</p>
+<p>La idea crítica: cada bug en Buggy v1 devuelve HTTP 200 OK con cero excepciones no capturadas. El panel de Issues de Sentry muestra cero errores. Sin embargo, la latencia del agente, el consumo de tokens y el costo se degradan drásticamente. Sin tracing a nivel de agente, estos fallos son indetectables.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura y stack</h3>
+<p>IncidentLens corre sobre Python 3.12 con FastAPI, Uvicorn, Pydantic v2 y Google Gemini (con fallback a OpenAI y un modo demo determinista para reproducción de traces sin costo). El agente usa un bucle de tool-calling multi-turn que puede ejecutar herramientas secuencialmente (Buggy v1) o en paralelo mediante <code>asyncio.gather</code> (Optimized v2).</p>
+<h3>Jerarquía de spans</h3>
+<p>El agente está instrumentado con el sentry-sdk oficial de Python (3.1.0, compatible con &gt;= 2.41.0), emitiendo spans <code>gen_ai.*</code> alineados con OpenTelemetry en una jerarquía de hermanos anidados:</p>
+<pre><code>invoke_agent incidentlens-triage-fixed  (op: "gen_ai.invoke_agent", gen_ai.conversation.id)
+|-- chat gemini-2.5-flash               (op: "gen_ai.chat", gen_ai.usage.input_tokens / output_tokens)
+|-- execute_tool fetch_service_logs     (op: "gen_ai.execute_tool")
+|-- execute_tool query_metrics          (op: "gen_ai.execute_tool")
+|-- execute_tool get_recent_deploys     (op: "gen_ai.execute_tool")
+|-- execute_tool search_runbooks        (op: "gen_ai.execute_tool")
+\-- chat gemini-2.5-flash               (op: "gen_ai.chat")
+</code></pre>
+<p>Una decisión clave de instrumentación: los spans <code>gen_ai.chat</code> y <code>gen_ai.execute_tool</code> son hermanos bajo <code>gen_ai.invoke_agent</code>, nunca anidados entre sí. Anidar la ejecución de herramientas dentro del span del LLM contaminaría los gráficos de Model Latency de Sentry con tiempo de I/O de herramientas.</p>
+<h3>Compatibilidad del SDK</h3>
+<p>El autor escribió un wrapper fino de compatibilidad para que IncidentLens funcione tanto con sentry-sdk 2.x como con 3.x. Dos cambios incompatibles en 3.x requirieron manejo: <code>send_default_pii</code> fue reemplazado por <code>data_collection</code>, y <code>Span.set_data</code> / <code>start_transaction</code> pasaron a <code>Span.set_attribute</code> / <code>start_span(attributes={"sentry.op": ...})</code>. Para ejecuciones CLI de corta duración, un <code>sentry_sdk.flush(timeout=10)</code> explícito garantiza que cada span llegue a Sentry antes de que el proceso termine.</p>
+<h3>Seguimiento de conversaciones multi-turn</h3>
+<p>Cada ejecución establece <code>gen_ai.conversation.id</code> mediante <code>sentry_sdk.set_conversation_id()</code>, enlazando el triaje inicial y cualquier turno posterior (por ejemplo, una actualización de Slack o un paso de rollback) en una sola sesión.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Tres modos de fallo que se componen en Buggy v1</h3>
+<p><strong>Bug #1: Explosión de tokens por volcados de logs sin procesar.</strong> La herramienta <code>fetch_service_logs</code> volcaba 420+ líneas de logs JSON sin procesar (principalmente healthchecks DEBUG/INFO) en el historial de conversación. El turno 1 usó 403 tokens. El turno 2 saltó a 34,996 tokens —un aumento de 86x en un solo turno. Como el agente reenviaba el volcado completo de logs en cada turno posterior, quemó 211,996 tokens de entrada para un solo triaje.</p>
+<p><strong>Bug #2: Bucle silencioso de reintento de tool-call.</strong> La herramienta <code>get_recent_deploys</code> fue llamada 4 veces mientras que todas las demás herramientas tenían 2 llamadas. El registro de despliegues indexado en <code>checkout-svc</code> devolvió una lista vacía con 200 OK en lugar de un error. El agente quemó silenciosamente 2 turnos de LLM extra y ~70,000 tokens de entrada extra adivinando variantes del nombre del servicio (<code>checkout-service</code>, <code>checkout</code>, <code>checkout-svc</code>).</p>
+<p><strong>Bug #3: Escalera de tool-calls secuenciales.</strong> Cada herramienta de diagnóstico fue llamada una por turno de LLM, creando una escalera secuencial de 13 spans que totalizó 4.63s.</p>
+<h3>Resultados medidos (Buggy v1 vs. Optimized v2)</h3>
+<p>Medidos en el incidente <code>db_pool_exhaustion</code> a lo largo de 23 spans y 3 ejecuciones del agente (215,343 tokens totales):</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Buggy v1</th>
+<th>Optimized v2</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latencia End-to-End</td>
+<td>4.63s</td>
+<td>835.83ms</td>
+<td>−82.0 %</td>
+</tr>
+<tr>
+<td>Tokens de Entrada</td>
+<td>211,996</td>
+<td>1,929</td>
+<td>−99.1 %</td>
+</tr>
+<tr>
+<td>Tokens Totales (in + out)</td>
+<td>212,493</td>
+<td>2,211</td>
+<td>−99.0 %</td>
+</tr>
+<tr>
+<td>Tool Calls</td>
+<td>6</td>
+<td>4</td>
+<td>−33.3 %</td>
+</tr>
+<tr>
+<td>Turnos de LLM</td>
+<td>7</td>
+<td>2</td>
+<td>−71.4 %</td>
+</tr>
+<tr>
+<td>Costo Est. por Triaje</td>
+<td>$0.032098</td>
+<td>$0.000459</td>
+<td>−98.6 %</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cómo funcionan las correcciones</h3>
+<ul class="lista">
+<li><strong>Filtrar y deduplicar logs:</strong> <code>fetch_service_logs</code> ahora filtra a ERROR/WARN, deduplica stacktraces repetidos y devuelve un resumen estructurado compacto. El contexto del turno 2 cayó de 34,996 tokens a 1,798 tokens.</li>
+<li><strong>Normalizar IDs de servicio y devolver hints:</strong> <code>get_recent_deploys</code> normaliza automáticamente los sufijos <code>-service</code> / <code>-api</code> a <code>-svc</code> y devuelve hints de <code>valid_service_ids</code> cuando no hay coincidencia, eliminando el bucle de reintento (1 llamada en lugar de 3).</li>
+<li><strong>Batching paralelo de herramientas:</strong> El <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">prompt de sistema</button> se actualizó para agrupar las 4 herramientas de diagnóstico independientes de solo lectura en el turno 1, ejecutadas concurrentemente con <code>asyncio.gather</code>. Las 4 herramientas ahora se ejecutan en ~365ms de tiempo real (wall-clock).</li>
+</ul>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El costo estimado a lo largo de las 3 ejecuciones del agente en el resumen fue de $0.00858, con 10 llamadas de LLM en total y 215,343 tokens totales.</li>
+<li>El turno de seguimiento (actualización de Slack + pasos de rollback) añadió 264.17ms y 639 tokens, agrupados bajo el mismo conversation ID.</li>
+<li>El modo demo determinista permite la reproducción de traces sin costo sin llamar a ninguna API de LLM en vivo.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>IncidentLens sirve como laboratorio reproducible de observabilidad de agentes. Demuestra que el monitoreo de errores tradicional (seguimiento de excepciones, códigos de estado HTTP) es ciego ante los modos de fallo más comunes de agentes de IA: inflación de tokens, bucles silenciosos de tool-calls y cuellos de botella por ejecución serial. Sentry Agent Tracing detecta los tres en segundos al exponer conteos de tokens por span, distribuciones de tool-calls y cascadas de latencia.</p>
+<p>El proyecto es útil para cualquier persona que construya agentes impulsados por LLM y necesite:</p>
+<ul class="lista">
+<li>Detectar cuando una herramienta devuelve un 200 OK engañoso en lugar de un error accionable.</li>
+<li>Identificar explosiones de tokens causadas por volcar datos sin procesar en el historial de conversación.</li>
+<li>Comparar estrategias de ejecución secuencial vs. paralela de herramientas con datos reales de traces.</li>
+<li>Rastrear conversaciones multi-turn a lo largo del triaje inicial y las acciones de seguimiento.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Clona el repositorio</strong> desde <code>RobinaMirbahar/incidentlens-sentry-agent</code>.</p>
+</li>
+<li>
+<p><strong>Ejecuta la comparación CLI</strong> para reproducir los traces de Buggy v1 y Optimized v2 lado a lado:
+   <code>bash
+   python run_cli.py --incident db_pool_exhaustion --mode both --followup</code>
+   Esto hace flush de todos los spans a Sentry con un timeout de 10 segundos.</p>
+</li>
+<li>
+<p><strong>O lanza el dashboard interactivo A/B:</strong>
+   <code>bash
+   uvicorn app:app --reload</code>
+   Abre <code>http://127.0.0.1:8000</code> para ver tarjetas de KPI en vivo, una línea de tiempo de herramientas, un botón de seguimiento y un badge con el Sentry Trace ID.</p>
+</li>
+<li>
+<p><strong>En Sentry</strong>, navega a <strong>Explore → Agents</strong> para ver el resumen: 3 ejecuciones del agente, costo estimado ($0.00858), 10 llamadas de LLM, 215,343 tokens totales y la distribución de tool-calls mostrando <code>get_recent_deploys</code> con 4 llamadas vs. 2 para cada otra herramienta.</p>
+</li>
+<li>
+<p><strong>Abre la cascada del trace</strong> (23 spans en el trace <code>bc378b58508d43e9999659f8699de497</code>) para comparar la escalera secuencial de Buggy v1 contra el batching paralelo de Optimized v2.</p>
+</li>
+<li>
+<p><strong>Revisa la vista de Conversaciones</strong> para ver cómo el triaje inicial (835.83ms) y el turno de seguimiento de Slack/rollback (264.17ms) están agrupados bajo el conversation ID <code>inc-db_pool_exhaustion-aa5bd04f</code>.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-dos-modelos-de-3b-como-becarios-del-foro-sentry-eval.html">Dos modelos de 3B como becarios del foro: Sentry evaluó su rendimiento</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-depurar-un-agente-de-triaje-de-incidentes-multi-paso.html">Depurar un agente de triaje de incidentes multi-paso con Sentry Agent Tracing: reducción del 70,7 % en tokens de retry storm</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-100-http-200-ok-0-exito-de-tarea-detectando-bucles-s.html">100 % HTTP 200 OK, 0 % éxito de tarea: detectando bucles silenciosos de retry MCP con Sentry Agent Tracing</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-mis-barreras-de-seguridad-con-ia-para-proyectos-jvm.html"><span>Anterior, edición del 18 de diciembre</span><b>Mis barreras de seguridad con IA para proyectos JVM</b></a>
+      <a class="siguiente" href="2026-12-18-la-ia-socava-decadas-de-investigacion-sobre-resoluci.html"><span>Siguiente, edición del 18 de diciembre</span><b>La IA socava décadas de investigación sobre resolución efectiva de problemas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MemForage: aprendizaje por refuerzo para explorar memoria estructurada en diálogos de largo horizonte. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0d2891510177" data-version="1" data-id="0d2891510177" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 2 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">MemForage: aprendizaje por refuerzo para explorar memoria estructurada en diálogos de largo horizonte</h1>
+      <p class="titulo-original" lang="en">MemForage: Learning to Forage in Structured Memory via Reinforcement Learning</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.23512v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="0d2891510177" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0d2891510177" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0d2891510177" data-titulo="MemForage: aprendizaje por refuerzo para explorar memoria estructurada en diálogos de largo horizonte" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-memforage-aprendizaje-por-refuerzo-para-explorar-mem">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>648 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-capas">
+  <div class="esquema-cabeza"><span class="esquema-sello">Arquitectura</span><strong class="esquema-titulo">MemForage: arquitectura del sistema</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 444" role="img" aria-labelledby="esq-a-0d2891510177-t esq-a-0d2891510177-d">
+    <title id="esq-a-0d2891510177-t">MemForage: arquitectura del sistema</title>
+    <desc id="esq-a-0d2891510177-d">Agente RL que explora memoria episódica jerárquica para QA en diálogos de horizonte largo</desc>
+    <rect x="12" y="12" width="436" height="94" class="esq-caja esq-destacada"/>
+    <rect x="12" y="12" width="6" height="94" class="esq-barra-acento"/>
+    <text x="28" y="36" class="esq-etiq"><tspan x="28" dy="0">Agente de búsqueda adaptativa</tspan></text>
+    <text x="28" y="67" class="esq-det"><tspan x="28" dy="0">Espacio de acciones: think, search, memory,</tspan><tspan x="28" dy="19">answer; decide cuándo dejar de buscar</tspan></text>
+    <line x1="230" y1="106" x2="230" y2="120" class="esq-linea"/>
+    <rect x="12" y="120" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="144" class="esq-etiq"><tspan x="28" dy="0">Entrenamiento GRPO + recompensa</tspan></text>
+    <text x="28" y="175" class="esq-det"><tspan x="28" dy="0">Moldeado multi-componente: penalización por</tspan><tspan x="28" dy="19">abstención, redundancia y bonificación</tspan></text>
+    <line x1="230" y1="214" x2="230" y2="228" class="esq-linea"/>
+    <rect x="12" y="228" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="252" class="esq-etiq"><tspan x="28" dy="0">Episodios resumidos</tspan></text>
+    <text x="28" y="283" class="esq-det"><tspan x="28" dy="0">Trazas relacionadas se agrupan (ρ=0.80) y</tspan><tspan x="28" dy="19">sintetizan en declaraciones narrativas</tspan></text>
+    <line x1="230" y1="322" x2="230" y2="336" class="esq-linea"/>
+    <rect x="12" y="336" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="360" class="esq-etiq"><tspan x="28" dy="0">Trazas y fragmentos de conversación</tspan></text>
+    <text x="28" y="391" class="esq-det"><tspan x="28" dy="0">LLM extrae declaraciones factuales por fragmento;</tspan><tspan x="28" dy="19">se incrustan en base vectorial</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">Agente RL que explora memoria episódica jerárquica para QA en diálogos de horizonte largo</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El QA en diálogos de horizonte largo requiere rastrear información a lo largo de miles de turnos conversacionales. Los LLMs con ventanas de contexto fijas pierden el rastro de la información distante en conversaciones extendidas. Las arquitecturas de memoria externa se han convertido en el enfoque predominante para ampliar los LLMs en estos escenarios. Sin embargo, los sistemas existentes sufren tres limitaciones críticas:</p>
+<ul class="lista">
+<li><strong>Construcción destructiva.</strong> Los sistemas de memoria basados en compresión resumen las conversaciones de forma incremental, descartando matices contextuales y detalles críticos para la recuperación. La evidencia de nivel fino se vuelve imposible de recuperar.</li>
+<li><strong>Paradigma de recuperación fijo.</strong> Las estrategias de recuperación diseñadas manualmente aplican una política de acceso de un solo turno independientemente de la complejidad de la pregunta. Las consultas multi-hop que requieren recopilación secuencial e iterativa de evidencia no pueden gestionarse de forma adaptativa.</li>
+<li><strong>Asignación de crédito dispersa.</strong> Incluso los enfoques basados en RL como Memory-R1 utilizan recuperación de un solo turno con únicamente recompensa terminal. El agente no puede distinguir las acciones de recuperación productivas de las redundantes.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>MemForage reformula el uso de la memoria como un proceso de exploración adaptativa. Un agente autónomo consulta la memoria de forma iterativa, consolida los hallazgos y decide cuándo la evidencia recopilada es suficiente. El sistema consta de tres componentes:</p>
+<h3>Memoria episódica jerárquica</h3>
+<p>La memoria se organiza en tres niveles complementarios de abstracción:</p>
+<ol class="lista">
+<li><strong>Fragmentos de conversación.</strong> El diálogo se segmenta utilizando un presupuesto objetivo de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. Las intervenciones se acumulan hasta superar el presupuesto, y entonces comienza un nuevo fragmento. La última intervención de un fragmento se duplica como la primera del siguiente para mantener la coherencia en los límites. Cada fragmento conserva el contexto conversacional original y se incrusta con un modelo sentence-transformer.</li>
+<li><strong>Trazas extraídas.</strong> De cada fragmento, un LLM extrae declaraciones factuales concisas que capturan las entidades clave, relaciones y afirmaciones. Cada traza se incrusta y se vincula a su fragmento de origen, lo que permite una estrategia de acceso en dos fases: primero identificar trazas relevantes mediante similitud de incrustaciones, y luego fundamentarlas en el contexto conversacional completo.</li>
+<li><strong>Episodios resumidos.</strong> Las trazas semánticamente relacionadas entre diferentes fragmentos se agrupan y sintetizan en declaraciones narrativas compactas. La agrupación utiliza similitud coseno con un umbral de ρ = 0.80 y hasta M = 5 trazas de respaldo por ancla. Un LLM sintetiza cada grupo retenido en un resumen de episodio.</li>
+</ol>
+<p>Todas las incrustaciones se almacenan en una base de datos vectorial. Este diseño preserva el contenido original a nivel de fragmento al tiempo que ofrece objetivos de recuperación progresivamente más abstractos.</p>
+<h3>Agente de búsqueda adaptativa multi-turno</h3>
+<p>El agente opera dentro de un espacio de acciones estructurado: <code>&lt;think&gt;</code>, <code>&lt;search&gt;</code>, <code>&lt;memory&gt;</code> y <code>&lt;answer&gt;</code>. Cuando el agente emite una acción <code>&lt;search&gt;</code>, el entorno devuelve la evidencia recuperada de la memoria. Las acciones <code>&lt;think&gt;</code> y <code>&lt;memory&gt;</code> no producen observación externa. La acción <code>&lt;answer&gt;</code> termina el episodio. Este espacio de acciones ampliado permite que el agente desarrolle de forma autónoma estrategias específicas para cada pregunta mediante aprendizaje por refuerzo, ajustando naturalmente la profundidad de búsqueda a la complejidad de la pregunta.</p>
+<h3>Entrenamiento GRPO con moldeado de recompensa</h3>
+<p>El agente se entrena utilizando Group Relative Policy Optimization (GRPO). Un mecanismo de moldeado de recompensa multi-componente proporciona asignación de crédito de nivel fino:</p>
+<ul class="lista">
+<li><strong>Penalización por abstención</strong> desalienta las respuestas prematuras.</li>
+<li><strong>Penalización por redundancia</strong> evalúa cada búsqueda según si revela nueva evidencia, penalizando las consultas redundantes.</li>
+<li><strong>Bonificación por consolidación</strong> recompensa la integración efectiva de evidencia.</li>
+</ul>
+<p>El agente aprende a continuar buscando cuando las consultas generan nueva evidencia y a detenerse cuando los rendimientos de la recuperación disminuyen.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados clave en LoCoMo</h3>
+<p>En el benchmark LoCoMo, MemForage fue evaluado en cuatro categorías de preguntas: Single-Hop, Multi-Hop, Open-Domain y Temporal.</p>
+<p><strong>Backbone Qwen-2.5-7B-Instruct:</strong></p>
+<ul class="lista">
+<li>F1 general de 47.98, BLEU-1 de 40.23 y exactitud de 64.27.</li>
+<li>Mejora de 17.56 en F1 Single-Hop sobre la mejor línea base.</li>
+<li>Mejora de 7.65 en F1 Multi-Hop sobre la mejor línea base.</li>
+</ul>
+<p><strong>Backbone LLaMA-3.1-8B-Instruct:</strong></p>
+<ul class="lista">
+<li>Exactitud general de 65.26, liderando en todas las categorías.</li>
+</ul>
+<p>MemForage con 7B de parámetros mejora 4.84 puntos de F1 y 2.76 puntos de exactitud sobre la mejor línea base en LoCoMo.</p>
+<h3>Transferencia entre benchmarks</h3>
+<p>Entrenado en LoCoMo con contextos de 10K tokens, MemForage generaliza en modo <button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button> a LongMemEval, que utiliza historiales conversacionales mucho más largos de 128K tokens con un promedio de 50 sesiones cada uno.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>LoCoMo consta de 10 diálogos multi-sesión con un promedio de 600 turnos y 26K tokens cada uno. El split de evaluación utiliza 152 pares de entrenamiento, 81 de validación y 1.307 de prueba para QA.</li>
+<li>Las conversaciones se segmentan con un presupuesto de 128 tokens y una intervención de solapamiento.</li>
+<li>La generación se limita a 4.096 tokens por paso.</li>
+<li>Las métricas de evaluación incluyen F1 a nivel de token, BLEU-1 y exactitud LLM-as-a-Judge.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>MemForage está orientado al cuestionario de respuestas sobre diálogos multi-sesión de horizonte largo donde los usuarios consultan información acumulada a lo largo de miles de turnos conversacionales. Está diseñado para aplicaciones que requieren recuperación factual precisa de historiales conversacionales extendidos, incluyendo razonamiento multi-hop que exige recopilación secuencial de evidencia.</p>
+<p>El enfoque es aplicable siempre que la memoria externa deba soportar una recuperación adaptativa y consciente de la complejidad, en lugar de pipelines fijos de un solo turno. La estructura de memoria jerárquica preserva el contenido original sin compresión destructiva, lo que la hace adecuada para dominios donde los detalles de nivel fino importan.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura la memoria jerárquica.</strong> Segmenta un diálogo multi-sesión en fragmentos utilizando un presupuesto de 128 tokens con una intervención de solapamiento. Extrae trazas factuales de cada fragmento mediante un LLM. Agrupa las trazas semánticamente relacionadas (umbral de similitud coseno ρ = 0.80, hasta M = 5 trazas de respaldo) y sintetiza resúmenes de episodio.</li>
+<li><strong>Configura el espacio de acciones.</strong> Define las cuatro acciones (<code>&lt;think&gt;</code>, <code>&lt;search&gt;</code>, <code>&lt;memory&gt;</code>, <code>&lt;answer&gt;</code>) e implementa la función de recuperación que consulta la base de datos vectorial a nivel de fragmento, traza y episodio.</li>
+<li><strong>Prueba el comportamiento adaptativo.</strong> Plantea al agente una pregunta factual sencilla de un solo hop y una pregunta compleja multi-hop. Observa que el agente emite menos pasos de búsqueda para la pregunta sencilla y más consultas iterativas para la pregunta multi-hop, demostrando el ajuste de profundidad aprendido.</li>
+<li><strong>Evalúa con los componentes de recompensa.</strong> Comprueba que la penalización por redundancia desaliente las consultas repetidas que devuelven la misma evidencia, y que la bonificación por consolidación recompense la integración efectiva de la información recuperada en la memoria de trabajo.</li>
+<li><strong>Benchmark.</strong> Ejecuta sobre el conjunto de prueba de LoCoMo (1.307 pares QA) y compara el F1 general y la exactitud frente a una línea base <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> para verificar las mejoras reportadas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-evohint-pistas-entrenables-que-evolucionan-con-el-ar.html">EvoHint: pistas entrenables que evolucionan con el arnés del agente</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-02-mas-alla-de-rag-para-la-memoria-de-agentes-recuperac.html">Más allá de RAG para la memoria de agentes: recuperación por desacoplamiento y agregación</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-cars-certificacion-de-juicios-de-llm-mediante-busque.html"><span>Anterior, edición del 16 de diciembre</span><b>CARS: certificación de juicios de LLM mediante búsqueda adaptativa en representaciones internas</b></a>
+      <a class="siguiente" href="2026-12-16-nvidia-kumo-labs-modelo-de-prediccion-de-lenguaje-pa.html"><span>Siguiente, edición del 16 de diciembre</span><b>NVIDIA Kumo-Labs: modelo de predicción de lenguaje para datos tabulares</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

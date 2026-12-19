@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal: gestión de contexto para agentes multi-turno sin depender de prefix-cache. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9d00c8b9eeed" data-version="1" data-id="9d00c8b9eeed" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">23</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 23 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Portal: gestión de contexto para agentes multi-turno sin depender de prefix-cache</h1>
+      <p class="titulo-original" lang="en">BioScout: Agentic Evidence Navigation for Biomedical Knowledge Graph Link Prediction</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.20542v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="9d00c8b9eeed" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9d00c8b9eeed" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9d00c8b9eeed" data-titulo="Portal: gestión de contexto para agentes multi-turno sin depender de prefix-cache" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-portal-gestion-de-contexto-para-agentes-multi-turno">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>594 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El descubrimiento biomédico — la reutilización de fármacos, la predicción de interacciones fármaco–fármaco y la identificación de dianas — depende de encontrar relaciones previamente no reconocidas entre fármacos, enfermedades, genes, proteínas y vías. La evidencia de apoyo está distribuida entre bases de datos heterogéneas y la literatura científica, abarcando propiedades de fármacos, funciones moleculares, mecanismos de enfermedad y efectos adversos.</p>
+<p>Los grafos de conocimiento (KG) biomédicos unifican estas entidades y sus relaciones tipadas en una única estructura relacional. La predicción de enlaces sobre estos KG se ha convertido en el paradigma estándar para el descubrimiento biomédico computacional. Sin embargo, los enfoques existentes se enfrentan a una tensión fundamental:</p>
+<ul class="lista">
+<li><strong>Redes neuronales de grafos (GNN)</strong> explotan eficazmente la topología del grafo, pero razonan principalmente sobre identificadores de entidades. No pueden incorporar conocimiento biomédico más amplio, proporcionar evidencia inspeccionable ni generalizar a extremos no vistos durante el entrenamiento.</li>
+<li><strong>Grandes modelos de lenguaje (LLM)</strong> aportan rica semántica biomédica procedente de corpus científicos, pero no pueden procesar un KG completo directamente. Requieren una vista compacta y verbalizada del grafo, y una vista mal seleccionada puede omitir contexto biológico crítico.</li>
+</ul>
+<p>El desafío central es determinar qué evidencia biomédica exponer al modelo y cómo adquirirla de manera verificable. Esto resulta especialmente crítico para fármacos y dianas candidatas con supervisión escasa, donde la evidencia directa es limitada y la predicción depende de conexiones heterogéneas de múltiples saltos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Limitaciones de los paradigmas de evidencia existentes</h3>
+<p>La mayoría de los métodos existentes siguen uno de dos paradigmas:</p>
+<ol class="lista">
+<li><strong>Métodos de pre-predicción</strong> recuperan rutas o subgrafos y los proporcionan como entrada fija antes de que comience la predicción. La evidencia no puede revisarse en respuesta a observaciones intermedias.</li>
+<li><strong>Métodos post-hoc</strong> generan explicaciones después de puntuar el enlace candidato. La evidencia no puede influir en la predicción que explica.</li>
+</ol>
+<p>Ambos paradigmas especifican el alcance de la evidencia fuera del proceso de razonamiento del predictor. Ninguno permite al modelo adaptar su adquisición de evidencia durante el razonamiento.</p>
+<h3>El marco BioScout</h3>
+<p>BioScout es un agente LLM que selecciona autónomamente qué regiones del grafo explorar y refina su adquisición de evidencia a lo largo de múltiples turnos. Dada una consulta entre dos entidades biomédicas, el agente:</p>
+<ol class="lista">
+<li>Se condiciona a las observaciones acumuladas para seleccionar una herramienta de KG y sus argumentos.</li>
+<li>Decide si continuar la interacción o terminar con una etiqueta de relación.</li>
+<li>Produce una trayectoria completa de razonamiento, acciones, observaciones y una predicción terminal.</li>
+</ol>
+<p>En cada turno no terminal, el agente selecciona una acción basándose en el contexto actual (que incluye la consulta, el espacio de etiquetas y todas las acciones y observaciones previas). El entorno devuelve evidencia actualizada y una observación. El contexto crece por concatenación en cada paso, permitiendo una adquisición de evidencia progresiva.</p>
+<h3>Herramientas de evidencia</h3>
+<p>Dos herramientas complementarias exponen evidencia del grafo:</p>
+<ul class="lista">
+<li>
+<p><strong>Bridge</strong>: Recupera rutas candidatas entre los extremos de la consulta dentro de un presupuesto de saltos seleccionado por la política. Las rutas se agrupan por firma de relación (la secuencia de etiquetas de relación normalizadas recorridas). Dentro de cada grupo, se retiene como representante determinista la ruta con el grado medio más bajo de los nodos internos. Los grupos de firmas se ordenan para priorizar rutas más cortas, mayor soporte de grupo y menor carga sobre nodos hub. Esto reduce rutas indirectas redundantes preservando la conectividad con relaciones diversas.</p>
+</li>
+<li>
+<p><strong>Analogy</strong>: Recupera entidades con tipos consistentes y estructuras de vecindad visibles similares a los extremos de la consulta, exponiendo patrones relacionales transferibles.</p>
+</li>
+</ul>
+<p>Ambas herramientas operan sobre el grafo visible para la consulta mediante procedimientos de recuperación fijos e independientes de las etiquetas. La política selecciona qué herramienta usar, sus argumentos y cuándo detenerse.</p>
+<h3>Entrenamiento en tres etapas</h3>
+<p>La política del agente se entrena mediante:</p>
+<ol class="lista">
+<li><strong>Adaptación de conocimiento biomédico</strong>: Pre-entrenamiento continuado sobre descripciones de entidades derivadas del KG para construir conocimiento de dominio.</li>
+<li><strong>Clonación de comportamiento de interacción con KG</strong>: <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">Ajuste fino</button> supervisado sobre trayectorias fundamentadas en el entorno para aprender el comportamiento de uso de herramientas.</li>
+<li><strong>Optimización de política agéntica</strong>: GRPO con moldeado de recompensa y normalización de ventaja específica de tarea para optimizar la calidad de predicción de extremo a extremo.</li>
+</ol>
+<p>El entorno KG y las herramientas de evidencia permanecen fijos durante el entrenamiento de interacción.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Benchmarks y evaluación</h3>
+<p>Los experimentos abarcan tres benchmarks biomédicos públicos (DrugBank, PharmaDB, DDInter) y tres tareas PrimeKG (fármaco–enfermedad, fármaco–fármaco, fármaco–proteína). El conjunto de datos DrugBank contiene 86 tipos de relación con 99,283 consultas de entrenamiento y 31,984 consultas de test. PharmaDB tiene 3 relaciones con 894 consultas de entrenamiento y 252 consultas de test. DDInter tiene 3 relaciones con 73,347 consultas de entrenamiento y 19,439 consultas de test.</p>
+<h3>Resultados clave</h3>
+<p>BioScout (construido sobre Qwen2.5-3B) logra los siguientes resultados en los tres benchmarks biomédicos:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Precisión</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DrugBank</td>
+<td>61.99 ± 0.91 %</td>
+<td>48.75 ± 1.96 %</td>
+</tr>
+<tr>
+<td>PharmaDB</td>
+<td>71.83 ± 0.80 %</td>
+<td>71.14 ± 0.82 %</td>
+</tr>
+<tr>
+<td>DDInter</td>
+<td>73.75 ± 0.58 %</td>
+<td>49.36 ± 1.10 %</td>
+</tr>
+<tr>
+<td><strong>Media</strong></td>
+<td><strong>69.19 %</strong></td>
+<td><strong>56.42 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>El modelo de 3B supera a la mejor línea base LLM de 3B en +29.90 puntos porcentuales de precisión media y +22.98 en F1 medio. También supera los resultados reportados de 9B/14B de K-Paths en +8.94 puntos porcentuales de precisión media y +5.41 en F1 medio.</p>
+<p>Las líneas base basadas en grafos (R-GCN, GraIL, SumGNN) alcanzan una precisión media del 35.75–40.81 %. Las líneas base LLM individuales (Qwen2.5-3B/7B sin evidencia de grafo) alcanzan una precisión media del 27.03–33.46 %. K-Paths con Qwen2.5-7B alcanza una precisión media del 55.55 %.</p>
+<h3>Ablaciones e intervenciones sobre la evidencia</h3>
+<p>Las ablaciones y las intervenciones sobre la evidencia confirman que las predicciones dependen de la evidencia del grafo relevante para la consulta y validan el pipeline de entrenamiento en tres etapas.</p>
+<h3>Limitaciones</h3>
+<ul class="lista">
+<li>La verificación del mecanismo biológico y el despliegue clínico aún requieren validación por parte de expertos en el dominio.</li>
+<li>El recall en clases minoritarias fuertemente desequilibradas (por ejemplo, interacciones Major y Minor en DDInter) sigue siendo un desafío abierto.</li>
+<li>La latencia de inferencia multi-turno requiere una reducción adicional.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Aplicaciones previstas</h3>
+<p>BioScout está orientado a tareas de descubrimiento biomédico computacional donde:</p>
+<ul class="lista">
+<li>Los enlaces predichos deben ser trazables a evidencia del grafo inspeccionable.</li>
+<li>Los extremos de la consulta pueden ser nuevos (no vistos bajo supervisión específica de la tarea).</li>
+<li>La evidencia de apoyo es escasa y está distribuida a lo largo de rutas de múltiples saltos.</li>
+<li>La semántica de las relaciones es especializada y heterogénea.</li>
+</ul>
+<p>Los casos de uso concretos incluyen la reutilización de fármacos, la evaluación de interacciones fármaco–fármaco y la identificación de dianas terapéuticas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno</strong>: Obtén un KG biomédico (por ejemplo, PrimeKG o Hetionet) e instala el código de BioScout con sus dependencias.</p>
+</li>
+<li>
+<p><strong>Carga una consulta</strong>: Selecciona un par candidato de entidades biomédicas (por ejemplo, un fármaco y una enfermedad) y define el espacio de etiquetas de relación objetivo (por ejemplo, 3 clases para indicación fármaco–enfermedad).</p>
+</li>
+<li>
+<p><strong>Ejecuta el agente</strong>: Inicializa la política BioScout (checkpoint Qwen2.5-3B) y envía la consulta. Observa la trayectoria multi-turno: el agente llamará a Bridge para recuperar rutas de conexión, potencialmente llamará a Analogy para encontrar entidades estructuralmente similares, y luego emitirá una predicción de relación.</p>
+</li>
+<li>
+<p><strong>Inspecciona la evidencia</strong>: Examina el subgrafo de evidencia final — el conjunto de rutas y analogías que el agente acumuló. Verifica que las rutas recuperadas conecten los extremos de la consulta a través de entidades intermedias biológicamente plausibles.</p>
+</li>
+<li>
+<p><strong>Compara con líneas base</strong>: Ejecuta la misma consulta mediante una línea base LLM individual (sin evidencia de grafo) y una línea base K-Paths (recuperación estática de rutas). Compara las predicciones y la calidad de la evidencia para observar cómo la adquisición adaptativa multi-turno mejora tanto la precisión como la interpretabilidad.</p>
+</li>
+<li>
+<p><strong>Prueba la generalización inductiva</strong>: Selecciona una consulta donde uno o ambos extremos estén ausentes de los datos de entrenamiento. Confirma que BioScout sigue produciendo una predicción con evidencia trazable, mientras que las líneas base basadas en grafos pueden fallar debido a identificadores de entidades no vistos.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-programmatic-inference-compilar-peticiones-a-llm-en.html"><span>Anterior, edición del 15 de diciembre</span><b>Programmatic Inference: compilar peticiones a LLM en programas auto-verificables</b></a>
+      <a class="siguiente" href="2026-12-15-just-redefine-the-portal-freeing-agent-context-manag.html"><span>Siguiente, edición del 15 de diciembre</span><b>Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

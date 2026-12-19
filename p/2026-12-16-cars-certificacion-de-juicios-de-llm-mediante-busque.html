@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CARS: certificación de juicios de LLM mediante búsqueda adaptativa en representaciones internas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0b9e0cf680f4" data-version="1" data-id="0b9e0cf680f4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 1 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">CARS: certificación de juicios de LLM mediante búsqueda adaptativa en representaciones internas</h1>
+      <p class="titulo-original" lang="en">Hidden Confidence: Certified LLM Judgment via Adaptive Representation Search</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.24822v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="0b9e0cf680f4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0b9e0cf680f4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0b9e0cf680f4" data-titulo="CARS: certificación de juicios de LLM mediante búsqueda adaptativa en representaciones internas" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-cars-certificacion-de-juicios-de-llm-mediante-busque">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>844 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">CARS: certificación de juicios LLM sin revisión humana</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-0b9e0cf680f4-t esq-a-0b9e0cf680f4-d">
+    <title id="esq-a-0b9e0cf680f4-t">CARS: certificación de juicios LLM sin revisión humana</title>
+    <desc id="esq-a-0b9e0cf680f4-d">Auditoría de 350 elementos (5 %) certifica el mayor grupo de calificaciones con error medio bajo límite de 0.30</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">Estados ocultos y sonda</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">Sonda ligera sobre LLM congelado predice</tspan><tspan x="80" dy="19">error de cada calificación</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">Muestreo y etiquetado</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">350 elementos fuente (~1843 registros)</tspan><tspan x="80" dy="19">auditados uniformemente</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="378" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">Clasificación y prueba</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">Ordenar por error predicho; prueba</tspan><tspan x="80" dy="19">progresiva con e-valores</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">Selección certificada</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Devolver configuración–corte con mayor</tspan><tspan x="80" dy="19">cobertura certificada</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">Auditoría de 350 elementos (5 %) certifica el mayor grupo de calificaciones con error medio bajo límite de 0.30</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un juez LLM asigna calificaciones a las salidas del modelo. Algunas calificaciones coinciden estrechamente con las puntuaciones humanas; otras difieren drásticamente. Conocer la tasa de error global nos dice poco sobre <em>cuáles</em> calificaciones individuales son fiables.</p>
+<p>Considérese una escala de cinco puntos. Predecir 1 cuando la puntuación correcta es 5 acumula cuatro veces el error absoluto de predecir 4. Dos jueces pueden tener la misma confianza, entropía y margen — sin embargo, uno pondera calificaciones adyacentes mientras que el otro pondera los extremos opuestos de la escala. El acuerdo por sí solo no puede distinguir un fallo cercano de un error grande.</p>
+<p>La pregunta práctica es: <strong>¿cuántas calificaciones podemos aceptar sin revisión humana manteniendo su distancia media respecto a las puntuaciones humanas por debajo de un límite elegido?</strong> Los jueces selectivos existentes estiman el acuerdo o la fiabilidad por pares, pero no pueden predecir el <em>tamaño</em> de cada error. Un método que clasifique las calificaciones por error predicho — de menor a mayor — minimiza la pérdida esperada a una cobertura fija.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Predicción del error a partir de estados ocultos</h3>
+<p>CARS almacena en caché los estados ocultos de una base LLM congelada en una sola pasada por entrada. Una sonda ligera sobre estos estados predice el error absoluto normalizado de cada calificación. La pérdida para un registro se define como:</p>
+<p>$$d_i = \frac{|\operatorname{clip}(\hat{y}_i) - y_i|}{w_i} \in [0, 1]$$</p>
+<p>donde $w_i$ es la anchura de la escala. Las decisiones binarias acumulan una pérdida de 0–1.</p>
+<h3>El espacio de configuración</h3>
+<p>Cada configuración $m = (H, C, S)$ especifica una representación, una cabeza de predicción y una puntuación de error. La rejilla de búsqueda contiene $4 \times 3 \times 4 \times 3 = 144$ combinaciones antes del cribado:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Eje</th>
+<th>Candidatos</th>
+<th>Recuento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H</strong> (capa)</td>
+<td>Profundidad relativa {.25, .50, .75, 1.0}</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>H</strong> (agregación)</td>
+<td>Media / última / media+máximo</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>C</strong> (cabeza)</td>
+<td>Logística / ordinal CORAL / MLP / SVM+Platt</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>S</strong> (puntuación)</td>
+<td>Riesgo directo / híbrido aditivo / híbrido GBDT</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tras el cribado, se retienen 16 pares representación–cabeza, cada uno con las tres familias de puntuación.</p>
+<h3>El procedimiento de auditoría y certificación</h3>
+<ol class="lista">
+<li><strong>Muestreo</strong>: Extraer 350 elementos fuente de forma uniforme sin reemplazo. Etiquetar cada registro de puntuación asociado a cada elemento muestreado. De media, 350 elementos contienen unos 1,843 registros.</li>
+<li><strong>Clasificación</strong>: Cada configuración clasifica todas las calificaciones por error predicho, de menor a mayor.</li>
+<li><strong>Prueba progresiva</strong>: Para cada clasificación (llamada <em>pista</em>), probar puntos de corte desde la cima de la lista hacia abajo. Detenerse en el primer fallo.</li>
+<li><strong>Control del error</strong>: Utilizar el método de apuestas de Waudby-Smith–Ramdas para muestreo sin reemplazo. Dividir el presupuesto de error $\alpha$ entre $|\mathcal{M}|$ pistas. Una regla insegura solo puede superar la prueba si la primera regla insegura de su pista la supera.</li>
+<li><strong>Selección</strong>: Devolver el par configuración–punto de corte con la mayor cobertura entre todos los pares certificados.</li>
+</ol>
+<p>La clave es que la prueba secuencial a lo largo de una pista implica que el presupuesto de error se divide entre pistas, no entre todos los puntos de corte. Esto conserva potencia en comparación con la corrección Bonferroni plana, que divide el presupuesto entre cada prueba individual.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Garantías formales</h3>
+<p>Bajo cuatro supuestos (pérdida por padre acotada, muestreo sin reemplazo, rejillas y parámetros preregistrados, y factores de apuestas adaptativos), el artículo demuestra:</p>
+<ul class="lista">
+<li><strong>Lema 1</strong>: El capital de apuestas es un e-valor — su expectativa es a lo sumo 1 bajo la hipótesis nula de que se excede el límite de riesgo.</li>
+<li><strong>Lema 2</strong>: Con una pista por configuración y presupuesto $\eta = \alpha / |\mathcal{M}|$, la probabilidad de certificar cualquier regla mala es a lo sumo $\alpha$.</li>
+<li><strong>Teorema 1 (Validez por familia)</strong>: La probabilidad de que cualquier par certificado exceda el límite de riesgo $b$ es a lo sumo $\alpha$.</li>
+<li><strong>Corolario 1</strong>: Cualquier regla de selección que devuelva un conjunto certificado no vacío hereda la misma cota.</li>
+</ul>
+<p>No se requiere monotonía del riesgo a lo largo de una pista.</p>
+<h3>Resultados experimentales</h3>
+<p>A lo largo de cinco benchmarks (LongJudgeBench, RuVerBench, FLASK, BiGGen-Bench, Prometheus Feedback Collection), utilizando Qwen3.5-2B-Instruct como base congelada:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Método</th>
+<th>Tasa de aceptación por ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entropía del <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> de salida</td>
+<td>0.152</td>
+</tr>
+<tr>
+<td>Puntuación híbrida fija</td>
+<td>0.246</td>
+</tr>
+<tr>
+<td><strong>CARS</strong></td>
+<td><strong>0.407</strong></td>
+</tr>
+<tr>
+<td>Corrección Bonferroni plana</td>
+<td>0.205</td>
+</tr>
+</tbody>
+</table></div>
+<p>CARS logró 1.65 veces la tasa de aceptación de la híbrida fija y 1.99 veces la de la corrección Bonferroni plana. A lo largo de 300 auditorías emparejadas, CARS nunca excedió el límite de error. Una búsqueda empírica ingenua aceptó más (0.459) pero violó el límite de riesgo en 10 de 300 auditorías (3.3 %).</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>Cada certificado concierne a un <strong>único lote fijo</strong>. Las comparaciones emparejadas miden la variación debida al remuestreo de la auditoría con el juez y el lote mantenidos fijos.</li>
+<li>Las tasas de aceptación reportadas <strong>excluyen el coste de auditar</strong>. Con 0.407 aceptadas, los humanos siguen revisando el 0.593 restante más todos los registros muestreados.</li>
+<li>El orden de las pruebas importa para la potencia. Incluso una pista bien clasificada puede detenerse temprano cuando la auditoría aporta demasiada poca evidencia.</li>
+<li>Una comparación emparejada con un posterior de token de salida recalibrado sigue siendo una cuestión abierta.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Casos de uso</h3>
+<ul class="lista">
+<li><strong>Canalizaciones LLM-as-judge</strong>: Enrutar las calificaciones de bajo error hacia la aceptación automática y marcar las de alto error para revisión humana.</li>
+<li><strong>Cascadas de modelos</strong>: Un modelo pequeño gestiona las consultas rutinarias y remite las inciertas a un modelo más grande. La predicción de error al estilo CARS puede guiar el umbral de remisión.</li>
+<li><strong>Aseguramiento de calidad por lotes</strong>: Certificar un subconjunto de <button type="button" class="glosario-termino" data-termino="evals" aria-expanded="false">evaluaciones automatizadas</button> sin etiquetado humano exhaustivo.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Preparar un lote</strong>: Recoger ~7,000 elementos fuente con sus registros de puntuación de cualquier benchmark de evaluación LLM. Dividir en conjuntos de entrenamiento (60 %), validación (20 %) y objetivo (20 %).</li>
+<li><strong>Almacenar estados ocultos en caché</strong>: Ejecutar el LLM congelado una vez sobre todas las entradas objetivo. Almacenar representaciones de capas intermedias a profundidades relativas {.25, .50, .75, 1.0} con la estrategia de agregación elegida.</li>
+<li><strong>Ajustar sondas</strong>: Entrenar cabezas de predicción (p. ej., regresión logística o CORAL) sobre las etiquetas de entrenamiento. Calcular predicciones de error fuera de pliegue para la puntuación de riesgo directo.</li>
+<li><strong>Cribar candidatos</strong>: Utilizar las etiquetas de validación para retener los 16 mejores pares representación–cabeza. Fijar 8 umbrales por candidato antes de la auditoría.</li>
+<li><strong>Ejecutar la auditoría</strong>: Muestrear 350 padres sin reemplazo. Etiquetar todos sus registros. Para cada pista, probar los puntos de corte secuencialmente utilizando el método de apuestas WSR con $\alpha = 0.10$ dividido entre pistas.</li>
+<li><strong>Seleccionar y reportar</strong>: Elegir el par certificado con máxima cobertura. Reportar la tasa de aceptación sobre los registros no auditados y verificar que el riesgo agrupado se mantiene por debajo de $b = 0.30$.</li>
+</ol>
+<p>El procedimiento completo requiere una sola pasada hacia adelante por la base, entrenamiento de sondas ligeras y una única extracción de auditoría. El coste principal es el etiquetado humano de los 350 elementos muestreados y sus registros asociados.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html">El estado de la evaluación de IA: modelos, agentes, productos e IA física</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-14-incertidumbre-localizada-en-codigo-generado-por-llm.html">Incertidumbre localizada en código generado por LLM: señales de estado oculto para detectar alucinaciones</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-openocrv2-hacia-la-era-2-0-de-los-sistemas-ocr-abier.html"><span>Anterior, edición del 15 de diciembre</span><b>OpenOCRv2: hacia la era 2.0 de los sistemas OCR abiertos y eficientes</b></a>
+      <a class="siguiente" href="2026-12-16-memforage-aprendizaje-por-refuerzo-para-explorar-mem.html"><span>Siguiente, edición del 16 de diciembre</span><b>MemForage: aprendizaje por refuerzo para explorar memoria estructurada en diálogos de largo horizonte</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

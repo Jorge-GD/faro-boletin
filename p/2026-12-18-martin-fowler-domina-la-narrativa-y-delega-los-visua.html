@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Martin Fowler: domina la narrativa y delega los visuales a la IA. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="5a75674da0fb" data-version="1" data-id="5a75674da0fb" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">18</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 18 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Martin Fowler: domina la narrativa y delega los visuales a la IA</h1>
+      <p class="titulo-original" lang="en">Owning the story and outsourcing visuals to AI</p>
+      <div class="acciones">
+  <a class="boton" href="https://martinfowler.com/articles/never-send-slides/owning-the-story.html">Original en martinfowler.com</a>
+  <button type="button" class="boton" data-fav="5a75674da0fb" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="5a75674da0fb" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="5a75674da0fb" data-titulo="Martin Fowler: domina la narrativa y delega los visuales a la IA" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-martin-fowler-domina-la-narrativa-y-delega-los-visua">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Catorce cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>En eventos recientes, muchos ponentes usaron IA para generar sus diapositivas. Varios lo admitieron abiertamente. Algunos se disculparon por contenido sin verificar o diapositivas irrelevantes para su charla. Las presentaciones resultantes solían mostrar una estética de "muerte por PowerPoint" cargada de texto — una seña de identidad del uso indiscriminado de IA.</p>
+<p>La causa raíz es un paso que falta. Cuando le pides a la IA "créame una presentación basada en este documento", obtienes diapositivas densas, cargadas de texto, que adelantan información. El público lee por delante antes de que hayas pronunciado tu primera frase, robándote la narrativa antes de que la controles.</p>
+<p>El mismo problema se aplica al vídeo. Hacer todo el proceso de una sola vez — entregar a la IA un documento rough y pedirle diapositivas y motion graphics — tiende a producir contenido de buen aspecto pero sin significado. La IA genera texto verosímil con poco fondo. El resultado es un vertido visual que señala poca inversión en el tema.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El enfoque tiene dos fases: <strong>apropiarse de la narrativa uno mismo</strong>, y luego <strong>delegar la producción visual a la IA</strong>.</p>
+<h3>Fase 1 — Fijar la narrativa</h3>
+<p>El autor hace referencia al patrón Fourthought del libro <em>Presentation Patterns</em> de Ford, McCollough y Schutta. Define cuatro etapas creativas:</p>
+<ol class="lista">
+<li>Capturar ideas sin estructura.</li>
+<li>Organizar las ideas en una secuencia.</li>
+<li>Descartar ideas no esenciales para que la historia se mantenga afilada.</li>
+<li>Convertir el esquema en una presentación de diapositivas.</li>
+</ol>
+<p>Los autores recomiendan evitar el slideware el mayor tiempo posible. Como ejemplo, la keynote de Neal en RailsConf 2010 usó mapas mentales y esquemas durante meses, y construyó las diapositivas apenas 24 horas antes de la charla. Acabó con 108 diapositivas para una presentación de 45 minutos. Todo el pensamiento duro se resolvió durante la extensa fase de diseño.</p>
+<p>Una vez que la narrativa es sólida, deberías poder contar tu historia sin diapositivas. Las diapositivas se convierten entonces en un canal visual complementario, estrechamente acoplado a tu discurso.</p>
+<h3>Fase 2 — Escribir el discurso</h3>
+<p>Escribe lo que dirías si estuvieras hablando del tema sin ninguna diapositiva. Un discurso bien escrito cumple tres funciones:</p>
+<ul class="lista">
+<li><strong>Sincronización.</strong> A un ritmo de habla estándar, un discurso de 1.500 palabras tarda aproximadamente 10 minutos en presentarse. Duplicándolo por la ley de Murphy se obtiene un presupuesto de 20 minutos.</li>
+<li><strong>Prueba de coherencia.</strong> Si la idea tiene sentido como palabras habladas a secas, unos visuales potentes probablemente la potenciarán.</li>
+<li><strong>Especificación para la IA.</strong> El guion se convierte en un brief estricto y estructurado contra el cual la IA puede diseñar.</li>
+</ul>
+<h3>Fase 3 — Delegar los visuales a la IA</h3>
+<p>Con el guion en la mano, se lo proporcionas a una herramienta de IA (el autor usa Claude) junto con restricciones como las pautas de marca y, opcionalmente, un paquete de recursos multimedia seleccionados. La IA genera diapositivas o vídeos de motion graphics que siguen el ritmo y la estructura del guion.</p>
+<p>Para vídeo, una grabación de voiceover o un piece-to-camera con su archivo de subtítulos correspondiente restringe los motion graphics generados por IA de la misma manera que un guion restringe las diapositivas. Los frameworks de IA Hyperframes y Remotion generan vídeos de forma programática usando tecnologías web como HTML y React, lo que da control total sobre colores, formas e ilustraciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El autor demuestra el enfoque con resultados concretos:</p>
+<ul class="lista">
+<li><strong>Presentación solo con guion (sin referencias visuales):</strong> 66 diapositivas con 155 builds y transiciones. Las diapositivas eran minimalistas, a diferencia de las típicas presentaciones generadas por IA cargadas de texto. Claude dejó placeholders para imágenes.</li>
+<li><strong>Guion más recursos multimedia:</strong> 61 diapositivas con 107 builds y transiciones. Proporcionar imágenes seleccionadas dio otro nivel de control creativo.</li>
+<li><strong>Ambas presentaciones</strong> siguieron las pautas de marca de Thoughtworks porque la restricción de diseño se estableció al inicio.</li>
+</ul>
+<p>El autor también comparte habilidades reutilizables para Claude Code: una para generar presentaciones de diapositivas a partir de un guion y una guía de estilo, y otra para producir vídeos de motion graphics a partir de una grabación de voiceover y un archivo de subtítulos.</p>
+<h3>Letra pequeña y advertencias</h3>
+<ul class="lista">
+<li>El autor reconoce que hacer las diapositivas a mano es lento, pero sirve como herramienta cognitiva. Construir diapositivas manualmente te obliga a cuestionar y afilar la narrativa. La generación por IA evita esta lucha productiva.</li>
+<li>El autor no recomienda usar avatares de IA, metraje generado por IA ni voiceovers sintéticos. A menos que tengas acceso a modelos de alta gama como Seedance, el audio y vídeo de IA suena poco auténtico.</li>
+<li>Si te da vergüenza la cámara, un voiceover sencillo conserva el toque humano. La imperfección humana a menudo supera la perfección inquietante de una voz de IA.</li>
+<li>Los subtítulos cerrados ayudan a las audiencias globales a entender tu acento sin necesidad de medios sintéticos.</li>
+<li>El autor traza un paralelismo con la programación asistida por IA: las diapositivas y vídeos generados por IA son más útiles para ponentes con habilidad, del mismo modo que la programación con IA es más útil para ingenieros con habilidad.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este enfoque resulta adecuado para ponentes que quieren delegar el trabajo tedioso de producción de diapositivas y vídeos a la IA sin sacrificar la calidad narrativa. Es especialmente útil para:</p>
+<ul class="lista">
+<li>Ponentes a los que les cuesta el slideware pero se sienten cómodos escribiendo guiones.</li>
+<li>Equipos que necesitan presentaciones de marca y buen ritmo a escala.</li>
+<li>Creadores que producen vídeos de motion graphics y quieren control programático sobre los elementos visuales.</li>
+</ul>
+<p>El método funciona mejor cuando ya te importa profundamente el tema. Si no estás dispuesto a invertir tiempo en la narrativa, el autor sugiere delegar la presentación a alguien que sí le importe.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Escribe un discurso corto (5 minutos).</strong> Elige un tema que conozcas bien. Escribe 750 palabras de lo que dirías en voz alta, sin tener diapositivas en mente. Léelo una vez para comprobar la coherencia.</li>
+<li><strong>Establece una restricción.</strong> Elige una guía de estilo o unas pautas de marca. Anota la paleta de colores, las tipografías y cualquier regla de maquetación.</li>
+<li><strong>Alimenta el guion a una herramienta de IA.</strong> Usa Claude (o un modelo similar) con un prompt como: <em>"Genera una presentación de diapositivas a partir de este guion. Usa diapositivas minimalistas. Incluye notas para el ponente. Sigue estas pautas de marca: [pega la guía de estilo]."</em></li>
+<li><strong>Revisa el resultado.</strong> Comprueba si las diapositivas son escuetas y están ritmadas según el guion. Cuenta las diapositivas — deberían ser numerosas pero cada una con poco texto. Busca placeholders donde puedas añadir imágenes.</li>
+<li><strong>Itera con recursos (opcional).</strong> Proporciona un paquete de imágenes seleccionadas junto con el guion. Compara el resultado: ¿la presentación se siente más intencionada y fiel a la marca?</li>
+</ol>
+<p>El objetivo es sentir la diferencia entre un prompt de un solo disparo "créame una presentación" y una generación guiada por guion. El enfoque guiado por guion debería producir un ritmo más ajustado, diapositivas más escuetas y una presentación que complemente tu discurso en lugar de competir con él.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Tecnicas-de-Prompting.html">Tecnicas de Prompting</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-14-gpt-6-3-astra-destaca-en-creacion-de-video-y-modelad.html">GPT-6.3 Astra destaca en creación de vídeo y modelado 3D</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-fine-tuning-de-nvidia-nemotron-3-5-para-decisiones-d.html"><span>Anterior, edición del 18 de diciembre</span><b>Fine-tuning de NVIDIA Nemotron 3.5 para decisiones de traspaso entre agentes</b></a>
+      <a class="siguiente" href="2026-12-18-tus-ingenieros-de-campo-llevan-funcionando-un-labora.html"><span>Siguiente, edición del 18 de diciembre</span><b>Tus ingenieros de campo llevan funcionando un laboratorio de I+D gratuito. Nadie recoge los resultados.</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

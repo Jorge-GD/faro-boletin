@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Los SDKs de Anthropic y OpenAI inflaron mi binario Go en 75 MB. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="8929de08e238" data-version="1" data-id="8929de08e238" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">31</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 31 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Los SDKs de Anthropic y OpenAI inflaron mi binario Go en 75 MB</h1>
+      <p class="titulo-original" lang="en">The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</p>
+      <div class="acciones">
+  <a class="boton" href="https://jo3-l.dev/posts/chonky-sdk/">Original en jo3-l.dev</a>
+  <button type="button" class="boton" data-fav="8929de08e238" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="8929de08e238" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="8929de08e238" data-titulo="Los SDKs de Anthropic y OpenAI inflaron mi binario Go en 75 MB" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-los-sdks-de-anthropic-y-openai-inflaron-mi-binario-g">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Once cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un desarrollador creó un pequeño proyecto en Go que realizaba llamadas básicas a APIs de LLM. El binario compilado superaba los 100 MB. La investigación reveló que 75 MB provenían de los SDKs de Anthropic y OpenAI. El proyecto usaba únicamente llamadas API simples — sin streaming, sin funcionalidades avanzadas.</p>
+<p>Los SDKs en sí son enormes. El SDK de Anthropic requiere 2 GB solo para compilarse. Ambos SDKs contienen aproximadamente 300k líneas de código, gran parte autogenerada a partir de especificaciones de API. Para un proyecto que solo necesita un puñado de endpoints, incorporar tanta código resulta desproporcionado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Dos mecanismos conspiran para anular la eliminación de código muerto de Go:</p>
+<p><strong>La reflexión desactiva la DCE globalmente.</strong> <code>reflect.Value.MethodByName</code> en Go permite invocar métodos por nombre en tiempo de ejecución. Cuando el enlazador encuentra una llamada a <code>MethodByName</code> con un argumento no conocido estáticamente, desactiva de forma conservadora la DCE para todos los métodos exportados. El proyecto no usaba <code>reflect</code> directamente, pero importaba <code>html/template</code>, que usa reflexión internamente de forma intensiva. Esto provocó que el enlazador conservara ~500 métodos de servicio de OpenAI y Anthropic, aunque solo se llamara a uno.</p>
+<p><strong>Las funciones <code>init()</code> de los SDKs fijan tipos unión en tiempo de ejecución.</strong> El SDK de OpenAI representa ciertos tipos de respuesta de la API como tipos unión — estructuras que coinciden con una de varias variantes según una etiqueta discriminadora. Para soportar el marshaling y unmarshaling correctos, el SDK registra discriminadores y variantes dentro de bloques <code>func init()</code>. Estas funciones <code>init()</code> se ejecutan incondicionalmente durante la inicialización del paquete, creando referencias en tiempo de ejecución a tipos que pueden no usarse nunca. Esto anula la DCE incluso en ausencia de reflexión.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El autor demostró el impacto de cada causa eliminando dependencias de forma selectiva:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Cambio</th>
+<th>SDK de Anthropic</th>
+<th>SDK de OpenAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Con <code>html/template</code></td>
+<td>25 MB</td>
+<td>51 MB</td>
+</tr>
+<tr>
+<td>Sin <code>html/template</code></td>
+<td>8 MB</td>
+<td>25 MB</td>
+</tr>
+<tr>
+<td><strong>Ahorro</strong></td>
+<td><strong>12 MB</strong></td>
+<td><strong>29 MB</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Eliminar <code>html/template</code> eliminó el fallo de DCE inducido por reflexión, reduciendo la contribución de Anthropic en 12 MB y la de OpenAI en 29 MB. Sin embargo, los 8 MB y 25 MB restantes siguen siendo significativos y son atribuibles a las decisiones de diseño de los SDKs — concretamente al patrón de registro mediante <code>init()</code>.</p>
+<p>El autor argumenta que los mantenedores de los SDKs tienen responsabilidad de sortear las limitaciones bien conocidas del enlazador de Go. El autor también señala que indicar a Opus 5.5 el problema de las funciones <code>init()</code> produjo una solución razonable casi de inmediato, lo que sugiere que los problemas son solucionables con las herramientas existentes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este análisis es relevante para cualquier desarrollador Go que use SDKs de APIs de LLM en un binario donde el tamaño importa. La conclusión práctica es que las dependencias de los SDKs pueden arrastrar silenciosamente cientos de métodos no utilizados, y la solución puede ser tan simple como eliminar una dependencia indirecta de <code>html/template</code> o sustituir los SDKs por llamadas HTTP directas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Crea un proyecto Go mínimo</strong> que importe el SDK de OpenAI o Anthropic y realice una única llamada API.</li>
+<li><strong>Compila y mide</strong> el tamaño del binario con <code>go build -o app . &amp;&amp; ls -lh app</code>.</li>
+<li><strong>Añade <code>html/template</code></strong> al proyecto (incluso una importación trivial). Recompila y vuelve a medir. El binario debería crecer significativamente.</li>
+<li><strong>Elimina <code>html/template</code></strong> y recompila. Observa la reducción de tamaño.</li>
+<li><strong>Sustituye el SDK por una llamada directa con <code>net/http</code></strong> al mismo endpoint de la API. Recompila y mide. El binario debería reducirse drásticamente, confirmando que el SDK es el contribuyente dominante.</li>
+</ol>
+<p>Este experimento aísla ambas causas: el fallo de DCE inducido por reflexión y la sobrecarga de registro mediante <code>init()</code> en los SDKs.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-probe-40-ataques-de-inyeccion-de-prompts-en-mi-agent.html"><span>Anterior, edición del 16 de diciembre</span><b>Probé 40 ataques de inyección de prompts en mi agente SRE de AWS: 12 funcionaron, luego los corregí</b></a>
+      <a class="siguiente" href="2026-12-16-spring-ai-introduce-modelgraphagent-agentes-como-gra.html"><span>Siguiente, edición del 16 de diciembre</span><b>Spring AI introduce ModelGraphAgent: agentes como grafos tipados de nodos y aristas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

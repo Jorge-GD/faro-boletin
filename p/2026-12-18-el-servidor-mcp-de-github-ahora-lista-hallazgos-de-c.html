@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>El servidor MCP de GitHub ahora lista hallazgos de Code Quality para agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="bc2af7fbda42" data-version="1" data-id="bc2af7fbda42" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">30</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 30 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">El servidor MCP de GitHub ahora lista hallazgos de Code Quality para agentes</h1>
+      <p class="titulo-original" lang="en">List GitHub Code Quality findings with the GitHub MCP server</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="bc2af7fbda42" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="bc2af7fbda42" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="bc2af7fbda42" data-titulo="El servidor MCP de GitHub ahora lista hallazgos de Code Quality para agentes" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-el-servidor-mcp-de-github-ahora-lista-hallazgos-de-c">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Una cifra coincide con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Antes de que existiera esta herramienta, un agente de IA que trabajaba dentro de un repositorio no tenía forma directa de descubrir qué hallazgos de calidad de código estaban abiertos. Un desarrollador tenía que buscar manualmente los números de los hallazgos y suministrarlos al agente uno a uno. Esto rompía el bucle de automatización: el agente no podía clasificar ni priorizar los hallazgos por sí solo, y el desarrollador se convertía en un intermediario manual entre el panel de calidad de código y el flujo de corrección del agente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La nueva herramienta <code>list_code_quality_findings</code> forma parte del toolset <code>code_quality</code> en el servidor <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> de GitHub. Expone tres capacidades principales a cualquier agente de IA conectado:</p>
+<ul class="lista">
+<li><strong>Listado de hallazgos.</strong> El agente puede recuperar todos los hallazgos de calidad de código abiertos o descartados de un repositorio dado.</li>
+<li><strong>Ordenación y paginación.</strong> Los resultados se pueden ordenar por más recientes o más antiguos, y el agente puede paginarlos para gestionar conjuntos grandes de hallazgos de forma incremental.</li>
+<li><strong>Encadenamiento con la recuperación de detalles.</strong> Cada hallazgo devuelto puede pasarse directamente a la herramienta existente <code>get_code_quality_finding</code>, que proporciona el detalle completo para que el agente pueda comenzar a trabajar en una corrección.</li>
+</ul>
+<p>En la práctica, un desarrollador puede emitir indicaciones en lenguaje natural como <em>"¿Qué hallazgos de calidad de código abiertos hay en este repositorio?"</em> o <em>"Muéstrame los 10 hallazgos de calidad de código más recientes y corrige el primero."</em> El agente resuelve el listado, selecciona el hallazgo relevante y procede a la remediación sin ninguna búsqueda manual.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Se aplican varias restricciones:</p>
+<ul class="lista">
+<li><strong>El toolset debe estar habilitado.</strong> El toolset <code>code_quality</code> debe activarse explícitamente en la configuración del servidor MCP de GitHub. No está activo de forma predeterminada.</li>
+<li><strong>El repositorio debe tener GitHub Code Quality habilitado.</strong> El repositorio de destino necesita tener GitHub Code Quality activado, y el usuario o <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> autenticado debe tener permiso para ver sus hallazgos.</li>
+<li><strong>La disponibilidad por plan es limitada.</strong> GitHub Code Quality está disponible en los planes <strong>GitHub Team</strong> y <strong>GitHub Enterprise Cloud</strong>. <strong>No</strong> está disponible en GitHub Enterprise Server.</li>
+</ul>
+<p>No se publicaron cifras de benchmarks ni métricas de rendimiento junto a este anuncio.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La herramienta está diseñada para equipos que quieren que los agentes de IA clasifiquen y remédien de forma autónoma los problemas de calidad de código. Elimina el paso manual de buscar los IDs de los hallazgos y permite a los agentes operar de extremo a extremo: descubrir, inspeccionar y corregir.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Confirma tu plan.</strong> Verifica que tu organización está en GitHub Team o GitHub Enterprise Cloud. La función no funciona en GitHub Enterprise Server.</li>
+<li><strong>Habilita GitHub Code Quality</strong> en un repositorio de prueba a través de la configuración del repositorio.</li>
+<li><strong>Habilita el toolset <code>code_quality</code></strong> en el archivo de configuración de tu servidor MCP de GitHub.</li>
+<li><strong>Conecta tu agente de IA</strong> al servidor MCP.</li>
+<li><strong>Pídele al agente</strong> una indicación como <em>"Lista los hallazgos de calidad de código abiertos en este repositorio."</em> El agente debería llamar a <code>list_code_quality_findings</code> y devolver los resultados.</li>
+<li><strong>Encadena con una corrección.</strong> A continuación, indica <em>"Muéstrame los 10 hallazgos de calidad de código más recientes y corrige el primero."</em> El agente debería listar los hallazgos, llamar a <code>get_code_quality_finding</code> sobre el primer resultado e intentar una remediación.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-agent-merge-en-la-nube-anade-correcciones-de-revisio.html">Agent Merge en la nube añade correcciones de revisión y despliegue más sencillo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-filtros-de-severidad-para-la-revision-de-codigo-de-g.html">Filtros de severidad para la revisión de código de GitHub Copilot ya disponibles (GA)</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-como-github-copilot-fusion-elige-modelo-y-otras-preg.html"><span>Anterior, edición del 18 de diciembre</span><b>Cómo GitHub Copilot Fusion elige modelo y otras preguntas clave del Copilot Day</b></a>
+      <a class="siguiente" href="2026-12-18-personaliza-github-copilot-en-la-nube-con-dotfiles-s.html"><span>Siguiente, edición del 18 de diciembre</span><b>Personaliza GitHub Copilot en la nube con dotfiles: skills, agentes e instrucciones persistentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>El firewall de paquetes de GitHub ahora también cubre paquetes Python de PyPI. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="6552f1a960d0" data-version="1" data-id="6552f1a960d0" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">11</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 11 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">El firewall de paquetes de GitHub ahora también cubre paquetes Python de PyPI</h1>
+      <p class="titulo-original" lang="en">Package firewall now supports Python packages</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="6552f1a960d0" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="6552f1a960d0" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="6552f1a960d0" data-titulo="El firewall de paquetes de GitHub ahora también cubre paquetes Python de PyPI" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-el-firewall-de-paquetes-de-github-ahora-tambien-cubr">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cero cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Antes de esta actualización, el firewall de paquetes de GitHub solo protegía las instalaciones de paquetes npm. Los equipos que descargaban dependencias de Python desde el registro público de PyPI no tenían forma de aplicar las mismas políticas de seguridad a esas instalaciones. Esto dejaba una brecha: una organización podía asegurar su cadena de suministro de JavaScript mientras su cadena de suministro de Python permanecía sin protección. Los desarrolladores que instalaban paquetes de Python no disponían de un mecanismo integrado para bloquear dependencias conocidamente maliciosas o vulnerables en el momento de la instalación.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El firewall de paquetes ahora actúa como un proxy de verificación de políticas para los gestores de paquetes de Python. Los administradores apuntan su gestor de paquetes de Python al endpoint del firewall de paquetes de la empresa. Cada paquete descargado a través de ese endpoint se verifica contra las políticas de seguridad de la organización antes de que la instalación continúe.</p>
+<p>El firewall aplica cuatro tipos de reglas de políticas:</p>
+<ul class="lista">
+<li><strong>Alertas de malware</strong> — se bloquean los paquetes con alertas de malware conocidas.</li>
+<li><strong>Umbrales de severidad de vulnerabilidades</strong> — se bloquean los paquetes con vulnerabilidades de un nivel de severidad igual o superior al elegido.</li>
+<li><strong>Antigüedad mínima del paquete</strong> — los paquetes deben cumplir una antigüedad mínima antes de poder instalarse, lo que reduce el riesgo de paquetes maliciosos recién publicados.</li>
+<li><strong>Degradaciones de attestations</strong> — se bloquean los paquetes que intentan degradar attestations.</li>
+</ul>
+<p>Los paquetes que no superan alguna verificación de políticas se bloquean automáticamente. Los administradores empresariales también pueden permitir o bloquear paquetes específicos de forma individual y revisar solicitudes de excepción desde la configuración empresarial, replicando el flujo de trabajo ya disponible para npm.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>La compatibilidad del firewall de paquetes con Python está en <strong>vista pública</strong>, lo que significa que aún no está disponible de forma general.</li>
+<li>Está disponible únicamente para <strong>GitHub Enterprise Cloud</strong>, incluidas las configuraciones de residencia de datos.</li>
+<li>La función es <strong>gratuita durante el periodo de vista previa</strong>; el precio tras la disponibilidad general no se ha anunciado.</li>
+<li>La protección se aplica solo a los paquetes descargados <strong>a través del endpoint del firewall</strong>. Los paquetes instalados fuera de ese endpoint no se verifican.</li>
+<li>No se proporcionaron benchmarks de rendimiento, estadísticas de cobertura ni cifras de precisión de detección en el anuncio.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta función está pensada para organizaciones que usan Python junto con JavaScript y desean una política unificada de seguridad de la cadena de suministro en ambos ecosistemas. Es especialmente relevante para equipos que ya han adoptado el firewall de paquetes para npm y quieren cerrar la brecha en sus dependencias de Python.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Confirma tu plan.</strong> Verifica que tu organización usa GitHub Enterprise Cloud, ya que la función no está disponible en otros niveles.</li>
+<li><strong>Configura el endpoint del firewall.</strong> Sigue las instrucciones de configuración en la documentación titulada "Protecting endpoints with GitHub package firewall."</li>
+<li><strong>Apunta tu gestor de paquetes de Python al endpoint.</strong> Actualiza la configuración de tu <code>pip</code> (o herramienta equivalente) para enrutar las instalaciones a través del endpoint del firewall.</li>
+<li><strong>Establece una regla de política.</strong> Empieza con una regla sencilla, como fijar una antigüedad mínima del paquete de un día, para observar el firewall en funcionamiento.</li>
+<li><strong>Prueba una instalación bloqueada.</strong> Intenta instalar un paquete que infrinja tu política y confirma que la instalación se bloquea.</li>
+<li><strong>Revisa las solicitudes de excepción.</strong> Comprueba la configuración empresarial para ver cómo aparecen las solicitudes de excepción y cómo aprobarlas o rechazarlas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-openai-claude-code-y-la-auditoria-lean-del-teorema-a.html"><span>Anterior, edición del 15 de diciembre</span><b>OpenAI, Claude Code y la auditoría Lean del teorema abc de MIT: 448K líneas y un test fallido</b></a>
+      <a class="siguiente" href="2026-12-15-checklist-de-preparacion-para-evaluar-agentes-analis.html"><span>Siguiente, edición del 15 de diciembre</span><b>Checklist de preparación para evaluar agentes: análisis de errores, datasets y readiness</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

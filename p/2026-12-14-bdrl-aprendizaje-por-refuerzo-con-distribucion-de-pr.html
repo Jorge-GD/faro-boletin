@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BDRL: aprendizaje por refuerzo con distribución de presupuesto para éxito esperado bajo muestreo variable. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0ac51b723ff6" data-version="1" data-id="0ac51b723ff6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">1</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 1 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">BDRL: aprendizaje por refuerzo con distribución de presupuesto para éxito esperado bajo muestreo variable</h1>
+      <p class="titulo-original" lang="en">Budget-Distribution Reinforcement Learning (BDRL)</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.18022v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="0ac51b723ff6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0ac51b723ff6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0ac51b723ff6" data-titulo="BDRL: aprendizaje por refuerzo con distribución de presupuesto para éxito esperado bajo muestreo variable" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-bdrl-aprendizaje-por-refuerzo-con-distribucion-de-pr">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>959 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El aprendizaje por refuerzo con recompensas verificables (RLVR) se utiliza ampliamente para mejorar grandes modelos de lenguaje en tareas de razonamiento como matemáticas, programación y demostración de teoremas. El objetivo de entrenamiento dominante optimiza la recompensa esperada, lo que equivale a maximizar pass@1 — la probabilidad de que una única muestra sea correcta.</p>
+<p>Sin embargo, los sistemas de inferencia reales rara vez utilizan una sola muestra. Una solicitud de chat de baja latencia puede recibir una muestra. Una tarea de programación con pruebas unitarias puede recibir varios intentos. Una tarea matemática de alto valor o agéntica puede recibir decenas de rollouts. Sistemas como OpenAI Codex, Gemini 3 Deep Think y Grok 4 Heavy utilizan todas ellas múltiples soluciones candidatas en tiempo de inferencia.</p>
+<p>Esto crea una discrepancia. El entrenamiento estándar con pass@1 trata todos los prompts por igual, independientemente de cuántos intentos utilizará realmente el sistema de despliegue. Con múltiples intentos, mejorar prompts que ya tienen alta probabilidad de ser resueltos ofrece rendimientos decrecientes. La importancia relativa de los prompts más difíciles aumenta. Sin embargo, el objetivo de entrenamiento ignora esto por completo.</p>
+<p>Mientras tanto, MaxRL optimiza un objetivo de máxima verosimilitud que incrementa el peso de los prompts difíciles mediante una ponderación 1/p(x). Esto preserva la diversidad y mejora la cobertura en presupuestos altos. Pero la máxima verosimilitud tampoco necesariamente refleja el verdadero objetivo de despliegue — corresponde a un régimen de cómputo infinito bajo el cual ningún sistema real opera.</p>
+<p>El problema central: ni el entrenamiento con pass@1 ni el de máxima verosimilitud reflejan los presupuestos de muestreo finitos y heterogéneos que enfrentan los sistemas reales.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>BDRL modela el número de muestras en tiempo de prueba como una variable aleatoria K extraída de una distribución de presupuesto de despliegue q_dep(K|x). El objetivo es el éxito esperado bajo esta distribución:</p>
+<p><strong>J_BDRL(θ) = E_{x~ρ} E_{K~q_dep(K|x)} [1 − (1 − p_θ(x))^K]</strong></p>
+<p>donde pass@K(x) = 1 − (1 − p_θ(x))^K es la probabilidad de que al menos una de K muestras independientes sea correcta.</p>
+<p>La clave está en el gradiente. Al diferenciar el objetivo se obtiene un peso por prompt:</p>
+<p><strong>w_BDRL(p; x) = E_{K~q_dep} [K(1 − p)^{K−1}]</strong></p>
+<p>Este peso determina cuánta señal de aprendizaje recibe cada prompt. Presupuestos mayores desplazan el peso hacia prompts más difíciles (p bajo), porque K(1−p)^{K−1} crece para prompts con baja probabilidad de éxito cuando K es grande.</p>
+<p>BDRL unifica los objetivos existentes como casos particulares:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Peso w(p)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recompensa esperada / pass@1 RL</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pass@k fijo</td>
+<td>k(1−p)^{k−1}</td>
+</tr>
+<tr>
+<td>Máxima verosimilitud (MaxRL)</td>
+<td>1/p</td>
+</tr>
+<tr>
+<td>BDRL</td>
+<td>E_{K~q_dep}[K(1−p)^{K−1}]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para distribuciones de presupuesto con soporte finito, el peso BDRL permanece finito cuando p se acerca a cero, a diferencia del peso 1/p de la máxima verosimilitud. La distribución de presupuesto actúa como un regulador ajustable que controla el equilibrio entre precisión en un único intento y cobertura con múltiples intentos.</p>
+<p>La implementación utiliza un enfoque plug-in aproximado compatible con pipelines RLVR existentes como GRPO.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Resultados en matemáticas (nueve pares modelo–benchmark):</strong></p>
+<p>GRPO mejora pass@1 en los nueve pares de matemáticas, pero resuelve menos problemas que el modelo inicial en el presupuesto más alto evaluado. En siete pares, al menos una política BDRL con presupuesto fijo mejora pass@1 sin esta pérdida de cobertura.</p>
+<p>En Qwen3-4B BeyondAIME, GRPO eleva pass@1 del 4.0 % al 9.4 %, pero reduce pass@4096 del 65.0 % al 55.0 %. BDRL-K8 alcanza un pass@1 similar (9.6 %) mientras eleva pass@4096 al 83.0 %.</p>
+<p>En SmolLM2-360M GSM8K-Platinum, BDRL-K64 alcanza un 88.61 % en pass@128 frente al 60.80 % de MaxRL y el 76.50 % de Base. Sin embargo, BDRL-K64 obtiene un 19.33 % en pass@1, por debajo del 30.94 % de MaxRL.</p>
+<p><strong>Resultados en generación de código:</strong></p>
+<p>En Qwen3.5-9B con LiveCodeBench, la distribución de presupuesto actúa como un regulador. Una mezcla de presupuestos bajos (1/2/5) alcanza el pass@1 más alto (46.0 %). Una mezcla de presupuestos mayores (8/16/32) intercambia 4.8 puntos de pass@1 por 5.3 puntos de pass@128.</p>
+<p><strong>Letra pequeña y limitaciones:</strong></p>
+<ul class="lista">
+<li>Entrenar sobre la distribución de presupuesto de evaluación no maximiza de forma consistente el éxito esperado bajo ella. La distribución de presupuesto de entrenamiento debe tratarse como una elección de diseño ajustable.</li>
+<li>Cada política fue entrenada una sola vez, por lo que no se puede estimar la variación entre semillas de entrenamiento.</li>
+<li>Los estudios comparan recetas de entrenamiento prácticas, no ablaciones controladas. El hardware de entrenamiento y la ejecución difieren entre algunos brazos.</li>
+<li>La actualización plug-in sesgada no necesariamente optimiza exactamente el objetivo poblacional.</li>
+<li>El entrenamiento utiliza <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> 1.0 mientras que la evaluación utiliza temperatura 0.6, por lo que igualar las distribuciones de presupuesto por sí solas no establece una alineación exacta.</li>
+<li>No se realizó ningún estudio de despliegue con presupuesto aprendido, dependiente del prompt o adaptativo al coste.</li>
+<li>Los rankings pueden diferir de la referencia Base: en Qwen3-1.7B AIME con 4096 intentos, Base alcanza un 80.00 %, por encima de todas las políticas entrenadas.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>BDRL está diseñado para equipos que despliegan modelos de lenguaje en sistemas donde se generan múltiples muestras por prompt. Proporciona una forma fundamentada de alinear el entrenamiento con la distribución real de presupuesto de inferencia. El marco es aplicable a:</p>
+<ul class="lista">
+<li><strong>Sistemas de chat</strong> con generación best-of-n o rutas de razonamiento en paralelo</li>
+<li><strong>Generación de código</strong> con verificación mediante pruebas unitarias en múltiples intentos</li>
+<li><strong>Razonamiento matemático</strong> donde la cobertura en presupuestos altos importa para la selección posterior</li>
+</ul>
+<p>La distribución de presupuesto es una elección de diseño que puede ajustarse en función de restricciones de latencia, coste, nivel de usuario o importancia de la tarea.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Identifica tu distribución de presupuesto de despliegue.</strong> Determina cuántas muestras genera típicamente tu sistema por prompt. Por ejemplo, si el 50 % de las solicitudes reciben 1 muestra, el 30 % reciben 2 y el 20 % reciben 5, establece q_dep(1)=0.5, q_dep(2)=0.3, q_dep(5)=0.2.</p>
+</li>
+<li>
+<p><strong>Elige un presupuesto fijo o una mezcla.</strong> Para entrenamiento centrado en cobertura, utiliza un presupuesto fijo mayor (p. ej., K=64 o K=128). Para un rendimiento equilibrado, utiliza una distribución de mezcla.</p>
+</li>
+<li>
+<p><strong>Intégralo en tu pipeline RLVR existente.</strong> El peso BDRL w(p) = E_{K~q_dep}[K(1−p)^{K−1}] puede computarse como un factor de reponderación por prompt en bucles estándar de entrenamiento por gradiente de política (p. ej., GRPO).</p>
+</li>
+<li>
+<p><strong>Evalúa en múltiples presupuestos.</strong> Reporta pass@1, pass@k para tus presupuestos objetivo y pass@n (pool completo). Comprueba si tu presupuesto de entrenamiento elegido mejora la cobertura en los presupuestos de despliegue sin degradar pass@1.</p>
+</li>
+<li>
+<p><strong>Ajusta la distribución de entrenamiento empíricamente.</strong> El artículo muestra que igualar la distribución de entrenamiento con la distribución de evaluación no produce de forma consistente la mejor política. Prueba múltiples distribuciones de presupuesto de entrenamiento y selecciona en función de tus métricas de despliegue.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-dige-destilacion-on-policy-con-granularidad-desacopl.html">DIGE: destilación on-policy con granularidad desacoplada para tareas de razonamiento</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-10-pueden-los-modelos-de-lenguaje-aprender-solo-de-sus.html">¿Pueden los modelos de lenguaje aprender solo de sus fallos en tiempo de prueba?</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-13-redujimos-un-67-el-consumo-de-tokens-de-un-agente-de.html"><span>Anterior, edición del 13 de diciembre</span><b>Redujimos un 67 % el consumo de tokens de un agente de código sin tocar el prompt</b></a>
+      <a class="siguiente" href="2026-12-14-ai-hulud-campana-maliciosa-activa-dirigida-a-agentes.html"><span>Siguiente, edición del 14 de diciembre</span><b>AI Hulud: Campaña maliciosa activa dirigida a agentes de IA en expansión</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

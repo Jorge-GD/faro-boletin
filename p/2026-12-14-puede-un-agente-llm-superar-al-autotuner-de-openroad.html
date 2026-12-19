@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Puede un agente LLM superar al AutoTuner de OpenROAD? Medición comparativa. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a6e9805111ee" data-version="1" data-id="a6e9805111ee" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">11</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 11 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">¿Puede un agente LLM superar al AutoTuner de OpenROAD? Medición comparativa</h1>
+      <p class="titulo-original" lang="en">Does an LLM agent beat OpenROAD&#x27;s AutoTuner? I measured it</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/simonzhao/does-an-llm-agent-beat-openroads-autotuner-i-measured-it-1h61">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="a6e9805111ee" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a6e9805111ee" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a6e9805111ee" data-titulo="¿Puede un agente LLM superar al AutoTuner de OpenROAD? Medición comparativa" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-puede-un-agente-llm-superar-al-autotuner-de-openroad">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>80 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un flujo de diseño de chips tiene decenas de ajustes configurables que afectan la velocidad y el área. En un bloque real, cada ejecución toma horas. El desafío no es solo encontrar un buen resultado, sino encontrarlo en la menor cantidad de ejecuciones posible.</p>
+<p>OpenROAD-flow-scripts incluye AutoTuner, un ajustador integrado que aprende de la puntuación de cada ejecución. Sin embargo, nunca analiza <em>por qué</em> una ejecución fue buena o mala. Trabajos recientes, como ORFS-agent, afirman que los agentes LLM pueden superar a los ajustadores clásicos porque pueden leer logs y razonar sobre métricas. El autor quería poner a prueba esa afirmación bajo un entorno controlado y justo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Diseño y puntuación</h3>
+<p>El benchmark utilizó el diseño <strong>gcd</strong> en el proceso <strong>SkyWater 130 nm</strong> (sky130hd), ejecutado mediante OpenROAD-flow-scripts en Docker. Una ejecución completa toma unos <strong>50 segundos</strong> en un PC de <strong>8</strong> núcleos. Se ajustaron tres parámetros:</p>
+<ul class="lista">
+<li><strong>Utilización del núcleo</strong>: 20–50 %</li>
+<li><strong>Margen de densidad de colocación</strong> (PLACE_DENSITY_LB_ADDON): 0.0–0.2</li>
+<li><strong>Objetivo de reloj</strong>: 0.8–5.0 ns</li>
+</ul>
+<p>La puntuación es la predeterminada de AutoTuner: período de reloj efectivo × <strong>100</strong>, más una penalización por errores de enrutamiento. Menor es mejor. Los ajustes por defecto del diseño puntúan <strong>231.17</strong>.</p>
+<h3>Métodos comparados</h3>
+<p>Cada ensayo recibe <strong>20</strong> ejecuciones (incluidas las fallidas), como máximo <strong>2</strong> a la vez. Tres ensayos por método. Los cuatro métodos son:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Método</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Qwen3.6 27B</strong></td>
+<td>Agente LLM de pesos abiertos vía OpenRouter</td>
+</tr>
+<tr>
+<td><strong>gpt-oss-120b</strong></td>
+<td>Agente LLM de pesos abiertos vía OpenRouter</td>
+</tr>
+<tr>
+<td><strong>AutoTuner</strong></td>
+<td>Ajustador integrado de ORFS con algoritmo de búsqueda predeterminado</td>
+</tr>
+<tr>
+<td><strong>Búsqueda aleatoria</strong></td>
+<td>Ajustes aleatorios dentro de los mismos rangos</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Arquitectura del agente</h3>
+<p>Los agentes nunca tocan el flujo directamente. Interactúan a través de un servidor <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> con seis herramientas: <code>describe_task</code>, <code>run_flow</code>, <code>wait_for_runs</code>, <code>get_metrics</code>, <code>read_log</code> y <code>list_runs</code>. El servidor valida cada ajuste, aplica el presupuesto y rechaza llamadas incorrectas con errores legibles. Ambos modelos reciben el mismo <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">prompt de sistema</button>, que explica las herramientas pero no da pistas sobre buenos ajustes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Método</th>
+<th>Mediana mejor puntuación</th>
+<th>Mejor que defaults</th>
+<th>Mejor ensayo</th>
+<th>Peor ensayo</th>
+<th>Coste del modelo por ensayo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agente Qwen3.6 27B</td>
+<td>225.51</td>
+<td>2.45 %</td>
+<td>224.54</td>
+<td>226.22</td>
+<td>unos $0.05</td>
+</tr>
+<tr>
+<td>Agente gpt-oss-120b</td>
+<td>226.31</td>
+<td>2.10 %</td>
+<td>226.25</td>
+<td>227.67</td>
+<td>menos de $0.01</td>
+</tr>
+<tr>
+<td>AutoTuner</td>
+<td>227.67</td>
+<td>1.51 %</td>
+<td>224.41</td>
+<td>229.69</td>
+<td>ninguno</td>
+</tr>
+<tr>
+<td>Búsqueda aleatoria</td>
+<td>227.92</td>
+<td>1.41 %</td>
+<td>225.05</td>
+<td>228.43</td>
+<td>ninguno</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Hallazgos clave</h3>
+<ul class="lista">
+<li><strong>Los agentes llegaron más rápido a una buena respuesta.</strong> Cada agente gastó su primera ejecución con los ajustes por defecto del diseño. AutoTuner y la búsqueda aleatoria partieron de ajustes aleatorios con puntuación de 330–360, desperdiciando ejecuciones iniciales subiendo de vuelta hacia los defaults. Tras 10 ejecuciones, el mejor resultado típico de los agentes fue 227.7–228.1, frente a 229.7 para AutoTuner y 230.8 para la búsqueda aleatoria.</li>
+<li><strong>Los agentes fueron más consistentes.</strong> Los seis ensayos de los agentes terminaron entre 224.5 y 227.7. Los tres ensayos de AutoTuner oscilaron entre 224.4 y 229.7.</li>
+<li><strong>AutoTuner encontró el único mejor resultado.</strong> La mejor puntuación del experimento, 224.41, provino de AutoTuner. Los agentes fueron más estables pero no mejores encontrando el óptimo absoluto.</li>
+<li><strong>Se encontró un efecto real.</strong> Relajar el objetivo de reloj desde el valor por defecto de 1.1 ns hasta unos 1.5 ns produjo un diseño más rápido. Un objetivo inalcanzable causa sobreoptimización y peores resultados.</li>
+</ul>
+<h3>Dónde los agentes fueron débiles</h3>
+<ul class="lista">
+<li><strong>Contaron historias confiadas sobre ruido.</strong> Un ensayo de Qwen concluyó que existía un punto óptimo estrecho alrededor de 0.88 ns. Otros se fijaron en 1.5 ns. Estos producen períodos de reloj efectivo con menos de un 1 % de diferencia. Cada modelo explicó el ruido como si fuera una ley.</li>
+<li><strong>No entendieron el margen de densidad.</strong> gpt-oss escribió "Podría afectar. No seguro." Ambos modelos concluyeron que no ayudaba, y solo dos de seis mejores ejecuciones de los agentes lo utilizaron.</li>
+<li><strong>Apenas usaron los logs.</strong> gpt-oss leyó un log una sola vez, tras una ejecución fallida, y pidió el final de la salida completa de compilación, que solo contenía un stack trace de Tcl, no la causa real.</li>
+</ul>
+<h3>Problemas encontrados por el autor</h3>
+<ul class="lista">
+<li>Ajustar PLACE_DENSITY directamente causó que el 30 % de las ejecuciones de búsqueda aleatoria fallaran. Cambiar al ajuste de margen redujo los fallos al 3 %.</li>
+<li>El rango inicial de reloj (0.7–1.3× el valor por defecto de 1.1 ns) era inalcanzable porque el diseño en realidad funciona a unos 2.3 ns.</li>
+<li>AutoTuner interpreta el "paso 0" como continuo para ajustes decimales pero constante para ajustes de número entero, lo que podría congelar la utilización del núcleo en 20 % sin que nadie lo note.</li>
+<li>AutoTuner puede repetirse entre ensayos sin una semilla separada por ensayo.</li>
+<li>La opción <code>--work-dir</code> de AutoTuner rompe sus propias métricas, haciendo que cada ejecución puntúe un marcador de posición de 9e+99.</li>
+</ul>
+<h3>Limitaciones</h3>
+<p>Se trata de un solo diseño diminuto con alrededor de un 2 % de margen de mejora, tres ensayos por método, una puntuación y un flujo de código abierto. La ventaja de los agentes a 10 ejecuciones es consistente. Su ventaja tras 20 ejecuciones es sugerente, no probada, porque los rangos de los ensayos se solapan. Una diferencia no controlada: los agentes podían ver los ajustes por defecto y partieron de ahí, mientras que AutoTuner y la búsqueda aleatoria partieron de puntos aleatorios.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este benchmark proporciona una comparación reproducible y justa entre agentes LLM y ajustadores clásicos en optimización de diseño de chips. El código y los resultados brutos están en GitHub en <code>simon-zhao-dev/orfs-agent-bench</code>, con datos sin procesar y transcripciones en <code>results/exp1-gcd/</code>.</p>
+<p>El autor planea probar un diseño más grande donde los ajustes importen más y cada ejecución sea lo suficientemente costosa como para que necesitar menos ejecuciones realmente compensa. Más ensayos, una segunda puntuación (área mínima cumpliendo timing), apuntar al agente al log de la etapa fallida en lugar de la salida completa de compilación, y darle una memoria corta de diseños anteriores son los siguientes pasos planificados.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio</strong> desde <code>simon-zhao-dev/orfs-agent-bench</code> en GitHub.</li>
+<li><strong>Inspecciona los resultados brutos</strong> en <code>results/exp1-gcd/</code> — cada ejecución, cada llamada rechazada y cada <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> están en un archivo de log por ensayo.</li>
+<li><strong>Lee las transcripciones de los agentes</strong> para ver cómo Qwen3.6 27B y gpt-oss-120b razonaron sobre los ajustes, cuándo leyeron logs y dónde sacaron conclusiones erróneas.</li>
+<li><strong>Configura OpenROAD-flow-scripts en Docker</strong> con el diseño gcd en sky130hd. Una ejecución completa toma unos 50 segundos en una máquina de 8 núcleos.</li>
+<li><strong>Ejecuta AutoTuner</strong> con los mismos tres ajustes (utilización del núcleo 20–50 %, PLACE_DENSITY_LB_ADDON 0.0–0.2, objetivo de reloj 0.8–5.0 ns) y 20 ejecuciones por ensayo. Asegúrate de establecer una semilla separada por ensayo para evitar repeticiones.</li>
+<li><strong>Compara las puntuaciones</strong> contra la línea base de 231.17 y los resultados reportados aquí.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html">Feedback externo para que agentes de código baratos reparen violaciones de reglas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-25-que-mide-realmente-la-mejora-por-skills-auditoria-de.html">Qué mide realmente la mejora por skills: auditoría de SkillsBench a nivel de código fuente</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-tu-escaner-dice-cero-las-notas-de-version-dicen-32-e.html"><span>Anterior, edición del 14 de diciembre</span><b>Tu escáner dice cero, las notas de versión dicen 32: el desfase entre parches MCP y bases de datos de vulnerabilidades</b></a>
+      <a class="siguiente" href="2026-12-14-decidir-si-escanear-no-que-reglas-estudio-de-coste-d.html"><span>Siguiente, edición del 14 de diciembre</span><b>Decidir si escanear, no qué reglas: estudio de coste de análisis estático selectivo con LLM en CI</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

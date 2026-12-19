@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Checklist de preparación para evaluar agentes: análisis de errores, datasets y readiness. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="6fcd64963ec2" data-version="1" data-id="6fcd64963ec2" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">12</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 12 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Checklist de preparación para evaluar agentes: análisis de errores, datasets y readiness</h1>
+      <p class="titulo-original" lang="en">Agent Evaluation Readiness Checklist</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/agent-evaluation-readiness-checklist">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="6fcd64963ec2" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="6fcd64963ec2" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="6fcd64963ec2" data-titulo="Checklist de preparación para evaluar agentes: análisis de errores, datasets y readiness" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-checklist-de-preparacion-para-evaluar-agentes-analis">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>38 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La evaluación de agentes no es testing tradicional de software. Los agentes producen salidas no deterministas, toman trayectorias variadas para alcanzar objetivos e interactúan con herramientas externas y estado. Una única tasa de aprobación agregada oculta qué capacidades están fallando y por qué.</p>
+<p>Los equipos suelen caer en varias trampas:</p>
+<ul class="lista">
+<li><strong>Construir infraestructura antes de entender los fallos.</strong> Sin revisar manualmente trazas reales, los equipos diseñan sistemas de eval que pasan por alto los modos de fallo reales.</li>
+<li><strong>Criterios de éxito ambiguos.</strong> Tareas como "resume bien este documento" no se pueden calificar de forma consistente. Si dos expertos discrepan sobre aprobado/suspenso, la tarea misma está mal planteada.</li>
+<li><strong>Confundir <button type="button" class="glosario-termino" data-termino="evals" aria-expanded="false">evals</button> de capacidad con evals de regresión.</strong> Las evals de capacidad impulsan el progreso midiendo avances en tareas difíciles. Las evals de regresión protegen el comportamiento existente. Mezclarlas implica o estancamiento o regresiones silenciosas.</li>
+<li><strong>Culpar al agente por bugs de infraestructura.</strong> El equipo de Witan Labs descubrió que un único bug de extracción movió su benchmark del 50 % al 73 %. Los timeouts, las respuestas de API mal formadas y las cachés desactualizadas frecuentemente se disfrazan de fallos de razonamiento.</li>
+<li><strong>Usar métricas genéricas prefabricadas.</strong> Métricas como "utilidad" o "coherencia" generan falsa confianza. Pasan por alto los modos de fallo específicos que importan para tu agente.</li>
+<li><strong>Calificar la ruta en lugar del resultado.</strong> Exigir a los agentes que sigan una secuencia exacta de llamadas a herramientas hace fallar a los agentes que encuentran rutas más inteligentes.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La checklist está organizada en seis fases, cada una construyendo sobre la anterior.</p>
+<h3>Fase 1: Antes de construir evals</h3>
+<p>Dedica 30 minutos a leer trazas reales de agentes antes de construir cualquier infraestructura. Revisa manualmente 20-50 trazas reales para aprender patrones de fallo. Define criterios de éxito inequívocos para una sola tarea. Por ejemplo, en lugar de "resume bien", usa "extrae las 3 acciones principales de esta transcripción de reunión, cada una en menos de 20 palabras con un responsable si se menciona".</p>
+<p>Separa las evals de capacidad de las evals de regresión. Las evals de capacidad responden "¿qué puede hacer?" y empiezan con una tasa de aprobación baja. Las evals de regresión responden "¿sigue funcionando?" y deberían mantener una tasa de aprobación de ~100 %.</p>
+<p>Dedica el 60-80 % del esfuerzo de eval al análisis de errores. Recopila trazas, revísalas con un experto en el dominio, categoriza los fallos en una taxonomía (problemas de prompt, problemas de diseño de herramientas, limitaciones del modelo, fallos de herramientas, vacíos de datos) e itera hasta que no emerjan nuevas categorías. Asigna la propiedad de las evals a un único experto en el dominio. Descarta problemas de infraestructura y de pipeline de datos antes de culpar al agente.</p>
+<h3>Fase 2: Elige tu nivel de evaluación</h3>
+<p>Existen tres niveles:</p>
+<ul class="lista">
+<li><strong>Evals de paso único (run)</strong> comprueban si el agente eligió la herramienta correcta o generó una llamada de API válida. Son las más fáciles de automatizar pero requieren una arquitectura estable.</li>
+<li><strong>Evals de turno completo (trace)</strong> califican una traza completa en tres dimensiones: corrección de la respuesta final, razonabilidad de la trayectoria y cambios de estado (archivos escritos, base de datos actualizada, reunión programada). La mayoría de los equipos deberían empezar aquí.</li>
+<li><strong>Evals de múltiples turnos (thread)</strong> prueban secuencias de conversación con retención de contexto. Son las más difíciles de implementar. Usa testing N-1: toma prefijos reales de conversación y deja que el agente genere solo el turno final.</li>
+</ul>
+<p>Empieza con evals a nivel de traza, luego añade evals a nivel de run y thread según sea necesario.</p>
+<h3>Fase 3: Construcción del dataset</h3>
+<p>Cada tarea debe ser inequívoca con una solución de referencia que demuestre que es resoluble. Prueba tanto casos positivos (el comportamiento debería ocurrir) como negativos (el comportamiento no debería ocurrir). Adapta la estructura del dataset a tu nivel de evaluación. Personaliza los datasets según tu tipo de agente: los agentes de código necesitan suites de test deterministas, los agentes conversacionales necesitan criterios multidimensionales, los agentes de investigación necesitan verificaciones de fundamentación y cobertura.</p>
+<p>Si te falta datos de producción, crea manualmente ~20 ejemplos de entrada que cubran las dimensiones clave de variación. 20-50 ejemplos revisados a mano superan a cientos de ejemplos sintéticos sin verificar. Obtén evals continuas a partir de errores de dogfooding diario, benchmarks externos adaptados y tests de comportamiento escritos a mano. Establece una flywheel de traza-a-dataset para la mejora continua.</p>
+<h3>Fase 4: Diseño de evaluadores</h3>
+<p>Selecciona evaluadores especializados por dimensión de evaluación. Usa por defecto evaluadores basados en código para verificaciones objetivas. Reserva LLM-as-judge para evaluaciones genuinamente subjetivas. El equipo de Witan Labs construyó 5 evaluadores especializados (precisión de contenido, estructura, formato visual, escenarios de fórmulas, calidad de texto), cada uno con umbrales apropiados para su dimensión.</p>
+<p>Distingue <button type="button" class="glosario-termino" data-termino="guardrails" aria-expanded="false">guardrails</button> (verificaciones de seguridad inline, en tiempo de ejecución) de evaluadores (evaluación de calidad asíncrona). Prefiere aprobado/suspenso binario sobre escalas numéricas. Calibra los evaluadores LLM-as-judge empezando con 20+ ejemplos etiquetados, creciendo hacia ~100 para confianza de grado producción. Incluye razonamiento en la salida del juez. Califica el resultado, no la ruta exacta, e incluye crédito parcial por progreso incremental. Usa evaluadores personalizados derivados de tu análisis de errores, no métricas genéricas.</p>
+<h3>Fase 5: Ejecución e iteración</h3>
+<p>Usa evaluación offline, online y ad-hoc de forma conjunta. Ejecuta múltiples ensayos por tarea para tener en cuenta la no determinismo. Calcula intervalos de confianza antes de declarar una mejora. Asegúrate de que cada ensayo se ejecuta en un entorno limpio y aislado sin estado compartido. Etiqueta las evals por categoría de capacidad y rastrea métricas de eficiencia (número de pasos, llamadas a herramientas, latencia) junto con la calidad. Revisa manualmente las trazas de evaluaciones fallidas para verificar la equidad del evaluador. Distingue fallos de tarea (el agente se equivocó) de fallos de evaluación (el evaluador se equivocó).</p>
+<h3>Fase 6: Preparación para producción</h3>
+<p>Promociona las evals de capacidad con tasas de aprobación consistentemente altas hacia tu suite de regresión. Integra las evals de regresión en CI/CD con puertas de calidad automatizadas: usa evaluadores baratos basados en código en CI para cada commit, reserva evaluaciones costosas de LLM-as-judge para preview/producción. Establece evaluaciones online para tráfico de producción. Captura feedback de usuarios. Programa exploración manual regular de trazas de producción. Versiona prompts y definiciones de herramientas. Alimenta los fallos de producción de vuelta en datasets, análisis de errores y mejoras de evals.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La checklist es una guía para profesionales, no un estudio controlado. Varias afirmaciones llevan advertencias importantes:</p>
+<ul class="lista">
+<li><strong>El cambio del 50 % al 73 % en el benchmark</strong> fue una única observación del equipo de Witan Labs al corregir un bug de extracción. Ilustra que los problemas de infraestructura pueden dominar los resultados de eval, pero no es un hallazgo generalizable.</li>
+<li><strong>Aprobado/suspenso binario vs. escalas numéricas:</strong> El artículo señala que investigación reciente sugiere que escalas cortas (0-5) pueden producir una mayor alineación humano-LLM cuando se usa LLM-as-judge específicamente. Lo binario sigue siendo más simple para revisores humanos e iteración más rápida, pero el intercambio no es unidireccional.</li>
+<li><strong>20-50 ejemplos revisados a mano que superan a cientos de sintéticos</strong> se presenta como un consejo práctico, no como un resultado de benchmark. La afirmación subyacente es que la calidad supera a la cantidad, lo cual es razonable pero depende del contexto.</li>
+<li><strong>Testing N-1 para evals de múltiples turnos</strong> evita el error compuesto de simulaciones totalmente sintéticas, pero el artículo no cuantifica cuánto progreso aporta frente a enfoques alternativos.</li>
+<li><strong>Los objetivos de calibración</strong> (20+ ejemplos etiquetados para empezar, ~100 para confianza en producción) se presentan como directrices. El artículo reconoce que los jueces derivan con el tiempo y que ningún juez único es uniformemente fiable en todos los benchmarks.</li>
+<li><strong>La asignación del 60-80 % del esfuerzo al análisis de errores</strong> es una recomendación, no un resultado medido. Refleja el juicio del autor de que entender los fallos antes de automatizar evaluadores es crítico.</li>
+</ul>
+<p>La checklist no proporciona validación estadística de sus recomendaciones. Sintetiza prácticas de LangChain, Witan Labs, Anthropic y otros en un flujo de trabajo estructurado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta checklist es para equipos que construyen agentes de IA que necesitan evaluación sistemática más allá del testing ad-hoc. Se aplica a agentes de código, agentes conversacionales, agentes de investigación y cualquier agente que use herramientas y modifique estado. La checklist está diseñada para adoptarse de forma incremental: elige la sección que coincida con tu etapa actual y expande desde ahí.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p><strong>Objetivo:</strong> Ejecuta tu primera revisión manual de trazas y define una tarea de eval inequívoca.</p>
+<ol class="lista">
+<li>
+<p><strong>Abre las trazas de tu agente</strong> (3 min). Usa LangSmith o tu herramienta de observabilidad de elección. Saca 5-10 trazas recientes de testing o producción.</p>
+</li>
+<li>
+<p><strong>Anota los fallos</strong> (5 min). Para cada traza, nota qué salió mal. Categoriza cada problema: problema de prompt, problema de diseño de herramientas, limitación del modelo, fallo de herramienta o vacío de datos. No precategorices: solo anota lo que ves.</p>
+</li>
+<li>
+<p><strong>Define una tarea de eval</strong> (4 min). Elige la categoría de fallo más común. Escribe una tarea con criterios de éxito inequívocos. Ejemplo: "Extrae las 3 acciones principales de esta transcripción de reunión. Cada una debería tener menos de 20 palabras e incluir un responsable si se menciona." Incluye una solución de referencia que demuestre que la tarea es resoluble.</p>
+</li>
+<li>
+<p><strong>Escribe un evaluador binario</strong> (3 min). Define una verificación aprobado/suspenso para tu tarea. Si la respuesta es objetivamente verificable (coincidencia exacta, ejecución de código, consulta a base de datos), usa un evaluador basado en código. Si es subjetivo, escribe una rúbrica corta para calificación con LLM-as-judge.</p>
+</li>
+</ol>
+<p>Ahora tienes una eval informada por trazas con un criterio de éxito claro y un evaluador. Esta es la semilla de un dataset. Repite el ciclo: revisa más trazas, categoriza fallos, define más tareas y construye evaluadores por dimensión.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html">El estado de la evaluación de IA: modelos, agentes, productos e IA física</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-como-construir-evaluaciones-para-agentes-de-producci.html">Cómo construir evaluaciones para agentes de producción</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-como-construir-evaluaciones-para-agentes-de-producci.html">Cómo construir evaluaciones para agentes de producción</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-18-mentiras-malditas-mentiras-y-benchmarks-de-ia-por-qu.html">Mentiras, malditas mentiras y benchmarks de IA: por qué los rankings públicos engañan</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-18-como-usar-evals-para-que-github-copilot-sea-mas-efec.html">Cómo usar evals para que GitHub Copilot sea más efectivo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-el-firewall-de-paquetes-de-github-ahora-tambien-cubr.html"><span>Anterior, edición del 15 de diciembre</span><b>El firewall de paquetes de GitHub ahora también cubre paquetes Python de PyPI</b></a>
+      <a class="siguiente" href="2026-12-15-deepseek-v4-1-flash-1214-mejoras-en-coding-uso-de-or.html"><span>Siguiente, edición del 15 de diciembre</span><b>DeepSeek V4.1 Flash 1214: mejoras en coding, uso de ordenador y llamadas paralelas a herramientas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

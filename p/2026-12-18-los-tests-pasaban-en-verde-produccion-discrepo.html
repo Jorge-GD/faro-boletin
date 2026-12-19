@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Los tests pasaban en verde. Producción discrepó.. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="27b4f8eac879" data-version="1" data-id="27b4f8eac879" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">7</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 7 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Los tests pasaban en verde. Producción discrepó.</h1>
+      <p class="titulo-original" lang="en">The Test Was Green. Production Disagreed.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/debashish_ghosal/the-test-was-green-production-disagreed-3jgo">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="27b4f8eac879" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="27b4f8eac879" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="27b4f8eac879" data-titulo="Los tests pasaban en verde. Producción discrepó." data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-los-tests-pasaban-en-verde-produccion-discrepo">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Dos cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Una suite de tests pasa. Una prueba de campo sobre la misma build, la misma mañana, falla. Ninguno de los dos resultados es incorrecto. La suite confirma que la lógica funciona bajo sus supuestos. La prueba de campo confirma que el sistema no funciona bajo condiciones reales.</p>
+<p>Esta brecha es donde viven la mayoría de los bugs de agentes, y casi ningún equipo la presupuesta.</p>
+<p>El escenario típico: una suite unitaria mockea un <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> y la llamada tiene éxito. En producción, las credenciales rotan, los scopes difieren, y la petición del agente muere con un 403 que ningún test unitario ha visto nunca. La lógica nunca estuvo mal. El supuesto sí.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Seams: donde los supuestos y la realidad divergen</h3>
+<p>Un <strong>seam</strong> es cualquier punto donde el supuesto de un test puede divergir silenciosamente de la realidad del entorno. La fuente identifica cinco categorías recurrentes de seam:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Seam</th>
+<th>Supuesto de la suite</th>
+<th>Realidad en producción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auth / identidad</strong></td>
+<td>El token mockeado funciona</td>
+<td>Las credenciales rotan, los scopes difieren, las peticiones reciben 403</td>
+</tr>
+<tr>
+<td><strong>Timing</strong></td>
+<td>Sin presión de reloj</td>
+<td>Los reintentos compiten con timeouts compiten con schedulers; los bugs existen solo en la superposición</td>
+</tr>
+<tr>
+<td><strong>Disco y estado</strong></td>
+<td>Fixture limpio al inicio</td>
+<td>El entorno arranca desde un estado que dejó un incidente anterior</td>
+</tr>
+<tr>
+<td><strong>Forma de red</strong></td>
+<td>Localhost, latencia cero</td>
+<td>Latencia real, formas de paquete reales; el comportamiento correcto localmente puede fallar en tránsito</td>
+</tr>
+<tr>
+<td><strong>Config drift</strong></td>
+<td>Lee la config de test</td>
+<td>Lee una config editada a mano a las 2 AM hace tres meses</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ninguno de estos es un error de lógica. En cada caso la suite está en verde porque responde una pregunta más estrecha que la que hace producción.</p>
+<h3>Por qué más tests unitarios no ayudan</h3>
+<p>El instinto tras un incidente de CI en verde y producción en rojo es añadir tests. Esto está mayormente equivocado. No puedes testear un seam con los mismos supuestos que hicieron el seam invisible. Añadir cien tests más dentro de los mismos mocks produce cien verdes más sobre un mundo más estrecho, mientras el bug de producción se sitúa fuera de todos ellos.</p>
+<p>La solución es <strong>testear el seam en sí mismo</strong>: integración contra servicios reales, ejecuciones de campo contra el despliegue real, escenarios que arrancan desde estado sucio, usan credenciales reales, corren sobre la red real, y se les permite fallar estruendosamente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>El patrón de las tablas de issues encontrados</h3>
+<p>El autor de la fuente mantiene informes de pruebas de campo con una tabla por caso. La columna más valiosa no es la columna de pass sino la columna de <strong>found-issue</strong> — casos donde la ejecución en entorno real sacó a la luz algo que ninguna capa superior detectó.</p>
+<p>A lo largo de las releases, el patrón es consistente: cada issue encontrado era un seam. Ni una sola vez fue "la función calculó la respuesta equivocada." Cada instancia fue "la función estaba bien y el mundo era diferente a lo que asumimos."</p>
+<h3>Limitaciones honestas</h3>
+<ul class="lista">
+<li><strong>Las pruebas de campo son lentas, manuales y por muestreo.</strong> Capturan los seams que casualmente cruzan, no todos los seams.</li>
+<li><strong>El estado es una instantánea.</strong> El entorno desde el que arrancan y la red sobre la que corren reflejan solo las condiciones de hoy.</li>
+<li><strong>No reemplazan la suite.</strong> Los tests unitarios capturan errores de lógica de forma fiable; las ejecuciones de campo serían deficientes en eso.</li>
+</ul>
+<p>Las dos capas responden preguntas diferentes. Tratar cualquiera de las dos como suficiente es el error.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El pipeline que gana confianza es aquel donde ambas capas corren, a cada una se le permite discrepar de la otra, y la discrepancia misma se trata como el producto. El output más valioso de un proceso de release no es un pass rate — es un artefacto que descubre repetidamente la diferencia entre lo que se asumió y lo que es cierto.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Elige una categoría de seam</strong> de la tabla anterior (auth, timing, state, network, o config).</li>
+<li><strong>Encuentra un test unitario</strong> que cubra la ruta lógica de ese seam. Anota qué supuesto codifica (token mockeado, estado limpio, latencia cero, etc.).</li>
+<li><strong>Escribe un único escenario de integración o de campo</strong> que reemplace el supuesto por la realidad: usa credenciales reales, arranca desde estado sucio, o corre contra la red real.</li>
+<li><strong>Ejecútalo.</strong> Si falla, has encontrado un bug de seam antes de que producción lo hiciera. Si pasa, has confirmado que el supuesto se sostiene — lo cual también es información útil.</li>
+<li><strong>Registra el resultado</strong> en una tabla de found-issue. Con el tiempo, el patrón de qué seams producen fallos te dirá dónde invertir esfuerzo de testing a continuación.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-goodcodebench-evaluar-la-mantenibilidad-de-agentes-c.html">GoodCodeBench: evaluar la mantenibilidad de agentes con revisiones de código reales</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-17-pruebas-de-simulacion-determinista.html">Pruebas de simulación determinista</a> <span class="rotulo">Esta pieza la contradice. Sin revisar.</span></li>
+          <li><a href="2026-12-14-evaluacion-de-generacion-de-tests-con-llm-bajo-cambi.html">Evaluación de generación de tests con LLM bajo cambios atómicos de código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-mapeando-el-ecosistema-de-evaluacion-de-ia-experienc.html"><span>Anterior, edición del 18 de diciembre</span><b>Mapeando el ecosistema de evaluación de IA: experiencia, acceso y apertura</b></a>
+      <a class="siguiente" href="2026-12-18-mistral-5-lanzamiento-de-flash-y-nano-con-contexto-d.html"><span>Siguiente, edición del 18 de diciembre</span><b>Mistral 5: lanzamiento de Flash y Nano con contexto de 1M de tokens</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

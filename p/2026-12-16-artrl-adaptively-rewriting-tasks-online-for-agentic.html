@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="ffdcfee4e9c7" data-version="1" data-id="ffdcfee4e9c7" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">47</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 47 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</h1>
+      <p class="titulo-original" lang="en">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.21970">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="ffdcfee4e9c7" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="ffdcfee4e9c7" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="ffdcfee4e9c7" data-titulo="ArtRL: Adaptively Rewriting Tasks Online for Agentic RL" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-artrl-adaptively-rewriting-tasks-online-for-agentic">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>615 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El aprendizaje por refuerzo en tareas agénticas de largo horizonte —como operar un terminal para construir, depurar y desplegar software— se ha convertido en una etapa central del entrenamiento de LLMs. Cada tarea de entrenamiento empaqueta un entorno, una instrucción, un verificador y una solución de referencia. Una tarea aporta señal de aprendizaje solo cuando los intentos de la política quedan divididos: algunos pasan y otros fallan.</p>
+<p>A medida que la política mejora durante el entrenamiento, una proporción creciente del conjunto fijo de entrenamiento se resuelve trivialmente en cada intento. Esas tareas no generan gradiente. Mientras tanto, las tareas que quedan muy por encima del alcance de la política también fallan en cada intento y no aportan señal. El rendimiento se estanca porque el conjunto efectivo de entrenamiento se encoge por ambos extremos.</p>
+<p>El filtrado y la reordenación pueden exprimir más valor de un conjunto fijo, pero no pueden remodelar las tareas mismas. Ni rescatan tareas rotas o demasiado difíciles ni añaden dificultad que el conjunto no contiene. Las tareas más duras del conjunto limitan hasta dónde el entrenamiento puede empujar a la política. El defecto más profundo es que la calibración es relativa a un aprendiz que se mueve: un conjunto de tareas ajustado en el lanzamiento queda obsoleto a medida que la política mejora.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>ArtRL mantiene cada tarea cerca del límite de la capacidad de la política reescribiéndola en línea siempre que su grupo no aporta gradiente. Cuando todos los rollouts de una tarea fallan o todos los rollouts tienen éxito, ArtRL envía una señal de reescritura que contiene la tarea, una dirección (más difícil o más fácil) y las trazas completas de rollout del grupo. Un agente de codificación reescribe entonces la tarea editando libremente su instrucción, su entorno, su solución de referencia y su verificador. La nueva tarea sustituye a la anterior en el conjunto de entrenamiento, manteniendo su tamaño fijo.</p>
+<p>Cuatro diseños abordan los retos de la creación de tareas en línea:</p>
+<p><strong>Reescritura de tareas guiada por trazas.</strong> Los rollouts transportan retroalimentación textual rica incluso cuando no generan gradiente. Si todos los intentos fallan, el agente de codificación detecta dónde se atascan las trazas y añade orientación dirigida en la instrucción o soporte adicional al entorno. Si todos los intentos pasan, observa cómo la política resuelve la tarea y añade un requisito basado en un comportamiento real de software o una cadena de pasos interdependientes, haciendo la tarea más difícil.</p>
+<p><strong>Memoria de tareas de dos niveles.</strong> El sistema registra el historial de revisiones de cada tarea (memoria de linaje) y los resultados de la política en otras tareas (memoria de pares). Esto calibra la dificultad de cada revisión a la capacidad actual de la política, evitando ediciones demasiado pequeñas o demasiado grandes.</p>
+<p><strong>Verificación desacoplada.</strong> Un segundo agente escribe el verificador sin ver la solución de referencia. Esto asegura que el verificador comprueba lo que pide la instrucción, y no cómo lo hace una solución concreta, manteniendo cada reescritura correctamente evaluada.</p>
+<p><strong>Refresco asíncrono de tareas.</strong> El bucle de reescritura se ejecuta en paralelo a un motor de RL estándar, sin añadir tiempo de reloj real al entrenamiento. El coste adicional de inferencia se estima en solo un ~5 % de los costes de GPU y sandbox del entrenamiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>ArtRL se evaluó sobre tres políticas Qwen3.5 post-entrenadas usando solo RL (sin SFT) con únicamente 1.235 tareas semilla filtradas de CalibForge.</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Base</th>
+<th>RL con tareas fijas</th>
+<th>ArtRL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.5-9B</td>
+<td>22,2 %</td>
+<td>31,0 %</td>
+<td>40,2 %</td>
+</tr>
+<tr>
+<td>Qwen3.5-35B-A3B</td>
+<td>31,7 %</td>
+<td>39,6 %</td>
+<td>46,1 %</td>
+</tr>
+<tr>
+<td>Qwen3.5-122B-A10B</td>
+<td>42,9 %</td>
+<td>50,8 %</td>
+<td>56,0 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>En Qwen3.5-9B, ArtRL más que duplica la ganancia del RL con tareas fijas y logra más de 4× la ganancia de Tmax-9B, un agente open-source entrenado con 15K tareas (26,5 %). ArtRL también permite que un modelo más pequeño supere a uno más grande: ArtRL 9B (40,2 %) supera al modelo base 35B-A3B (31,7 %).</p>
+<p>Detalles de letra pequeña clave:</p>
+<ul class="lista">
+<li>El modelo 122B-A10B se entrenó durante solo 200 pasos debido a restricciones de presupuesto de cómputo.</li>
+<li>El RL con tareas fijas del 35B-A3B alcanza su pico en el paso 150 y luego declina, mientras que ArtRL sigue subiendo.</li>
+<li>Las ganancias se transfieren a benchmarks de codificación reservados (SWE-bench Pro V2), flujos de trabajo empresariales (AutomationBench) y harnesses de agentes no vistos.</li>
+<li>ArtRL muestra menos reward hacking que todas las líneas base en Impossible-LiveCodeBench.</li>
+<li>El agente de codificación por defecto para la reescritura de tareas es Claude Opus 5.5 en Claude Code.</li>
+<li>Hacer una tarea más fácil es sencillo; hacerla más difícil es difícil. Varias estrategias probadas (calibrar las reescrituras antes del entrenamiento, detallar soluciones completas) no ayudaron.</li>
+<li>El contexto asimétrico —donde el autor de la tarea ve las trazas de rollout y los resultados del entrenamiento que la política no ve— habilita fundamentalmente el enfoque.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>ArtRL convierte los datos de entrenamiento de una entrada fija en una parte viva del bucle de aprendizaje. Es aplicable a cualquier entorno de RL agéntico donde las tareas sean ejecutables y verificables, y donde la capacidad de la política evolucione durante el entrenamiento. El framework es agnóstico del modelo y del <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>.</p>
+<p>Los autores lo presentan como un paso concreto hacia la auto-mejora recursiva: los agentes de IA reescriben las tareas que entrenan a otros agentes de IA a medida que avanzan las ejecuciones de entrenamiento. Las direcciones futuras incluyen usar rollouts en línea para dirigir la asignación de crédito, funciones de recompensa dinámicas e incluso cambios en el algoritmo de actualización de gradiente.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Prepara un conjunto pequeño de tareas.</strong> Empieza con 10–20 tareas ejecutables (entorno + instrucción + verificador + solución de referencia) en distintos niveles de dificultad para tu agente objetivo.</li>
+<li><strong>Ejecuta un bucle de RL corto.</strong> Entrena con estimación de ventaja relativa al grupo (p. ej., 12 intentos por tarea, recompensa binaria). Vigila las tasas de paso por tarea.</li>
+<li><strong>Detecta tareas muertas.</strong> Marca toda tarea donde todos los intentos pasen o todos fallen dentro de un grupo: esas generan ventaja cero y ningún gradiente.</li>
+<li><strong>Reescribe manualmente una tarea muerta.</strong> Lee las trazas de rollout. Si todos los intentos fallaron, añade una pista a la instrucción o un archivo de ayuda al entorno. Si todos pasaron, añade un paso interdependiente o un requisito de dominio real.</li>
+<li><strong>Verifica la reescritura.</strong> Pide a un agente separado (o a un prompt nuevo) que escriba un verificador que compruebe el objetivo de la instrucción sin ver la solución de referencia. Confirma que la solución de referencia sigue pasando.</li>
+<li><strong>Vuelve a ejecutar RL sobre la tarea reescrita.</strong> Comprueba que la nueva tarea produce un grupo mixto (algunos pasan, otros fallan), restaurando la señal de aprendizaje.</li>
+<li><strong>Mide el efecto.</strong> Compara la cobertura global de tareas y la tasa de éxito antes y después de la reescritura, incluso habiendo cambiado solo unas pocas tareas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-evohint-pistas-entrenables-que-evolucionan-con-el-ar.html">EvoHint: pistas entrenables que evolucionan con el arnés del agente</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-sens-auto-evolucion-de-llms-mediante-sintesis-dirigi.html">SENS: auto-evolución de LLMs mediante síntesis dirigida por necesidades detectadas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-dige-destilacion-on-policy-con-granularidad-desacopl.html">DIGE: destilación on-policy con granularidad desacoplada para tareas de razonamiento</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-escalado-de-kimi-k3-1-pro-en-amd-mi355x-con-inferenc.html"><span>Anterior, edición del 16 de diciembre</span><b>Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM</b></a>
+      <a class="siguiente" href="2026-12-18-deepmind-presenta-gemini-live-1-y-gemini-live-duplex.html"><span>Siguiente, edición del 18 de diciembre</span><b>DeepMind presenta Gemini Live 1 y Gemini Live Duplex 1 para conversaciones naturales</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

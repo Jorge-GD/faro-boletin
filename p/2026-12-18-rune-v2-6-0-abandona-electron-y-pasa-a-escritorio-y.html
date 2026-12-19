@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rune v2.6.0 abandona Electron y pasa a escritorio y web nativo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="883d468a9108" data-version="1" data-id="883d468a9108" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">28</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 28 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Rune v2.6.0 abandona Electron y pasa a escritorio y web nativo</h1>
+      <p class="titulo-original" lang="en">Goodbye Electron: Native desktop and web on Rune</p>
+      <div class="acciones">
+  <a class="boton" href="https://opencode.ai/changelog/v2.6.0">Original en opencode.ai</a>
+  <button type="button" class="boton" data-fav="883d468a9108" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="883d468a9108" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="883d468a9108" data-titulo="Rune v2.6.0 abandona Electron y pasa a escritorio y web nativo" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-rune-v2-6-0-abandona-electron-y-pasa-a-escritorio-y">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>203 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las aplicaciones de escritorio basadas en Electron arrastran una sobrecarga significativa. Cada lanzamiento inicia una instancia completa de Chromium, inflando la huella de memoria y ralentizando el arranque. Para una herramienta de desarrollo que también funciona en la terminal y en el navegador, mantener tres stacks de UI separados multiplica la carga de mantenimiento e introduce errores específicos de plataforma.</p>
+<p>Las sesiones largas de IA agravan el problema. Sin gestión automática de contexto, las sesiones crecen hasta volverse lentas y costosas. Los modelos Claude con ventanas de contexto de 1M compactaban cerca de 850k <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, muy por detrás del valor por defecto de Anthropic de 367k. Los modelos GPT con claves de API directas carecían de alineación con la ventana de 500k de Codex. Los usuarios no tenían una forma integrada de controlar cuándo se activa la compactación.</p>
+<p>Los autores de plugins se enfrentaban a una barrera de paso de compilación. Los plugins GUI requerían compilación y un runtime específico, lo que dificultaba la experimentación rápida. El contrato de plugins existente funcionaba para plugins de servidor y TUI, pero no para extensiones GUI ligeras.</p>
+<p>Las actualizaciones de escritorio volvían a descargar el binario completo de la aplicación en cada lanzamiento, desperdiciando ancho de banda y tiempo. La gestión de pestañas carecía de funciones básicas de ventanas como separación, restauración de ventanas cerradas y recuperación de borradores.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Runtime nativo: Rune sustituye a Electron</h3>
+<p>El escritorio y la Web UI integrada ahora funcionan sobre Rune, un runtime nativo basado en Rust. Esto elimina Chromium en el arranque, reduciendo la memoria de CPU hasta 40 MB y la de GPU a 90 MB según lo medido en el Administrador de tareas de Windows. El arranque es hasta 100× más rápido. Los instaladores son hasta un 40 % más pequeños. La misma aplicación sigue disponible en el navegador. La migración desde v2.5.1 es automática.</p>
+<h3>Plugins GUI en Psychoscript</h3>
+<p>Los plugins GUI ahora usan archivos JavaScript (<code>.js</code>) sin más con un manifiesto <code>plugin.toml</code>. No se requiere ningún paso de compilación. Estos plugins funcionan sobre el mismo contrato que los plugins integrados de navegador, terminal y revisión. Instala con <code>opencode plugin add</code>, aprueba los permisos y recarga en vivo con <code>--plugin-hot</code>. Las importaciones pasan de <code>@opencode/plugin/gui*</code> a <code>@opencode/plugin/gui-experimental/*</code>. El endpoint <code>GET /api/plugin/gui</code> ahora devuelve rutas locales en lugar de código, por lo que los plugins GUI se cargan solo desde el sidecar local.</p>
+<h3>Compactación automática de contexto</h3>
+<p>Los modelos Claude por encima de 432k ahora se limitan a 432.000 tokens en todos los proveedores. Los modelos Claude con contexto de 1M se auto-compactan cerca de 367k tokens, alineándose con el valor por defecto de Anthropic en lugar del umbral anterior de 850k. Con claves de API directas de OpenAI, GPT-6.1+ Sol y Terra se limitan a 500.000 tokens de entrada (alineándose con el valor por defecto de Codex). Los modelos Sol y Terra más antiguos se limitan a 272.000. Los usuarios pueden desactivarlo con <code>-opencode.provider.claude-context-caps</code> o <code>-opencode.provider.openai-context-caps</code> en plugins, o configurar <code>limit.context</code>.</p>
+<h3>Anidamiento de subagentes de dos niveles</h3>
+<p>Los <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> ahora pueden delegar en sus propios subagentes por defecto. La profundidad de anidamiento se eleva de 1 a 2. El agente general tiene permitido generar subagentes hijos. Las sesiones locales pueden crear y enviar mensajes a otras sesiones directamente sin activar ningún flag.</p>
+<h3>Navegación y gestión de pestañas rediseñadas</h3>
+<p>Las pestañas superiores siguen siendo el layout por defecto. Un layout de Navegación simplificado sustituye a la barra lateral heredada y a la vista de Inbox. Los usuarios alternan entre Pestañas (Superior o Lateral) y la nueva lista de Barra lateral (Fijadas y Recientes) en Ajustes → Preferencias. En modo Pestañas, cualquier pestaña puede arrastrarse fuera de la tira hacia su propia ventana o soltarse en otra ventana. Las ventanas cerradas pueden restaurarse desde el toast de Deshacer. Las pestañas de borrador cerradas con adjuntos pueden reabrirse hasta 7 días después con Cmd/Ctrl+Shift+T.</p>
+<h3>Generación de imágenes más rica y progreso de vídeo en vivo</h3>
+<p>La herramienta <code>generate_image</code> ahora acepta hasta 16 imágenes de referencia (antes 8), más opciones de relación de aspecto y resolución (1K, 2K, 4K). Cada imagen devuelta se conserva en lugar de solo la primera. Los renders activos transmiten progreso en vivo en el compositor de la TUI (ctrl+d para cancelar) y en la cápsula de actividad del escritorio.</p>
+<h3>Actualizaciones delta y soporte de plataformas</h3>
+<p>Las actualizaciones de escritorio aplican deltas binarios verificados en lugar de volver a descargar la aplicación completa. Los AppImages de Linux con escritura y las instalaciones <code>.tar.zst</code> descomprimidas se actualizan en el sitio. Las compilaciones de Linux tienen como objetivo glibc 2.31. Nix gana un paquete nativo de escritorio. El escritorio requiere macOS 13.0+, Windows 10 1803+ o Linux glibc 2.31+.</p>
+<h3>Sandbox del navegador y reproducción de medios</h3>
+<p>El navegador integrado funciona en un sandbox aislado con reproducción H.264, AAC y HEVC en macOS, Windows y Linux. Importa las cookies de Electron en el primer inicio. Las pestañas con audio muestran un icono de altavoz con silenciado de un clic. Las páginas abiertas por el agente empiezan silenciadas por defecto.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Declaraciones de rendimiento</h3>
+<p>El arranque 100× más rápido, 40 MB de CPU, 90 MB de GPU e instaladores un 40 % más pequeños se declaran como cifras medidas. Las cifras de 40 MB de CPU y 90 MB de GPU proceden específicamente del Administrador de tareas de Windows. La declaración de 100× se aplica a la velocidad de arranque.</p>
+<h3>Umbrales de compactación de contexto</h3>
+<p>El punto de compactación de 367k tokens para modelos Claude con contexto de 1M coincide con el valor por defecto de Anthropic. El umbral anterior era 850k. Los modelos Claude por encima de 432k se limitan a 432.000 tokens en todos los proveedores, incluidas las suscripciones Claude Agent. GPT-6.1+ Sol y Terra con claves de API directas de OpenAI se limitan a 500.000 tokens de entrada. Las tarifas de API de contexto largo siguen aplicándose por encima de 272k.</p>
+<h3>Cambios incompatibles</h3>
+<ul class="lista">
+<li>Los plugins GUI deben migrar a Psychoscript. Los puntos de entrada de servidor y TUI siguen funcionando sin cambios.</li>
+<li>El canal beta de escritorio se retira. Solo OpenCode (última) y OpenCode Dev (dev) publican.</li>
+<li>Se eliminan la barra lateral heredada, el layout de Inbox, los antiguos grupos de pestañas y los antiguos ajustes de organizar/agrupar pestañas.</li>
+<li>Los enlaces web se abren en el navegador predeterminado del SO por defecto. Mantén Shift o haz clic derecho para abrir en el navegador integrado de OpenCode.</li>
+<li>La Web UI integrada requiere WebAssembly JSPI: Chrome o Edge 137+, Firefox 153+, Safari 27+ o iOS/iPadOS 27+.</li>
+<li>Las cookies <code>opencode_session</code> ya no se emiten. Las sesiones del navegador deben volver a emparejarse.</li>
+<li>El instalador rechaza CPUs Linux x64 sin SSE4.2+POPCNT y Macs Intel sin AVX.</li>
+<li>Las migraciones de SQLite son solo hacia adelante.</li>
+<li>Se eliminan varias variables de entorno de escritorio, incluyendo <code>OPENCODE_DESKTOP_DISABLE_PROTOCOL_REGISTRATION</code> y <code>OPENCODE_DESKTOP_USER_DATA</code>.</li>
+</ul>
+<h3>Limitación de Nix</h3>
+<p>El paquete Nix flake <code>opencode</code> se compila temporalmente con <code>--skip-web-ui</code> hasta que una derivación dedicada compile el bundle de WebAssembly en Rust. Las compilaciones estándar de CLI (npm, Homebrew, AUR, script de instalación, Escritorio) siguen incluyendo la Web UI.</p>
+<h3>Descarga del motor del navegador</h3>
+<p>Cuando el navegador está habilitado, el escritorio descarga un motor de navegador de ~134–186 MB en segundo poco después del lanzamiento. Esto se pausa en conexiones con consumo medido o de bajo consumo en Windows y macOS, pero no en Linux. Deshabilitar el navegador omite la descarga.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta versión está dirigida a equipos que usan OpenCode Desktop para desarrollo asistido por IA diario y quieren un arranque más rápido, menor uso de recursos y gestión automática de contexto. Los autores de plugins se benefician de los plugins Psychoscript sin compilación. Los usuarios en sesiones largas se benefician de una compactación que se activa antes, reduciendo coste y latencia. La separación de pestañas y las mejoras de gestión de ventanas sirven a usuarios avanzados que manejan muchas sesiones.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Actualiza a v2.6.0.</strong> Ejecuta el instalador estándar o actualiza a través de tu gestor de paquetes. La migración desde v2.5.1 es automática.</p>
+</li>
+<li>
+<p><strong>Mide el uso de recursos.</strong> Abre el Administrador de tareas de Windows (o Monitor de Actividad en macOS) y comprueba la memoria de CPU y GPU de OpenCode Desktop. Verifica que se sitúa cerca de la línea base declarada de 40 MB de CPU / 90 MB de GPU.</p>
+</li>
+<li>
+<p><strong>Prueba la separación de pestañas.</strong> En modo Pestañas, arrastra cualquier pestaña fuera de la tira hacia una nueva ventana. Cierra esa ventana y luego usa el toast de Deshacer para restaurarla. Pulsa Cmd/Ctrl+Shift+T para reabrir una pestaña de borrador cerrada.</p>
+</li>
+<li>
+<p><strong>Instala un plugin Psychoscript.</strong> Ejecuta <code>opencode plugin add</code> con un archivo <code>.js</code> de plugin simple y un manifiesto <code>plugin.toml</code>. Aprueba los permisos. Modifica el archivo del plugin y verifica que se recarga en vivo con <code>--plugin-hot</code>.</p>
+</li>
+<li>
+<p><strong>Observa la auto-compactación.</strong> Inicia una sesión larga con un modelo Claude de contexto 1M. Supervisa el panel de contexto (rediseñado con un mapa de uso proporcional y una tira de crecimiento). Verifica que la compactación se activa cerca de 367k tokens en lugar de 850k.</p>
+</li>
+<li>
+<p><strong>Genera imágenes con múltiples referencias.</strong> Pasa hasta 16 imágenes de referencia a <code>generate_image</code> con un ajuste de resolución (1K, 2K o 4K). Confirma que se conservan todas las imágenes devueltas, no solo la primera.</p>
+</li>
+<li>
+<p><strong>Prueba el anidamiento de subagentes.</strong> Genera un subagente que a su vez cree un subagente hijo. Verifica que funciona sin activar ningún flag experimental.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-freehand-la-amarga-leccion-llega-a-los-arneses-de-ag.html">Freehand: la amarga lección llega a los arneses de agentes</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-11-minimax-code-ingenieria-del-arnes-para-la-eficiencia.html">MiniMax Code: ingeniería del arnés para la eficiencia de agentes</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html">git-harness: un arnés de agente de código que usa Git como almacén de sesiones</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-github-cli-2-108-tokens-caducables-por-defecto-en-nu.html"><span>Anterior, edición del 18 de diciembre</span><b>GitHub CLI 2.108: tokens caducables por defecto en nuevos inicios de sesión</b></a>
+      <a class="siguiente" href="2026-12-18-como-github-copilot-fusion-elige-modelo-y-otras-preg.html"><span>Siguiente, edición del 18 de diciembre</span><b>Cómo GitHub Copilot Fusion elige modelo y otras preguntas clave del Copilot Day</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

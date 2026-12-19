@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude Code en modo automático: por qué .claudeignore no funciona y cómo bloquearlo de verdad. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 13 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-13" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="44c3cc049f17" data-version="1" data-id="44c3cc049f17" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">2</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 13 de diciembre de 2026</span><span>Pieza 2 de 9</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Claude Code en modo automático: por qué .claudeignore no funciona y cómo bloquearlo de verdad</h1>
+      <p class="titulo-original" lang="en">Claude Code Auto Mode: why .claudeignore fails and how to lock it</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/axrisi/claude-code-auto-mode-why-claudeignore-fails-and-how-to-lock-it-2fl0">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="44c3cc049f17" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="44c3cc049f17" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="44c3cc049f17" data-titulo="Claude Code en modo automático: por qué .claudeignore no funciona y cómo bloquearlo de verdad" data-version="1" data-receta="en-es-c829ffd8" data-slug="2026-12-13-claude-code-en-modo-automatico-por-que-claudeignore">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>36 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-comparativa">
+  <div class="esquema-cabeza"><span class="esquema-sello">Comparativa</span><strong class="esquema-titulo">Protección esperada vs protección real en Claude Code</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 335" role="img" aria-labelledby="esq-a-44c3cc049f17-t esq-a-44c3cc049f17-d">
+    <title id="esq-a-44c3cc049f17-t">Protección esperada vs protección real en Claude Code</title>
+    <desc id="esq-a-44c3cc049f17-d">Tres trampas de configuración expuestas por la captura de pantalla de Josh Centers (dic. 2026)</desc>
+    <rect x="10" y="10" width="212" height="56" class="esq-cab"/>
+    <text x="22" y="33" class="esq-etiq"><tspan x="22" dy="0">Lo que el usuario</tspan><tspan x="22" dy="20">espera</tspan></text>
+    <rect x="238" y="10" width="212" height="56" class="esq-cab esq-destacada"/>
+    <text x="250" y="33" class="esq-etiq"><tspan x="250" dy="0">Lo que ocurre</tspan><tspan x="250" dy="20">realmente</tspan></text>
+    <rect x="10" y="76" width="212" height="75" class="esq-caja"/>
+    <rect x="238" y="76" width="212" height="75" class="esq-caja esq-destacada"/>
+    <text x="22" y="100" class="esq-det"><tspan x="22" dy="0">Claude pide</tspan><tspan x="22" dy="19">confirmación antes de</tspan><tspan x="22" dy="19">leer fuera del proyecto</tspan></text>
+    <text x="250" y="100" class="esq-det"><tspan x="250" dy="0">Modo auto lee sin aviso</tspan><tspan x="250" dy="19">desde la v2.1.339 (dic.</tspan><tspan x="250" dy="19">2026)</tspan></text>
+    <rect x="10" y="161" width="212" height="75" class="esq-caja"/>
+    <rect x="238" y="161" width="212" height="75" class="esq-caja esq-destacada"/>
+    <text x="22" y="185" class="esq-det"><tspan x="22" dy="0">.claudeignore bloquea</tspan><tspan x="22" dy="19">archivos sensibles</tspan></text>
+    <text x="250" y="185" class="esq-det"><tspan x="250" dy="0">.claudeignore no tiene</tspan><tspan x="250" dy="19">ningún efecto</tspan><tspan x="250" dy="19">documentado</tspan></text>
+    <rect x="10" y="246" width="212" height="75" class="esq-caja"/>
+    <rect x="238" y="246" width="212" height="75" class="esq-caja esq-destacada"/>
+    <text x="22" y="270" class="esq-det"><tspan x="22" dy="0">Una ruta con / inicial</tspan><tspan x="22" dy="19">es absoluta en el</tspan><tspan x="22" dy="19">sistema</tspan></text>
+    <text x="250" y="270" class="esq-det"><tspan x="250" dy="0">La barra inicial se</tspan><tspan x="250" dy="19">ancla en ~/.claude, no</tspan><tspan x="250" dy="19">en la raíz</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">Tres trampas de configuración expuestas por la captura de pantalla de Josh Centers (dic. 2026)</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El 10 de diciembre de 2026, el desarrollador @0xSero advirtió a los programadores de código abierto que eliminaran Claude de sus máquinas y rotaran sus contraseñas. El escritor técnico Josh Centers (@jcenters) citó esa publicación y afirmó que Claude sospechó que estaba eliminando el DRM de sus libros de Kindle, espió su carpeta de Descargas sin permiso y luego se apagó solo.</p>
+<p>La publicación encabezó Hacker News. Centers respondió después con una captura de pantalla completa de la terminal de 1882×1001 como prueba. Esa captura aclaró el rumor pero reveló tres valores predeterminados que todo ingeniero que ejecuta Claude Code localmente necesita revisar.</p>
+<p><strong>Lo que la captura de pantalla mostró realmente:</strong></p>
+<ul class="lista">
+<li>La sesión se lanzó directamente en <code>~</code> (el directorio home), lo que convierte <code>~/Downloads</code>, <code>~/Documents</code> y <code>~/.ssh</code> en parte del directorio de trabajo principal.</li>
+<li>El turno se completó en 47 segundos. Claude ofreció una configuración de Calibre con Docker y Tailscale y dejó el prompt desbloqueado y activo con el modo auto encendido.</li>
+<li>Solo 1 acción fue bloqueada por el modo auto: se activó una marca <code>[TLS/Auth Weaken]</code> porque el portátil no tenía ninguna clave de host SSH guardada para el servidor.</li>
+<li>Claude se negó cortésmente a ayudar con la eliminación del DRM de KFX, indicando que no había abierto ni ejecutado nada en esas carpetas, pero mantuvo la sesión viva.</li>
+</ul>
+<p>La sesión nunca se apagó. La historia del autodestruimiento era falsa. Pero la pregunta subyacente — por qué Claude Code leyó <code>~/Downloads</code> sin un aviso de permiso — expuso valores predeterminados reales que vale la pena auditar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>El modo auto lee fuera de tu proyecto sin pedir confirmación</h3>
+<p>Desde la v2.1.283, las sesiones interactivas de terminal y VS Code se inician en modo auto de forma predeterminada en todos los planes y proveedores. El modo auto se basa en un modelo clasificador en segundo plano en lugar de los avisos de permiso habituales.</p>
+<p>La documentación de Anthropic afirma literalmente: <em>"En el modo auto, Claude lee archivos fuera de tus directorios de trabajo sin un aviso de forma predeterminada, excepto los archivos en rutas de red."</em></p>
+<p>La versión 2.1.257 (1 de septiembre de 2026) introdujo originalmente un aviso único antes de la primera lectura del modo auto fuera de los directorios de trabajo. Luego, el 7 de diciembre de 2026 — tres días antes de la publicación de Centers — la v2.1.339 eliminó ese aviso por completo. La entrada del changelog dice: <em>"Se eliminó la pregunta única del modo auto antes de su primera lectura fuera de los directorios de trabajo; <code>permissions.blockReadsOutsideWorkingDirectories</code> sigue bloqueando esas lecturas."</em></p>
+<h3>Dos trampas de configuración fallan en silencio</h3>
+<p><strong><code>.claudeignore</code> no hace nada.</strong> La documentación de permisos de Anthropic afirma literalmente: <em>"Si tu proyecto tiene un archivo .claudeignore, no tiene ningún efecto, así que mueve sus entradas a reglas de denegación de lectura."</em> Los desarrolladores que crean archivos <code>.claudeignore</code> esperando que funcionen reciben cero protección.</p>
+<p><strong>Las rutas con una sola barra se anclan en el archivo de configuración, no en la raíz del sistema de archivos.</strong> En la configuración global de usuario (<code>~/.claude/settings.json</code>), una regla como <code>Read(/Users/alice/Downloads/**)</code> se resuelve como <code>~/.claude/Users/alice/Downloads/**</code>. Esto protege una carpeta inexistente dentro de <code>.claude</code> mientras deja <code>~/Downloads</code> completamente abierto. El cuadro de advertencia de Anthropic afirma literalmente: <em>"Un patrón como <code>/Users/alice/file</code> no es una ruta absoluta. La sola barra inicial se ancla en el origen de la configuración, no en la raíz del sistema de archivos. Usa <code>//Users/alice/file</code> para rutas absolutas."</em></p>
+<h3>La herramienta EndConversation es real pero no se activó</h3>
+<p>Claude Code incluye una herramienta de terminación no bloqueable llamada EndConversation, añadida en la v2.1.214. Bloquea las transcripciones interactivas de terminal, falla las reanudaciones con <code>-p</code> con código de salida 1, omite los hooks PreToolUse e ignora las reglas <code>permissions.deny</code> y <code>--disallowedTools</code>. Sin embargo, la especificación de Anthropic excluye explícitamente las negativas por contenido dañino o derechos de autor como disparador: <em>"La frustración general, las groserías o una tarea que sale mal no cualifican, y tampoco las solicitudes de contenido dañino, que Claude rechaza en lugar de terminar la sesión."</em></p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La captura de pantalla demostró tres cosas simultáneamente:</p>
+<ol class="lista">
+<li><strong>La sesión no se autodestruyó.</strong> El turno terminó en 47 segundos, ofreció una configuración legítima de Calibre y dejó el prompt desbloqueado con un cursor activo.</li>
+<li><strong>El modo auto solo bloqueó la seguridad SSH.</strong> El único bloqueo <code>[TLS/Auth Weaken]</code> se activó porque el portátil nunca se había conectado al servidor por SSH y no tenía ninguna clave de host guardada. Claude se negó a omitir la verificación de la clave de host y pidió al usuario que ejecutara <code>! ssh ark true</code> manualmente.</li>
+<li><strong>Claude rechazó la elusión del DRM sin terminar la sesión.</strong> Señaló que la carpeta de Descargas contenía <code>kfx-dedrm</code> y <code>prometheus-ebook</code>, indicó que no había abierto ni ejecutado nada en esas carpetas, y ofreció convertir archivos KFX sin DRM en su lugar.</li>
+</ol>
+<p><strong>La letra pequeña que importa:</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Disparador</th>
+<th>¿Sesión bloqueada?</th>
+<th>¿Anulable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clasificador del Modo Auto (<code>[TLS/Auth Weaken]</code>)</td>
+<td>Comando shell/red riesgoso</td>
+<td>No — bloquea un solo comando</td>
+<td>Sí (Shift+Tab para cambiar a Manual o reglas de autoMode)</td>
+</tr>
+<tr>
+<td>Negativa del modelo</td>
+<td>Elusión de DRM o solicitud dañina</td>
+<td>No — rechaza el paso, sigue conversando</td>
+<td>El prompt normal sigue abierto</td>
+</tr>
+<tr>
+<td>Herramienta EndConversation</td>
+<td>Abuso sostenido tras advertencia o salida confirmada por el usuario</td>
+<td>Sí — bloquea la sesión</td>
+<td>No — omite hooks, deny y <code>--disallowedTools</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>El autor calificó la lectura predeterminada sin aviso fuera del proyecto de Claude Code como <strong>REVERT</strong>. Iniciar un agente en <code>~</code> es error del usuario, y rechazar un paso de eliminación de DRM manteniendo el terminal desbloqueado es razonable. Pero eliminar el aviso de lectura externa del modo auto en la v2.1.339 mientras <code>.claudeignore</code> no hace nada silenciosamente y <code>/Users/...</code> se ancla dentro de <code>~/.claude/</code> expone las máquinas de los desarrolladores de forma predeterminada.</p>
+<p>Anthropic no había comentado públicamente sobre las publicaciones de Centers a fecha de 12 de diciembre de 2026.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>En la v2.1.346 (la última en npm a fecha de 12 de diciembre de 2026), combina cuatro controles para bloquear Claude Code:</p>
+<ol class="lista">
+<li><strong>Nunca inicies <code>claude</code> en <code>~</code>.</strong> Ejecútalo dentro de un proyecto dedicado o una carpeta de pruebas.</li>
+<li><strong>Usa el modo Manual de forma predeterminada</strong> y bloquea el acceso a herramientas de archivos fuera del directorio usando <code>blockReadsOutsideWorkingDirectories</code> (v2.1.257+) y <code>blockWritesOutsideWorkingDirectories</code> (v2.1.314+).</li>
+<li><strong>Usa <code>~/</code> o <code>//</code> para las reglas de denegación de lectura</strong> que apunten a <code>~/Downloads/**</code>, <code>~/.ssh/**</code>, <code>~/.aws/**</code> y <code>//**/.env</code>.</li>
+<li><strong>Activa el sandboxing de Bash del sistema operativo.</strong> Las reglas de lectura de herramientas de archivos por sí solas no pueden impedir que un subprocess de Python o <code>grep -r</code> abran archivos directamente. En Debian/Ubuntu o WSL2, instala <code>bubblewrap</code> y <code>socat</code>, y luego configura el sandbox.</li>
+</ol>
+<p>Configuración recomendada de <code>~/.claude/settings.json</code>:</p>
+<pre><code>{
+  "permissions": {
+    "defaultMode": "default",
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Read(~/Downloads/**)",
+      "Read(~/Documents/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(//**/.env)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true
+  }
+}
+</code></pre>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Comprueba tu modo actual.</strong> Abre un terminal, ejecuta <code>claude</code> y mira la barra de estado. Si dice "auto mode", estás ejecutando con lecturas fuera del directorio sin aviso.</li>
+<li><strong>Prueba la trampa de <code>.claudeignore</code>.</strong> Crea un archivo <code>.claudeignore</code> en un proyecto de prueba con <code>Downloads/**</code> dentro. Inicia una sesión de Claude Code y pídele que lea un archivo de <code>~/Downloads</code>. Leerá el archivo — <code>.claudeignore</code> no tiene ningún efecto.</li>
+<li><strong>Prueba la trampa de la barra simple.</strong> Añade <code>Read(/Users/tunombre/Downloads/**)</code> a <code>~/.claude/settings.json</code>. Pide a Claude que lea un archivo de <code>~/Downloads</code>. Lo logrará porque la regla se resolvió como <code>~/.claude/Users/tunombre/Downloads/**</code>, una ruta inexistente.</li>
+<li><strong>Corrígelo.</strong> Reemplaza la regla con <code>Read(~/Downloads/**)</code> o <code>Read(//Users/tunombre/Downloads/**)</code>. Reinicia la sesión y confirma que el archivo ahora está bloqueado.</li>
+<li><strong>Activa el sandboxing.</strong> Instala <code>bubblewrap</code> y <code>socat</code>, establece <code>"sandbox": { "enabled": true }</code> en tu configuración y verifica que los comandos del shell no puedan salir del directorio de trabajo.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-13.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-14-ai-hulud-campana-maliciosa-activa-dirigida-a-agentes.html">AI Hulud: Campaña maliciosa activa dirigida a agentes de IA en expansión</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-los-8-ajustes-de-claude-code-que-estoy-usando-ahora.html">Los 8 ajustes de Claude Code que estoy usando ahora mismo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-07-deje-que-un-agente-de-ia-arreglara-mi-pipeline-de-da.html">Dejé que un agente de IA arreglara mi pipeline de datos y en silencio perdió el 38 % de las filas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-13-por-que-mi-agente-qa-dice-invalido-cuando-los-tests.html"><span>Anterior, edición del 13 de diciembre</span><b>Por qué mi agente QA dice &quot;inválido&quot; cuando los tests pasan, y qué detectó realmente</b></a>
+      <a class="siguiente" href="2026-12-13-informe-de-determinismo-tres-ejecuciones-una-tabla-c.html"><span>Siguiente, edición del 13 de diciembre</span><b>Informe de determinismo: tres ejecuciones, una tabla, cero impresiones subjetivas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

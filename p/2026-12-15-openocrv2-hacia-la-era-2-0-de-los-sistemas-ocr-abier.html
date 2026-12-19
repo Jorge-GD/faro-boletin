@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OpenOCRv2: hacia la era 2.0 de los sistemas OCR abiertos y eficientes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="f00a61d1be60" data-version="1" data-id="f00a61d1be60" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">36</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 36 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">OpenOCRv2: hacia la era 2.0 de los sistemas OCR abiertos y eficientes</h1>
+      <p class="titulo-original" lang="en">OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.19433">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="f00a61d1be60" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="f00a61d1be60" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="f00a61d1be60" data-titulo="OpenOCRv2: hacia la era 2.0 de los sistemas OCR abiertos y eficientes" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-openocrv2-hacia-la-era-2-0-de-los-sistemas-ocr-abier">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1170 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El OCR práctico debe devolver tanto el texto de una imagen como su ubicación de forma precisa y eficiente en escenas, documentos e idiomas. Las aplicaciones posteriores —búsqueda, análisis de documentos y pipelines de lenguaje— dependen de la ubicación para vincular una cadena reconocida a un campo del documento, a una región de la página o a un objeto en una escena.</p>
+<p>Dos familias de sistemas abordan actualmente esta necesidad, cada una con debilidades distintas:</p>
+<ul class="lista">
+<li><strong>Los modelos de visión-lenguaje (VLMs)</strong> rinden bien en el reconocimiento de texto de extremo a extremo y el análisis de documentos, pero pueden alucinar texto, tienen dificultades con la localización precisa de texto y son difíciles de desplegar en dispositivos edge.</li>
+<li><strong>Los sistemas OCR dedicados</strong> (p. ej., PP-OCR, MMOCR, OpenOCR) leen texto de forma más eficiente mediante un pipeline de detector-reconocedor, pero su diseño específico para tareas limita la flexibilidad más allá de las funciones OCR que admiten, y su capacidad de modelo sigue siendo restringida.</li>
+</ul>
+<p>Un desafío adicional reside en los datos de entrenamiento. Las imágenes del mundo real que cubren escenas, documentos, capturas de pantalla y escrituras diversas no llevan etiquetas. Los anotadores existentes —tanto sistemas OCR dedicados como VLMs— a menudo discrepan sobre el mismo texto: pueden localizar la misma región pero leerla de forma diferente, o representarla con formas geométricas distintas. Estas discrepancias deben resolverse antes de que las etiquetas puedan usarse para el entrenamiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>OpenOCRv2 aborda tanto los desafíos del modelo como los del datos mediante dos componentes estrechamente acoplados: un motor de datos automatizado y una familia de modelos compacta.</p>
+<h3>2.1 Motor de datos automatizado</h3>
+<p>El motor de datos etiqueta imágenes sin etiquetar en tres pasos:</p>
+<ol class="lista">
+<li><strong>Tres anotadores heterogéneos</strong> —OpenOCR (OCR dedicado), PP-OCRv6 (OCR dedicado) y HunyuanOCR (un VLM)— etiquetan cada imagen de forma independiente.</li>
+<li><strong>Emparejamiento de instancias consciente de la geometría</strong> agrupa predicciones que se refieren a la misma instancia de texto. El IoU de polígono sirve como principal indicio espacial, complementado por pruebas de encierro y contención. Cada grupo contiene como máximo una predicción por anotador.</li>
+<li><strong>Consenso de transcripción</strong> acepta una transcripción solo cuando al menos dos anotadores coinciden.</li>
+</ol>
+<p>El motor exporta luego dos conjuntos de entrenamiento separados a partir de las mismas imágenes:</p>
+<ul class="lista">
+<li>Un <strong>conjunto de detección</strong> conserva las cajas de texto y polígonos detectados como objetivos de localización, incluso cuando las transcripciones carecen de consenso.</li>
+<li>Un <strong>conjunto de reconocimiento</strong> contiene solo recortes con transcripciones consensuadas, filtrando las etiquetas ruidosas.</li>
+</ul>
+<p>El motor convierte más de 12M de imágenes diversas en más de 60M de recortes de reconocimiento y más de 8M de imágenes de detección. Al añadir datos open-source existentes, los totales alcanzan más de 9M de imágenes de detección y más de 90M de recortes de reconocimiento.</p>
+<h3>2.2 Arquitectura del modelo</h3>
+<p>OpenOCRv2 consta de un detector y dos reconocedores que comparten un encoder visual potente:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Componente</th>
+<th>Parámetros</th>
+<th>Diseño clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenOCRv2-Det</strong></td>
+<td>9.4M</td>
+<td>Backbone HGNetV2-B4, adaptadores deformables, cabecera de contornos de bajo rango</td>
+</tr>
+<tr>
+<td><strong>OpenOCRv2-Rec-AR</strong></td>
+<td>36.7M</td>
+<td>Encoder visual por etapas, decodificador autorregresivo de dos capas</td>
+</tr>
+<tr>
+<td><strong>OpenOCRv2-Rec-CTC</strong></td>
+<td>22.0M</td>
+<td>Encoder visual por etapas, pooling de altura, cabecera CTC</td>
+</tr>
+</tbody>
+</table></div>
+<p>El detector utiliza una representación de contornos de bajo rango con entrenamiento de asignación dual. Su backbone termina en stride 16 con 1,024 canales. Los adaptadores deformables en stride-8 y stride-16 permiten que las posiciones de muestreo sigan la geometría del texto manteniendo intacto el backbone preentrenado. Una proyección reduce las características a 256 canales, el upsampling bilineal restaura el stride 4, y dos convoluciones compartidas alimentan una rama densa y una rama dispersa.</p>
+<p>Un pipeline combina el detector con un reconocedor. Dada una imagen, un pipeline devuelve polígonos, cadenas reconocidas y puntuaciones de confianza de detección y reconocimiento. Los dos reconocedores comparten una interfaz de reconocimiento, por lo que una aplicación puede alternar entre AR y CTC sin otros cambios.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Configuración de evaluación</h3>
+<p>El conjunto de benchmarks contiene 35 tareas y 9,143 muestras extraídas de tres benchmarks públicos:</p>
+<ul class="lista">
+<li><strong>ICDAR Series Benchmark</strong>: 2,893 imágenes de prueba de cinco conjuntos de datos de competición (ICDAR 2013, ICDAR 2015, SROIE, HierText, MapText) bajo un protocolo unificado de extremo a extremo sin léxico.</li>
+<li><strong>CC-OCR</strong>: 23 subconjuntos y 4,250 imágenes que cubren lectura de texto multiescena y multilingüe.</li>
+<li><strong>OCRBench v2 Subset</strong>: 2,000 muestras en siete tareas de OCR.</li>
+</ul>
+<p>OpenOCRv2 se comparó con ocho sistemas OCR dedicados (OpenOCR-MLT, OpenOCR, PP-OCRv6 Medium, Surya, docTR, EasyOCR, CnOCR, Tesseract) y siete VLMs (Qwen4-35B-A3B, HunyuanOCR-1.5, PaddleOCR-VL-1.8, MiniCPM-OCR 1.0, OvisOCR3, Xiaomi-OCR-0, Qianfan-OCR).</p>
+<h3>Resultados clave</h3>
+<ul class="lista">
+<li>El pipeline AR se sitúa entre los tres primeros en 29 tareas en la comparación de OCR dedicado.</li>
+<li>Con menos de 50M de parámetros, OpenOCRv2 alcanza un rendimiento OCR general de estado del arte manteniendo una velocidad de inferencia comparable a la de los sistemas líderes.</li>
+</ul>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El benchmark ICDAR cuenta una predicción como correcta cuando su IoU de polígono con una región de ground-truth supera 0.5 y las dos transcripciones coinciden sin distinguir mayúsculas.</li>
+<li>CC-OCR utiliza el evaluador oficial multiconjunto y promedia 23 puntuaciones Micro F1 de subconjuntos.</li>
+<li>OCRBench v2 utiliza la puntuación oficial de cada tarea y promedia 2,000 puntuaciones de muestras.</li>
+<li>Para recortes de texto corto (800 muestras), las entradas van directamente al reconocedor; todas las demás tareas utilizan detección y reconocimiento.</li>
+<li>La entrada de detección se fija en 1600×1600 para todos los pipelines de OpenOCRv2.</li>
+<li>El reconocedor CTC se exporta como un único grafo forward; el reconocedor AR exporta la codificación visual y el paso de decodificación por separado.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>OpenOCRv2 está dirigido a aplicaciones que necesitan regiones de texto explícitas, reconocimiento de recortes proporcionados, adaptación separada de detección y reconocimiento a un nuevo dominio, o inferencia en tiempo real en dispositivos edge. El toolkit publicado admite:</p>
+<ul class="lista">
+<li><strong>OCR de imagen completa</strong>, detección de texto sola y reconocimiento de recortes proporcionados.</li>
+<li><strong>Adaptación de dominio</strong>: fine-tune del reconocimiento sobre nuevos pares recorte-transcripción o de la detección sobre polígonos específicos del dominio, con las dos tareas adaptándose por separado.</li>
+<li><strong>Ejecución local</strong> en CPU y CUDA mediante inferencia en Python y exportación del modelo.</li>
+<li><strong>Procesamiento por lotes</strong> que agrupa recortes de formas compatibles y devuelve los resultados en su orden original.</li>
+</ul>
+<p>Cada región reconocida conserva su polígono y su confianza junto a su transcripción, por lo que una aplicación puede usar solo el texto o retener la información espacial para procesamiento de documentos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Instala el toolkit.</strong> Clona el repositorio OpenOCR desde <code>https://github.com/Topdu/OpenOCR</code> e instala las dependencias.</li>
+<li><strong>Descarga los pesos.</strong> Obtén el detector OpenOCRv2 y un reconocedor (AR o CTC) desde <code>https://huggingface.co/Yesianrohn/OpenOCRv2</code>. Cada paquete de modelo incluye configuraciones de arquitectura y preprocesamiento, el diccionario de caracteres y —para el detector— la base de contornos.</li>
+<li><strong>Ejecuta OCR de imagen completa.</strong> Pasa cualquier imagen que contenga texto por el pipeline. El sistema devuelve polígonos, transcripciones y puntuaciones de confianza para cada región detectada.</li>
+<li><strong>Alterna reconocedores.</strong> Intercambia entre el reconocedor AR y el CTC sin cambiar ninguna otra configuración del pipeline, ya que ambos comparten una interfaz de reconocimiento.</li>
+<li><strong>Compara las salidas.</strong> Ejecuta la misma imagen por ambos pipelines y compara la calidad de transcripción y la latencia de inferencia para comprender el compromiso entre precisión y velocidad entre la decodificación AR y CTC.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-rsi-compass-framework-extensible-para-evaluar-auto-m.html"><span>Anterior, edición del 15 de diciembre</span><b>RSI-Compass: framework extensible para evaluar auto-mejora y auto-mejora recursiva en IA</b></a>
+      <a class="siguiente" href="2026-12-16-cars-certificacion-de-juicios-de-llm-mediante-busque.html"><span>Siguiente, edición del 16 de diciembre</span><b>CARS: certificación de juicios de LLM mediante búsqueda adaptativa en representaciones internas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

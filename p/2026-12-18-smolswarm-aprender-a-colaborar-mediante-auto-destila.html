@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SmolSwarm: aprender a colaborar mediante auto-destilación. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="824bc9422260" data-version="1" data-id="824bc9422260" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">25</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 25 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">SmolSwarm: aprender a colaborar mediante auto-destilación</h1>
+      <p class="titulo-original" lang="en">SmolSwarm: learning to collaborate through self-distillation</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/smolswarm">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="824bc9422260" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="824bc9422260" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="824bc9422260" data-titulo="SmolSwarm: aprender a colaborar mediante auto-destilación" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-smolswarm-aprender-a-colaborar-mediante-auto-destila">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>107 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los enjambres multiagente pueden abordar problemas complejos más rápido que un único agente al explorar diferentes enfoques en paralelo. Sin embargo, el consumo de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> escala rápidamente con el número de agentes. Por ejemplo, construir PyBot —un chatbot en Python puro que rivalizaba con SmolLM-360M en conversaciones cotidianas— requirió 1.000 agentes y casi medio billón de tokens.</p>
+<p>Esto plantea una pregunta crítica: ¿cuánto de lo que conseguimos escalando el <em>número</em> de agentes podríamos conseguir en cambio entrenándolos para <em>colaborar más eficazmente</em>?</p>
+<p>Un segundo desafío es que los modelos abiertos actuales se entrenan predominantemente como agentes individuales. Cuando se les da un tablero de mensajes compartido, los agentes del modelo base a menudo no se comunican. En experimentos iniciales, más de la mitad de las ejecuciones no produjeron ningún mensaje. Incluso con prompting mejorado, aproximadamente la mitad de los agentes permanecieron en silencio, mientras que otros concordaban con sus compañeros de equipo sin verificar independientemente las afirmaciones.</p>
+<p>El problema central es por tanto doble: los enjambres son costosos en tokens, y los modelos base carecen de los comportamientos colaborativos necesarios para que el razonamiento multiagente resulte rentable.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Prompting primero</h3>
+<p>Antes del entrenamiento, el equipo iteró sobre dos componentes de prompt —un prompt de equipo compartido (<code>team.md</code>) y un prompt de activación (<code>loop.prompt</code>)— para inducir tres comportamientos: compartir temprano, verificar de forma independiente y evitar la concordancia ciega. En dos iteraciones, la proporción de agentes en silencio cayó del 84 % al 37 %, y la precisión Team@4 en AoPS Bench mejoró en 12.6 puntos porcentuales. Este prompt final se utilizó para todos los experimentos posteriores.</p>
+<h3>Generación de trayectorias de entrenamiento</h3>
+<p>Usando los prompts refinados, el equipo ejecutó enjambres de cuatro agentes Qwen3.5-9B sobre 4.703 problemas de matemáticas de competición del subconjunto Art of Problem Solving de Nemotron-SFT-Math-v4. Cada enjambre produjo hasta cuatro trayectorias (una por agente), resultando en 18.098 trayectorias en total.</p>
+<p>Estas se filtraron a lo largo de tres ejes:</p>
+<ul class="lista">
+<li><strong>Correctitud</strong>: tanto el agente individual como su equipo deben llegar a la respuesta correcta.</li>
+<li><strong>Calidad de la trayectoria</strong>: descartar llamadas a herramientas rotas, bucles repetitivos, concordancias vacías o cambios de respuesta no verificados.</li>
+<li><strong>Colaboración</strong>: el agente debe compartir su respuesta en el tablero de mensajes, y el enjambre debe exhibir al menos una interacción entre compañeros de equipo.</li>
+</ul>
+<p>Este filtrado dejó FineSwarms-Math: 4.119 trayectorias que cubren 1.953 problemas únicos y 102.4 millones de tokens.</p>
+<h3>Autodestilación</h3>
+<p>Qwen3.5-9B se fine-sintetizó sobre estas trayectorias mediante SFT de parámetros completos con TRL. Cada ejemplo de entrenamiento captura la interacción desde la perspectiva de un único agente. La pérdida se calcula solo sobre las respuestas propias de ese agente, enmascarando las salidas de herramientas y los mensajes de los compañeros de equipo. Esto enseña al modelo a responder a la información compartida tratando las contribuciones de los compañeros como parte de su entorno.</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo base</td>
+<td>Qwen3.5-9B</td>
+</tr>
+<tr>
+<td>Trayectorias de entrenamiento</td>
+<td>4.119</td>
+</tr>
+<tr>
+<td>Tokens totales</td>
+<td>102.4M</td>
+</tr>
+<tr>
+<td>Tokens que contribuyen a la pérdida</td>
+<td>52.6M</td>
+</tr>
+<tr>
+<td>Tasa de aprendizaje</td>
+<td>1 × 10⁻⁵ (programa coseno)</td>
+</tr>
+<tr>
+<td>Tamaño de batch efectivo</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Épocas</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Longitud de contexto</td>
+<td>131.072</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>1 × NVIDIA B300</td>
+</tr>
+<tr>
+<td>Tiempo de entrenamiento</td>
+<td>~13 horas</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados clave</h3>
+<p><strong>La autodestilación hace que los enjambres sean más eficientes en tokens.</strong> En AoPS Bench, cuatro agentes SmolSwarm-9B alcanzan un 76.0 % de precisión usando ~75.600 tokens de salida por problema. Dieciséis agentes del modelo base alcanzan un 74.6 % pero consumen ~360.000 tokens —una reducción de 4.8×.</p>
+<p><strong>Los beneficios generalizan más allá de la distribución de entrenamiento.</strong> A pesar de entrenar exclusivamente con problemas de AoPS, SmolSwarm-9B mejora la precisión Team@4 en SmallMath del 80.5 % al 85.2 %, con prácticamente ningún cambio en la latencia derivada.</p>
+<p><strong>El entrenamiento escala a enjambres más grandes.</strong> Todo el entrenamiento usó equipos de cuatro, pero los beneficios persisten con ocho y dieciséis agentes. En los problemas más difíciles de AoPS, la diferencia entre modelos entrenados y base crece hasta 11.2 puntos porcentuales con dieciséis agentes.</p>
+<p><strong>La colaboración mejora el compromiso precisión-latencia.</strong> Cuatro agentes colaborando superan a un único agente con el mismo presupuesto de tokens, logrando más de un 2.4× de aceleración en latencia derivada en ambos benchmarks. En AoPS Bench, cuatro agentes SmolSwarm-9B colaborando alcanzan un 76 % de precisión frente al 65 % del razonamiento serial con igual número de tokens.</p>
+<h3>El experimento de control Solo-SFT</h3>
+<p>Para probar si las mejoras provenían simplemente de una mejor capacidad matemática, el equipo entrenó un segundo modelo (Solo-SFT) sobre 8.059 trayectorias de soluciones individuales —aproximadamente un 25 % más de tokens de entrenamiento que SmolSwarm-9B. Solo-SFT mejoró la precisión individual del 50.5 % al 54.2 %, pero su precisión Team@4 <em>cayó</em> del 69.8 % al 60.6 %. Casi el 80 % de los agentes Solo-SFT nunca publicaron un mensaje, y más de la mitad de todos los equipos completaron las tareas sin intercambiar un solo mensaje.</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th></th>
+<th>Qwen3.5-9B</th>
+<th>Solo-SFT</th>
+<th>SmolSwarm-9B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precisión individual</td>
+<td>50.5 %</td>
+<td>54.2 %</td>
+<td>58.0 %</td>
+</tr>
+<tr>
+<td>Precisión Team@4</td>
+<td>69.8 %</td>
+<td>60.6 %</td>
+<td>76.0 %</td>
+</tr>
+<tr>
+<td>Agentes en silencio ↓</td>
+<td>37.2 %</td>
+<td>79.1 %</td>
+<td>14.8 %</td>
+</tr>
+<tr>
+<td>Equipos en silencio ↓</td>
+<td>11.0 %</td>
+<td>57.6 %</td>
+<td>5.3 %</td>
+</tr>
+<tr>
+<td>Mensajes por equipo</td>
+<td>6.2</td>
+<td>1.6</td>
+<td>8.8</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>La evaluación usa dos benchmarks: AoPS Bench (400 problemas de matemáticas de competición reservados) y SmallMath (600 problemas de MathArena que abarcan seis niveles de dificultad).</li>
+<li>La latencia derivada se mide reproduciendo la ejecución a velocidades fijas de 15.000 tokens de prefill y 50 tokens de decodificación por segundo, conservando los tiempos medidos de llamadas a herramientas.</li>
+<li>La métrica principal es Team@k (precisión media de los agentes individuales dentro de un equipo), no la votación por mayoría.</li>
+<li>Experimentos preliminares de RL usando GRPO con recompensas colectivas mostraron prometedoras señales iniciales pero se estancaron tras 20 pasos en la curva de entrenamiento, aunque los checkpoints tempranos mostraron mejoras en tareas posteriores.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>SmolSwarm proporciona una receta abierta completa para entrenar agentes a colaborar. Los componentes liberados incluyen:</p>
+<ul class="lista">
+<li><strong>SmolSwarm-9B</strong>: el modelo autodestilado optimizado para colaboración multiagente.</li>
+<li><strong>FineSwarms-Math</strong>: conjuntos de datos de entrenamiento con trayectorias curadas de colaboraciones exitosas en enjambres.</li>
+<li><strong>Código de entrenamiento y evaluación</strong>: cubre generación de datos, filtrado, post-entrenamiento y evaluación.</li>
+<li><strong>Pi Swarm</strong>: una extensión de Pi para ejecutar enjambres de agentes desde la terminal.</li>
+</ul>
+<p>Aunque se probó en matemáticas, la receta se aplica a cualquier tarea en la que los agentes puedan colaborar y sus soluciones puedan ser verificadas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Instala Pi Swarm</strong> desde el repositorio de código abierto para configurar tu entorno de terminal para ejecutar enjambres de agentes.</li>
+<li><strong>Lanza un enjambre del modelo base</strong> con cuatro agentes Qwen3.5-9B sobre un problema de matemáticas usando el tablero de mensajes compartido. Observa con qué frecuencia los agentes permanecen en silencio (espera ~37 % con los prompts refinados).</li>
+<li><strong>Ejecuta el mismo problema con SmolSwarm-9B</strong> usando prompts idénticos y el mismo tamaño de equipo. Compara el número de mensajes intercambiados, la fracción de agentes en silencio (espera ~14.8 %) y si los agentes verifican las afirmaciones de los demás antes de concordar.</li>
+<li><strong>Inspecciona los registros del tablero de mensajes</strong> para identificar dinámicas de colaboración: intercambio temprano, intentos de verificación independiente y revisiones de respuesta desencadenadas por la aportación de compañeros de equipo.</li>
+<li><strong>Escala a ocho o dieciséis agentes</strong> con SmolSwarm-9B y comprueba si la precisión sigue mejorando, particularmente en problemas más difíciles donde la diferencia sobre el modelo base debería ampliarse.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-enjambres-agentes-solitarios-y-tableros-de-mensajes.html">Enjambres, agentes solitarios y tableros de mensajes: ¿cuándo ayuda que un enjambre hable?</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-18-fine-tuning-de-nvidia-nemotron-3-5-para-decisiones-d.html">Fine-tuning de NVIDIA Nemotron 3.5 para decisiones de traspaso entre agentes</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-hinge-aprendizaje-eficiente-para-agentes-de-software.html">Hinge: aprendizaje eficiente para agentes de software de largo horizonte mediante fronteras de compactación</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-vulnerabilidad-en-vite-cve-2026-140097-explotada-par.html"><span>Anterior, edición del 18 de diciembre</span><b>Vulnerabilidad en Vite (CVE-2026-140097) explotada para robar credenciales de herramientas de código IA</b></a>
+      <a class="siguiente" href="2026-12-18-segmentacion-y-apuntado-sin-texto-para-molmo-3-en-vl.html"><span>Siguiente, edición del 18 de diciembre</span><b>Segmentación y apuntado sin texto para Molmo 3 en vLLM</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

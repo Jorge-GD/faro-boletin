@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EffiAPI: benchmark de eficiencia de APIs en código generado por LLMs. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="3f02effbbb41" data-version="1" data-id="3f02effbbb41" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">7</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 7 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">EffiAPI: benchmark de eficiencia de APIs en código generado por LLMs</h1>
+      <p class="titulo-original" lang="en">Beyond Correctness: Benchmarking and Improving API-Level Efficiency in LLM-Generated Code</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.19722v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="3f02effbbb41" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="3f02effbbb41" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="3f02effbbb41" data-titulo="EffiAPI: benchmark de eficiencia de APIs en código generado por LLMs" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-effiapi-benchmark-de-eficiencia-de-apis-en-codigo-ge">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>540 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los LLMs producen programas funcionalmente correctos, pero la corrección no garantiza eficiencia. Incluso cuando la salida pasa todas las pruebas, el código generado puede incurrir en costes de tiempo de ejecución y memoria sustancialmente mayores que las soluciones escritas por humanos.</p>
+<p>La investigación existente se centra en las elecciones algorítmicas, las estructuras de datos y la organización del código como fuentes de ineficiencia. Sin embargo, los desarrolladores rara vez implementan operaciones comunes desde cero. Recurren a APIs de librería para la manipulación de arrays, el procesamiento de data-frames y la computación numérica. APIs funcionalmente equivalentes pueden diferir drásticamente en rendimiento dependiendo de características de la entrada como el tamaño de los datos, la forma, la dispersión y la distribución.</p>
+<p>Un ejemplo concreto del artículo ilustra la brecha. Dado un array de forma (888, 100, 100), tanto una solución escrita por humanos como una solución generada por un LLM rotan correctamente cada cuadrícula 90°. La solución humana usa transposición de ejes y slicing. El LLM selecciona la rutina más general <code>np.rot90</code>. Bajo esta carga de trabajo, la versión generada por el LLM es aproximadamente 7,8× más lenta.</p>
+<p>Ningún benchmark existente aísla la selección de API de otros factores de implementación. Los benchmarks orientados a la corrección comprueban si los programas pasan los casos de prueba. Los benchmarks orientados a la eficiencia miden el tiempo de ejecución y la memoria del programa completo. En ambos entornos, el uso de API queda entrelazado con el diseño algorítmico, el flujo de control y las elecciones de estructuras de datos, lo que impide una evaluación independiente de las contribuciones a nivel de API.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Benchmark EffiAPI</h3>
+<p>EffiAPI es un benchmark ejecutable construido a partir de discusiones reales sobre rendimiento de APIs en Stack Overflow. El pipeline de construcción tiene cuatro etapas:</p>
+<ol class="lista">
+<li>
+<p><strong>Recopilación de datos.</strong> Aproximadamente 60 millones de publicaciones de Stack Overflow publicadas hasta 2024 se minan en busca de pares candidatos de transformación de API discutidos en contextos de optimización de rendimiento. Esto produce 29.552 instancias candidatas.</p>
+</li>
+<li>
+<p><strong>Síntesis de plantilla.</strong> Para cada candidata, Qwen3-235B-A22B recibe la discusión original y la implementación escrita por humanos. Sintetiza una tarea ejecutable autocontenida con una descripción del problema, dependencias requeridas, construcción de la carga de trabajo, salida esperada y validador de corrección. Las características de entrada relevantes para el rendimiento de la discusión original se preservan.</p>
+</li>
+<li>
+<p><strong>Validación.</strong> Cada implementación de referencia se retiene solo si se ejecuta con éxito y pasa la validación de corrección bajo la carga de trabajo específica de la tarea. El benchmark final contiene 2.436 tareas.</p>
+</li>
+<li>
+<p><strong>Estructura de la tarea.</strong> Cada tarea es una tupla (H, e, a_ref), donde H es una plantilla ejecutable con ranuras de relleno, e es la salida esperada y a_ref es la referencia escrita por humanos. Durante la evaluación, una implementación candidata se inserta en la plantilla, que a continuación valida la salida y registra el tiempo de ejecución y la memoria pico trazada de Python.</p>
+</li>
+</ol>
+<h3>Framework DOVE-API</h3>
+<p>DOVE-API es un framework online que acopla la verificación de ejecución a nivel de tarea con la verificación de replay a nivel de habilidad. Opera en tres etapas:</p>
+<ol class="lista">
+<li>
+<p><strong>Exploración de candidatos verificada por ejecución.</strong> Para cada tarea, un LLM de parámetros fijos genera hasta cinco implementaciones alternativas de API. Cada candidato se evalúa en cinco ejecuciones frente al baseline. Los candidatos que generan excepciones, exceden el tiempo límite o fallan la validación se descartan. Los candidatos supervivientes se puntúan mediante una función de utilidad que combina el logaritmo de la aceleración del tiempo de ejecución y un término de reducción de memoria ponderado por λ_M.</p>
+</li>
+<li>
+<p><strong><button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">Destilación</button> de experiencia basada en trazas.</strong> Los candidatos exitosos, regresivos e incorrectos se destilan en un documento de habilidad evolutivo en lenguaje natural. Esta habilidad captura transformaciones validadas, condiciones de aplicabilidad dependientes de la carga de trabajo y modos de fallo.</p>
+</li>
+<li>
+<p><strong>Actualización de habilidades verificada por replay.</strong> Las actualizaciones candidatas de habilidad solo se admiten cuando el replay sobre tareas previamente observadas mejora el rendimiento de optimización agregado bajo una restricción explícita de regresión. Esto acopla la exploración localizada de API con la evolución online de habilidades controlada por regresión.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Hallazgos empíricos en 17 LLMs</h3>
+<p>El estudio evalúa 17 LLMs propietarios, de pesos abiertos, de propósito general y especializados en código, con escalas de parámetros desde 7B hasta grandes arquitecturas mixture-of-experts. Cada tarea se mide en 30 rondas con un límite de 120 segundos por ejecución. Los workers se fijan a CPUs dedicadas y las librerías numéricas se restringen a un solo hilo.</p>
+<p>Entre las soluciones funcionalmente correctas:</p>
+<ul class="lista">
+<li><strong>25,8 %</strong> son significativamente más lentas que sus referencias escritas por humanos.</li>
+<li><strong>29,2 %</strong> consumen significativamente más memoria pico trazada de Python.</li>
+</ul>
+<p>Las tasas de corrección funcional varían ampliamente entre modelos, desde un 46,9 % (CodeLlama-34B) hasta un 76,6 % (Gemini-3-Flash). Las brechas de eficiencia persisten incluso para modelos de alto rendimiento. Por ejemplo, Gemini-3-Flash alcanza un 76,6 % de corrección pero aún muestra déficits de un 16,6 % en OverallEff de tiempo y un 20,2 % en OverallEff de memoria.</p>
+<h3>Resultados de DOVE-API</h3>
+<p>Evaluado en cinco LLMs backbone (Qwen3-Coder-480B-A35B, Gemini-3-Flash, Llama-4-Scout-17B-16E, DeepSeek-Chat-V3-0324, GPT-5.2) frente a seis baselines que abarcan generación directa, multi-prompt, chain-of-thought, self-refine, Effi-Learner y SkillPro:</p>
+<ul class="lista">
+<li>DOVE-API logra el mejor resultado en 16 de 20 combinaciones modelo-métrica.</li>
+<li>Obtiene la media macro de cinco modelos más alta en las cuatro métricas.</li>
+<li>El OverallEff de tiempo de ejecución con media macro mejora al menos un <strong>17,4 %</strong> sobre los baselines.</li>
+<li>El OverallEff de memoria con media macro mejora al menos un <strong>14,7 %</strong> sobre los baselines.</li>
+</ul>
+<h3>Ablación y sensibilidad</h3>
+<p>En Gemini-3-Flash:</p>
+<ul class="lista">
+<li>Eliminar la habilidad evolutiva disminuye el OverallEff de tiempo de ejecución en 3,0 puntos porcentuales y el OverallEff de memoria en 1,0 punto.</li>
+<li>Restringir a un único candidato provoca descensos mayores de 8,7 y 8,1 puntos en OverallEff para tiempo de ejecución y memoria, respectivamente.</li>
+<li>El valor por defecto λ_M = 0,2 logra el mejor equilibrio en las cuatro métricas.</li>
+</ul>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>Las referencias escritas por humanos se usan como baselines validados, no se asumen óptimas globalmente. Las alternativas generadas por LLMs pueden seguir superándolas.</li>
+<li>El benchmark cubre tareas de Python derivadas de discusiones en Stack Overflow. La generalización a otros lenguajes o dominios no está establecida.</li>
+<li>La evolución de habilidades depende de la verificación por replay contra tareas previamente observadas, lo que puede limitar la transferencia a distribuciones de carga de trabajo completamente no vistas.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Uso previsto</h3>
+<p>EffiAPI sirve como herramienta de diagnóstico para medir si el código generado por LLMs selecciona APIs eficientes bajo condiciones controladas. Separa la ineficiencia a nivel de API de los factores algorítmicos y estructurales. DOVE-API proporciona un framework práctico para mejorar la eficiencia de API mediante exploración guiada por ejecución y experiencia de optimización acumulada.</p>
+<p>Las aplicaciones potenciales incluyen:</p>
+<ul class="lista">
+<li>Evaluar y comparar LLMs para tareas de generación de código donde importan el tiempo de ejecución y la memoria.</li>
+<li>Integrar evolución de habilidades al estilo DOVE-API en sistemas de asistencia de código para reducir la sobrecarga de recursos.</li>
+<li>Usar las tareas de EffiAPI como señales de entrenamiento para generación de código consciente de la eficiencia.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura el entorno.</strong> Instala el paquete del benchmark EffiAPI y las dependencias requeridas (NumPy, pandas y otras librerías especificadas por tarea). Fija las versiones de las dependencias para asegurar la reproducibilidad.</p>
+</li>
+<li>
+<p><strong>Selecciona una tarea.</strong> Elige una tarea de las 2.436 disponibles. Cada tarea proporciona un prompt en lenguaje natural, una plantilla ejecutable con ranuras <code>&lt;ANSWER_FILL&gt;</code> y <code>&lt;EXPECTED_FILL&gt;</code>, y una implementación de referencia escrita por humanos.</p>
+</li>
+<li>
+<p><strong>Genera un candidato.</strong> Solicita a tu LLM elegido la descripción de la tarea. Instrúyelo para que rellene la ranura de respuesta con una implementación de API que realice la computación requerida.</p>
+</li>
+<li>
+<p><strong>Ejecuta la evaluación.</strong> Inserta el candidato en la plantilla. Ejecuta la plantilla y registra el tiempo de ejecución (mediante un temporizador monótono de alta resolución) y la memoria pico trazada de Python (mediante <code>tracemalloc</code>). Excluye la construcción de la entrada y la validación de la salida de la región medida.</p>
+</li>
+<li>
+<p><strong>Compara con la referencia.</strong> Ejecuta la referencia escrita por humanos bajo condiciones idénticas (mismas entradas, recuentos de repetición, afinidad de CPU y restricciones de hilos). Calcula la ratio de aceleración del tiempo de ejecución y la ratio de memoria. Una aceleración &gt; 1 indica que el candidato es más rápido; una ratio de memoria &lt; 1 indica menor uso de memoria.</p>
+</li>
+<li>
+<p><strong>Itera con DOVE-API (opcional).</strong> Si el candidato es más lento o usa más memoria, genera hasta cinco implementaciones alternativas. Puntúa cada una mediante la función de utilidad J = log(speedup) + λ_M(1 − memory_ratio) con λ_M = 0,2. Selecciona el candidato de mayor utilidad y registra la transformación en un documento de habilidad para tareas futuras.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-como-construir-evaluaciones-para-agentes-de-producci.html">Cómo construir evaluaciones para agentes de producción</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-09-30-ruleevolve-reglas-de-codigo-que-evolucionan-solas-pa.html">RuleEvolve: reglas de código que evolucionan solas para agentes de programación</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-qwen-image-2-1-modelo-abierto-unificado-para-generac.html"><span>Anterior, edición del 15 de diciembre</span><b>Qwen-Image-2.1: modelo abierto unificado para generación y edición de imágenes</b></a>
+      <a class="siguiente" href="2026-12-15-que-puede-y-que-no-puede-demostrar-un-ci-gate-para-s.html"><span>Siguiente, edición del 15 de diciembre</span><b>Qué puede y qué no puede demostrar un CI gate para skills de agentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

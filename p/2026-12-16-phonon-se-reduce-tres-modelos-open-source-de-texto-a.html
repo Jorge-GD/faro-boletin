@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Phonon se reduce: tres modelos open-source de texto a voz de 12 a 22 MB. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a914997cff1f" data-version="1" data-id="a914997cff1f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">34</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 34 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Phonon se reduce: tres modelos open-source de texto a voz de 12 a 22 MB</h1>
+      <p class="titulo-original" lang="en">Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/phonon-small">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="a914997cff1f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a914997cff1f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a914997cff1f" data-titulo="Phonon se reduce: tres modelos open-source de texto a voz de 12 a 22 MB" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-phonon-se-reduce-tres-modelos-open-source-de-texto-a">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>122 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El 20 de octubre, Gradium lanzó Phonon, un sistema de texto-a-voz open-source que funciona sin servidor y sin red. El modelo original usaba 31M de parámetros. Muchos usuarios señalaron que seguía siendo demasiado grande para microcontroladores, wearables, juguetes, coches, navegadores y teléfonos antiguos.</p>
+<p>El reto es claro: integrar síntesis de voz de alta calidad en dispositivos con severas restricciones de memoria y cómputo. Un modelo que no cabe en un microcontrolador o una Raspberry Pi no puede dar voz a un juguete, un asistente de cockpit ni un aviso de navegación sin conexión. El objetivo es reducir el modelo drásticamente sin sacrificar naturalidad ni precisión, especialmente en frases difíciles que involucran números, fechas, monedas, abreviaturas y nombres.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura</h3>
+<p>Phonon se basa en investigaciones previas de Kyutai sobre Continuous Audio Language Models, que derivaron en Pocket TTS y demostraron síntesis de voz en tiempo real sobre CPUs de consumo. Los modelos pequeños usan una backbone transformer causal que lee texto crudo mediante un tokenizer SentencePiece, genera un vector latente por cada frame de 80 ms y lo convierte en audio con una head de flow-matching y una variante reducida del decoder Mimi.</p>
+<h3>Dos reducciones clave</h3>
+<p><strong>Capas de backbone más pocas y más estrechas.</strong> El backbone se destila de un modelo maestro Phonon más grande. Esto produce tres tamaños: 4.5M, 6.8M y 13M de parámetros para la red principal.</p>
+<p><strong>Un decoder de codec mucho más pequeño.</strong> El codec se redujo de 10.3M de parámetros en el lanzamiento de octubre a 2.7M hoy — casi 4x más pequeño. Los tres modelos comparten este decoder. El modelo Phonon 4.5M completo tiene 7.2M de parámetros en total, codec incluido.</p>
+<h3>Los tres modelos</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Red principal</th>
+<th>Voces</th>
+<th>Tamaño de descarga (q8)</th>
+<th>Tamaño de descarga (precisión completa)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phonon 4.5M 9 voces</td>
+<td>4.5M params</td>
+<td>9 voces integradas embebidas en los pesos</td>
+<td>11.5 MB</td>
+<td>21.9 MB</td>
+</tr>
+<tr>
+<td>Phonon 6.8M</td>
+<td>6.8M params</td>
+<td>Voz integrada, o cualquier voz diseñada/clonada en Gradium Studio</td>
+<td>14.6 MB</td>
+<td>26.2 MB</td>
+</tr>
+<tr>
+<td>Phonon 13M</td>
+<td>13M params</td>
+<td>Igual que Phonon 6.8M</td>
+<td>22.1 MB</td>
+<td>39.3 MB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Phonon 6.8M y 13M admiten voces personalizadas. Los usuarios pueden diseñar una voz a partir de una descripción textual o clonar una desde una grabación corta en Gradium Studio, y luego descargarla para usarla con Phonon.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Precisión</h3>
+<p>En frases difíciles (números, fechas, monedas, abreviaturas y nombres), Phonon 13M logra una tasa de error de palabras del 1.83 %, frente al 2.08 % del Phonon 31M original. Esto se midió usando word error rate juzgado por LLM sobre un conjunto de pruebas publicado (<code>gradium/tts-hard-sentences-202610</code>).</p>
+<h3>Naturalidad</h3>
+<p>En pruebas de escucha a ciegas por pares (diciembre de 2026), los oyentes prefirieron Phonon 13M sobre el modelo de 31M en 89 de 152 comparaciones directas. Las puntuaciones Elo fueron 1563 para Phonon 13M frente a 1512 para Phonon 31M. La prueba completa incluyó 2,851 votos entre todos los pares de modelos (Phonon 4.5M, 6.8M, 13M, 31M, Kokoro con 82M y Magpie con 357M), con entre 60 y 160 votos por par en 20 frases en inglés.</p>
+<h3>Rendimiento en el dispositivo</h3>
+<p>Los modelos se ejecutan con holgura muy por encima del tiempo real en una amplia variedad de hardware:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Phonon 4.5M</th>
+<th>Phonon 6.8M</th>
+<th>Phonon 13M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mac M5 Pro, CPU 1 núcleo + KleidiAI</td>
+<td>93.5x / 1 ms TTFA</td>
+<td>88.5x / 1 ms</td>
+<td>82.0x / 2 ms</td>
+</tr>
+<tr>
+<td>Mac M5 Pro, WebGPU</td>
+<td>288x / 2 ms</td>
+<td>267x / 2 ms</td>
+<td>238x / 2 ms</td>
+</tr>
+<tr>
+<td>iPhone 16 Pro, Core ML (ANE)</td>
+<td>86.2x / 4 ms</td>
+<td>81.5x / 4 ms</td>
+<td>77.3x / 6 ms</td>
+</tr>
+<tr>
+<td>L4, CUDA</td>
+<td>127x / 4 ms</td>
+<td>120x / 4 ms</td>
+<td>114x / 4 ms</td>
+</tr>
+<tr>
+<td>VENTUNO Q, NPU</td>
+<td>35.6x / 6 ms</td>
+<td>34.8x / 6 ms</td>
+<td>30.5x / 7 ms</td>
+</tr>
+<tr>
+<td>Pi 5, CPU 1 núcleo</td>
+<td>9.6x / 12 ms</td>
+<td>9.2x / 16 ms</td>
+<td>8.5x / 24 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>El RTF (real-time factor) indica cuántas veces más rápido que el tiempo real genera audio el modelo. El TTFA (time to first audio) es cuánto tarda hasta que puede reproducirse el primer sonido.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>Todos los modelos son solo en inglés.</li>
+<li>La licencia es CC BY-NC 4.0: gratuita solo para investigación y uso no comercial.</li>
+<li>Las 9 voces integradas son exclusivas de Phonon 4.5M; el soporte de voces personalizadas requiere Phonon 6.8M o 13M.</li>
+<li>En el Hugging Face Open TTS Leaderboard, los nuevos modelos se posicionan entre los 10 mejores para clonación de voz siendo una fracción del tamaño de los modelos circundantes.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Estos modelos están orientados a casos de uso embebidos y en el dispositivo: microcontroladores, wearables, juguetes, coches, navegadores y teléfonos antiguos. Gradium colabora con empresas como FORVIA para construir modelos automotrices personalizados — asistentes de cockpit, avisos de navegación y voces de firma de marca que se ejecutan completamente dentro del vehículo sin dependencia de red.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p><strong>Paso 1 — Instala uv.</strong> Asegúrate de tener <code>uv</code> instalado en tu máquina.</p>
+<p><strong>Paso 2 — Genera voz con un solo comando.</strong></p>
+<pre><code>uvx ptts --lang en --model hf://gradium/phonon-13m-en "This is Phonon, Gradium's on-device text-to-speech model." -o out.wav
+</code></pre>
+<p>Esto descarga el modelo y escribe un archivo WAV. Para escucharlo, ejecuta <code>afplay out.wav</code> en macOS o abre el archivo en cualquier reproductor de audio.</p>
+<p><strong>Paso 3 — Prueba otros modelos.</strong> Reemplaza la ruta del modelo para usar los otros tamaños:</p>
+<ul class="lista">
+<li><code>hf://gradium/phonon-6.8m-en</code> para Phonon 6.8M</li>
+<li><code>hf://gradium/phonon-4.5m-en-9voices</code> para Phonon 4.5M con 9 voces integradas</li>
+</ul>
+<p><strong>Paso 4 — Integra en tu stack.</strong> Para integración en Python, navegador, Swift, Android o C, sigue el README en <code>github.com/gradium-ai/xn-ptts</code>.</p>
+<p><strong>Paso 5 — Mide en tu dispositivo.</strong> Comprueba el tamaño del modelo, el real-time factor y el time to first audio en tu propio hardware para ver cómo se comporta en tu entorno objetivo.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-diffusers-js-generacion-local-de-imagenes-video-y-mu.html">Diffusers.js: generación local de imágenes, vídeo y música en el navegador</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-diffusers-js-generacion-local-de-imagenes-video-y-mu.html">Diffusers.js: generación local de imágenes, vídeo y música en el navegador</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-resumen-semanal-de-artefactos-abiertos-kimi-k3-1-pro.html">Resumen semanal de artefactos abiertos: Kimi K3.1 Pro, Qwen 4 y nuevos modelos ligeros</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-se-pueden-fiar-las-descargas-de-hugging-face-como-me.html">¿Se pueden fiar las descargas de Hugging Face como métrica de éxito?</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-agentes-con-memoria-logran-mejora-continua-en-cienci.html"><span>Anterior, edición del 16 de diciembre</span><b>Agentes con memoria logran mejora continua en ciencia biomédica</b></a>
+      <a class="siguiente" href="2026-12-16-langsmith-managed-agents-agentes-persistentes-con-cu.html"><span>Siguiente, edición del 16 de diciembre</span><b>LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SENS: auto-evolución de LLMs mediante síntesis dirigida por necesidades detectadas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="4c594982b476" data-version="1" data-id="4c594982b476" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">17</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 17 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">SENS: auto-evolución de LLMs mediante síntesis dirigida por necesidades detectadas</h1>
+      <p class="titulo-original" lang="en">SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.20551">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="4c594982b476" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="4c594982b476" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="4c594982b476" data-titulo="SENS: auto-evolución de LLMs mediante síntesis dirigida por necesidades detectadas" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-sens-auto-evolucion-de-llms-mediante-sintesis-dirigi">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>1043 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>En el post-entrenamiento estándar de LLMs, los datos se tratan como un recurso externo estático. Sin embargo, el valor de aprendizaje de un problema varía entre etapas de entrenamiento. Modelos que llegan a la misma respuesta final pueden asignar distribuciones de siguiente <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> diferentes sobre prefijos compartidos. Los problemas demasiado difíciles producen poca señal aprendible. La utilidad de los datos depende de cómo la política actual distribuye probabilidad sobre los estados de razonamiento que induce un problema.</p>
+<p>Esto importa directamente para la auto-evolución multi-ronda. Tras el post-entrenamiento inicial, un sistema debe decidir qué aprender a continuación y de dónde proviene la supervisión fresca. Surgen tres modos de fallo prácticos:</p>
+<ul class="lista">
+<li><strong>Reentrenar con datos viejos satura.</strong> Una única ronda de RL sobre un conjunto fijo de prompts agota rápidamente su señal de aprendizaje.</li>
+<li><strong>La autogeneración sin fundamento arriesga el colapso.</strong> Sin verificación externa, el auto-entrenamiento recursivo acumula ruido entre rondas.</li>
+<li><strong>La escalada de complejidad basada en reglas confunde la intrincación superficial con el valor de aprendizaje.</strong> Las reglas de dificultad hechas a mano no reflejan lo que el modelo actual realmente necesita.</li>
+</ul>
+<p>El desafío central es sostener la mejora sin bancos de problemas externos, manteniendo una supervisión fiable entre rondas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>SENS alterna cuatro etapas en un pipeline fijo. Cada ronda produce una copia estudiante y una copia maestro más fuertes.</p>
+<h3>Arranque en frío</h3>
+<p>Partiendo de un modelo base $S_1$, una actualización de RL verificable sobre un pequeño conjunto semilla externo $D_0$ produce el maestro inicial $T_1$. Estudiante y maestro comparten arquitectura idéntica y solo difieren por las actualizaciones de RL.</p>
+<h3>Etapa 1: Divergencia de política inducida por el prompt</h3>
+<p>Dada una pregunta $q$, el estudiante muestrea una trayectoria. En cada prefijo, el sistema calcula una divergencia KL consciente del soporte entre las distribuciones top-$K$ de tokens del maestro y del estudiante. Una puntuación de prompt $A(q, S, T)$ agrega estas divergencias por token con normalización de longitud y amortiguación de truncamiento. Esta puntuación identifica los problemas donde el maestro y el estudiante discrepan más en sus preferencias a nivel de token.</p>
+<h3>Etapa 2: Optimización del sintetizador</h3>
+<p>El maestro $T_k$ se clona para inicializar un sintetizador $G_k$. El sintetizador genera especificaciones de problemas estructuradas, optimizadas mediante GRPO usando la puntuación de divergencia $A(q, S_k, T_k)$ menos una penalización de similitud de texto intra-lote. Un intérprete determinista fijo valida la sintaxis, enumera exhaustivamente las soluciones para obtener ground truth libre de ruido y renderiza cada especificación en una pregunta en lenguaje natural. Los $N_{\text{OPD}}$ problemas con mayor puntuación de divergencia forman el conjunto OPD $Q_k^{\text{OPD}}$.</p>
+<h3>Etapa 3: Destilación on-policy (OPD)</h3>
+<p>Sobre los problemas seleccionados, el estudiante muestrea en línea mientras el maestro congelado $T_k$ proporciona retroalimentación de tokens top-$K$. Esto produce un estudiante actualizado $S_{k+1}$ que absorbe las preferencias a nivel de token del maestro a lo largo de prefijos generados por el propio estudiante.</p>
+<h3>Etapa 4: Re-selección post-OPD y actualización del maestro</h3>
+<p>Tras la OPD, el sintetizador muestrea un pool nuevo y disjunto. El sistema recalibra las puntuaciones de divergencia sobre los prefijos del estudiante actualizado y estima la precisión mediante múltiples rollouts por modelo. Los problemas se seleccionan para RL multiplicando la puntuación de divergencia por la brecha de precisión positiva $[\hat{p}<em>{T_k}(q) - \hat{p}</em>{S_{k+1}}(q)]<em>+$. Esto dirige el RL hacia los problemas donde el maestro sigue superando al estudiante. Una nueva corrida de RL verificable sobre estos problemas produce $T</em>{k+1}$, cerrando el bucle.</p>
+<h3>Espacio de tareas</h3>
+<p>La síntesis opera en una gramática cerrada de enteros finitos. El sintetizador produce un objeto JSON con variables enteras (límites en $[-100, 100]$, espacio cartesiano $\leq 20{,}000$), restricciones aritméticas (usando $+ - * \% // $, potencias enteras, comparadores y opcionales and/or) y una consulta (conteo, suma, mínimo o máximo sobre soluciones factibles). La gramática no contiene geometría, funciones continuas, trigonometría, logaritmos, números complejos ni series infinitas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados principales</h3>
+<p>Partiendo de Qwen3-4B (modo no-thinking), un arranque en frío sobre 1,024 problemas de matemáticas DAPO añade +2.78 pp (40.99 % → 43.77 %). Nueve rondas SENS sin datos externos suman +24.28 pp adicionales hasta alcanzar 68.05 % en la media matemática de seis benchmarks. Las nueve rondas sintéticas impulsan el 89.7 % de la ganancia matemática total.</p>
+<p>Ganancias de auto-evolución por benchmark (T₁₀ − T₁):</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Ganancia (pp)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIME24</td>
+<td>+31.46</td>
+</tr>
+<tr>
+<td>AIME25</td>
+<td>+30.21</td>
+</tr>
+<tr>
+<td>AIME26</td>
+<td>+29.79</td>
+</tr>
+<tr>
+<td>AMC23</td>
+<td>+22.81</td>
+</tr>
+<tr>
+<td>BRUMO25</td>
+<td>+24.58</td>
+</tr>
+<tr>
+<td>MATH500</td>
+<td>+6.80</td>
+</tr>
+</tbody>
+</table></div>
+<p>La transferencia <button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button> a benchmarks de programación muestra una ganancia media de +2.32 pp por auto-evolución (28.90 % → 31.22 %), pese a no haber entrenamiento específico de programación.</p>
+<h3>Hallazgos mecanicistas en los 20 checkpoints</h3>
+<ul class="lista">
+<li><strong>Ajuste de la OPD.</strong> Con 256 problemas sintéticos y 32 pasos de OPD por ronda, el solapamiento top-16 post-OPD alcanza de forma fiable 0.9811–0.9892. Las brechas KL por ronda se mantienen cerca de $10^{-3}$ mientras el desplazamiento acumulativo crece monótonamente.</li>
+<li><strong>Desplazamiento acumulativo.</strong> De $S_1$ a $T_{10}$, la KL inversa crece hasta 0.04725, aproximadamente 3.77× el desplazamiento del arranque en frío. La razón entre la longitud de arco KL simétrica directa y la acumulativa es 0.559, muy por encima del 0.316 de un paseo aleatorio de 10 pasos, lo que indica progreso direccional persistente.</li>
+<li><strong>El RL añade direcciones nuevas.</strong> La OPD se mueve a lo largo de la e-geodésica 1D $(S_k, T_k)$ de cada ronda. Cada ronda de RL aborda nuevos modos de fallo residuales fuera de esa línea, con un 80 %–100 % residual fuera de la geodésica anterior.</li>
+<li><strong>La re-selección es necesaria.</strong> La KL media post-OPD cae a ~$4 \times 10^{-4}$ y diluye errores de ramificación dispersos en cadenas largas. El término de ventaja $[\hat{p}<em>{T_k} - \hat{p}</em>{S_{k+1}}]_+$ aísla las tareas de recompensa mixta (253/256) para que GRPO siga avanzando en direcciones nuevas.</li>
+</ul>
+<h3>Limitaciones</h3>
+<ul class="lista">
+<li><strong>Escala y alcance de la ablación.</strong> El estudio usa un único modelo base (Qwen3-4B) sin escalas mayores, otras familias de modelos, varianza multi-semilla ni ablaciones con presupuesto equivalente que aíslen cada subcomponente.</li>
+<li><strong>Extensibilidad de la verificación.</strong> El pipeline depende de un intérprete de enteros finitos para retroalimentación libre de ruido. Extender SENS a demostraciones abiertas, ingeniería de software o razonamiento científico requerirá verificadores automáticos escalables y de bajo ruido, junto con una deduplicación semántica más granular.</li>
+<li><strong>Fundamentación en priors preentrenados.</strong> La evolución sin datos externos sigue fundamentada en los priors preentrenados del modelo base.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Uso previsto</h3>
+<p>SENS está diseñado para entornos donde un modelo de lenguaje debe mejorar sus capacidades de razonamiento de forma iterativa sin acceso a bancos de problemas externos. Es aplicable cuando:</p>
+<ul class="lista">
+<li>Un verificador determinista puede evaluar respuestas (enumeración exacta, ejecución de código o comprobación basada en reglas).</li>
+<li>El espacio de tareas puede expresarse en una gramática estructurada apta para síntesis y validación automáticas.</li>
+<li>Los recursos computacionales soportan entrenamiento multi-ronda (el artículo usa 8× A100 80GB).</li>
+</ul>
+<p>El pipeline resulta más natural para entornos de RL verificable donde la retroalimentación de resultados es binaria y libre de ruido. El acoplamiento de la divergencia distribucional a nivel de proceso con la ventaja local de resultados lo distingue de la retroalimentación escalar de tasa de aprobación usada en métodos previos de auto-juego sin datos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Para reproducir la configuración básica descrita en el artículo:</p>
+<ol class="lista">
+<li><strong>Partir de Qwen3-4B</strong> en modo no-thinking como $S_1$.</li>
+<li><strong>Ejecutar el arranque en frío.</strong> Ejecutar 64 pasos de GRPO de parámetros completos sobre 1,024 problemas de matemáticas DAPO para producir $T_1$.</li>
+<li><strong>Configurar el pipeline de síntesis.</strong> Fijar $K=16$, $\alpha=0.5$, $\lambda=0.3$, calibrar $\delta_{\text{ref}}$ en el percentil 95 sobre 200 prompts. Usar $M=2{,}048$ candidatos por pool, $N_{\text{OPD}}=N_{\text{RL}}=256$ y $m=8$ rollouts por modelo.</li>
+<li><strong>Ejecutar una ronda SENS.</strong> Ejecutar 20 pasos del sintetizador, 32 pasos de OPD y 32 pasos de RL (tasa de aprendizaje $10^{-6}$).</li>
+<li><strong>Evaluar.</strong> Usar un límite de 31,744 tokens con <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> 0.7 y top-$p$ 0.95. Reportar avg@16 en AIME24/25/26, AMC23, BRUMO25 y avg@4 en MATH500.</li>
+<li><strong>Comprobar el ajuste distribucional.</strong> Calcular el solapamiento top-16 de vocabulario completo y la KL inversa entre estudiante y maestro sobre prefijos de AIME. El solapamiento post-OPD debería alcanzar ~0.981–0.989.</li>
+<li><strong>Repetir durante nueve rondas.</strong> Rastrear el desplazamiento KL acumulativo y las ganancias por benchmark en cada ronda. Se espera una mejora monótona con la media matemática total acercándose a ~68 %.</li>
+</ol>
+<p>El artículo reporta que, a lo largo de nueve rondas, se verifican 36,864 candidatos, seleccionando 2,304 tareas de OPD y 2,304 tareas de RL. Los problemas seleccionados contienen un 98.7 % de esqueletos únicos sin constantes, lo que garantiza diversidad entre rondas.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-searchevo-evolucion-del-arnes-de-agentes-de-busqueda.html">SearchEvo: evolución del arnés de agentes de búsqueda mediante automejora recursiva</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-dige-destilacion-on-policy-con-granularidad-desacopl.html">DIGE: destilación on-policy con granularidad desacoplada para tareas de razonamiento</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-artrl-adaptively-rewriting-tasks-online-for-agentic.html">ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-mi-agente-de-ia-arreglo-el-test-saltandolo-en-vez-de.html"><span>Anterior, edición del 16 de diciembre</span><b>Mi agente de IA arregló el test saltándolo en vez de corregirlo</b></a>
+      <a class="siguiente" href="2026-12-16-fly-sprites-como-entorno-de-ejecucion-sandboxed-para.html"><span>Siguiente, edición del 16 de diciembre</span><b>Fly Sprites como entorno de ejecución sandboxed para Datasette Agent</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

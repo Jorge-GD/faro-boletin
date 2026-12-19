@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo reconstruimos LangSmith Chat como agente persistente con memoria y herramientas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="df7c71f16e22" data-version="1" data-id="df7c71f16e22" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">33</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 33 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo reconstruimos LangSmith Chat como agente persistente con memoria y herramientas</h1>
+      <p class="titulo-original" lang="en">How we rebuilt LangSmith Chat into a persistent agent</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="df7c71f16e22" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="df7c71f16e22" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="df7c71f16e22" data-titulo="Cómo reconstruimos LangSmith Chat como agente persistente con memoria y herramientas" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-como-reconstruimos-langsmith-chat-como-agente-persis">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Diecisiete cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>A medida que los modelos y los <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de agentes mejoran en tareas de larga duración, los equipos les dan objetivos más grandes a los agentes. Un chatbot que responde preguntas puntuales sobre traces no puede gestionar un análisis orientado a objetivos como "Ayuda a nuestro agente de soporte a resolver más tickets por sí solo" o "Dame un resumen diario de las peticiones de usuario más frecuentes".</p>
+<p>Los agentes persistentes están diseñados para cubrir este hueco. Son agentes always-on que trabajan hacia un resultado concreto, con acceso a los equipos, herramientas y contexto necesarios para avanzar.</p>
+<p>Construir un agente así plantea problemas difíciles:</p>
+<ul class="lista">
+<li><strong>Iteración segura.</strong> Un ajuste de prompt que arregla una pregunta puede romper el agente en otro lugar, a menudo de formas sutiles que solo se detectan mediante interacción real con usuarios.</li>
+<li><strong>Acceso a herramientas escalable.</strong> Cargar ~100 schemas de herramientas añadiría aproximadamente 20k <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> a cada llamada al modelo, lo que hace inviable la inclusión ingenua de herramientas.</li>
+<li><strong>Identidad multiusuario en canales compartidos.</strong> Un único bot de Slack que opera en un canal lleno de personas con distintos niveles de acceso se convierte en un salto de permisos si usa una única clave de servicio.</li>
+<li><strong>Fallos silenciosos.</strong> Los peores bugs de un agente no lanzan errores. Un paso reporta éxito, la respuesta parece plausible y nada en los logs parece incorrecto.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>LangSmith Engine unifica una interfaz de chat con comportamiento de agente persistente y dirigido a objetivos en dos superficies: LangSmith y Slack.</p>
+<h3>Desarrollo guiado por evals</h3>
+<p>Engine se sometió a una reescritura completa de TypeScript a Python, comenzando con un único pull request de 50.000 líneas. Para realizar cambios con seguridad, el equipo construyó un eval suite robusto con cuatro decisiones de diseño:</p>
+<ol class="lista">
+<li><strong>Tareas a partir de uso real.</strong> Las 61 tareas reflejan lo que la gente realmente pregunta a Engine: frases tecleadas, prompts sugeridos, fallos de producción (cinco detectados por primera vez por el propio Engine) y algunos casos diseñados.</li>
+<li><strong>Sandbox versionado por intento.</strong> Cada intento de eval se ejecuta en su propio sandbox Harbor con un backend completo de LangSmith restaurado desde un snapshot fijado, de modo que una nueva puntuación significa que el agente cambió, no los datos.</li>
+<li><strong>Evaluación de resultado y trayectoria.</strong> Un LLM-as-judge lee toda la trayectoria contra comprobaciones de sí/no, y evaluadores de código verifican lo que Engine cambió realmente. No puede aprobar simplemente describiendo la acción correcta sin ejecutarla.</li>
+<li><strong>Comprobaciones pre-testeadas.</strong> Cada tarea tiene una respuesta correcta y una incorrecta pero plausible. Las comprobaciones deben aprobar la primera y fallar la segunda antes de cualquier ejecución.</li>
+</ol>
+<h3>Runtime gestionado para trabajo persistente</h3>
+<p>Engine funciona sobre Managed Agents, que proporciona:</p>
+<ul class="lista">
+<li><strong>Sandbox por conversación.</strong> Cada conversación obtiene su propio sandbox de LangSmith sin credenciales dentro y con acceso limitado a la red. Engine puede extraer runs, procesarlos en Python y graficar resultados sin que ese código toque servidores ni secretos.</li>
+<li><strong><button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">Subagentes</button></strong> para preguntas largas y de múltiples pasos.</li>
+<li><strong>Tareas programadas</strong> vinculadas a la persona que las solicitó, ejecutándose con sus permisos.</li>
+<li><strong>Resumen de hilos</strong> a medida que las conversaciones se acercan al límite de contexto del modelo.</li>
+</ul>
+<h3>Acceso a herramientas escalable mediante MCP</h3>
+<p>Engine obtiene sus herramientas de LangSmith desde el LangSmith <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> Server. Utiliza carga diferida: solo se envían las herramientas que el modelo busca, evitando la sobrecarga de ~20k tokens de cargar los ~100 schemas completos. El equipo mantiene únicamente 16 herramientas por su cuenta (para acciones específicas del chat como navegar páginas o responder en Slack). Todo lo demás proviene del servidor MCP, lo que permitió eliminar unas 24.700 líneas de código de herramientas escrito a mano.</p>
+<h3>Detección de fallos silenciosos</h3>
+<p>Los traces propios de Engine van a un proyecto de LangSmith que Engine vigila. Filtra nuevos traces en busca de anomalías, investiga problemas probables a través de muchos traces, agrupa hallazgos en issues con evidencia y propone correcciones hasta el nivel de un pull request. Un ejemplo: una respuesta larga alcanzó el límite de salida del modelo a mitad de una llamada a herramienta, provocando que una escritura de archivo guardara medio archivo y reportara éxito. Engine encontró la causa raíz y redactó una corrección.</p>
+<h3>Identidad multiusuario en Slack</h3>
+<p>Engine aplica una regla: no tiene acceso propio, y cada turno se ejecuta como la persona que envió el mensaje. Esto se implementa mediante Agent Auth:</p>
+<ul class="lista">
+<li>Cada usuario de Slack se convierte en un principal identificado por proveedor (Slack), emisor (workspace) y sujeto (ID de usuario).</li>
+<li>En cada turno, Engine intercambia un grant por un token de acceso OAuth con ámbito al workspace elegido por el usuario.</li>
+<li>Engine no almacena usuarios ni credenciales propias.</li>
+<li>Los tokens son de vida corta. Cuando uno está próximo a expirar, el agente pausa, el worker obtiene un token nuevo y la ejecución se reanuda, hasta 20 veces en un mismo turno.</li>
+</ul>
+<h3>Conversaciones por persona en hilos compartidos</h3>
+<p>Por debajo de un único hilo de Slack, Engine mantiene una conversación separada por persona, con un ID derivado del workspace, canal, hilo y usuario. Si Jamie (que puede ver producción) y Dev (que solo puede ver staging) hacen preguntas en el mismo hilo, cada uno recibe respuestas acotadas a su propio nivel de acceso.</p>
+<h3>Saber cuándo guardar silencio</h3>
+<p>En un hilo en el que Engine ya ha respondido, una respuesta sin mención pasa primero por un pequeño modelo de decisión que determina si el mensaje podría ir dirigido al bot. Cuando Engine sí responde, publica únicamente llamando a una herramienta explícita <code>slack_reply</code>. Una herramienta hermana permite a Engine decidir no decir nada.</p>
+<h3>Convertir preguntas en trabajo continuo</h3>
+<p>Engine elige la primitiva más barata que cumple la función:</p>
+<ul class="lista">
+<li><strong>Un umbral</strong> ("avísame si los pulgar-abajo superan el 10 %") se convierte en una regla de alerta de LangSmith.</li>
+<li><strong>Una pregunta que requiere juicio en cada caso</strong> se convierte en una comprobación programada (cron job vinculado a la persona que la solicitó).</li>
+<li><strong>Un resultado abierto</strong> ("ayuda a este agente a resolver más tickets") se convierte en un objetivo de Engine con un bucle de investigación continuo.</li>
+</ul>
+<p>Las comprobaciones programadas se ejecutan sobre la misma conversación que la solicitud original, conservando el conocimiento de resultados previos. Si no hay nada nuevo que reportar, no se envía ningún mensaje.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Lo que se demostró:</strong></p>
+<ul class="lista">
+<li>El eval suite permitió que todos los cambios principales (incluida la reescritura de 50.000 líneas) se lanzaran en menos de un mes sin impacto negativo en usuarios.</li>
+<li>Engine puede ahora llamar a casi tres veces más herramientas que antes, mientras el equipo mantiene solo 16 directamente.</li>
+<li>Se eliminaron unas 24.700 líneas de código de herramientas escrito a mano al centralizar las herramientas en el servidor MCP.</li>
+<li>Engine detectó fallos silenciosos (como escrituras de archivo truncadas que reportaban éxito) que de otro modo solo habrían salido a la luz mediante quejas de usuarios.</li>
+</ul>
+<p><strong>Letra pequeña y restricciones:</strong></p>
+<ul class="lista">
+<li>Las 61 tareas del eval incluyen cinco fallos de producción detectados por primera vez por el propio Engine, además de algunos casos diseñados que el tráfico aún no ha alcanzado.</li>
+<li>La renovación de tokens puede ocurrir hasta 20 veces en un mismo turno; las investigaciones que sobreviven a la vida útil de un solo token se gestionan pausando y reanudando.</li>
+<li>Las tareas programadas se eliminan a sí mismas si el usuario ha perdido el acceso, y se eliminan antes de su última ejecución para evitar publicaciones duplicadas.</li>
+<li>El token del bot de Slack de Engine nunca entra en el contexto del agente (la entrada se hace checkpoint y se traza, por lo que el token se filtraría). Todas las lecturas de Slack ocurren fuera del agente.</li>
+<li>El Plus Plan y el uso de Engine son gratuitos hasta el 31 de diciembre.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Engine está diseñado para equipos que quieren un agente que:</p>
+<ul class="lista">
+<li>Supervise continuamente el comportamiento de los agentes en producción y detecte issues.</li>
+<li>Fije y persiga objetivos de mejora (p. ej., resolver más tickets de forma autónoma).</li>
+<li>Cree alertas, dashboards y monitores en nombre de los usuarios.</li>
+<li>Operé en Slack con los permisos adecuados por usuario.</li>
+<li>Proponga correcciones hasta el nivel de pull requests para fallos silenciosos.</li>
+</ul>
+<p>El artículo destila cinco patrones reutilizables para tu propio agente:</p>
+<ol class="lista">
+<li><strong>Construye primero el eval suite.</strong> Evalúa lo que el agente hace, no solo lo que dice.</li>
+<li><strong>Recorta la sobrecarga de infraestructura.</strong> Usa un runtime gestionado para sandboxes, subagentes y programaciones.</li>
+<li><strong>Expón tu producto detrás de un servidor MCP.</strong> Convierte tu propio agente en un cliente para que todos los demás agentes obtengan las mismas herramientas.</li>
+<li><strong>Actúa como el usuario.</strong> Aplica identidad por persona, especialmente en canales compartidos.</li>
+<li><strong>Deja que un agente mejore tu agente.</strong> Traza todo y deja que Engine encuentre bugs que los usuarios de otro modo reportarían.</li>
+</ol>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Abre Engine en LangSmith.</strong> Haz clic en el icono de Engine en cualquier página de LangSmith. Si has usado LangSmith Chat, Engine está en el mismo sitio.</li>
+<li><strong>Fija un objetivo.</strong> Dile a Engine algo como "Ayuda a mi agente de soporte a resolver más tickets por sí solo". Te entrevistará para concretar la métrica y luego comenzará la investigación continua.</li>
+<li><strong>Pide un análisis de traces.</strong> Solicita algo como "¿Por qué nuestro agente de soporte escaló este ticket a un humano?". Engine escaneará los traces relevantes y explicará la causa probable.</li>
+<li><strong>Conecta Engine a Slack.</strong> Desde el banner en Engine, conecta la app LangSmith Engine. Luego menciona <code>@LangSmith Engine</code> en cualquier canal para iniciar una investigación desde un hilo.</li>
+<li><strong>Configura una comprobación programada.</strong> Pide a Engine que "vuelva a mirar en 5 minutos" o "cada lunes a las 9h" una métrica concreta. Creará un cron job vinculado a tu identidad y publicará actualizaciones solo cuando haya novedades.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-construir-agentes-persistentes-white-paper-de-langch.html">Construir agentes persistentes (white paper de LangChain)</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-02-esta-muerto-mcp-en-2026-por-que-las-empresas-siguen.html">¿Está muerto MCP en 2026? Por qué las empresas siguen necesitándolo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-langsmith-managed-agents-agentes-persistentes-con-cu.html">LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-el-runtime-detras-de-agentes-de-produccion-ejecucion.html">El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-swe-sessionsift-extraer-tareas-de-agente-a-partir-de.html"><span>Anterior, edición del 15 de diciembre</span><b>SWE-SessionSift: extraer tareas de agente a partir de sesiones reales de desarrollo</b></a>
+      <a class="siguiente" href="2026-12-15-el-runtime-detras-de-agentes-de-produccion-ejecucion.html"><span>Siguiente, edición del 15 de diciembre</span><b>El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

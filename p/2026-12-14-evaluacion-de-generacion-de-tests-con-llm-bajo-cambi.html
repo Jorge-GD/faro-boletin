@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Evaluación de generación de tests con LLM bajo cambios atómicos de código. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="f14099eb0262" data-version="1" data-id="f14099eb0262" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">24</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 24 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Evaluación de generación de tests con LLM bajo cambios atómicos de código</h1>
+      <p class="titulo-original" lang="en">Evaluating LLM-Based Test Generation Under Atomic Code Changes</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2603.23443">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="f14099eb0262" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="f14099eb0262" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="f14099eb0262" data-titulo="Evaluación de generación de tests con LLM bajo cambios atómicos de código" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-evaluacion-de-generacion-de-tests-con-llm-bajo-cambi">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>287 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La mayoría de las evaluaciones de la generación de tests basada en LLMs plantean una única pregunta: ¿puede el modelo producir tests con alta cobertura que pasen para una versión de un programa? Esto ignora la realidad de que el código evoluciona continuamente. Los desarrolladores refactorizan implementaciones, renombran identificadores, actualizan documentación y alteran la lógica.</p>
+<p>Cuando un desarrollador entrega código modificado a un LLM y solicita tests de alta cobertura, espera que los tests reflejen el código tal como se le ha dado. Pero un modelo que depende de una estructura memorizada puede tratar un cambio legítimo como un bug frente a la versión original que vio durante el entrenamiento. A continuación, genera tests que fallan sobre el código proporcionado pero que pasan sobre la versión sin modificar.</p>
+<p>Los trabajos previos sobre testing de regresión basado en LLMs y evolución de tests operan a nivel de commit. Un único commit puede agrupar muchos cambios —ediciones que alteran la semántica, renombrados de identificadores, actualizaciones de documentación—, lo que hace imposible aislar qué tipo de cambio provocó una determinada variación en los tests generados. Este estudio cubre esa brecha examinando la generación de tests con LLMs a nivel de cambios de código controlados y atómicos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El marco es un pipeline totalmente automatizado basado en mutaciones con tres fases.</p>
+<p><strong>Fase 1 — Línea base.</strong> El pipeline solicita a cada LLM que genere suites de tests para programas semilla sin modificar. Solo se retienen los programas cuyos tests generados alcanzan una tasa de paso del 100 %. Esto garantiza que cualquier degradación posterior sea atribuible a los cambios inyectados y no a una incapacidad general para comprender el código original.</p>
+<p><strong>Fase 2 — Mutaciones controladas.</strong> Se aplican dos clases de cambio atómico, una a la vez:</p>
+<ul class="lista">
+<li><strong>Cambios que preservan la semántica (SPCs)</strong> alteran la superficie del código sin cambiar la funcionalidad. Los ejemplos incluyen inyectar bucles dummy (<code>for i in range(1): pass</code>), renombrar variables a nombres engañosos (<code>count</code> → <code>sum</code>), añadir parámetros sin usar, reescribir operadores de comparación en formas equivalentes (<code>x &lt; 10</code> → <code>!(x &gt;= 10)</code>) y añadir o eliminar comentarios. Los tests deberían permanecer sin afectar.</li>
+<li><strong>Cambios que alteran la semántica (SACs)</strong> modifican la funcionalidad y requieren que los tests se adapten. Los ejemplos incluyen desplazar los límites de un bucle (<code>range(n)</code> → <code>range(n-1)</code>), cambiar operadores booleanos (<code>a &amp;&amp; b</code> → <code>a || b</code>), intercambiar operadores aritméticos (<code>a + b</code> → <code>a - b</code>), reordenar los argumentos de una función y reasignar los roles de variables.</li>
+</ul>
+<p><strong>Fase 3 — Validación con cambios escritos por humanos.</strong> El mismo pipeline se ejecuta sobre 200 cambios de código escritos por humanos (100 pares Java, 100 Python de RunBugRun) para verificar que los patrones de degradación observados bajo mutaciones controladas también aparecen con ediciones del mundo real.</p>
+<p>Dos métricas centradas en el cambio complementan la tasa de paso y la cobertura estándar:</p>
+<ul class="lista">
+<li><strong>Alineación residual</strong> comprueba si los tests que fallan sobre el código modificado siguen pasando sobre el código sin modificar.</li>
+<li><strong>Continuidad de la suite de tests</strong> compara los tests generados antes y después de un cambio para cuantificar los tests preservados, descartados y recién generados.</li>
+</ul>
+<p>Los programas semilla provienen del dataset Project CodeNet: 5.723 candidatos (3.231 Java, 2.492 Python), filtrados por compilabilidad y estratificados por líneas de código. Cada modelo recibe un prompt de generación estandarizado con un intento de reparación si los tests no compilan.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>El rendimiento de la línea base varía ampliamente.</strong> Los modelos más fuertes necesitan menos intentos para producir 100 suites de tests que pasen completamente. GPT-5.5 requiere solo 121 intentos para Java y 202 para Python. Gemini 2.5 Flash requiere 2.155 intentos para Python frente a 323 intentos para Java. Python es consistentemente más difícil que Java, lo que se atribuye a una información de tipos más débil y a una mayor ambigüedad en la construcción de tests.</p>
+<p><strong>Los cambios que preservan la semántica ya degradan el rendimiento.</strong> Bajo SPCs, donde la funcionalidad no cambia, las tasas de paso caen al 81 %. La cobertura de líneas baja del 79,6 % al 76,1 %, y la cobertura de ramas cae del 76,5 % al 71,9 %. Estos descensos son notables porque no se produjo ningún cambio funcional.</p>
+<p><strong>Los cambios que alteran la semántica provocan caídas más pronunciadas.</strong> Bajo SACs, la tasa de paso de los tests recién generados cae al 67,7 %.</p>
+<p><strong>Los tests permanecen anclados al comportamiento antiguo.</strong> De los tests SAC que fallan sobre el programa modificado, más del 99 % pasan sobre el programa sin modificar mientras siguen ejecutando la región modificada. Esto indica que las aserciones generadas se mantienen alineadas con la funcionalidad previa al cambio en lugar de con la implementación modificada.</p>
+<p><strong>Los cambios escritos por humanos confirman el patrón.</strong> La misma dirección de descenso en la tasa de paso y la cobertura aparece cuando las actualizaciones que cambian el comportamiento son escritas por humanos, aunque la degradación es menor que bajo SACs controlados.</p>
+<p><strong>Letra pequeña y amenazas a la validez:</strong></p>
+<ul class="lista">
+<li>Los SPCs pueden introducir accidentalmente cambios funcionales no deseados. Los autores lo mitigan verificando que el código actualizado pasa las suites de tests de la línea base original al 100 %.</li>
+<li>El no determinismo de los LLMs implica que las salidas pueden variar entre intentos. Se utilizan instancias de modelo frescas e independientes para cada tarea, pero la variabilidad inherente puede contribuir a las diferencias observadas.</li>
+<li>La evaluación utiliza 24.459 variantes de programa de Project CodeNet en Java y Python. Los hallazgos pueden no generalizarse plenamente a bases de código empresariales complejas y multiarchivo.</li>
+<li>Los operadores de mutación son aproximaciones controladas y no representan exhaustivamente todas las ediciones del mundo real. Refactorizaciones mayores o cambios en múltiples localizaciones pueden producir magnitudes de degradación diferentes.</li>
+<li>Las métricas (cobertura de líneas, cobertura de ramas, tasas de paso) no capturan plenamente la capacidad de detección de fallos de una suite de tests ni la intención exacta del desarrollador.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El estudio tiene implicaciones directas tanto para investigadores como para profesionales. Evaluar la generación de tests basada en LLMs únicamente en programas sin cambios puede sobreestimar la fiabilidad. En bases de código en evolución, los tests regenerados no deberían fiarse solo porque compilan, pasan o alcanzan una cobertura razonable. También deberían comprobarse para verificar si preservan un comportamiento de testing útil previo, adaptan las aserciones a la semántica cambiada y permanecen estables bajo cambios superficiales de código.</p>
+<p>Los autores sugieren que los sistemas futuros deberían preprocesar los cambios de código antes de presentarlos al modelo. Los diffs de código, las regiones modificadas resaltadas, los resúmenes en lenguaje natural de los cambios y el análisis estático del programa de las diferencias de flujo de control y flujo de datos podrían ayudar a los LLMs a razonar sobre la naturaleza de los cambios de código en lugar de depender solo de entradas de código fuente sin procesar.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Puedes replicar la idea central a pequeña escala:</p>
+<ol class="lista">
+<li><strong>Elige una función autocontenida</strong> en Java o Python (p. ej., una función de ordenación o búsqueda de un repositorio público).</li>
+<li><strong>Genera una suite de tests de línea base</strong> solicitando a un LLM que produzca tests que compilen y pasen. Verifica una tasa de paso del 100 %.</li>
+<li><strong>Aplica un cambio que preserve la semántica</strong>: renombra una variable a un nombre engañoso (p. ej., <code>count</code> → <code>total</code>). Regenera los tests y comprueba si siguen pasando.</li>
+<li><strong>Aplica un cambio que altere la semántica</strong>: modifica un límite de bucle (p. ej., <code>range(n)</code> → <code>range(n-1)</code>) o intercambia un operador aritmético. Regenera los tests y comprueba si pasan sobre el código modificado.</li>
+<li><strong>Comprueba la alineación residual</strong>: para cualquier test que falle sobre el código modificado, ejecútalo contra el código original. Si pasa sobre el original, las aserciones del modelo están ancladas al comportamiento antiguo.</li>
+</ol>
+<p>Esto replica el pipeline del estudio a escala reducida y te permite observar si tu modelo de elección es sensible a cambios superficiales o se adapta a cambios funcionales.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-18-los-tests-pasaban-en-verde-produccion-discrepo.html">Los tests pasaban en verde. Producción discrepó.</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html">Cuando un diagnóstico plausible empeora la reparación de código verificada</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-13-so-arena-benchmark-del-espectro-de-capacidades-y-la.html">SO-Arena: benchmark del espectro de capacidades y la fiabilidad de los modelos «System One»</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-gpt-6-3-astra-destaca-en-creacion-de-video-y-modelad.html"><span>Anterior, edición del 14 de diciembre</span><b>GPT-6.3 Astra destaca en creación de vídeo y modelado 3D</b></a>
+      <a class="siguiente" href="2026-12-14-pueden-los-agentes-de-codigo-verificar-sus-propios-d.html"><span>Siguiente, edición del 14 de diciembre</span><b>¿Pueden los agentes de código verificar sus propios diagnósticos?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

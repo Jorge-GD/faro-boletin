@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>100 % HTTP 200 OK, 0 % éxito de tarea: detectando bucles silenciosos de retry MCP con Sentry Agent Tracing. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d08d4c57c765" data-version="1" data-id="d08d4c57c765" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">17</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 17 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">100 % HTTP 200 OK, 0 % éxito de tarea: detectando bucles silenciosos de retry MCP con Sentry Agent Tracing</h1>
+      <p class="titulo-original" lang="en">100 % HTTP 200 OK, 0 % Task Success: Catching Silent MCP Retry Loops with Sentry Agent Tracing</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/muziyongshixin/100-http-200-ok-0-task-success-catching-silent-mcp-retry-loops-with-sentry-agent-tracing-2pbk">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="d08d4c57c765" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d08d4c57c765" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d08d4c57c765" data-titulo="100% HTTP 200 OK, 0% éxito de tarea: detectando bucles silenciosos de retry MCP con Sentry Agent Tracing" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-100-http-200-ok-0-exito-de-tarea-detectando-bucles-s">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>170 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El APM tradicional se basa en una regla tranquilizadora: si los códigos de estado HTTP son 200 OK y no aparecen excepciones no manejadas en el framework web, el servicio está sano. <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> rompe esta premisa por completo.</p>
+<p>Bajo la especificación MCP Streamable HTTP, cuando una herramienta encuentra un error de ejecución — una columna de base de datos ausente, un <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> upstream caducado, un OperationalError de SQLite — el servidor sigue respondiendo con HTTP 200 OK y un objeto JSON-RPC result válido. El fallo queda discretamente escondido dentro de <code>result.isError: true</code>. Ni siquiera es un error JSON-RPC de primer nivel.</p>
+<p>En el entorno de producción del autor, una migración de esquema de facturación eliminó <code>arr_usd_cents</code> reemplazándola por <code>mrr_cents</code> dentro de un almacén SQLite <code>subscriptions_v2</code>. El agente SQL de RevOps (<code>revenue-ops-analyst</code>) no colapsó. El dashboard APM HTTP se mantuvo 100.0 % verde con 0 errores.</p>
+<p>En cambio, el agente entró en un bucle de reintento silencioso de 7 turnos. Adivinó nombres de columnas secuencialmente: <code>arr_usd_cents</code> → <code>arr_cents</code> → <code>annual_recurring_revenue_cents</code> → <code>arr_usd</code> → <code>total_arr_cents</code> → <code>annual_arr_cents</code> → <code>revenue_arr_cents</code>. En cada turno, reenvió todo el historial de conversación creciente más diagnósticos SQLite verbosos. Esto quemó 18,635 tokens ($0.206/ejecución) e incurrió en una latencia p95 de 3,442.5 ms. El agente finalmente devolvió una cortés disculpa HTTP 200 al usuario con un 0 % de éxito en la tarea.</p>
+<p>No se creó ningún Sentry Issue. Ningún span se puso en rojo. Ningún ingeniero de guardia se enteró de que la migración de esquema había roto el agente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Diagnóstico mediante tracing OpenTelemetry GenAI de Sentry</h3>
+<p>El autor instrumentó el agente usando las convenciones semánticas OpenTelemetry GenAI de Sentry (<code>gen_ai.invoke_agent</code> → <code>gen_ai.chat</code> → <code>gen_ai.execute_tool</code> → <code>mcp.server</code>). La primera trace expuso tres cosas que el APM HTTP ignoraba completamente:</p>
+<p><strong>Una escalera de reintento de 23 spans bajo una única petición "200 OK".</strong> Cada invocación del agente generaba 8 spans <code>gen_ai.chat</code>, 7 spans <code>gen_ai.execute_tool</code> y 7 spans <code>mcp.server</code> anidados. Todos llevaban <code>status: ok</code> y <code>mcp.http.status_code: 200</code>, mientras que cada span de herramienta llevaba <code>mcp.tool.is_error: true</code>.</p>
+<p><strong>Inflación cuadrática de tokens de entrada a lo largo de los turnos de reintento.</strong> Dado que el agente con fallo metía cada payload completo de diagnóstico MCP de vuelta en <code>messages[]</code>, los tokens de entrada crecieron monótonamente:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Turno LLM</th>
+<th>Tokens de Entrada</th>
+<th>Qué se Añadió</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turno 1</td>
+<td>537</td>
+<td><button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">System prompt</button> + esquemas de herramientas MCP + prompt de usuario</td>
+</tr>
+<tr>
+<td>Turno 2</td>
+<td>1,014</td>
+<td>+ Intento #1 SQL + JSON de diagnóstico MCP verboso</td>
+</tr>
+<tr>
+<td>Turno 3</td>
+<td>1,489</td>
+<td>+ Intento #2 SQL + 2º volcado de diagnóstico</td>
+</tr>
+<tr>
+<td>Turno 4</td>
+<td>1,974</td>
+<td>+ Intento #3 SQL + 3º volcado</td>
+</tr>
+<tr>
+<td>Turno 5</td>
+<td>2,442</td>
+<td>+ Intento #4 SQL + 4º volcado</td>
+</tr>
+<tr>
+<td>Turno 6</td>
+<td>2,920</td>
+<td>+ Intento #5 SQL + 5º volcado</td>
+</tr>
+<tr>
+<td>Turno 7</td>
+<td>3,398</td>
+<td>+ Intento #6 SQL + 6º volcado</td>
+</tr>
+<tr>
+<td>Turno 8</td>
+<td>3,877</td>
+<td>+ Intento #7 SQL + disculpa final</td>
+</tr>
+</tbody>
+</table></div>
+<p>El Turno 8 solo costó 7.2× más tokens de entrada que el Turno 1. Total: 17,651 entrada + 984 salida = 18,635 tokens.</p>
+<p><strong>Cero alertas porque <code>isError: true</code> nunca cambió el estado del span.</strong> El cliente sin protección comprobaba <code>http_status == 200</code> y <code>"error" not in rpc_resp</code>, dejando pasar <code>isError: true</code> silenciosamente.</p>
+<h3>La corrección: dos piezas de ingeniería focalizadas</h3>
+<p><strong>Corrección A — Intercepta errores MCP silenciosos HTTP-200 y genera fingerprints en Sentry.</strong> <code>SentryMCPGuard</code> inspecciona cada respuesta <code>tools/call</code> dentro del span <code>gen_ai.execute_tool</code>. Cuando <code>result.isError</code> es true, cambia tanto el span <code>gen_ai.execute_tool</code> como el <code>mcp.server</code> a <code>status = "internal_error"</code>. Adjunta tags buscables (<code>mcp.http.status_code=200</code>, <code>mcp.tool.is_error=true</code>, <code>mcp.error.code</code>, y un SHA-256 determinista <code>mcp.error.fingerprint</code>). Emite un evento Sentry <code>MCPToolSilentError</code> estructurado vinculado al <code>trace_id</code> y <code>span_id</code> activos para que Sentry Issues agrupe y alerte en el primer golpe.</p>
+<p><strong>Corrección B — Hidratación automática determinista en middleware (cero turnos LLM adicionales).</strong> Cuando <code>SentryMCPGuard</code> detecta <code>SCHEMA_DRIFT_COLUMN_NOT_FOUND</code> en el primer golpe, el middleware ejecuta inmediatamente <code>catalog_schema_inspect(table="subscriptions_v2")</code> por sí mismo. Lo registra como un span <code>gen_ai.execute_tool</code> + <code>mcp.server</code> trazado, elimina el stack trace verboso del error, y entrega al modelo un diff de esquema compacto de 50 tokens que contiene la lista de columnas vigentes y una fórmula de ARR. En el Turno 2, el LLM emite la consulta SQL corregida exacta. En el Turno 3, devuelve el desglose ejecutivo auditado. Los tokens de entrada colapsan de [537, 1014, 1489, 1974, 2442, 2920, 3398, 3877] a solo [537, 736, 958].</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El autor ejecutó <code>python3 src/agent_demo.py --compare</code>, realizando 20 ejecuciones Antes-Corrección y 20 ejecuciones Después-Corrección contra un servidor MCP SQLite Streamable HTTP local activo. Los conteos de tokens se calcularon sobre prompts serializados completos usando BPE, con las tarifas publicadas de gpt-4-turbo ($10/1M entrada, $30/1M salida).</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Antes Corrección</th>
+<th>Después Corrección</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasa HTTP APM 200 OK</td>
+<td>100.0 % (0 errores APM)</td>
+<td>100.0 %</td>
+<td>Invisible → Observable</td>
+</tr>
+<tr>
+<td>Tasa de Éxito en la Tarea</td>
+<td>0.0 %</td>
+<td>100.0 %</td>
+<td>+100.0 %</td>
+</tr>
+<tr>
+<td>Total Tokens / Ejecución</td>
+<td>18,635</td>
+<td>2,562</td>
+<td>−86.3 %</td>
+</tr>
+<tr>
+<td>├─ Tokens de Entrada / Ejecución</td>
+<td>17,651</td>
+<td>2,231</td>
+<td>−87.4 %</td>
+</tr>
+<tr>
+<td>└─ Tokens de Salida / Ejecución</td>
+<td>984</td>
+<td>331</td>
+<td>−66.4 %</td>
+</tr>
+<tr>
+<td>Costo Estimado / Ejecución</td>
+<td>$0.2060</td>
+<td>$0.0322</td>
+<td>−84.4 %</td>
+</tr>
+<tr>
+<td>Latencia p95</td>
+<td>3,442.5 ms</td>
+<td>927.8 ms</td>
+<td>−73.0 %</td>
+</tr>
+<tr>
+<td>Latencia p50</td>
+<td>3,391.0 ms</td>
+<td>915.9 ms</td>
+<td>−73.0 %</td>
+</tr>
+<tr>
+<td>Llamadas LLM (<code>gen_ai.chat</code>)</td>
+<td>8</td>
+<td>3</td>
+<td>−5 llamadas</td>
+</tr>
+<tr>
+<td>Llamadas Herramientas MCP (<code>gen_ai.execute_tool</code>)</td>
+<td>7</td>
+<td>3</td>
+<td>−4 llamadas</td>
+</tr>
+<tr>
+<td>Total Spans Sentry / Trace</td>
+<td>23</td>
+<td>10</td>
+<td>−56.5 %</td>
+</tr>
+<tr>
+<td>Errores MCP Silenciosos HTTP-200</td>
+<td>7 (todos sin capturar)</td>
+<td>1 (capturado en golpe 1)</td>
+<td>6 reintentos prevenidos</td>
+</tr>
+<tr>
+<td>Errores / Issues en Spans Sentry</td>
+<td>0 / 0</td>
+<td>1 / 1</td>
+<td>100 % alerta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con 1,000 ejecuciones del agente, esta única corrección guiada por tracing ahorra $173.80 USD y 16,073,000 tokens, elevando la fiabilidad real de la tarea del 0 % al 100 %.</p>
+<p><strong>Letra pequeña.</strong> El benchmark usa un único escenario de fallo determinista (deriva de esquema en <code>subscriptions_v2</code>). El tamaño de muestra de 20 ejecuciones es modesto. Los costos de tokens se estiman a partir de las tarifas publicadas de gpt-4-turbo, no de facturas reales. La ruta "Después Corrección" asume que el error siempre requiere una consulta de recuperación específica (inspección de esquema); otras clases de error pueden requerir estrategias de middleware diferentes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este trabajo está dirigido a cualquiera que ejecute agentes MCP en producción. Tres conclusiones clave emergen:</p>
+<ol class="lista">
+<li><strong>Nunca confíes en los códigos de estado HTTP para la salud de MCP.</strong> Inspecciona siempre <code>result.isError</code> del JSON-RPC dentro de tu span <code>gen_ai.execute_tool</code> y promuévelo a <code>status="internal_error"</code> con un Sentry Issue con fingerprint.</li>
+<li><strong>Vigila <code>gen_ai.usage.input_tokens</code> a lo largo de los turnos dentro de una única trace.</strong> Una escalera monótona a través de los spans <code>gen_ai.chat</code> es la huella más clara de un bucle de reintento silencioso que devora tu margen.</li>
+<li><strong>Mueve la recuperación determinista fuera del bucle LLM.</strong> Si un error de herramienta siempre requiere una consulta de recuperación específica, ejecútala en middleware protegido y pasa un diff compacto. Esto ahorra un turno LLM completo y mantiene los tokens del prompt planos.</li>
+</ol>
+<p>La herramienta es open-source, sin dependencias, y funciona con la biblioteca estándar de Python 3.10+ — sin Docker, sin API keys requeridas.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<pre><code># Clona el repositorio
+git clone https://github.com/muziyongshixin/sentry-mcp-agent-doctor.git
+cd sentry-mcp-agent-doctor
+
+# 1. Ejecuta el benchmark de comparación 20× Antes vs Después contra MCP SQLite real
+python3 src/agent_demo.py --compare
+
+# 2. Lanza el Colector de Envelopes Sentry Local &amp; UI Waterfall
+python3 src/server.py --port 8765
+# Abre http://127.0.0.1:8765 — haz clic en cualquier barra de span para inspeccionar atributos gen_ai.* y mcp.*
+
+# 3. Verifica los 8 tests automatizados (envelopes, atributos gen_ai.*, MCP SQLite, API HTTP de UI)
+python3 -m unittest discover -s tests -v
+</code></pre>
+<p>Para enviar traces a un dashboard de Sentry.io activo, pasa una variable de entorno <code>SENTRY_DSN</code>. <code>SentryAgentTracer</code> usa automáticamente <code>sentry-sdk</code> si está instalado, o recurre a su cliente HTTPS de Sentry Envelope v1 integrado. También hay disponible un Waterfall de Trace Interactivo Antes/Después en <code>https://liyongzhi.xyz/sentry-mcp-agent-doctor/</code> sin necesidad de login.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-02-esta-muerto-mcp-en-2026-por-que-las-empresas-siguen.html">¿Está muerto MCP en 2026? Por qué las empresas siguen necesitándolo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-trazar-una-decision-de-agente-hasta-dos-eventos-inde.html">Trazar una decisión de agente hasta dos eventos independientes con OpenTelemetry</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-18-depurando-un-agente-on-call-sentry-agent-tracing-det.html">Depurando un agente on-call: Sentry Agent Tracing detectó una explosión de tokens del 99 % y un bucle de reintentos silencioso</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-11-29-medi-el-coste-de-contexto-de-13-658-servidores-mcp-l.html">Medí el coste de contexto de 13.658 servidores MCP: la mayoría son baratos, unos pocos se comen toda la ventana</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-depurar-un-agente-de-triaje-de-incidentes-multi-paso.html">Depurar un agente de triaje de incidentes multi-paso con Sentry Agent Tracing: reducción del 70,7 % en tokens de retry storm</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-depurar-un-agente-de-triaje-de-incidentes-multi-paso.html">Depurar un agente de triaje de incidentes multi-paso con Sentry Agent Tracing: reducción del 70,7 % en tokens de retry storm</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-keep-the-receipts-un-libro-de-justificaciones-ayuda.html"><span>Anterior, edición del 14 de diciembre</span><b>Keep the Receipts: Un libro de justificaciones ayuda a LLMs abiertos a acercarse al rendimiento frontier en revisión de diálogos</b></a>
+      <a class="siguiente" href="2026-12-14-redrsi-rl-auto-mejora-recursiva-de-infraestructura-p.html"><span>Siguiente, edición del 14 de diciembre</span><b>RedRSI-RL: Auto-mejora recursiva de infraestructura post-entrenamiento mediante flujos de trabajo evolutivos con memoria</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

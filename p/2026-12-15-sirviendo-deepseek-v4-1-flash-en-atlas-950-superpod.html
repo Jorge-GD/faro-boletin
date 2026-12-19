@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sirviendo DeepSeek-V4.1-Flash en Atlas 950 SuperPoD con vLLM Ascend: benchmarks de decodificación. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7d2787892ded" data-version="1" data-id="7d2787892ded" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">16</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 16 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Sirviendo DeepSeek-V4.1-Flash en Atlas 950 SuperPoD con vLLM Ascend: benchmarks de decodificación</h1>
+      <p class="titulo-original" lang="en">Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend</p>
+      <div class="acciones">
+  <a class="boton" href="https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash">Original en vllm.ai</a>
+  <button type="button" class="boton" data-fav="7d2787892ded" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7d2787892ded" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7d2787892ded" data-titulo="Sirviendo DeepSeek-V4.1-Flash en Atlas 950 SuperPoD con vLLM Ascend: benchmarks de decodificación" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-sirviendo-deepseek-v4-1-flash-en-atlas-950-superpod">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>225 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Servir un modelo mixture-of-experts como DeepSeek-V4.1-Flash con longitudes de contexto largas exige una coordinación cuidadosa entre muchas NPUs. El modelo tiene 384 expertos enrutados, y cada experto debe colocarse en un subconjunto de dispositivos. Con paralelismo de expertos estrecho (EP8), cada NPU aloja 49 expertos objetivo, lo que obliga a descargar algunos pesos de expertos a la CPU e infla la etapa MegaMoE hasta 18,16 ms por paso.</p>
+<p>El rendimiento de decode es el cuello de botella para el servicio interactivo. Los usuarios esperan una latencia baja por <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button>, pero el rendimiento escala con el tamaño de batch. El reto es encontrar el punto de operación que equilibre la velocidad por usuario frente a la utilización agregada de las NPUs. Al mismo tiempo, el framework debe minimizar la sobrecarga del lado del host, la variabilidad en el lanzamiento de kernels y los costes de comunicación entre 64 NPUs conectadas a través de UnifiedBus.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Paralelismo de expertos más amplio</h3>
+<p>DEP64 (DP64 con EP64 y TP1) distribuye los 384 expertos enrutados entre las 64 NPUs. Con un experto redundante por NPU, cada rank aloja solo 7 expertos físicos. Esto elimina por completo la descarga a CPU: Engram permanece en HBM desde EP16 en adelante. El tiempo objetivo de MegaMoE cae de 18,16 ms en EP8 a 5,06 ms en EP64. El resto del modelo objetivo se mantiene cerca de 8 ms por paso en todas las configuraciones.</p>
+<h3>Optimización W4A4 MegaMoE</h3>
+<p>La ruta de expertos enrutados utiliza activaciones y pesos empaquetados en MXFP4. MegaMHC escribe MXFP4 directamente en el búfer de comunicación MegaMoE para los expertos enrutados, mientras que el experto compartido usa MXFP8 en el rank de origen. Ambas multiplicaciones matriciales de expertos (GMM1 y GMM2) se ejecutan en FP4 × FP4 sobre los núcleos Cube. El epílogo en los núcleos Vector fusiona SwiGLU, la multiplicación por el peso de enrutamiento y la requantización a MXFP4 entre los dos GEMMs.</p>
+<h3>URMA para el retorno de la salida de expertos</h3>
+<p>Unified Remote Memory Access permite que cada rank de experto escriba los tiles de salida GMM2 completados directamente en el búfer de recepción del propietario del token. Esto evita la copia intermedia en el Unified Buffer del emisor. Un mecanismo Data-as-Flag utiliza un centinela BF16 reservado: la carga URMA entrante lo sobrescribe, y el núcleo Vector comprueba la disponibilidad y acumula las salidas en la misma pasada.</p>
+<h3>Metadatos de atención y fijación de CPU</h3>
+<p>Los límites de petición y las posiciones lógicas de ventana se calculan una vez por batch y se comparten entre los grupos de <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button>. Dos kernels agrupados sustituyen a una serie de lanzamientos pequeños. La preparación de metadatos del Indexer se ejecuta en un stream separado en paralelo con capas anteriores del modelo. Los hilos de EngineCore y worker de cada rank se fijan a un pool de CPU dedicado en el nodo NUMA local a su NPU, reduciendo la migración y la variabilidad en el envío.</p>
+<h3>Paralelismo de tensor de grano fino</h3>
+<p>La proyección de salida de atención (wo_a y wo_b) se fragmenta a través de un subgrupo DP usando All-to-All y Reduce-Scatter. El peso de la cabeza LM se divide a lo largo de la dimensión del vocabulario. Cada rank puntúa las filas de estados ocultos recopiladas contra su fragmento de vocabulario, y luego un All-to-All devuelve los fragmentos de logits al propietario de cada petición.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Rendimiento de decode en DEP64</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Batch por NPU</th>
+<th>vLLM-Ascend W4A4 <button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tok/s</button>/usuario</th>
+<th>vLLM-Ascend tok/s de salida por NPU</th>
+<th>DeepInfer tok/s/usuario</th>
+<th>DeepInfer tok/s de salida por NPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>319,88</td>
+<td>2.559,02</td>
+<td>332</td>
+<td>2.660</td>
+</tr>
+<tr>
+<td>16</td>
+<td>276,31</td>
+<td>4.420,92</td>
+<td>295</td>
+<td>4.730</td>
+</tr>
+<tr>
+<td>32</td>
+<td>206,40</td>
+<td>6.604,65</td>
+<td>213</td>
+<td>6.810</td>
+</tr>
+<tr>
+<td>64</td>
+<td>132,96</td>
+<td>8.509,57</td>
+<td>131</td>
+<td>8.390</td>
+</tr>
+<tr>
+<td>128</td>
+<td>77,84</td>
+<td>9.964,15</td>
+<td>71,3</td>
+<td>9.130</td>
+</tr>
+<tr>
+<td>256</td>
+<td>43,21</td>
+<td>11.062,70</td>
+<td>38,8</td>
+<td>9.940</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los valores de DeepInfer son coordenadas aproximadas leídas del gráfico oficial de decode.</p>
+<h3>Escalado de DEP8 a DEP64</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Configuración</th>
+<th>Peticiones concurrentes</th>
+<th>Expertos objetivo por NPU</th>
+<th>Ubicación de Engram</th>
+<th>tok/s de salida por NPU</th>
+<th>Paso medio (ms)</th>
+<th>MegaMoE objetivo (ms/paso)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEP8</td>
+<td>256</td>
+<td>49</td>
+<td>Descarga a CPU</td>
+<td>3.409,63</td>
+<td>30,13</td>
+<td>18,16</td>
+</tr>
+<tr>
+<td>DEP16</td>
+<td>512</td>
+<td>25</td>
+<td>HBM</td>
+<td>4.738,41</td>
+<td>21,46</td>
+<td>10,45</td>
+</tr>
+<tr>
+<td>DEP32</td>
+<td>1.024</td>
+<td>13</td>
+<td>HBM</td>
+<td>5.988,60</td>
+<td>17,32</td>
+<td>6,69</td>
+</tr>
+<tr>
+<td>DEP64</td>
+<td>2.048</td>
+<td>7</td>
+<td>HBM</td>
+<td>6.604,65</td>
+<td>15,80</td>
+<td>5,06</td>
+</tr>
+</tbody>
+</table></div>
+<p>En las configuraciones con HBM (EP16–EP64), el rendimiento por NPU fue un 39,4 % mayor en EP64 y el paso medio fue 5,66 ms más corto. El tiempo de MegaMoE objetivo descendió 5,39 ms, aproximadamente el 95 % de la reducción neta del tiempo de paso.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El benchmark usa Mock KV con una longitud lógica de entrada de 131.072 tokens y una longitud de salida de 1.024 tokens por petición.</li>
+<li>DSpark propuso tres tokens borrador por paso con una longitud de aceptación sintética de 3,25.</li>
+<li>Todas las configuraciones utilizaron enrutamiento equilibrado forzado y un experto objetivo redundante por NPU.</li>
+<li>El benchmark de kernel EP64 usa la ruta W4A8 como referencia; la aceleración reportada de MegaMoE aumenta de 1,065× en batch 128 a 1,276× en batch 1.024.</li>
+<li>Las optimizaciones de metadatos redujeron la latencia mediana del paso de decode un 20 % con 8 peticiones por rank DP y ahorran más de 400 µs por paso en servicio de alto rendimiento.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este trabajo está orientado al servicio de decode en producción de grandes modelos mixture-of-experts sobre hardware Ascend. Las técnicas se aplican a cualquier despliegue que necesite alto rendimiento agregado con baja latencia por usuario en longitudes de contexto largas. Las optimizaciones del framework — agrupación de metadatos, fijación de CPU, TP de grano fino — son generales y pueden combinarse con otras estrategias de paralelismo.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Prepara el entorno.</strong> Aprovisiona un clúster Atlas 950 SuperPoD multi-nodo con vLLM Ascend instalado. Confirma que las 64 NPUs son visibles y que los enlaces UnifiedBus están activos.</p>
+</li>
+<li>
+<p><strong>Configura el modelo.</strong> Carga DeepSeek-V4.1-Flash con 384 expertos enrutados. Establece DEP64 (DP64, EP64, TP1) con un experto redundante por NPU. Activa la ruta W4A4 para los expertos enrutados y MXFP8 para el experto compartido.</p>
+</li>
+<li>
+<p><strong>Ejecuta el benchmark de decode.</strong> Usa la carga de trabajo 128K/1K (entrada de 131.072 tokens, salida de 1.024 tokens). Comienza con un tamaño de batch de 32 por NPU. Activa DSpark con tres tokens borrador y una longitud de aceptación sintética de 3,25.</p>
+</li>
+<li>
+<p><strong>Mide y compara.</strong> Registra los tok/s de salida por NPU y el tiempo medio del paso de decode. Compara con la tabla de referencia anterior. A continuación, barre tamaños de batch de 8 a 256 para trazar la curva de rendimiento frente a latencia.</p>
+</li>
+<li>
+<p><strong>Prueba el escalado.</strong> Repite en DEP8, DEP16 y DEP32 para observar cómo cambian el tiempo de MegaMoE y la ubicación de Engram. Verifica que EP16+ mantiene Engram en HBM y que el tiempo de MegaMoE desciende hacia 5 ms en EP64.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-comparativa-de-costes-autoalojar-deepseek-v4-1-flash.html">Comparativa de costes: autoalojar DeepSeek V4.1 Flash en GPUs B300 vs usar la API</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-18-no-dejes-que-una-npu-frene-tu-cluster-moe-asincrono.html">No dejes que una NPU frene tu clúster MoE: asíncrono EPLB en vLLM Ascend</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-18-segmentacion-y-apuntado-sin-texto-para-molmo-3-en-vl.html">Segmentación y apuntado sin texto para Molmo 3 en vLLM</a> <span class="rotulo">La contradice otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-deepseek-publica-los-pesos-de-v4-1-flash-1214.html">DeepSeek publica los pesos de V4.1-Flash-1214</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-deepseek-publica-los-pesos-de-v4-1-flash-1214.html">DeepSeek publica los pesos de V4.1-Flash-1214</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-12-infire-lecciones-de-construir-un-motor-de-inferencia.html">Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-primeras-impresiones-de-deepseek-v4-1-flash-1214-tra.html"><span>Anterior, edición del 15 de diciembre</span><b>Primeras impresiones de DeepSeek v4.1 Flash 1214 tras una hora de uso</b></a>
+      <a class="siguiente" href="2026-12-15-trazar-una-decision-de-agente-hasta-dos-eventos-inde.html"><span>Siguiente, edición del 15 de diciembre</span><b>Trazar una decisión de agente hasta dos eventos independientes con OpenTelemetry</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

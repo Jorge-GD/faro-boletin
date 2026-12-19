@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Un lenguaje para nadie: los agentes ya construyen sus propios lenguajes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="edc8c6642e9c" data-version="1" data-id="edc8c6642e9c" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">22</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 22 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Un lenguaje para nadie: los agentes ya construyen sus propios lenguajes</h1>
+      <p class="titulo-original" lang="en">A Language For Nobody</p>
+      <div class="acciones">
+  <a class="boton" href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/">Original en lucumr.pocoo.org</a>
+  <button type="button" class="boton" data-fav="edc8c6642e9c" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="edc8c6642e9c" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="edc8c6642e9c" data-titulo="Un lenguaje para nadie: los agentes ya construyen sus propios lenguajes" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-un-lenguaje-para-nadie-los-agentes-ya-construyen-sus">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cinco cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El diseño de lenguajes de programación para AI agents ha pasado de la teoría a la proliferación rápida. Lo que comenzó como una discusión de nicho sobre lenguajes inspirados en Go y sistemas de efectos explotó en una explosión cámbrica de proyectos de lenguajes orientados a agents en diez meses.</p>
+<p>Los puntos de fricción principales son:</p>
+<ul class="lista">
+<li><strong>Los tiempos de compilación y la huella en disco de Rust</strong> se han convertido en puntos de dolor significativos para flujos de trabajo agénticos de alta concurrencia. Los agents generan grandes volúmenes de código Rust, pero el modelo de compilación ralentiza la iteración.</li>
+<li><strong>Humanos no familiarizados con Rust</strong> ahora lo escriben a través de agents, heredando todos los retos ergonómicos tradicionales de Rust sin comprenderlos.</li>
+<li><strong>El código escrito por agents para agents</strong> se ve objetivamente malo desde una perspectiva humana. Modelos como Astra 6.3 producen código optimizado para eficiencia de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> en lugar de legibilidad, creando un cisma entre bases de código legibles por humanos y legibles por máquinas.</li>
+<li><strong>Los modelos de comunidad y mantenimiento</strong> construidos en torno a lenguajes de programación están siendo disruptados. Comunidades como la de Zig prohibieron las contribuciones de LLMs, mientras otros proyectos las abrazan, dejando el soporte a largo plazo incierto.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El cambio opera en varias capas:</p>
+<p><strong>Migración de lenguaje impulsada por agents.</strong> Anthropic migró su stack de Python a Rust para el servidor de API, incluyendo la API de mensajes, mayormente de forma automatizada. Lo hicieron sin conocer Rust, eligiéndolo sobre Go porque el sistema de tipos y el borrow checker de Rust proporcionan más verificación antes del runtime — valioso cuando un agent escribe el código.</p>
+<p><strong>Slopforks de compiladores.</strong> La frustración con los tiempos de compilación y el uso de disco de Rust ha producido múltiples forks de compiladores: Relax, rustd, blaze y otros, en su mayoría por personas sin experiencia en diseño de lenguajes o compiladores. El experimento Ohm de Astral es un fork tradicional del toolchain de Rust donde los agents hacen hillclimbing hacia tiempos de compilación más rápidos y menor espacio en disco. Compila más del doble de rápido y usa aproximadamente la mitad del espacio en disco.</p>
+<p><strong>Lenguajes construidos por agents desde cero.</strong> Kit Langton de Anomaly anunció Blood en noviembre, destinado a reemplazar Rust para los usos de Anomaly. Tipa efectos, almacena código en SQLite y no tiene unsafe. Inicialmente fue construido en menos de 12 horas y ahora se reporta que tiene 35k commits. Anomaly ya está enviando reimplementaciones de fd, du, jq y awk usando Blood.</p>
+<p><strong>Oráculos y hillclimbing.</strong> Estos lenguajes construidos por agents se benefician de tener implementaciones de referencia conocidas y funcionales. Blood puede ser probado contra la implementación original de ripgrep en Rust y su suite de tests, permitiendo a los agents hacer hillclimbing hacia mejor eficiencia de compilación y tokens.</p>
+<p><strong>Generación de suites de tests.</strong> Los agents pueden construir suites de tests robustas contra herramientas existentes. Un ejemplo citado: una implementación no-GPL de readline fue creada ejecutando contra el binario original de readline para generar tests, y luego construyendo una nueva implementación contra esos tests. De forma similar, Astral pidió a Codex que escribiera un compilador de bytecode de CPython en Rust que emite salida idéntica en los 10,000 principales paquetes de PyPI.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Lo que funciona:</strong></p>
+<ul class="lista">
+<li>Los agents pueden migrar exitosamente stacks de producción entre lenguajes (la migración de Python a Rust de Anthropic) sin experiencia humana en el lenguaje destino.</li>
+<li>El hillclimbing impulsado por agents contra implementaciones oráculo produce mejoras medibles: Ohm compila más del doble de rápido que el Rust upstream y usa aproximadamente la mitad del espacio en disco.</li>
+<li>Blood alcanzó 35k commits y está enviando reemplazos de producción para herramientas CLI establecidas.</li>
+<li>Una suite de tests excelente es suficiente para una reimplementación, y los agents pueden generar esas suites de tests automáticamente.</li>
+</ul>
+<p><strong>La letra pequeña:</strong></p>
+<ul class="lista">
+<li>El autor señala que el Rust upstream también está haciendo mejoras, pero no pueden igualar "al ejército de agents."</li>
+<li>El código de modelos estilo Astra se describe como "repulsivo" para lectores humanos. Esto no es un bug de entrenamiento — es lo que parece el código cuando se escribe para agents y eficiencia de tokens en lugar de comprensión humana.</li>
+<li>Astra sí queda en lo más alto de SlopCodeBench, lo que sugiere que según alguna métrica de calidad de código, rinde mejor — pero esa métrica puede no alinearse con la mantenibilidad humana.</li>
+<li>El autor expresa incertidumbre sobre si estos lenguajes construidos por agents tendrán el soporte comunitario, la cultura de mentoría y la vida útil larga (décadas) que los lenguajes construidos por humanos como Python y Rust proporcionaron.</li>
+<li>La pregunta de sostenibilidad sigue abierta: ¿construirás sobre un lenguaje que alguien podría abandonar en dos años, o te convertirás en "una comunidad de un solo lenguaje"?</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este cambio importa para cualquiera que construya software con AI agents. Las implicaciones abarcan:</p>
+<ul class="lista">
+<li><strong>Elecciones tecnológicas:</strong> Las ventajas de Rust para código escrito por agents (verificación en tiempo de compilación) conllevan costes reales (tiempos de compilación, uso de disco) que ahora están siendo abordados por forks construidos por agents.</li>
+<li><strong>Estructura de equipos:</strong> Las organizaciones pueden adoptar lenguajes generados por agents sin experiencia humana en el lenguaje, apostando por ganancias a corto plazo sobre soporte comunitario a largo plazo.</li>
+<li><strong>Cultura de revisión de código:</strong> Existe una creciente brecha entre el código escrito para humanos y el código escrito para agents. Los equipos deben decidir qué paradigma aplica a cada parte de su stack.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Puedes replicar el enfoque de generación de tests basado en oráculos descrito en el artículo:</p>
+<ol class="lista">
+<li><strong>Elige una herramienta CLI existente</strong> (p. ej., <code>wc</code>, <code>sort</code> o <code>readline</code>).</li>
+<li><strong>Usa un AI agent</strong> para ejecutar la herramienta contra una amplia variedad de entradas y capturar sus salidas como casos de test.</li>
+<li><strong>Genera una suite de tests</strong> a partir de esos pares de entrada/salida.</li>
+<li><strong>Pide al agent que escriba una nueva implementación</strong> de la herramienta desde cero.</li>
+<li><strong>Ejecuta la suite de tests</strong> contra la nueva implementación e itera hasta que todos los tests pasen.</li>
+</ol>
+<p>Esto refleja el enfoque usado para construir la implementación no-GPL de readline y el compilador de bytecode de CPython que emite salida idéntica en los 10,000 principales paquetes de PyPI. La clave: una suite de tests excelente es todo lo que necesitas para una reimplementación, y los agents pueden generar esa suite de tests contra casi cualquier herramienta existente.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-un-desarrollador-un-lenguaje-nuevo-tres-meses-la-his.html">Un desarrollador, un lenguaje nuevo, tres meses: la historia de Exact</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-10-goodcodebench-evaluar-la-mantenibilidad-de-agentes-c.html">GoodCodeBench: evaluar la mantenibilidad de agentes con revisiones de código reales</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-translateanything-kit-traduccion-de-repositorios-com.html">TranslateAnything Kit: traducción de repositorios completos usando documentación como representación intermedia</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-translateanything-kit-traduccion-de-repositorios-com.html">TranslateAnything Kit: traducción de repositorios completos usando documentación como representación intermedia</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-12-infire-lecciones-de-construir-un-motor-de-inferencia.html">Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-contribuciones-en-go-en-la-era-de-los-llm.html">Contribuciones en Go en la era de los LLM</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-cogrow-co-evolucion-agentica-para-dominar-tareas-de.html"><span>Anterior, edición del 14 de diciembre</span><b>CoGrow: Co-evolución agéntica para dominar tareas de largo horizonte</b></a>
+      <a class="siguiente" href="2026-12-14-gpt-6-3-astra-destaca-en-creacion-de-video-y-modelad.html"><span>Siguiente, edición del 14 de diciembre</span><b>GPT-6.3 Astra destaca en creación de vídeo y modelado 3D</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

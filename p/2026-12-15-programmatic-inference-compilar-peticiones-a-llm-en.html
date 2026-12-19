@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Programmatic Inference: compilar peticiones a LLM en programas auto-verificables. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="91f25bb73689" data-version="1" data-id="91f25bb73689" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">22</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 22 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Programmatic Inference: compilar peticiones a LLM en programas auto-verificables</h1>
+      <p class="titulo-original" lang="en">Programmatic Inference: Compiling Requests into Self-Verifying Programs</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/ibm-research/programmatic-inference">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="91f25bb73689" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="91f25bb73689" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="91f25bb73689" data-titulo="Programmatic Inference: compilar peticiones a LLM en programas auto-verificables" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-programmatic-inference-compilar-peticiones-a-llm-en">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>228 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un modelo de lenguaje puede producir una respuesta sustancialmente correcta y aun así violar un requisito comprobable. Una frase puede exceder un límite de palabras, los elementos pueden aparecer en un orden incorrecto, o un total puede no coincidir con los valores de una tabla. Estos errores son difíciles de detectar a posteriori porque la aplicación o el arnés del agente debe analizar el texto devuelto, identificar qué restricción se violó y decidir cómo reintentar o revisar.</p>
+<p>Hoy, esta carga recae completamente sobre la capa de aplicación. Los desarrolladores deben escribir validadores externos, construir bucles de reintento y esperar que el siguiente intento del modelo aborde el fallo específico. No existe un mecanismo estándar para que el propio modelo exprese "voy a comprobar mi propia salida contra estas reglas antes de devolverla".</p>
+<p>ProgInf aborda esta brecha haciendo que el modelo escriba su propio programa de verificación en tiempo de inferencia.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura</h3>
+<p>ProgInf tiene dos componentes:</p>
+<ol class="lista">
+<li><strong>Program Generator</strong> — Un modelo Granite 4.1 con un adaptador <button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button> ligero. Lee la solicitud del usuario y la compila en un programa Python escrito con <strong>Mellea</strong>, una biblioteca de código abierto que admite llamadas al modelo, comprobaciones y reparación.</li>
+<li><strong>Executor</strong> — El mismo modelo base Granite <em>sin</em> el adaptador. Responde las llamadas al modelo incrustadas en el programa generado.</li>
+</ol>
+<p>Ambos roles son atendidos por un único endpoint alojado en vLLM. Las solicitudes de generación de programa activan el LoRA; las llamadas al modelo del programa usan el modelo base directamente. El servicio ejecuta el Python generado en un sandbox con recursos limitados y devuelve la respuesta, el código y una traza de ejecución.</p>
+<h3>Qué hace el programa generado</h3>
+<p>El Program Generator aprende a tomar cinco decisiones por solicitud:</p>
+<ul class="lista">
+<li><strong>Python o modelo</strong>: Qué operaciones expresar como computación determinista en Python frente a delegar a llamadas al modelo.</li>
+<li><strong>Qué requisitos comprobar</strong>: Cómo identificar las restricciones explícitas o implícitas de la solicitud.</li>
+<li><strong>Cómo comprobar</strong>: Cuándo usar un validador de Python y cuándo usar un juicio del modelo.</li>
+<li><strong>Si descomponer</strong>: Cuándo usar una sola llamada con comprobaciones frente a varios pasos encadenados.</li>
+<li><strong>Cómo reparar</strong>: Cómo adjuntar una estrategia de reintento que utilice la retroalimentación del fallo para la llamada afectada.</li>
+</ul>
+<p>Cuando una comprobación falla, el programa reintenta la llamada al modelo asociada con retroalimentación, hasta un presupuesto de intentos fijo. El trabajo completado de otras llamadas se conserva.</p>
+<h3>Ejemplo práctico</h3>
+<p>Una tarea de FollowBench pide una tabla con columnas "Reason" y "Explanation", tres filas, y explicaciones de no más de 20 palabras cada una. El Program Generator de 8B produce un programa que:</p>
+<ul class="lista">
+<li>Adjunta un <strong>validador de Python</strong> que comprueba los encabezados de columna, el número de filas, el número de columnas por fila y el límite de 20 palabras.</li>
+<li>Adjunta un <strong>juicio del modelo</strong> que evalúa si las explicaciones realmente abordan por qué la Luna puede ser visible durante el día.</li>
+</ul>
+<p>En la ejecución registrada, el primer intento devuelve solo una cabecera de tabla. Ambas comprobaciones fallan. Mellea reintenta con retroalimentación. El segundo intento devuelve una tabla completa que pasa ambas comprobaciones. El programa permite hasta tres intentos; esta ejecución se detiene tras el segundo.</p>
+<h3>Entrenamiento</h3>
+<p>El entrenamiento utiliza dos etapas sobre un Granite base congelado:</p>
+<ol class="lista">
+<li><strong><button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">Fine-tuning</button> supervisado</strong> con aproximadamente 34,000 pares instrucción-programa (3B) o 24,000 (8B). GPT-OSS-120B genera los pares; solo se retienen aquellos cuyos programas se ejecutan con éxito y pasan las comprobaciones de calidad.</li>
+<li><strong>Group Relative Policy Optimization (GRPO)</strong>, muestreando y ejecutando varios programas por instrucción. La recompensa compara programas por pares utilizando señales de ejecución, calidad de la salida y calidad del programa. Un programa que pasa supera a uno que falla. Cuando el estado de aprobación está empatado, un programa gana solo si mejora al menos una señal sin empeorar ninguna otra.</li>
+</ol>
+<p>El entrenamiento es esencial. Los modelos sin entrenar escriben programas que no logran ejecutarse el 74 % de las veces a 3B y el 68 % a 8B (<button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button>), y obtienen puntuaciones muy por debajo de una respuesta directa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados de benchmarks</h3>
+<p>Evaluated on ten benchmarks (seven instruction-following, three capability probes), ProgInf mejora respecto al mismo modelo respondiendo directamente:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>3B Δ</th>
+<th>8B Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Media, seguimiento de instrucciones (7 benchmarks)</td>
+<td>+4.7</td>
+<td>+5.3</td>
+</tr>
+<tr>
+<td>Media, los 10 benchmarks</td>
+<td>+4.4</td>
+<td>+5.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las mejoras individuales clave a 8B incluyen +10.0 en IFBench, +13.6 en CUTE y +18.9 en TreB exact match. A 3B, ProgInf alcanza una media de seguimiento de instrucciones de 42.1, igualando al 8B directo en 41.0.</p>
+<h3>Dónde se concentran las mejoras</h3>
+<p>ProgInf ayuda más en solicitudes que acumulan múltiples requisitos comprobables: recuentos y longitudes, formatos, palabras clave y reglas mostradas por ejemplos. Los requisitos de recuento y longitud mejoran 12.1 puntos a 3B y 10.9 a 8B. En ManyIFEval a 8B, las mejoras alcanzan 11.5 puntos para solicitudes con cinco a seis instrucciones y 10.8 para siete a ocho, pero se reducen a 2.2 para nueve a diez.</p>
+<h3>Contribución de la reparación local</h3>
+<p>Manteniendo los programas fijos y ablatando la reparación a <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> 0 del executor: los programas sin reparación mejoran el seguimiento de instrucciones en 2.0 puntos a 3B y 1.9 a 8B. La reparación añade otros 2.3 y 1.7. La reparación local ofrece mejoras comparables a Best-of-N y rejection sampling con menos <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> generados adicionales (~188 y ~175 por tarea, frente a ~495 y ~631 para Best-of-N).</p>
+<h3>Letra pequeña y limitaciones</h3>
+<ul class="lista">
+<li>La traza de ejecución no puede revelar un requisito que el programa omitió o interpretó incorrectamente.</li>
+<li>Si el presupuesto de intentos se agota, la respuesta devuelta puede seguir fallando una comprobación.</li>
+<li>En TreB bajo el juez LLM, ProgInf queda ligeramente por detrás de la inferencia directa (−0.3 a 3B, −2.4 a 8B).</li>
+<li>Los resultados principales usan temperatura 0.7 del executor; las ablataciones de reparación usan temperatura 0, por lo que las puntuaciones absolutas difieren entre tablas.</li>
+<li>Los intervalos de confianza reflejan el muestreo entre tareas, no la variación entre ejecuciones.</li>
+<li>Ningún benchmark aparece en los datos de entrenamiento.</li>
+<li>El fine-tuning solo-respuesta y las alternativas basadas en agentes no reprodujeron las mejoras de seguimiento de instrucciones de ProgInf.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Uso previsto</h3>
+<p>ProgInf está dirigido a desarrolladores de aplicaciones e agentes de IA que necesitan salidas que satisfagan múltiples restricciones antes de devolverse. Ofrece tres ventajas:</p>
+<ul class="lista">
+<li><strong>Requisitos comprobados durante la inferencia</strong>: Las comprobaciones se derivan de la solicitud y se incorporan al programa, por lo que las salidas se validan antes de que el endpoint devuelva la respuesta.</li>
+<li><strong>Reparación cuando una comprobación falla</strong>: La retroalimentación guía los reintentos de la llamada afectada, conservando el trabajo completado de otras llamadas.</li>
+<li><strong>Una respuesta inspeccionable</strong>: La respuesta incluye el programa y una traza que muestra qué se comprobó, qué llamadas se reintentaron y qué comprobaciones quedaron insatisfechas.</li>
+</ul>
+<p>IBM planea compartir el adaptador ProgInf, un kit de herramientas para ejecutar el endpoint, e integraciones con arneses de agentes.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Abre la demostración tecnológica alojada</strong> proporcionada por IBM Research.</li>
+<li><strong>Envía una solicitud con múltiples restricciones</strong>, como por ejemplo: <em>"Lista y explica, en formato de tabla con columnas 'Reason' y 'Explanation', tres razones por las que la luna puede ser visible durante el día. Cada explicación no debe exceder las 20 palabras de longitud."</em></li>
+<li><strong>Inspecciona el programa generado</strong> para ver cómo el modelo descompuso la solicitud en comprobaciones de Python y juicios del modelo.</li>
+<li><strong>Revisa la traza de ejecución</strong> para observar qué comprobaciones se ejecutaron, si alguna llamada fue reintentada y qué retroalimentación se envió en caso de fallo.</li>
+<li><strong>Modifica la solicitud</strong> — cambia el límite de palabras, añade una restricción o elimina un requisito — y observa cómo el programa generado adapta sus comprobaciones en consecuencia.</li>
+</ol>
+<p>Cada ejecución puede generar un programa diferente, por lo que las comprobaciones y los resultados pueden variar. La demostración se ejecuta sobre Granite 4.1 con el adaptador LoRA de ProgInf activo.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-11-llamadas-programaticas-a-herramientas-en-github-copi.html">Llamadas programáticas a herramientas en GitHub Copilot</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu.html">Por qué tu AGENTS.md se pudre: el techo del 9,87 % y cuándo convertir una regla en código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-18-granite-switch-4-1-2-ampliar-modelos-frontier-con-en.html">Granite Switch 4.1.2: ampliar modelos frontier con enrutado dinámico de IBM</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-cowise-entrenamiento-conjunto-de-agentes-llm-y-model.html"><span>Anterior, edición del 15 de diciembre</span><b>CoWISE: entrenamiento conjunto de agentes LLM y modelos del mundo para anticipar resultados</b></a>
+      <a class="siguiente" href="2026-12-15-portal-gestion-de-contexto-para-agentes-multi-turno.html"><span>Siguiente, edición del 15 de diciembre</span><b>Portal: gestión de contexto para agentes multi-turno sin depender de prefix-cache</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

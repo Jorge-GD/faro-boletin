@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pull request artifacts are now in public preview. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="6e104f72fe69" data-version="1" data-id="6e104f72fe69" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">25</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 25 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Pull request artifacts are now in public preview</h1>
+      <p class="titulo-original" lang="en">Pull request artifacts are now in public preview</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="6e104f72fe69" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="6e104f72fe69" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="6e104f72fe69" data-titulo="Pull request artifacts are now in public preview" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-pull-request-artifacts-are-now-in-public-preview">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Una cifra coincide con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>A medida que los agentes escriben y revisan más código, los revisores dedican mucho tiempo a intentar entender lo que hace un cambio y cómo afecta a un producto. Hoy, la evidencia que respalda un cambio — capturas de pantalla, datos de rendimiento, contexto arquitectónico — está dispersa a lo largo de conversaciones detalladas del pull request, mezclada con comentarios y seguimientos. Esto dificulta encontrar la información clave en una línea de tiempo larga. Los revisores acaban leyendo diffs línea por línea en lugar de concentrarse en los problemas más importantes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Pull Request Artifacts introduce una nueva <strong>pestaña Artifacts</strong> en cada pull request. Esta pestaña sirve como un espacio dedicado y consistente para la evidencia sobre un cambio.</p>
+<p><strong>Formatos de Artifact:</strong></p>
+<ul class="lista">
+<li><strong>Artifacts en Markdown</strong> pueden incluir imágenes y vídeos.</li>
+<li><strong>Artifacts en HTML</strong> pueden ser ricamente interactivos y autónomos.</li>
+</ul>
+<p>Cada Artifact está vinculado a un commit específico, de modo que los revisores siempre saben a qué versión del código describe. Los Artifacts no se limitan a un conjunto fijo de tipos de informe. Los usuarios y los agentes pueden crear desde resúmenes cortos en Markdown hasta informes HTML interactivos y detallados.</p>
+<p><strong>Qué se puede compartir como Artifacts:</strong></p>
+<ul class="lista">
+<li><strong>Comparaciones visuales:</strong> Capturas de pantalla antes y después que muestran cómo los cambios de código alteran la interfaz de un sitio web, con diseños de escritorio y móvil lado a lado.</li>
+<li><strong>Análisis de rendimiento:</strong> Desgloses visuales de cómo los cambios de código impactan métricas como los tiempos de carga de página.</li>
+<li><strong>Diagramas de arquitectura:</strong> Visualizaciones de cómo los cambios de código alteran el diseño del sistema, ahorrando a los revisores el esfuerzo de reconstruir los detalles a partir de los diffs.</li>
+<li><strong>Code tours:</strong> Resúmenes de alto nivel de un pull request, incluyendo lo que hace el cambio, los problemas clave para los revisores y visuales que muestran cómo fluyen nuevos campos en el sistema.</li>
+<li><strong>Resúmenes de revisión de código:</strong> Copilot code review publica su visión general como un Artifact que resume sus hallazgos.</li>
+</ul>
+<p>Los agentes también pueden leer Artifacts para investigar regresiones, sugerir mejoras o confirmar correcciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>La funcionalidad se encuentra actualmente en <strong>vista previa pública</strong> y está disponible para todos en github.com. Aún no es una versión de disponibilidad general.</p>
+<p><strong>Beneficios clave declarados:</strong></p>
+<ul class="lista">
+<li><strong>Revisiones más rápidas:</strong> Los revisores pueden concentrarse en la evidencia visual y en los problemas más importantes.</li>
+<li><strong>Un único lugar para la evidencia:</strong> Las personas y los agentes gestionan todos los recursos de un cambio en el mismo lugar, sin perder información en una línea de tiempo larga.</li>
+<li><strong>Más confianza en el código escrito por agentes:</strong> Cuando un agente adjunta pruebas de lo que ha comprobado, los revisores pueden verificar su trabajo.</li>
+<li><strong>Nuevos tipos de interactividad:</strong> Combinar Artifacts y agentes posibilita nuevos tipos de información en los pull requests.</li>
+</ul>
+<p><strong>Métodos de publicación:</strong></p>
+<ul class="lista">
+<li><strong>REST API:</strong> Usa <code>PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name}</code> para crear o actualizar un Artifact.</li>
+<li><strong>GitHub CLI:</strong> Usa la extensión <code>gh-pr-artifact</code> (<code>gh pr-artifact</code>) para publicar desde la terminal.</li>
+<li><strong>GitHub <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> Server:</strong> Activa la funcionalidad <code>pull_request_artifacts</code> en GitHub MCP Server v2.3.0 o posterior para que los agentes puedan leer y escribir Artifacts.</li>
+</ul>
+<p>Las automatizaciones pueden configurarse mediante GitHub Actions, Agentic Workflows y automatizaciones de Copilot.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Pull Request Artifacts están diseñados para equipos que quieren evidencia más rica y estructurada durante la revisión de código — especialmente aquellos que usan agentes para escribir o revisar código. El objetivo es desplazar la atención del revisor de los diffs sin procesar hacia un contexto significativo, visual e interactivo.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Activa la funcionalidad.</strong> Abre la pestaña Feature Preview en github.com y activa "Pull Request Artifacts."</li>
+<li><strong>Abre un pull request.</strong> Navega a cualquier pull request en tu repositorio y selecciona la nueva <strong>pestaña Artifacts</strong>.</li>
+<li><strong>Publica un Artifact en Markdown.</strong> Usa la extensión de GitHub CLI <code>gh pr-artifact</code> para adjuntar un archivo Markdown sencillo con una captura de pantalla o un resumen desde tu terminal.</li>
+<li><strong>Explora el repositorio de ejemplo.</strong> GitHub proporciona un repositorio de ejemplo con Artifacts de muestra que incluyen comparaciones visuales, informes de rendimiento y code tours. Revísalos para entender el formato y las posibilidades.</li>
+<li><strong>Configura un flujo de trabajo con agente.</strong> Si usas GitHub MCP Server v2.3.0 o posterior, activa la funcionalidad <code>pull_request_artifacts</code> para que tu agente pueda leer y escribir Artifacts automáticamente.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-copilot-automations-compartir-mas-facilmente-y-nueva.html">Copilot Automations: compartir más fácilmente y nuevas herramientas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-copilot-automations-compartir-mas-facilmente-y-nueva.html">Copilot Automations: compartir más fácilmente y nuevas herramientas</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-cokv-aceleracion-de-serving-multi-agente-mediante-pr.html"><span>Anterior, edición del 16 de diciembre</span><b>CoKV: aceleración de serving multi-agente mediante propiedad de páginas KV</b></a>
+      <a class="siguiente" href="2026-12-16-swe-sweep-gui-evaluacion-de-testing-gui-de-largo-hor.html"><span>Siguiente, edición del 16 de diciembre</span><b>SWE-sweep-GUI: evaluación de testing GUI de largo horizonte para agentes de código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

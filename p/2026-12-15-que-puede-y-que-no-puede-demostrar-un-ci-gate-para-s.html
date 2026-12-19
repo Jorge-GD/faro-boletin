@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Qué puede y qué no puede demostrar un CI gate para skills de agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="53d4f1e126c1" data-version="1" data-id="53d4f1e126c1" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">8</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 8 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Qué puede y qué no puede demostrar un CI gate para skills de agentes</h1>
+      <p class="titulo-original" lang="en">What a Skill CI Gate Can and Can&#x27;t Prove</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/spboyer/what-a-skill-ci-gate-can-and-cant-prove-43fl">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="53d4f1e126c1" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="53d4f1e126c1" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="53d4f1e126c1" data-titulo="Qué puede y qué no puede demostrar un CI gate para skills de agentes" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-que-puede-y-que-no-puede-demostrar-un-ci-gate-para-s">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Quince cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un repositorio de skills puede mostrar una insignia CI verde y aun así no activar la skill correcta en tiempo de ejecución. Los pipelines de CI pueden exigir presupuestos de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, inspeccionar el frontmatter y verificar la estructura del repositorio. Estas son comprobaciones útiles, pero ninguna de ellas, por sí sola, ejecuta el agente ni indica si una skill se activó realmente.</p>
+<p>Tres preguntas distintas se confunden entre sí:</p>
+<ul class="lista">
+<li><strong>¿Es válido el metadato de la skill?</strong> La especificación de Agent Skills requiere un nombre y una descripción. La descripción tiene un máximo de 1.24 caracteres.</li>
+<li><strong>¿Sigue la política de nuestro repositorio?</strong> Un equipo puede elegir presupuestos de tokens o convenciones de redacción que resulten útiles localmente. Esas no son automáticamente requisitos de la spec.</li>
+<li><strong>¿El host activó la skill correcta?</strong> Eso requiere observaciones del host, incluyendo solicitudes positivas y solicitudes cercanas pero incorrectas. Una puntuación estática no puede responderlo.</li>
+</ul>
+<p>En v1.6.3, <code>score</code> expone las comprobaciones portables por separado en <code>specChecks</code>, junto con las comprobaciones consultivas y los hallazgos normalizados. Un objetivo de longitud de descripción o una frase <code>WHEN:</code> puede ser una pista útil de edición. Ninguna de las dos es prueba de un enrutamiento correcto.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Fijar una versión e inspeccionar una skill</h3>
+<p>La CLI y la Action están disponibles en la release v1.6.3 de GitHub. La documentación etiquetada lista Git y Node.js 22.x a partir de 22.12.0, 24.x o 26.0.0+. El registro de npm seguía en la 1.5.0 en el momento de escribir, por lo que el ejemplo instala explícitamente el tarball compilado de la release:</p>
+<pre><code>npm install --global \
+  https://github.com/spboyer/sensei/releases/download/v1.6.3/spboyer-sensei-1.6.3.tgz
+</code></pre>
+<p>Ejecutar una comprobación de puntuación sobre una única skill:</p>
+<pre><code>sensei score skills/my-skill --format=json
+</code></pre>
+<p>Sustituye <code>skills/my-skill</code> por un directorio de skill que contenga <code>SKILL.md</code>. Para seleccionar comprobaciones de frontmatter específicas de Copilot, añade <code>--profile=copilot</code>. La salida es útil para inspección, pero <code>score</code> no hace fallar el proceso solo porque un hallazgo sea una advertencia. Si tu equipo quiere que una advertencia bloquee un PR, tu pipeline debe hacer esa política explícita.</p>
+<h3>Una política de control: presupuestos de tokens</h3>
+<p>En la raíz del repositorio, un ejemplo de <code>.token-limits.json</code> podría ser:</p>
+<pre><code>{
+  "defaults": {
+    "SKILL.md": 5000,
+    "*.md": 2000
+  },
+  "overrides": {}
+}
+</code></pre>
+<p>Estos son límites de ejemplo, no una recomendación de que cada skill necesite acercarse a 5.000 tokens. Elige los umbrales según cómo tu equipo utilice su presupuesto de contexto. <code>check</code> estima tokens; no es una medición del tokenizer de un modelo específico.</p>
+<p>Ejecuta la comprobación con <code>--strict</code> para que los límites de tokens excedidos hagan fallar el comando:</p>
+<pre><code>sensei check skills --root . --config .token-limits.json --strict
+</code></pre>
+<p><code>--strict</code> hace que un límite de tokens configurado excedido haga fallar el comando. No convierte las advertencias de <code>score</code> en fallos ni demuestra que cada recurso y comportamiento en tiempo de ejecución sea correcto.</p>
+<p><strong>Limitación importante de v1.6.3:</strong> no se trata de un escaneo fail-closed. Una ruta de entrada explícitamente ausente provoca un fallo, pero los errores de lectura de archivos se registran y se excluyen, y los errores de lectura de directorios pueden dejar un escaneo parcial. Un escaneo incompleto puede, por tanto, salir con éxito. Valida de forma independiente el inventario esperado y la legibilidad de los archivos antes de tratar un resultado verde como una puerta de tokens completa.</p>
+<h3>GitHub Action equivalente</h3>
+<pre><code>name: Skill checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  token-budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: spboyer/sensei@v1.6.3
+        with:
+          command: check
+          root: .
+          path: skills
+          config: .token-limits.json
+          strict: 'true'
+</code></pre>
+<p>Este ejemplo asume que las skills residen en <code>skills/</code> y que la configuración está en la raíz del repositorio. La action usa Node 22 de forma predeterminada e instala en el runner sus dependencias de origen fijadas. Si tu estructura difiere, cambia <code>path</code> y <code>config</code> para que coincidan.</p>
+<h3>Convertir un hallazgo reportado en una política</h3>
+<p>Supongamos que tu equipo quiere bloquear una descripción que viole la especificación portable. Para una skill, inspecciona el JSON y toma la decisión tú mismo:</p>
+<pre><code>set -o pipefail
+sensei score skills/my-skill --format=json |
+  jq -e '
+    any(.specChecks[]; .name == "spec-frontmatter" and .status == "ok") and
+    any(.specChecks[]; .name == "spec-description" and .status == "ok")
+  '
+</code></pre>
+<p>Este ejemplo necesita <code>jq</code>. Requiere un resultado <code>ok</code> tanto para la estructura del frontmatter como para la descripción. Eso detecta un frontmatter ausente o mal formado, así como una descripción vacía o demasiado larga. Falla si falta cualquiera de los dos resultados esperados. Es una aserción externa, no el comportamiento nativo de salida de <code>score</code>, y no es un validador completo de la spec. Añádela como un paso separado de CI tras instalar la CLI fijada si esa es la política que quieres. Ejecútala para cada directorio de skill en lugar de asumir que <code>score</code> recorre una colección.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li><strong><code>score</code> no falla por advertencias de forma predeterminada.</strong> Un código de salida verde de <code>score</code> no significa que todos los hallazgos estén limpios. El pipeline debe decidir explícitamente qué hallazgos bloquean.</li>
+<li><strong><code>check --strict</code> solo controla los límites de tokens.</strong> No promueve las advertencias de <code>score</code> a fallos.</li>
+<li><strong>El escaneo no es fail-closed en v1.6.3.</strong> Los errores de lectura de archivos se registran y se excluyen. Los errores de lectura de directorios pueden dejar un escaneo parcial que sale con éxito. Un escaneo incompleto puede, por tanto, parecer verde.</li>
+<li><strong>Las estimaciones de tokens no son mediciones del tokenizer.</strong> <code>check</code> estima tokens; no mide el tokenizer de un modelo específico.</li>
+<li><strong>La aserción de spec con <code>jq</code> no es un validador completo de la spec.</strong> Comprueba dos entradas concretas de <code>specChecks</code>. Es una aserción externa superpuesta a la herramienta.</li>
+<li><strong>Las comprobaciones estáticas no pueden confirmar el enrutamiento.</strong> Ninguna combinación de validación de metadatos, presupuestos de tokens o hallazgos consultivos demuestra que un host activará la skill correcta para una solicitud dada.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La configuración de CI descrita aquí sirve a un único propósito: exigir una política específica y explícita (como presupuestos de tokens) y hacer visibles hallazgos que un equipo puede elegir promover a reglas de bloqueo. No sustituye a la evaluación en tiempo de ejecución.</p>
+<p>Una vez que las comprobaciones estáticas estén en su lugar, construye un pequeño conjunto de evaluación para el host que realmente utilizas. Incluye solicitudes que deberían activar la skill, casos cercanos que no deberían activarla y casos que se solapan con una skill vecina. Compara esas observaciones con una línea base en lugar de asumir que una descripción más larga mejoró las cosas.</p>
+<p>El flujo de evaluación documentado de Sensei se ejecuta desde un checkout del código fuente con sus dependencias de script y un adaptador de host confiable. Compara observaciones; no es un sustituto para elegir casos representativos. La aptitud por palabras clave del optimizador GEPA opcional es un proxy, no una medición de la activación en el host.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Instala la CLI fijada.</strong> Ejecuta el comando <code>npm install --global</code> desde el tarball de la release v1.6.3.</li>
+<li><strong>Puntúa una skill.</strong> Ejecuta <code>sensei score skills/my-skill --format=json</code> e inspecciona la salida. Observa qué comprobaciones aparecen bajo <code>specChecks</code> frente a las comprobaciones consultivas.</li>
+<li><strong>Empieza con una skill limpia y una descripción deliberadamente inválida.</strong> Verifica tanto la salida JSON como el código de salida en tu propio runner antes de hacer obligatoria la comprobación.</li>
+<li><strong>Añade la aserción <code>jq</code> como un paso separado de CI.</strong> Confirma que pasa para una skill válida y falla para la inválida.</li>
+<li><strong>Prueba el modo de fallo para archivos ausentes o ilegibles.</strong> Una puerta que deja de comprobar silenciosamente es peor que una advertencia que tu equipo entiende.</li>
+<li><strong>Decide qué hallazgo merece convertirse en política de equipo.</strong> Prueba la puerta fijada primero en una skill y luego amplía.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-09-que-hace-efectiva-una-skill-de-agente-un-estudio-de.html">¿Qué hace efectiva una skill de agente? Un estudio de ablación controlada</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-18-como-usar-evals-para-que-github-copilot-sea-mas-efec.html">Cómo usar evals para que GitHub Copilot sea más efectivo</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-07-deje-que-un-agente-de-ia-arreglara-mi-pipeline-de-da.html">Dejé que un agente de IA arreglara mi pipeline de datos y en silencio perdió el 38 % de las filas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-25-que-mide-realmente-la-mejora-por-skills-auditoria-de.html">Qué mide realmente la mejora por skills: auditoría de SkillsBench a nivel de código fuente</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-effiapi-benchmark-de-eficiencia-de-apis-en-codigo-ge.html"><span>Anterior, edición del 15 de diciembre</span><b>EffiAPI: benchmark de eficiencia de APIs en código generado por LLMs</b></a>
+      <a class="siguiente" href="2026-12-15-los-8-ajustes-de-claude-code-que-estoy-usando-ahora.html"><span>Siguiente, edición del 15 de diciembre</span><b>Los 8 ajustes de Claude Code que estoy usando ahora mismo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

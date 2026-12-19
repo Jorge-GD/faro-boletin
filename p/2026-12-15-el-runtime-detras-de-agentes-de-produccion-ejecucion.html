@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e347e7adbbbc" data-version="1" data-id="e347e7adbbbc" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">34</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 34 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad</h1>
+      <p class="titulo-original" lang="en">The Runtime Behind Production Deep Agents</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/runtime-behind-production-deep-agents">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="e347e7adbbbc" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e347e7adbbbc" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e347e7adbbbc" data-titulo="El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-el-runtime-detras-de-agentes-de-produccion-ejecucion">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Diez cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>A diferencia de una petición web típica que devuelve en milisegundos, el bucle de razonamiento de un agente puede abarcar minutos u horas. Una sola ejecución puede hacer docenas de llamadas al modelo, generar <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> o esperar indefinidamente a que un humano apruebe un borrador. Un crash, un deploy o una falla transitoria en cualquier punto de ese bucle no debería borrar el trabajo previo.</p>
+<p>Considera un agente de investigación que pasa veinte minutos recopilando fuentes y sintetizando hallazgos. Si el proceso worker muere, el agente ya pagó los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> y ejecutó las llamadas a herramientas. Reiniciar desde cero es inaceptable.</p>
+<p>Los agentes también necesitan parar y esperar. Un agente que pausa para que un humano apruebe una transacción no sabe si el humano responderá en treinta segundos o en tres días. Ocupar un proceso worker durante toda esa ventana no es viable.</p>
+<p>Una vez que un agente sirve a más de un usuario, aparecen problemas de aislamiento. La ejecución del Usuario A solo debería tocar los hilos del Usuario A y leer las memorias del Usuario A. Los agentes a menudo necesitan llamar a servicios de terceros usando las credenciales del usuario—leer su calendario, publicar en su Slack, abrir un PR en su repo.</p>
+<p>No toda preocupación de producción se puede expresar como "ejecuta el bucle de forma duradera". Algunas tienen que dar forma al bucle mismo: interceptar entradas del modelo, filtrar salidas de herramientas, imponer límites sobre operaciones costosas. Un agente de soporte al cliente que procesa mensajes de usuario conteniendo PII necesita redacción antes de cada llamada al modelo, de forma determinista. Un agente que puede llamar a una API externa de pago necesita un techo estricto sobre cuántas llamadas hace por ejecución.</p>
+<p>No sabes qué hará un agente en producción hasta que lo ejecutas. La ruta de ejecución de un agente depende de las decisiones del modelo en tiempo de ejecución. Cuando algo sale mal, no puedes simplemente releer la función. Necesitas ver qué pasó realmente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Ejecución duradera</h3>
+<p>La ejecución duradera es la base de la que depende todo lo demás. Los agentes se ejecutan sobre una cola de tareas gestionada con checkpointing automático, de modo que cualquier ejecución puede reintentarse, reproducirse o reanudarse desde el punto exacto de interrupción. Cada super-paso de la ejecución del grafo escribe un checkpoint en la capa de persistencia (PostgreSQL por defecto), indexado por un thread_id que actúa como cursor persistente de la ejecución. Cuando un worker crashea, el lease de la ejecución se libera y otro worker la recoge desde el último checkpoint. Cuando un agente espera entrada humana, el proceso libera su slot y la ejecución duerme indefinidamente hasta ser reanudada. Políticas de reintento configurables controlan el backoff, los intentos máximos y qué excepciones disparan reintentos a nivel de nodo.</p>
+<h3>Memoria</h3>
+<p>Los agentes necesitan dos tipos de memoria. La memoria a corto plazo es lo que el agente acumula dentro de una sola conversación—mensajes, llamadas a herramientas, estado intermedio. Esto vive en el checkpoint del hilo, con alcance a un thread_id. La memoria a largo plazo es lo que el agente lleva entre conversaciones: preferencias del usuario, convenciones del proyecto o una base de conocimiento. Esto se gestiona mediante un key-value store integrado organizado por tuplas de namespace (por ejemplo, <code>(user_id, "memories")</code>) y persistido entre hilos. El store soporta búsqueda semántica mediante configuración de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> para que los agentes puedan recuperar memorias por significado en lugar de coincidencia exacta.</p>
+<h3>Multi-tenancy</h3>
+<p>Tres capas se componen para manejar multi-tenancy. La autenticación personalizada se ejecuta como middleware en cada petición, validando credenciales y devolviendo la identidad y los permisos del usuario. Agent Auth maneja el flujo OAuth y el almacenamiento de tokens para que el agente obtenga credenciales con alcance al usuario en tiempo de ejecución. RBAC controla qué miembros del equipo pueden desplegar agentes, configurarlos, ver traces o cambiar políticas de auth.</p>
+<h3>Human-in-the-loop (HITL)</h3>
+<p>El runtime provee dos primitivas: <code>interrupt()</code> pausa la ejecución y expone un payload al llamador; <code>Command(resume=...)</code> la continúa con la respuesta del humano. Por debajo, <code>interrupt()</code> activa el checkpointer para escribir el estado completo del grafo en almacenamiento duradero. El proceso entonces libera recursos y espera indefinidamente. Cuando llega <code>Command(resume=...)</code>—minutos, horas o días después—el valor de reanudación se convierte en el valor de retorno de la llamada a <code>interrupt()</code>. Resume acepta cualquier valor serializable en JSON, de modo que un revisor puede devolver un borrador editado, un humano puede suministrar contexto faltante, o un sistema aguas abajo puede inyectar resultados calculados.</p>
+<h3>Streaming y double-texting</h3>
+<p>La API de Streaming soporta varios modos: snapshots completos del estado tras cada paso del grafo, solo actualizaciones de estado, salida LLM token a token, o eventos personalizados de la aplicación. El streaming de hilos soporta reanudación mediante el header <code>Last-Event-ID</code>, de modo que una conexión caída no implica salida perdida. Para double-texting (un usuario envía un nuevo mensaje mientras el agente sigue trabajando), hay cuatro estrategias disponibles: <code>enqueue</code> (por defecto, procesa secuencialmente), <code>reject</code>, <code>interrupt</code> (detiene y procesa la nueva entrada desde el estado actual) y <code>rollback</code> (revierte todo el progreso y empieza de nuevo).</p>
+<h3>Guardrails mediante middleware</h3>
+<p>El middleware envuelve el bucle del agente en hooks definidos—<code>before_model</code>, <code>wrap_model_call</code>, <code>wrap_tool_call</code>, <code>after_model</code>—para que las políticas se ejecuten de forma determinista alrededor de cada paso relevante. El middleware integrado cubre casos comunes: <code>PIIRedactionMiddleware</code>, <code>ModelRetryMiddleware</code>, <code>ModelFallbackMiddleware</code>, <code>ToolCallLimitMiddleware</code>, <code>SummarizationMiddleware</code>, <code>HumanInTheLoopMiddleware</code> y <code>OpenAIModerationMiddleware</code>. El middleware personalizado maneja políticas específicas de la aplicación.</p>
+<h3>Observabilidad y time travel</h3>
+<p>Cada despliegue se conecta automáticamente a un proyecto de tracing. Obtienes el árbol completo de ejecución sin configuración adicional—llamadas al modelo, llamadas a herramientas, ejecuciones de subagentes, hooks de middleware—con metadatos estructurados consultables por usuario, ventana temporal, coste, latencia, estado de error, feedback o etiquetas personalizadas. Time travel te permite elegir un checkpoint del historial de un hilo, opcionalmente modificar su estado, y reanudar desde ahí. Como cada super-paso escribe un checkpoint, cada punto en el historial de una ejecución ya es un snapshot al que puedes volver.</p>
+<h3>Ejecuciones programadas (cron)</h3>
+<p>El Agent Server tiene cron jobs integrados. El cron con estado vincula la programación a un thread_id específico, de modo que cada ejecución disparada añade a la misma conversación. El cron sin estado genera un hilo nuevo para cada ejecución. Cada ejecución cron aparece en tracing, respeta los handlers de auth y el middleware, y soporta reanudación ante fallos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El equipo usó un bucle de mejora guiado por traces—analizando traces de producción, ejecutando <button type="button" class="glosario-termino" data-termino="evals" aria-expanded="false">evals</button> online e iterando sobre el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>—para mejorar Deep Agents en 13.7 puntos en Terminal Bench 2.0 cambiando únicamente el harness.</p>
+<p>El harness tiene licencia MIT y es completamente open source. Las instrucciones del agente usan AGENTS.md (un estándar abierto), y los agentes se exponen mediante protocolos abiertos—<button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button>, A2A, Agent Protocol. No hay lock-in de modelo ni de sandbox.</p>
+<p>La memoria vive en tu propia instancia de PostgreSQL cuando se auto-hospeda. El store es consultable directamente vía API, en un formato estándar que tú controlas.</p>
+<p>El runtime soporta despliegues cloud, híbridos y self-hosted con las mismas capacidades independientemente de dónde se ejecute.</p>
+<p><strong>Letra pequeña:</strong></p>
+<ul class="lista">
+<li>Los cron jobs siguen ejecutándose (y generando facturación) hasta que los eliminas explícitamente.</li>
+<li>La estrategia de double-texting <code>interrupt</code> requiere que tu grafo maneje llamadas a herramientas parciales limpiamente; una llamada a herramienta iniciada pero no completada cuando llega el interrupt puede necesitar limpieza al reanudar.</li>
+<li>El middleware es open source, pero solo rinde cuando se ejecuta dentro del runtime del agente, donde las políticas envuelven de forma consistente cada llamada al modelo y cada llamada a herramienta.</li>
+<li>El ciclo de vida del sandbox (con alcance al hilo vs. alcance al asistente) se gestiona mediante graph factories. Las credenciales dentro de los sandboxes se gestionan a través del sandbox auth proxy para que las API keys nunca aparezcan en el código ni en los logs del sandbox.</li>
+<li>El campo <code>name</code> en <code>deepagents.toml</code> es el único valor de configuración requerido; todo lo demás tiene valores por defecto razonables.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta infraestructura es para equipos que despliegan agentes de larga duración en producción. Abre la brecha entre construir un prototipo funcional de agente y ejecutarlo de forma fiable a través de crashes, deploys y tareas de larga duración. Las capacidades del runtime—ejecución duradera, memoria, multi-tenancy, HITL, <button type="button" class="glosario-termino" data-termino="guardrails" aria-expanded="false">guardrails</button>, observabilidad, ejecución de código en sandbox y ejecuciones programadas—se empaquetan en <code>deepagents deploy</code>, que toma una configuración <code>deepagents.toml</code> y la despliega como una LangSmith Deployment.</p>
+<p>El sistema está diseñado para la mejora iterativa: los traces revelan qué está pasando realmente en producción, los evals online detectan regresiones antes de que se compounden, y la memoria hace que el agente sea más útil con el tiempo.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura un agente mínimo.</strong> Crea un archivo <code>deepagents.toml</code> con al menos el campo requerido <code>name</code>. Añade skills desde un directorio <code>skills/</code> e instrucciones desde <code>AGENTS.md</code>. Los servidores MCP se detectan desde <code>mcp.json</code>.</p>
+</li>
+<li>
+<p><strong>Despliega con la CLI.</strong> Ejecuta <code>deepagents deploy</code> para empaquetar tu configuración y desplegarla como una LangSmith Deployment. El quickstart te llevará de <code>deepagents.toml</code> a un despliegue funcionando en minutos.</p>
+</li>
+<li>
+<p><strong>Envía un mensaje de prueba y observa el trace.</strong> Haz una petición a tu agente desplegado. Abre el proyecto de tracing e inspecciona el árbol completo de ejecución: llamadas al modelo, llamadas a herramientas, hooks de middleware y metadatos estructurados.</p>
+</li>
+<li>
+<p><strong>Añade una interrupción human-in-the-loop.</strong> Coloca una llamada a <code>interrupt()</code> antes de una invocación de herramienta consecuencial (p. ej., enviar un email). Despliega y dispara una ejecución. Observa que la ejecución se pausa y el proceso libera recursos. Reanuda con <code>Command(resume=...)</code> y verifica que el agente continúa exactamente donde se detuvo.</p>
+</li>
+<li>
+<p><strong>Prueba time travel.</strong> Elige un checkpoint del historial de un hilo donde el agente tomó una decisión que quieres cambiar. Modifica el estado en ese checkpoint y reanuda. Verifica que el resto de la ejecución se desarrolla de forma diferente desde el estado modificado.</p>
+</li>
+<li>
+<p><strong>Programa un cron job.</strong> Crea un cron con estado usando <code>client.crons.create_for_thread</code> con una expresión cron estándar. Verifica que la ejecución disparada aparece en tracing y añade al mismo hilo de conversación. Recuerda eliminar el cron al terminar para evitar facturación continua.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-construir-agentes-persistentes-white-paper-de-langch.html">Construir agentes persistentes (white paper de LangChain)</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-agentjam-yc-w25-permite-que-tu-agente-hable-con-cual.html">AgentJam (YC W25): permite que tu agente hable con cualquier agente en la web</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-10-hermes-agent-agentes-autonomos-con-memoria-persisten.html">Hermes Agent: agentes autónomos con memoria persistente y skills reutilizables</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-langsmith-managed-agents-agentes-persistentes-con-cu.html">LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-guia-visual-de-busqueda-vectorial-filtrada-y-recall.html">Guía visual de búsqueda vectorial filtrada y recall semántico con QBAT y SCaNN en AlloyDB</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-como-reconstruimos-langsmith-chat-como-agente-persis.html">Cómo reconstruimos LangSmith Chat como agente persistente con memoria y herramientas</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-11-minimax-code-ingenieria-del-arnes-para-la-eficiencia.html">MiniMax Code: ingeniería del arnés para la eficiencia de agentes</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-18-el-estado-de-la-ingenieria-de-agentes-harrison-chase.html">El estado de la ingeniería de agentes — Harrison Chase y LangChain</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-como-reconstruimos-langsmith-chat-como-agente-persis.html"><span>Anterior, edición del 15 de diciembre</span><b>Cómo reconstruimos LangSmith Chat como agente persistente con memoria y herramientas</b></a>
+      <a class="siguiente" href="2026-12-15-rsi-compass-framework-extensible-para-evaluar-auto-m.html"><span>Siguiente, edición del 15 de diciembre</span><b>RSI-Compass: framework extensible para evaluar auto-mejora y auto-mejora recursiva en IA</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

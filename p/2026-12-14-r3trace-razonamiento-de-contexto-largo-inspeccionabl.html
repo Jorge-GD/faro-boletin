@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R3Trace: Razonamiento de contexto largo inspeccionable con atribución de evidencia. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d5d7dcd6f4a2" data-version="1" data-id="d5d7dcd6f4a2" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">19</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 19 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">R3Trace: Razonamiento de contexto largo inspeccionable con atribución de evidencia</h1>
+      <p class="titulo-original" lang="en">R3Trace: Inspectable Long-Context Reasoning with Evidence Attribution</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.18709v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="d5d7dcd6f4a2" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d5d7dcd6f4a2" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d5d7dcd6f4a2" data-titulo="R3Trace: Razonamiento de contexto largo inspeccionable con atribución de evidencia" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-r3trace-razonamiento-de-contexto-largo-inspeccionabl">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>596 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los profesionales que trabajan con grandes colecciones de documentos —médicos que revisan literatura médica, abogados que examinan expedientes, periodistas que analizan registros públicos— necesitan algo más que una respuesta correcta. Necesitan ver la evidencia que respalda esa respuesta, entender cómo se combinaron o descartaron informaciones de distintas fuentes y auditar el razonamiento de la herramienta de IA antes de respaldar sus propias decisiones profesionales.</p>
+<p>Los sistemas de IA existentes para tareas de búsqueda de información, incluidos agentes de investigación profunda y agentes de programación, pueden buscar en vastas colecciones de documentos y producir respuestas con evidencia de respaldo. Sin embargo, sus procesos de razonamiento están ocultos o requieren una experiencia técnica considerable para interpretarlos. Las trayectorias largas y complejas dificultan que profesionales no técnicos verifiquen los resultados o confíen en las respuestas recibidas.</p>
+<p>Un ejemplo concreto ilustra el desafío. Una periodista que investiga si la alcaldesa de Seattle cumplió su promesa de comedor escolar gratuito debe navegar por 449 documentos que suman 1,4M de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> (aproximadamente 2 000 páginas) de cuatro organismos gubernamentales. Necesita verificar las conclusiones de la IA contra los registros originales y entender por qué se utilizó una evidencia específica. Las herramientas actuales no admiten este nivel de inspeccionabilidad sin experiencia técnica.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>R3Trace se basa en el pipeline de organización de contexto R3Con y lo amplía con un novedoso pipeline de atribución de evidencia multi-etapa. El sistema opera en tres fases.</p>
+<p><strong>Resumen iterativo.</strong> Dada una pregunta y una colección de archivos, R3Trace procesa los documentos en paralelo a través de varias rondas de resumen específico de la tarea. En la primera ronda, un modelo de lenguaje genera un resumen corto de cada documento centrándose en la información relevante para la pregunta. En rondas posteriores, el modelo revisita cada documento con los resúmenes de rondas anteriores como contexto adicional, produciendo resúmenes progresivamente más informados que conectan información interdependiente a lo largo de la colección.</p>
+<p><strong>Estructuración.</strong> El modelo de lenguaje propone un esquema Pydantic específico de la tarea para organizar la información de los documentos originales. Usando este esquema y los resúmenes de la última ronda, el modelo analiza cada documento en paralelo mediante <button type="button" class="glosario-termino" data-termino="structured-outputs" aria-expanded="false">salidas estructuradas</button>, produciendo artefactos estructurados del texto de origen.</p>
+<p><strong>Síntesis de la respuesta.</strong> La colección de resúmenes y artefactos estructurados se pone a disposición del razonamiento posterior para producir la respuesta final.</p>
+<p>La innovación clave es el mecanismo de atribución de evidencia. Cada artefacto intermedio registra sus citas de origen de respaldo y las referencias a artefactos anteriores que utilizó. Esto permite a R3Trace descomponer la atribución de evidencia en tareas más pequeñas por documento y trazar recursivamente los artefactos usados en la respuesta final hasta sus pasajes de origen de respaldo.</p>
+<p>Para escalabilidad, R3Trace maneja documentos que exceden la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> del modelo de lenguaje dividiéndolos recursivamente por la mitad hasta que cada parte quepa, y luego los procesa por separado. Los documentos irrelevantes se podan: si un documento produce un resumen vacío a partir de la segunda ronda, se excluye de todos los pasos restantes.</p>
+<p>El espacio de trabajo interactivo consta de dos componentes: un lienzo a la izquierda para explorar documentos, inspeccionar artefactos intermedios y trazar la evidencia a través de un grafo de dependencias visual, y una interfaz de chat a la derecha para formular preguntas y ver respuestas vinculadas a la evidencia. Las rutas de evidencia se resaltan en naranja para la respuesta completa y en azul para fragmentos específicos de la respuesta.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>R3Trace fue evaluado en MultiHop-<button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> en el escenario basado en evidencia de Banerjee et al. (2026), usando 200 preguntas que requieren razonamiento sobre un corpus de 609 artículos de noticias que suman 1,4M de tokens. La evaluación comparó R3Trace contra agentes de investigación profunda (DR-Tulu, GPT-Researcher), un agente de programación (OpenHands) y baselines RAG con cuatro modelos Gemma-4 (E4B, 12B, 26B-A4B y 31B).</p>
+<p>En estos cuatro modelos, R3Trace mejoró sobre la mejor baseline un 20 % de media en precisión de respuestas, 12 % en F1 de evidencia y 28 % en recall de evidencia. Para el modelo Gemma-4-E4B concretamente, R3Trace alcanzó un 75,5 % de precisión de respuestas frente al 59,5 % de GPT-Researcher, la mejor baseline en esa métrica.</p>
+<p>En un análisis cualitativo sobre el caso de uso de las comidas escolares en Seattle, R3Trace con Gemma-4-31B respondió correctamente ambas partes de la pregunta en todas las ejecuciones con un coste de $0,47 por ejecución. Claude Code logró la misma puntuación solo con Sonnet en esfuerzo alto ($1,56) u Opus en esfuerzo medio o alto ($2,74 y $4,02, respectivamente).</p>
+<p>El sistema admite dieciséis formatos de archivo, desde texto sin formato y PDF hasta documentos de Word, datos estructurados y páginas web. Se distribuye como aplicación independiente para Windows y macOS bajo la MIT License. Hay una demo pública disponible que no requiere cuenta y no usa cookies.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>R3Trace está dirigido a profesionales que necesitan razonar sobre grandes colecciones de documentos manteniendo la auditabilidad total del proceso de la IA. Los casos de uso previstos incluyen:</p>
+<ul class="lista">
+<li><strong>Periodistas</strong> que investigan registros públicos en múltiples organismos gubernamentales, trazando afirmaciones hasta documentos y pasajes específicos.</li>
+<li><strong>Abogados</strong> que examinan expedientes y construyen argumentos legales con cadenas de evidencia verificables.</li>
+<li><strong>Médicos</strong> que revisan literatura médica y registros de pacientes con trazas de razonamiento transparentes.</li>
+</ul>
+<p>La herramienta está diseñada para usuarios sin experiencia técnica. El lienzo interactivo y la interfaz de chat hacen accesibles los pasos intermedios de razonamiento sin necesidad de interpretar trayectorias complejas ni código.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Descarga e instala</strong> la aplicación independiente R3Trace para tu plataforma (Windows o macOS) desde la página de releases del proyecto.</li>
+<li><strong>Prepara una colección de documentos.</strong> Reúne una carpeta con archivos de texto, PDF o documentos de Word sobre un tema que conozcas bien —tal vez un conjunto de artículos de noticias, informes internos o materiales de referencia.</li>
+<li><strong>Importa tus documentos.</strong> Arrastra y suelta la carpeta completa sobre el lienzo interactivo de la izquierda. El espacio de trabajo conserva tu jerarquía de directorios original.</li>
+<li><strong>Haz una pregunta multi-hop.</strong> En la interfaz de chat de la derecha, formula una pregunta que requiera conectar información de al menos dos documentos (p. ej., «¿Qué cambios de política resultaron de las discusiones presupuestarias del T3?»).</li>
+<li><strong>Traza la evidencia.</strong> Una vez generada la respuesta, observa las rutas naranjas en el lienzo que conectan la respuesta a través de artefactos intermedios hasta citas textuales de origen. Pasa el cursor sobre los fragmentos subrayados de la respuesta para resaltar rutas de evidencia azules para afirmaciones específicas.</li>
+<li><strong>Inspecciona los artefactos intermedios.</strong> Haz clic en resúmenes individuales y artefactos estructurados en el lienzo para ver cómo la información se refinó progresivamente a lo largo de las rondas y cómo fluyen las dependencias entre documentos.</li>
+<li><strong>Verifica contra las fuentes.</strong> Sigue el grafo de dependencias hasta los documentos originales para confirmar que la evidencia citada respalda las conclusiones extraídas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-07-31-extractbench-extraccion-enterprise-guiada-por-esquem.html">ExtractBench: extracción enterprise guiada por esquema, con evidencia y coste medidos</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-02-mas-alla-de-rag-para-la-memoria-de-agentes-recuperac.html">Más allá de RAG para la memoria de agentes: recuperación por desacoplamiento y agregación</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-redrsi-rl-auto-mejora-recursiva-de-infraestructura-p.html"><span>Anterior, edición del 14 de diciembre</span><b>RedRSI-RL: Auto-mejora recursiva de infraestructura post-entrenamiento mediante flujos de trabajo evolutivos con memoria</b></a>
+      <a class="siguiente" href="2026-12-14-unsloth-v0-1-934-beta-correcciones-para-qwen4-monito.html"><span>Siguiente, edición del 14 de diciembre</span><b>Unsloth v0.1.934-beta: correcciones para Qwen4, monitor en vivo y mejoras de rendimiento</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

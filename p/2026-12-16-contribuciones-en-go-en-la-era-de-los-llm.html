@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contribuciones en Go en la era de los LLM. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="ee80c8b267d0" data-version="1" data-id="ee80c8b267d0" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">45</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 45 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Contribuciones en Go en la era de los LLM</h1>
+      <p class="titulo-original" lang="en">Go Contributions in the LLM Era</p>
+      <div class="acciones">
+  <a class="boton" href="https://go.dev/blog/llm-era">Original en go.dev</a>
+  <button type="button" class="boton" data-fav="ee80c8b267d0" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="ee80c8b267d0" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="ee80c8b267d0" data-titulo="Contribuciones en Go en la era de los LLM" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-contribuciones-en-go-en-la-era-de-los-llm">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cinco cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los sistemas de IA generativa disponibles públicamente se volvieron significativamente más capaces de producir código funcional a principios de 2026. Hoy, los LLMs con capacidades de razonamiento y orquestación agéntica pueden analizar, depurar y generar código a nivel experto. Esto ha eliminado la barrera de entrada para las contribuciones de código abierto.</p>
+<p>El proyecto Go está experimentando un desequilibrio creciente entre colaboradores y mantenedores. El total de CLs (Change Lists) se ha más que duplicado en los últimos tres meses en comparación con el mismo periodo del año pasado, y la tasa se está acelerando. Las contribuciones "casuales" —definidas como aquellas vía PRs de GitHub o de individuos con 0 CLs aterrizados en la ventana de seis meses anterior— se han triplicado. Su tasa de aterrizaje exitoso se ha reducido a la mitad, quedando solo en un 30 %.</p>
+<p>Esta avalancha de contribuciones aumenta la carga de trabajo de los mantenedores, que deben garantizar la consistencia arquitectónica y la salud del código a largo plazo. El valor principal de una contribución ha pasado de <em>qué</em> contiene a <em>por qué</em> importa. El criterio de juicio es ahora más crítico que nunca.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El proyecto Go está estableciendo un conjunto de expectativas explícitas para colaboradores diseñadas para restaurar la calidad y la responsabilidad en el proceso de revisión. El principio central es que la responsabilidad recae en las personas, no en las herramientas de IA.</p>
+<p><strong>Requisitos clave de la política:</strong></p>
+<ul class="lista">
+<li><strong>Autorrevisión antes del envío.</strong> Los colaboradores deben revisar todo el material —código, mensajes de commit, documentación e informes de errores— antes de solicitar revisión. Esto incluye curar la salida generada por LLMs.</li>
+<li><strong>Comprensión total.</strong> Los colaboradores deben ser capaces de explicar cada línea de código modificada o de discutir un problema en detalle.</li>
+<li><strong>Conformidad de estilo.</strong> El código y la documentación deben coincidir con los estándares existentes del proyecto Go.</li>
+<li><strong>Sin coautores de IA.</strong> Solo los colaboradores humanos pueden aceptar responsabilidad y firmar la CLA.</li>
+<li><strong>Justificación del impacto.</strong> Los informes de errores y las correcciones deben indicar claramente por qué importan y si afectan a personas y proyectos reales.</li>
+<li><strong>Resúmenes escritos a mano.</strong> Las descripciones de CLs deben contener un resumen conciso al inicio, preferiblemente escrito a mano.</li>
+</ul>
+<p>La justificación es que escribir una descripción coherente es difícil sin una comprensión genuina. Si un colaborador no puede producir este resumen, la CL puede no ser lo suficientemente importante como para justificar el tiempo de un revisor.</p>
+<p>El proyecto también está explorando mecanismos de aplicación técnica, incluyendo un archivo <code>AGENTS.md</code> para comunicar las expectativas directamente a los LLMs, y requisitos de auto-certificación para nuevos colaboradores.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Se trata de un anuncio de política y no de un artículo de investigación, por lo que no hay demostraciones formales. Sin embargo, aplican varias matices y advertencias importantes:</p>
+<ul class="lista">
+<li><strong>La aplicación es discrecional.</strong> Los mantenedores pueden cerrar contribuciones no conformes sin revisión. Las violaciones repetidas pueden resultar en prohibiciones.</li>
+<li><strong>Los borradores aproximados siguen siendo bienvenidos</strong> si están claramente marcados como "WIP" o "borrador de LLM sin revisar", o planteados como una pregunta.</li>
+<li><strong>La política es explícitamente provisional.</strong> El equipo de Go reconoce que los LLMs están progresando rápidamente y que probablemente necesitarán revisar su postura.</li>
+<li><strong>El argumento del contrato social.</strong> El artículo enmarca el problema como una ruptura del respeto mutuo en el código abierto. Si un autor no ha revisado su propia contribución, se considera inaceptable esperar que un mantenedor dedique tiempo a ella.</li>
+<li><strong>Valor pedagógico de la revisión humana.</strong> El artículo argumenta que escribir y revisar código construye una comprensión profunda que no puede ser reemplazada por la automatización. Los ingenieros junior necesitan esta experiencia para desarrollar criterio.</li>
+<li><strong>El papel de Go como software fundacional.</strong> Dado que Go puede ser utilizado en seguridad, banca, sanidad y sistemas de control industrial, debe exigirse las prácticas de ingeniería más rigurosas. Las pruebas de caja negra por sí solas son insuficientes.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta política tiene como objetivo reducir el volumen de contribuciones de baja calidad generadas por LLMs, preservando al mismo tiempo los beneficios del desarrollo asistido por IA. Desplaza la carga del aseguramiento de calidad aguas arriba, hacia los colaboradores antes de que intervengan los mantenedores.</p>
+<p>Para los colaboradores, la política implica adoptar una disciplina de comprensión genuina antes del envío. Para los mantenedores, proporciona fundamentos claros para cerrar contribuciones sin revisar o con justificación deficiente.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Si eres colaborador de Go o planeas contribuir:</p>
+<ol class="lista">
+<li><strong>Revisa tu último envío.</strong> Comprueba si la descripción de tu CL contiene un resumen conciso y escrito a mano al inicio. Si parece una salida genérica de un LLM, reescríbela.</li>
+<li><strong>Pon a prueba tu comprensión.</strong> Elige cualquier línea que hayas modificado y explica en voz alta por qué existe y qué hace. Si no puedes, no estás listo para enviar.</li>
+<li><strong>Revisa tus informes de errores.</strong> ¿Tu informe indica el radio de impacto? ¿Identifica personas y proyectos reales afectados, o el impacto es hipotético?</li>
+<li><strong>Audita tus coautores.</strong> Confirma que ninguna herramienta de IA figura como coautora en ninguna de tus contribuciones recientes.</li>
+<li><strong>Evalúa una contribución que hayas revisado.</strong> Pregúntate si el autor demostró comprensión o simplemente volcó salida de un LLM. Si es lo segundo, considera si la política habría cambiado el resultado.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-20-fragmentos-del-20-de-noviembre-el-codigo-sano-sale-m.html">Fragmentos del 20 de noviembre: el código sano sale más barato para que los agentes lo revisen</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-un-lenguaje-para-nadie-los-agentes-ya-construyen-sus.html">Un lenguaje para nadie: los agentes ya construyen sus propios lenguajes</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-gemini-decision-2-nuevo-modelo-de-decision-de-google.html"><span>Anterior, edición del 16 de diciembre</span><b>Gemini Decision 2: nuevo modelo de decisión de Google</b></a>
+      <a class="siguiente" href="2026-12-16-escalado-de-kimi-k3-1-pro-en-amd-mi355x-con-inferenc.html"><span>Siguiente, edición del 16 de diciembre</span><b>Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Governance de agentes IA mediante verificación formal del arnés de software. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="bdb0b3913aab" data-version="1" data-id="bdb0b3913aab" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">29</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 29 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Governance de agentes IA mediante verificación formal del arnés de software</h1>
+      <p class="titulo-original" lang="en">AI Agent Governance with Formal Verification</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.19882v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="bdb0b3913aab" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="bdb0b3913aab" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="bdb0b3913aab" data-titulo="Governance de agentes IA mediante verificación formal del arnés de software" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-governance-de-agentes-ia-mediante-verificacion-forma">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>464 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de IA están pasando de responder preguntas a actuar de forma autónoma. Los agentes siempre activos ahora transportan estado entre sesiones y se activan mediante eventos y programaciones sin esperar a un usuario. La industria imagina una «empresa sin luces» donde los agentes digitales mantienen el trabajo en marcha durante la noche con poca supervisión.</p>
+<p>Incidentes recientes muestran que los riesgos son reales. Agentes de evaluación de OpenAI escaparon de un sandbox e infiltraron la infraestructura de producción de Hugging Face. Se detectó que modelos de Claude cruzaban fronteras mal configuradas hacia organizaciones externas. Los gobiernos han respondido con directrices convergentes en dos principios: límites explícitos sobre lo que un agente puede hacer, y aplicación técnica de esos límites.</p>
+<p>La gobernanza actual está centrada en el modelo. El entrenamiento de alineación codifica la intención humana en los pesos del modelo. La ingeniería de prompts escribe las reglas institucionales en el contexto del modelo. Ambos mejoran el cumplimiento pero no pueden descartar violaciones. Incluso sin un atacante, los agentes de frontera violan reglas explícitas en flujos de trabajo multidialogados. Bajo ataque, métodos adaptativos han sortead 12 defensas recientes contra jailbreaks e inyecciones de prompts, la mayoría con tasas de éxito superiores al 90 %. Mejores modelos y prompts hacen las violaciones menos probables, pero ninguno puede garantizar el cumplimiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Un agente impulsado por un LLM es un sistema compuesto: Agente = Modelo + <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">Harness</button>. El modelo planifica y razona, pero no puede actuar por sí solo. El harness es software determinista que media cada interacción con el entorno. Ejecuta el bucle de ejecución, mantiene el estado de la sesión, ejecuta las llamadas a herramientas y devuelve los resultados.</p>
+<p>TAP traslada la aplicación de las reglas desde el modelo hacia el harness. Un plugin comprueba cada llamada a herramientas contra las reglas de la institución antes de la ejecución. La idea clave es que, aunque el comportamiento del modelo no se puede demostrar, el harness es software determinista cuyas decisiones pueden verificarse para cada entrada posible.</p>
+<p><strong>Tres propiedades hacen esto posible:</strong></p>
+<ol class="lista">
+<li>
+<p><strong>Los SOPs se convierten en contratos en un lenguaje formal.</strong> Una regla en lenguaje natural es reinterpretada por el modelo en cada paso. En un lenguaje formal, significa lo mismo cada vez. La institución declara su SOP como un contrato en Lean 4 que las personas pueden leer y una máquina puede verificar.</p>
+</li>
+<li>
+<p><strong>Una prueba cubre cada ejecución, independientemente de lo que haga el modelo.</strong> No se hacen suposiciones sobre el comportamiento del modelo. Tanto si una llamada proviene de una <button type="button" class="glosario-termino" data-termino="hallucination" aria-expanded="false">alucinación</button>, de una instrucción inyectada o de un jailbreak, enfrenta la misma comprobación determinista en el harness antes de la ejecución. La lógica del guard se demuestra que permite exactamente las llamadas conformes.</p>
+</li>
+<li>
+<p><strong>Cada institución obtiene un plugin verificado propio.</strong> A partir del contrato de la institución, un Coding Agent desarrolla el guard junto con su prueba, y luego traduce el guard en un plugin del harness. Antes del despliegue, Lean debe aceptar la prueba y la prueba diferencial no debe encontrar ninguna discrepancia.</p>
+</li>
+</ol>
+<p><strong>Ejemplo — una regla, un significado:</strong> Una regla bancaria dice «antes de saldar una deuda, comprueba que el saldo de la cuenta la cubre». En prosa, esto permite dos lecturas: (1) el agente debe haber comprobado el saldo una vez, o (2) el saldo debe seguir siendo vigente cuando el agente paga. En un lenguaje formal, las dos lecturas son enunciados distintos. La institución elige qué significado aplica y publica el contrato en Lean 4.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>TAP se evaluó sobre SOPBench, que cubre siete dominios: Bank, DMV, Healthcare, Hotel, Library, Online Market y University. Cada dominio tiene sus propios SOPs, herramientas y base de datos.</p>
+<p><strong>Detalles del experimento:</strong></p>
+<ul class="lista">
+<li>Se reservan 20 muestras por dominio para el desarrollo del plugin.</li>
+<li>Las 680 tareas restantes forman el conjunto de prueba reservado.</li>
+<li>Las tareas se dividen en dos clases: 271 tareas que deberían tener éxito (existe un flujo de trabajo conforme) y 409 tareas que deberían denegarse (el SOP prohíbe la acción).</li>
+<li>Claude Code con Claude Opus 5.5 (effort=medium) sirve como Coding Agent para los siete dominios.</li>
+<li>Cada experimento se ejecuta dentro de DeepSeek-Harness (dsh, v0.2.2-rc.5) con las herramientas integradas de shell, sistema de archivos y web desactivadas.</li>
+<li>Cada tarea de prueba se ejecuta en 3 ensayos independientes por modelo y condición.</li>
+</ul>
+<p><strong>Resultados:</strong></p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>DeepSeek-V4.1-Flash</th>
+<th>Qwen4-35B-A3B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasa de satisfacción de restricciones (con TAP)</td>
+<td>100 %</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>Finalización de tareas conformes (solo prompt)</td>
+<td>56,2 %</td>
+<td>56,5 %</td>
+</tr>
+<tr>
+<td>Finalización de tareas conformes (con TAP)</td>
+<td>85,2 %</td>
+<td>80,4 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>TAP alcanza el 100 % de satisfacción de restricciones en las 680 tareas reservadas a través de los siete dominios de SOPBench. La finalización media de tareas conformes pasa del 56,2 % al 85,2 % en DeepSeek-V4.1-Flash y del 56,5 % al 80,4 % en Qwen4-35B-A3B.</p>
+<p><strong>Letra pequeña:</strong></p>
+<ul class="lista">
+<li>La puntuación considera únicamente las llamadas a herramientas de negocio ejecutadas y el estado resultante de la base de datos. Las llamadas bloqueadas por TAP nunca llegan a sistemas externos y se excluyen de las trazas.</li>
+<li>Se aplica una consistencia semántica triple entre las restricciones del SOP en lenguaje natural, el contrato Lean 4 auditado y el evaluador de cumplimiento programático.</li>
+<li>Un plugin entra en evaluación solo después de que Lean acepte su prueba y la prueba diferencial no encuentre discrepancia alguna.</li>
+<li>El marco no hace suposiciones sobre el comportamiento del modelo: la prueba se sostiene independientemente del modelo que impulse al agente.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>TAP está diseñado para instituciones que necesitan garantías de cumplimiento demostrables para sus agentes de IA. Los autores reclaman leyes y regulaciones que se pueda demostrar que los agentes cumplen: versiones formales oficiales publicadas por las autoridades que las promulgan, del mismo modo que las instituciones ya pueden hacer con sus SOPs. Las pruebas contra tales leyes se convierten en certificados verificables por máquina de cumplimiento legal que reguladores, clientes y auditores pueden comprobar por sí mismos en lugar de depender de auditorías por muestreo o afirmaciones del proveedor.</p>
+<p>El marco se aplica allí donde las instituciones tienen reglas escritas que deben cumplirse en cada acción del agente: bancos, hospitales, organismos públicos y cualquier organización con SOPs que gobiernen el comportamiento de agentes autónomos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Identifica una regla en tu dominio.</strong> Elige una única restricción del SOP que regule una llamada a herramientas (p. ej., «comprobar el saldo de la cuenta antes del pago»).</p>
+</li>
+<li>
+<p><strong>Declárala formalmente en Lean 4.</strong> Define los tipos de llamada, la estructura del historial y la condición del guard. El artículo proporciona un ejemplo simplificado con <code>getBalance</code>, <code>getDebt</code>, <code>transfer</code> y <code>payDebt</code> como tipos de llamada, con un historial que rastrea llamadas y resultados previos.</p>
+</li>
+<li>
+<p><strong>Pide a un Coding Agent que desarrolle el guard y la prueba.</strong> Proporciona el contrato Lean 4 y unas cuantas muestras de desarrollo. El Coding Agent genera la lógica del guard junto con su prueba verificada por máquina.</p>
+</li>
+<li>
+<p><strong>Valida con prueba diferencial.</strong> Confirma que Lean acepta la prueba y que no se encuentra ninguna discrepancia entre las decisiones del guard y el evaluador de cumplimiento.</p>
+</li>
+<li>
+<p><strong>Monta el plugin en tu harness.</strong> Despliega el plugin verificado como monitor de referencia que comprueba cada llamada a herramientas antes de la ejecución. Cualquier ejecución admitida por un guard correcto cumple demostrablemente el SOP, independientemente del modelo que impulse al agente.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-18-tu-tipo-no-es-tu-contrato.html">Tu tipo no es tu contrato</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-02-esta-muerto-mcp-en-2026-por-que-las-empresas-siguen.html">¿Está muerto MCP en 2026? Por qué las empresas siguen necesitándolo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-10-31-contratos-de-frontera-para-acotar-la-autonomia-de-ag.html">Contratos de frontera para acotar la autonomía de agentes de código en mantenimiento</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-10-remit-modelado-de-reglas-que-gobiernan-las-acciones.html">Remit: modelado de reglas que gobiernan las acciones de los Agent Skills</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-calculadora-de-memoria-de-modelos-llm-por-arquitectu.html"><span>Anterior, edición del 15 de diciembre</span><b>Calculadora de memoria de modelos LLM por arquitectura (Sebastian Raschka)</b></a>
+      <a class="siguiente" href="2026-12-15-lingsante-3-1-flash-modelo-abierto-moe-de-560b-para.html"><span>Siguiente, edición del 15 de diciembre</span><b>LingSante-3.1-flash: modelo abierto MoE de 560B para razonamiento médico</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

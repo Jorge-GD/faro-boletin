@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Decidir si escanear, no qué reglas: estudio de coste de análisis estático selectivo con LLM en CI. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a76cdcd5744f" data-version="1" data-id="a76cdcd5744f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">12</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 12 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Decidir si escanear, no qué reglas: estudio de coste de análisis estático selectivo con LLM en CI</h1>
+      <p class="titulo-original" lang="en">Decide Whether to Scan, Not Which Rules: A Cost Study of Selective Static Security Analysis and LLM Selectors in CI</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.17523">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="a76cdcd5744f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a76cdcd5744f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a76cdcd5744f" data-titulo="Decidir si escanear, no qué reglas: estudio de coste de análisis estático selectivo con LLM en CI" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-decidir-si-escanear-no-que-reglas-estudio-de-coste-d">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>901 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las herramientas de SAST (Static Application Security Testing) se ejecutan en cada commit dentro de los pipelines de CI (continuous integration). Los desarrolladores esperan que las compilaciones terminen en unos 10 minutos. Los análisis que exceden este presupuesto tienden a ignorarse o abandonarse. Trabajos previos reportan tiempos de ejecución de SAST de entre 20 segundos y 45 minutos por commit para herramientas C/C++.</p>
+<p>Cada segundo dedicado a reglas que no aportan nada es cómputo y tiempo de espera desperdiciado, repetido en cada commit de cada proyecto. Una solución natural es el análisis selectivo: ejecutar solo las reglas relevantes para el cambio actual. Sin embargo, dos costes suelen despreciarse:</p>
+<ol class="lista">
+<li><strong>El coste del propio selector.</strong> Una llamada a un LLM puede tardar segundos por commit, añadiendo latencia a cada compilación.</li>
+<li><strong>El coste de lo que una regla omitida habría detectado.</strong> Perder una vulnerabilidad puede ser mucho más caro que el tiempo ahorrado.</li>
+</ol>
+<p>Además, los ahorros de la selección de reglas tienen un límite. Los procesos de inicialización como el parsing, la construcción de una base de datos y la resolución de dependencias forman parte de cada escaneo y no se pueden omitir ni siquiera eligiendo reglas. Ningún estudio previo ha medido la selección por commit de reglas y herramientas SAST contando todos estos costes juntos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Modelo de costes</h3>
+<p>El coste total de una estrategia de selección en un commit dado se define como:</p>
+<p><strong>TotalCost = T_selection + T_fixed + Σ T_rule(selected) + Σ P(missed vulnerability)</strong></p>
+<p>donde T_selection es el tiempo del propio selector, T_fixed es el coste de arranque ineludible, T_rule es el tiempo de ejecución por regla y P es una penalización por cada vulnerabilidad que una regla omitida habría detectado. La penalización P se probó en tres niveles: 0,5 horas, 4 horas y 40 horas (esta última representando un incidente de seguridad grave).</p>
+<h3>Desglose entre coste fijo y coste por regla</h3>
+<p>Para Semgrep, el coste fijo cubre el arranque, la carga de reglas y el parsing del código. El coste por regla es el tiempo que cada regla tarda en hacer match. Para CodeQL, el coste fijo cubre la construcción de la base de datos más la sobrecarga del motor. El coste por regla se deriva de los logs del evaluador, con cálculos compartidos divididos equitativamente entre las consultas dependientes. Usando esta descomposición, el coste de cualquier subconjunto de reglas se puede predecir con un error absoluto medio del 5,2 % para CodeQL y del 4,2 % para Semgrep.</p>
+<h3>Selectores evaluados</h3>
+<p>Todos los selectores recibieron la misma entrada por commit: el git diff de los archivos Java y de build. El estudio probó:</p>
+<ul class="lista">
+<li><strong>Baselines:</strong> ejecutar todas las reglas, omitir todos los escaneos, un oráculo perfecto (ejecuta solo las reglas que generan advertencias) y una regla por palabra clave que activa las herramientas cuando una línea añadida invoca una API de Java sensible a la seguridad.</li>
+<li><strong>LLMs comerciales:</strong> Claude Opus, Sonnet y Haiku 5.5 (vía Claude Code), y Gemini 3.1 Pro (vía Gemini CLI). Cada uno recibió las 249 reglas y el git diff, y respondió con las reglas a ejecutar.</li>
+<li><strong>Modelos abiertos:</strong> Qwen2.5-Coder-1.5B-Instruct y DeepSeek-R1-Distill-Qwen-1.5B, ejecutados en una CPU de tamaño CI (cuatro hilos).</li>
+<li><strong>Modelo fine-tuned:</strong> Qwen2.5-Coder fine-tuned a 0,5B parámetros usando <button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button>.</li>
+</ul>
+<p>Cada respuesta del LLM se evaluó de dos formas: como selecciones de reglas individuales, y a nivel de herramienta (una herramienta se ejecuta si alguna de sus reglas es seleccionada).</p>
+<h3>Estrategia "Compila, no llames"</h3>
+<p>En lugar de llamar a un LLM en cada commit, el estudio exploró pedir a un LLM que generara un programa de decisión una vez por grupo de proyectos. Este programa o política de escaneo se ejecuta como un pequeño script determinista en el momento del commit, sin llamada al modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Hallazgos clave</h3>
+<ul class="lista">
+<li><strong>El coste fijo domina.</strong> La mediana de duración de un escaneo completo fue de 1,8 minutos por commit. De ese tiempo, el 47,5 % es un coste fijo que la selección de reglas no puede eliminar.</li>
+<li><strong>La selección de reglas tiene un techo.</strong> Un selector ideal y gratuito que ejecutara solo las reglas que generan advertencias en los archivos modificados reduciría el tiempo de escaneo un 49,7 % mediante selección de reglas. Decidir si ejecutar cada herramienta reduce el tiempo de escaneo un 87,1 %.</li>
+<li><strong>Los LLMs fallan más a nivel de regla que a nivel de herramienta.</strong> Cuando Claude Opus seleccionó reglas individuales, omitió advertencias en 205 de 350 commits con advertencias. Cuando las mismas salidas se usaron solo para activar o desactivar herramientas completas, omitió advertencias en solo 125 de 350 commits.</li>
+<li><strong>Los programas de decisión offline funcionan bien.</strong> Una decisión generada por Opus una vez por grupo de proyectos, implementada como un pequeño programa o política de escaneo, omitió las advertencias de 66 a 92 de estos 350 commits. Ahorró de 74 a 101 segundos por commit sin llamada al modelo en el momento del commit.</li>
+</ul>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El estudio cubrió 249 comprobaciones de seguridad (139 reglas de Semgrep y 110 consultas de CodeQL) en 1.087 snapshots de 111 proyectos Java.</li>
+<li>Los escaneos se ejecutaron en hardware de tamaño CI: 4 CPUs lógicos y hasta 14 GB de memoria.</li>
+<li>El dataset se extrajo de advisories de Maven vinculados a commits de fix en GitHub, filtrado a proyectos con al menos tres advisories relevantes y entre 100 y 15.000 archivos Java.</li>
+<li>El 49,7 % de las vulnerabilidades del dataset fueron clasificadas como altas o críticas.</li>
+<li>La penalización por una vulnerabilidad omitida (P) es una elección de modelado. El estudio reporta valores de break-even de P por encima de los cuales la selección pierde tiempo en general.</li>
+<li>Los intervalos de confianza se calcularon remuestreando proyectos completos 2.000 veces, dado que los commits dentro de un proyecto no son independientes.</li>
+<li>El estudio se centró en proyectos Java y dos herramientas específicas. La generalización a otros lenguajes u herramientas no está establecida.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>A quién beneficia</h3>
+<p>Los equipos que ejecutan SAST en pipelines de CI sobre proyectos Java pueden usar estos hallazgos para decidir si el escaneo selectivo merece la pena por la complejidad que añade. La conclusión clave es que la decisión debe ser a nivel de herramienta (escanear o no escanear), no a nivel de regla. Un programa de decisión generado offline por un LLM ofrece el mejor equilibrio: captura la mayor parte del ahorro de tiempo evitando la latencia y el coste del modelo por commit.</p>
+<h3>Implicaciones prácticas</h3>
+<ul class="lista">
+<li>Si tu pipeline de CI ejecuta Semgrep y CodeQL en cada commit, casi la mitad del tiempo de escaneo es overhead fijo que ninguna selección de reglas puede eliminar.</li>
+<li>Usar un LLM para elegir reglas individuales es contraproducente: añade latencia y omite más advertencias que una decisión a nivel de herramienta.</li>
+<li>Generar una política de escaneo una vez por grupo de proyectos y ejecutarla como un script elimina las llamadas al modelo del camino del commit por completo.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un pequeño proyecto Java</strong> con un pipeline de CI que ejecute Semgrep y CodeQL en cada commit. Registra el tiempo mediano de escaneo a lo largo de varios commits.</li>
+<li><strong>Mide el coste fijo.</strong> Ejecuta Semgrep con la opción <code>--time</code> para ver los tiempos por regla. Resta la suma de los tiempos por regla del tiempo total de escaneo para estimar el overhead fijo.</li>
+<li><strong>Prueba un selector basado en palabras clave.</strong> Escribe un script sencillo que compruebe si el git diff contiene llamadas a APIs sensibles a la seguridad (p. ej., consultas SQL, deserialización, operaciones con ficheros). Omite el escaneo completamente si no aparecen tales llamadas.</li>
+<li><strong>Compara resultados.</strong> Ejecuta 20 commits con y sin el selector de palabras clave. Mide el tiempo ahorrado y comprueba si se omitió alguna advertencia. Esto te da una idea rápida de si la selección a nivel de herramienta merece adoptarse para tu proyecto.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html">Feedback externo para que agentes de código baratos reparen violaciones de reglas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-13-modelos-de-decision-en-github-copilot-cli-y-sdk-vist.html">Modelos de decisión en GitHub Copilot CLI y SDK (vista previa pública)</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-puede-un-agente-llm-superar-al-autotuner-de-openroad.html"><span>Anterior, edición del 14 de diciembre</span><b>¿Puede un agente LLM superar al AutoTuner de OpenROAD? Medición comparativa</b></a>
+      <a class="siguiente" href="2026-12-14-cuanto-ayudan-las-herramientas-estructurales-a-agent.html"><span>Siguiente, edición del 14 de diciembre</span><b>¿Cuánto ayudan las herramientas estructurales a agentes de código pequeños? Estudio con placebo a escala</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

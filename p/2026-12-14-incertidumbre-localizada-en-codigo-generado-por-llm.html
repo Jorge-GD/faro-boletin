@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Incertidumbre localizada en código generado por LLM: señales de estado oculto para detectar alucinaciones. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="466a2ffc5905" data-version="1" data-id="466a2ffc5905" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">4</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 4 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Incertidumbre localizada en código generado por LLM: señales de estado oculto para detectar alucinaciones</h1>
+      <p class="titulo-original" lang="en">Localized Uncertainty in LLM-Generated Code: Hidden-State Signals for Hallucination Detection</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.17685v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="466a2ffc5905" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="466a2ffc5905" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="466a2ffc5905" data-titulo="Incertidumbre localizada en código generado por LLM: señales de estado oculto para detectar alucinaciones" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-incertidumbre-localizada-en-codigo-generado-por-llm">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>314 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los grandes modelos de lenguaje ahora soportan la generación de código, la reparación de errores y la traducción en flujos de trabajo de desarrollo. Su salida no siempre es fiable. Un programa puede ser sintácticamente válido y legible pero aun así violar la especificación, gestionar incorrectamente un caso extremo o llamar a una interfaz inválida. Estos errores son fáciles de pasar por alto cuando el fragmento defectuoso está incrustado en una solución de otro modo plausible.</p>
+<p>La mayoría de los métodos de cuantificación de incertidumbre puntúan un <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button>, una secuencia o la respuesta completa. La probabilidad y la entropía usan las verosimilitudes del modelo. Los métodos basados en muestreo comparan generaciones repetidas. Los métodos de autoevaluación piden al modelo que juzgue su propia respuesta. Estas señales pueden identificar una respuesta poco fiable sin mostrar qué paso necesita revisión. El código semánticamente erróneo también puede tener alta probabilidad de token. El muestreo y la verificación requieren generaciones o llamadas al modelo adicionales.</p>
+<p>La necesidad práctica es la <strong>detección de <button type="button" class="glosario-termino" data-termino="hallucination" aria-expanded="false">alucinaciones</button> a nivel de bloque</strong>: para una solución paso a paso, determinar si cada bloque descripción–código alineado es la causa raíz de un fallo semántico. Esto localiza la región defectuosa en lugar de marcar la respuesta completa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Segmentación y etiquetado de bloques</h3>
+<p>El prompt solicita pasos numerados, cada uno con una breve descripción en lenguaje natural seguida de código. Cada bloque representa un paso y contiene un tramo de descripción seguido de un tramo de código. Un bloque se etiqueta como alucinado solo si introduce directamente un error, viola una restricción de la tarea o añade contenido no relacionado. Un bloque posterior permanece correcto si funcionaría con entradas correctas y falla únicamente porque un bloque anterior produjo un valor intermedio erróneo. Esta regla de causa raíz evita asignar un único error en cascada a varios bloques.</p>
+<h3>Sondeo de estados ocultos</h3>
+<p>El LLM se mantiene congelado y se trata como un generador de características. Para cada bloque, se construye una representación de dimensión fija a partir de estados ocultos en una capa transformer seleccionada. Se prueban tres posiciones de frontera: el estado anterior al bloque, el estado anterior al primer token de código y el estado en el token final. También se evalúan representaciones con pooling de tramo sobre la región de código.</p>
+<p>Una sonda supervisada ligera mapea cada representación de bloque a una puntuación de ranking de alucinación. Valores mayores indican mayor riesgo de alucinación. La salida del clasificador se usa como puntuación de ranking, no como probabilidad calibrada. El AUPR depende del ordenamiento, no de la calibración de probabilidades.</p>
+<h3>Baselines sin entrenamiento</h3>
+<p>CodeLUP se compara contra adaptaciones a nivel de bloque de métodos sin entrenamiento: probabilidad máxima de softmax, probabilidad media de token, entropía media de token, perplejidad, variantes de entropía de secuencia Monte Carlo, P(True), confianza verbalizada y variantes de SelfCheckGPT. Cada baseline condiciona sobre el prompt y los bloques anteriores y puntúa el mismo bloque que la sonda.</p>
+<h3>Selección de configuración y protocolo de transferencia</h3>
+<p>Las sondas candidatas se ajustan en la porción de entrenamiento de origen. La familia de sonda, la capa y la representación se eligen por el AUPR de test ID del dominio de origen. La configuración seleccionada se aplica sin cambios a cada destino sin usar etiquetas del destino para la selección. Esto convierte el AUPR objetivo en el resultado principal de transferencia.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Transferencia entre datasets (evidencia principal)</h3>
+<p>En las tres direcciones de transferencia entre datasets de Python reportadas, CodeLUP alcanza el AUPR objetivo más alto entre los métodos comparados en 12 de 16 casos (75.0 %). En backbones no de razonamiento, lo hace en 11 de 12 casos (91.7 %), con una mejora relativa mediana del 34.7 % sobre la mejor baseline. Los resultados en backbones orientados al razonamiento son mixtos. También alcanza el AUPR promedio más alto en ambas direcciones Python-a-C++ reportadas.</p>
+<h3>Resultados in-distribution</h3>
+<p>En la partición de test ID utilizada tanto para la selección de configuración como para el reporte, las sondas seleccionadas lideran en 27 de 28 configuraciones backbone–dataset (96.4 %), con una mejora relativa mediana del 59.7 % sobre la mejor baseline. Estos resultados ID pueden ser optimistas porque la misma partición se usa para selección y reporte. No constituyen una estimación de test independiente.</p>
+<h3>Hallazgos exploratorios</h3>
+<p>Los análisis exploratorios favorecen con mayor frecuencia LightGBM con pooling de tramo de código en capas intermedias a tardías. Reutilizar estados ocultos de una sola pasada de generación requiere mucho menos tiempo de puntuación que las alternativas basadas en muestreo.</p>
+<h3>Limitaciones</h3>
+<ul class="lista">
+<li>La comparación no mantiene fija la supervisión: CodeLUP necesita etiquetas de bloque y una sonda separada para cada backbone, mientras que las baselines no requieren entrenamiento.</li>
+<li>La transferencia varía según el par origen–destino y es menos consistente para backbones orientados al razonamiento.</li>
+<li>Las etiquetas combinan evidencia de ejecución con juicios humanos de causa raíz; los fallos propagados y los bloques interactuantes pueden seguir siendo ambiguos.</li>
+<li>La evaluación se limita a generaciones paso a paso a nivel de función en Python y C++.</li>
+<li>El protocolo asume generaciones greedy explícitamente estructuradas con fronteras claras descripción–código.</li>
+<li>El AUPR evalúa el ranking en lugar de la calibración de probabilidades.</li>
+<li>Las sondas revelan correlaciones en representaciones congeladas; no demuestran que el generador utilice las mismas características para elegir su salida.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>CodeLUP sirve como diagnóstico de calidad de la información para código producido por modelos fundacionales. Puede identificar regiones para testing y revisión humana. No genera código y complementa en lugar de sustituir la verificación. El trabajo futuro debería reducir los requisitos de etiquetado, mejorar la transferencia y combinar señales locales de estados ocultos con evidencia de ejecución o recuperación.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Genera soluciones paso a paso.</strong> Solicita a un LLM congelado (p. ej., Qwen2.5-Coder-7B-Instruct) que resuelva un problema a nivel de función usando pasos numerados, cada uno con una descripción seguida de código.</li>
+<li><strong>Extrae estados ocultos.</strong> Ejecuta una sola pasada hacia adelante y recopila estados ocultos en capas transformer intermedias a tardías para cada posición de token.</li>
+<li><strong>Construye representaciones de bloque.</strong> Para cada bloque descripción–código, aplica pooling de estados ocultos sobre el tramo de código o extrae posiciones de frontera (pre-bloque, pre-código, fin de bloque).</li>
+<li><strong>Etiqueta bloques.</strong> Usa resultados de unit-tests y una implementación de referencia para identificar qué bloques introducen errores de causa raíz frente a los que heredan fallos anteriores.</li>
+<li><strong>Entrena una sonda.</strong> Ajusta un clasificador LightGBM sobre las representaciones de bloque y las etiquetas de una partición de entrenamiento.</li>
+<li><strong>Puntúa y ordena.</strong> Aplica la sonda a un conjunto reservado y calcula el AUPR para medir qué tan bien la sonda clasifica los bloques alucinados por encima de los correctos.</li>
+<li><strong>Compara baselines.</strong> Puntúa los mismos bloques con métodos sin entrenamiento (p. ej., probabilidad media de token o SelfCheckGPT) y compara los valores de AUPR sobre los mismos bloques etiquetados.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-cars-certificacion-de-juicios-de-llm-mediante-busque.html">CARS: certificación de juicios de LLM mediante búsqueda adaptativa en representaciones internas</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-12-entender-y-aprovechar-el-conocimiento-latente-en-gra.html">Entender y aprovechar el conocimiento latente en grandes modelos fundacionales</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-18-granite-switch-4-1-2-ampliar-modelos-frontier-con-en.html">Granite Switch 4.1.2: ampliar modelos frontier con enrutado dinámico de IBM</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-el-modelo-solo-escribe-la-spec-pero-un-campo-de-titu.html"><span>Anterior, edición del 14 de diciembre</span><b>El modelo solo escribe la spec, pero un campo de título intentó ejecutar código</b></a>
+      <a class="siguiente" href="2026-12-14-harnesskg-memoria-de-hipercgrafo-evolutiva-para-inge.html"><span>Siguiente, edición del 14 de diciembre</span><b>HarnessKG: Memoria de hipercgrafo evolutiva para ingeniería de contexto en LLMs</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

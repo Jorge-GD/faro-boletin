@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CoWISE: entrenamiento conjunto de agentes LLM y modelos del mundo para anticipar resultados. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="91c5cc399bdf" data-version="1" data-id="91c5cc399bdf" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">21</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 21 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">CoWISE: entrenamiento conjunto de agentes LLM y modelos del mundo para anticipar resultados</h1>
+      <p class="titulo-original" lang="en">CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.18226">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="91c5cc399bdf" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="91c5cc399bdf" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="91c5cc399bdf" data-titulo="CoWISE: entrenamiento conjunto de agentes LLM y modelos del mundo para anticipar resultados" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-cowise-entrenamiento-conjunto-de-agentes-llm-y-model">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>518 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los modelos del mundo ayudan a los agentes LLM a anticipar las consecuencias de sus acciones antes de ejecutarlas. La mayoría de los modelos del mundo existentes se entrenan para predecir la observación real siguiente con la mayor fidelidad posible. Sin embargo, cuando estas predicciones guían las decisiones del agente, la reproducción exacta resulta costosa y a menudo poco útil.</p>
+<p>El modelo del mundo gasta capacidad en detalles difíciles de predecir o irrelevantes para la tarea. Esto puede enterrar las pocas piezas de información que el agente realmente necesita. Trabajos anteriores han explorado representaciones alternativas —como cambios de estado o hechos estructurados—, pero estas siguen definidas de antemano por el diseñador.</p>
+<p>Los métodos de entrenamiento conjunto existentes emparejan un agente con un modelo del mundo, pero el objetivo del modelo del mundo permanece fijo en reproducir el entorno. Mejora principalmente gracias a datos de entrenamiento adicionales, y no por la presión ejercida por un agente que mejora. La brecha central es que ningún método permite que el resultado de la tarea moldee lo que el modelo del mundo expresa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>CoWISE entrena un único LLM como agente y como modelo del mundo, distinguidos solo por los role prompts. El entrenamiento se desarrolla en dos fases: un arranque en frío y un refuerzo conjunto.</p>
+<p><strong>Arranque en frío.</strong> Se enseña al modelo del mundo a describir transiciones reales en formas diversas: estados completos siguientes, cambios de estado incrementales, hechos estructurados sobre objetos relevantes, resúmenes relevantes para la tarea y código Python ejecutable que calcula el estado siguiente. Esto da al modelo del mundo un repertorio de expresiones entre las que elegir.</p>
+<p><strong>Procedimiento de rollout.</strong> Cada paso tiene tres partes:</p>
+<ol class="lista">
+<li><strong>Acción candidata.</strong> El agente genera razonamiento y una acción propuesta usando su prompt por defecto.</li>
+<li><strong>Predicción del modelo del mundo.</strong> El modelo del mundo predice el resultado de la acción candidata. Elige libremente entre texto y código en cada paso. Para texto, selecciona entre las cinco formas aprendidas durante el arranque en frío. Para código, mantiene un workspace con un programa Python y una creencia JSON que transporta información entre pasos.</li>
+<li><strong>Revisión de la acción.</strong> El agente mantiene o revisa su acción según la predicción del modelo del mundo.</li>
+</ol>
+<p><strong>Refuerzo conjunto.</strong> El resultado de la tarea (éxito o fracaso binario) recompensa las predicciones que ayudan al agente a tener éxito y penaliza las que lo inducen a error. Como ambos roles comparten un único backbone, el agente internaliza la capacidad del modelo del mundo para localizar información importante en las observaciones reales. El modelo del mundo adapta lo que expresa a medida que cambian las capacidades del agente, creando un bucle coevolutivo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Resultados principales.</strong> Con backbones de solo 7B y 9B, CoWISE supera a todas las líneas base y a muchos modelos frontier llamados por API en cuatro benchmarks: ALFWorld, ScienceWorld, WebShop y HotpotQA.</p>
+<p>Sobre el backbone Qwen2.5-7B-Instruct, CoWISE alcanza una media de 73,78, superando a la línea base entrenable más fuerte (GiGPO con 65,90) y al mejor método de prompting (Reflexion con 29,59). También supera en media a GPT-6 Sol (61,76) y DeepSeek V4.1 Flash (57,40).</p>
+<p>Sobre el backbone Qwen3.5-9B, CoWISE alcanza una media de 78,55, superando a la línea base entrenable más fuerte (GiGPO + PaW con 72,99) y a modelos frontier como GPT-6 Sol (61,76).</p>
+<p><strong>Análisis clave.</strong> El agente rinde bien tanto solo como con observaciones ruidosas, lo que confirma que internaliza el criterio del modelo del mundo sobre lo que importa. Las formas de predicción preferidas por el modelo del mundo varían entre tareas, pero se mantienen consistentes entre backbones, lo que muestra que el resultado de la tarea sí las moldea.</p>
+<p><strong>Limitaciones.</strong> Los experimentos cubren solo cuatro entornos basados en texto. Solo se evaluaron backbones de 7B y 9B debido a la capacidad de cómputo limitada. Los datos de arranque en frío fueron reescritos por GPT-6 Luna para garantizar su calidad, aunque los autores señalan que backbones más fuertes podrían generar estas formas por sí mismos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>CoWISE está diseñado para cualquier agente LLM que interactúa con un entorno a lo largo de múltiples pasos y recibe un resultado de tarea binario. Es aplicable a planificación doméstica, razonamiento científico, navegación de comercio electrónico y respuesta de preguntas multi-hop. El método no requiere ninguna forma predefinida para las predicciones del modelo del mundo: solo ejemplos diversos de arranque en frío y una señal de recompensa de la tarea.</p>
+<p>El enfoque resulta más valioso cuando:</p>
+<ul class="lista">
+<li>El entorno produce observaciones ruidosas o verbosas.</li>
+<li>El agente debe identificar información relevante para la tarea a partir de contextos complejos.</li>
+<li>Un único modelo debe actuar a la vez como tomador de decisiones y como predictor de resultados.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Prepara el entorno.</strong> Elige uno de los cuatro benchmarks (por ejemplo, ALFWorld para planificación doméstica). Instala el benchmark y prepara un conjunto de test.</li>
+<li><strong>Prepara los datos de arranque en frío.</strong> Toma ejemplos reales de transiciones del entorno. Reescribe cada transición en las cinco formas: estado completo siguiente, cambios de estado, hechos estructurados, resúmenes relevantes para la tarea y código ejecutable.</li>
+<li><strong>Configura el backbone.</strong> Carga un modelo Qwen2.5-7B-Instruct o Qwen3.5-9B. Define dos role prompts: uno para el agente y otro para el modelo del mundo.</li>
+<li><strong>Ejecuta el arranque en frío.</strong> Ajusta fino el modelo con los datos de arranque en frío para que aprenda a generar predicciones en las cinco formas.</li>
+<li><strong>Ejecuta el RL conjunto.</strong> Usa GRPO con el resultado de la tarea como recompensa. En cada paso del rollout, el agente propone una acción, el modelo del mundo predice su resultado (eligiendo libremente texto o código) y el agente revisa la acción.</li>
+<li><strong>Evalúa.</strong> Mide la tasa de éxito en el conjunto de test. Compara contra líneas base de prompting (ReAct, Reflexion) y de entrenamiento (GRPO solo, GiGPO). Comprueba si el agente sigue siendo robusto cuando las observaciones contienen ruido.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-14-cogrow-co-evolucion-agentica-para-dominar-tareas-de.html">CoGrow: Co-evolución agéntica para dominar tareas de largo horizonte</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-agentjam-yc-w25-permite-que-tu-agente-hable-con-cual.html"><span>Anterior, edición del 15 de diciembre</span><b>AgentJam (YC W25): permite que tu agente hable con cualquier agente en la web</b></a>
+      <a class="siguiente" href="2026-12-15-programmatic-inference-compilar-peticiones-a-llm-en.html"><span>Siguiente, edición del 15 de diciembre</span><b>Programmatic Inference: compilar peticiones a LLM en programas auto-verificables</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

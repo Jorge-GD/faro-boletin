@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mis barreras de seguridad con IA para proyectos JVM. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7233db228c45" data-version="1" data-id="7233db228c45" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">21</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 21 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Mis barreras de seguridad con IA para proyectos JVM</h1>
+      <p class="titulo-original" lang="en">My AI-guardrails for JVM projects</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/nfrankel/my-ai-guardrails-for-jvm-projects-1p0l">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="7233db228c45" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7233db228c45" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7233db228c45" data-titulo="Mis barreras de seguridad con IA para proyectos JVM" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-mis-barreras-de-seguridad-con-ia-para-proyectos-jvm">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cinco cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los asistentes de IA producen código a alta velocidad, pero el resultado suele presentar defectos recurrentes:</p>
+<ul class="lista">
+<li><strong>Ruido de formato.</strong> Líneas en blanco extra en bloques de importaciones, importaciones desordenadas y nombres de clase completamente calificados en lugar de importaciones adecuadas.</li>
+<li><strong>Lagunas de seguridad de nulidad.</strong> NullPointerException sigue siendo un riesgo persistente en Java. El código generado por IA puede pasar valores nullables donde se espera un valor no null, y las comprobaciones en tiempo de ejecución como las Helpful NullPointerExceptions de Java 14 solo hacen visibles los problemas después del despliegue.</li>
+<li><strong>Suites de tests débiles.</strong> Un asistente puede generar tests que ejecutan código de producción sin aserciones significativas, inflando las métricas de cobertura mientras deja bugs sin detectar.</li>
+<li><strong>Deriva arquitectónica.</strong> Sin fronteras impuestas, el código generado por IA puede introducir dependencias cíclicas o aplanar estructuras de paquetes basadas en funcionalidad convirtiéndolas en basadas en capas.</li>
+<li><strong>Degradación casi instantánea.</strong> La revisión manual de código es un cuello de botella. Cuando un asistente implementa una funcionalidad, el codebase puede convertirse en un desorden en una sola sesión, y el daño se acumula con el tiempo.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El enfoque superpone múltiples <button type="button" class="glosario-termino" data-termino="guardrails" aria-expanded="false">guardrails</button> automatizados para que cada categoría de defecto se detecte antes de llegar al codebase.</p>
+<h3>Convenciones y formato</h3>
+<p>Un archivo de configuración compartido de IntelliJ IDEA garantiza que cada desarrollador formatee el código de forma idéntica. Una configuración correspondiente de Checkstyle aplica las mismas reglas de forma automática. Un hook de pre-commit en Git ejecuta Checkstyle en cada commit. Para proyectos nuevos, un hook de post-checkout puede instalar el hook de pre-commit automáticamente. Para proyectos Kotlin, ktlint sirve tanto como linter como formatter. El autor recomienda mantener los valores por defecto de las herramientas en lugar de personalizarlos, con una excepción: la longitud máxima de línea de ktlint se estableció en 120 en lugar del valor por defecto de 80.</p>
+<h3>Aplicación de nulabilidad</h3>
+<p>La estrategia combina tres capas:</p>
+<ol class="lista">
+<li><strong>Devolver <code>Optional&lt;X&gt;</code></strong> en lugar de <code>X</code> nullable para valores de retorno.</li>
+<li><strong>Las anotaciones JSpecify</strong> (<code>@NonNull</code>, <code>@Nullable</code>, <code>@NullMarked</code>, <code>@NullUnmarked</code>) documentan la nulabilidad a nivel de paquete y de tipo. <code>@NullMarked</code> se aplica a nivel de paquete, con <code>@Nullable</code> usado para excepciones.</li>
+<li><strong>NullAway</strong> (construido sobre Error Prone) aplica estas anotaciones en tiempo de compilación. La compilación falla si se pasa un valor nullable donde se espera un parámetro no null.</li>
+</ol>
+<h3>Cobertura de código y mutation testing</h3>
+<p>JaCoCo instrumenta los tests y genera informes de cobertura en XML que los asistentes de IA pueden consumir. Dado que la cobertura por sí sola no verifica la calidad de las aserciones, el mutation testing la complementa. El mutation testing introduce pequeños cambios (mutantes) en el código de producción y mide qué porcentaje de mutantes la suite de tests elimina. Esto da al asistente una métrica — la cobertura de mutación — que detecta tests sin aserciones reales.</p>
+<h3>Organización de paquetes</h3>
+<p>Se aplican dos reglas: sin dependencias cíclicas, y paquetes organizados por funcionalidad en lugar de por capa. El empaquetado basado en funcionalidad permite añadir o eliminar funcionalidades añadiendo o eliminando un paquete, y habilita la visibilidad package-private para clases internas. ArchUnit comprueba estas reglas mediante tests unitarios de Java convencionales que analizan bytecode.</p>
+<h3>Revisión basada en IA</h3>
+<p>En lugar de usar el mismo agente que generó el código, el autor despacha <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> separados con contextos nuevos. Un subagente <code>/challenger</code> revisa el plan. Un comando <code>/review-code</code> envía 3 subagentes, cada uno usando una habilidad diferente, y agrega sus hallazgos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li><strong>Todas las herramientas excepto la revisión con IA son anteriores a la era de la IA.</strong> Checkstyle, NullAway, JaCoCo, ArchUnit y el mutation testing estaban disponibles antes de que los asistentes de IA se extendieran. Su condición ha pasado de opcional a casi obligatoria.</li>
+<li><strong>Los formatters superan a los linters.</strong> El autor señala que los formatters corrigen directamente los problemas de formato, mientras que los linters solo rompen la compilación. Si tuviera que configurar guardrails de nuevo, el autor elegiría un formatter en lugar de un linter.</li>
+<li><strong>JSpecify se ha convertido en el consenso del ecosistema</strong> para anotaciones de nulabilidad en Java, tras años de bibliotecas competidoras.</li>
+<li><strong>El mutation testing aborda una laguna real.</strong> La cobertura de código comprueba si las líneas se ejecutan durante los tests, no si las aserciones son correctas o incluso si existen. La cobertura de mutación detecta esta deficiencia.</li>
+<li><strong>La preocupación sobre la revisión con IA es abordable.</strong> La objeción de que la IA revisando IA es circular no se sostiene cuando un subagente diferente con un contexto nuevo realiza la revisión.</li>
+<li><strong>El autor reconoce la fricción con Gradle.</strong> La instalación del hook de pre-commit requirió una tarea personalizada de Gradle porque el autor está "atascado con Gradle."</li>
+<li><strong>Solo se sobrescribió un valor por defecto.</strong> En todas las herramientas, la única desviación de los valores por defecto fue la longitud de línea de ktlint: 120 en lugar de 80.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Estos guardrails se aplican a cualquier proyecto JVM que utilice asistentes de IA para generación de código, pero son igualmente valiosos para proyectos sin IA. El objetivo es permitir que los desarrolladores avancen rápido con IA mientras se previene la degradación casi instantánea del código que la revisión manual no puede detectar a escala.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un formatter.</strong> Si usas Java, adopta un formatter como Google Java Format o Palantir Java Format. Si usas Kotlin, añade ktlint. Ejecútalo sobre tu codebase y haz commit del resultado.</li>
+<li><strong>Añade <code>@NullMarked</code> a tu paquete de nivel superior.</strong> Aplica las anotaciones JSpecify. Añade NullAway a tu build. Compila y observa qué violaciones aparecen.</li>
+<li><strong>Genera informes de cobertura XML con JaCoCo.</strong> Suministra el informe XML a tu asistente de IA y pídele que identifique rutas de código de producción sin cubrir.</li>
+<li><strong>Escribe un test de ArchUnit</strong> que prohíba dependencias cíclicas entre paquetes. Ejecútalo sobre tu codebase actual para comprobar si existen violaciones.</li>
+<li><strong>Prueba una herramienta de mutation testing</strong> (p. ej., Pitest para Java) en un módulo pequeño. Compara la puntuación de cobertura de mutación con tu puntuación de cobertura de líneas para ver la diferencia.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-cuando-los-agentes-escriben-el-codigo-las-reglas-de.html">Cuando los agentes escriben el código, las reglas de lint deben hacerlas cumplir</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-06-tdd-y-mutation-testing-cuando-los-agentes-escriben-l.html">TDD y mutation testing cuando los agentes escriben los tests</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-27-feedback-externo-para-que-agentes-de-codigo-baratos.html">Feedback externo para que agentes de código baratos reparen violaciones de reglas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-la-vida-media-decreciente-de-la-ventaja-en-inferenci.html"><span>Anterior, edición del 18 de diciembre</span><b>La vida media decreciente de la ventaja en inferencia</b></a>
+      <a class="siguiente" href="2026-12-18-depurando-un-agente-on-call-sentry-agent-tracing-det.html"><span>Siguiente, edición del 18 de diciembre</span><b>Depurando un agente on-call: Sentry Agent Tracing detectó una explosión de tokens del 99 % y un bucle de reintentos silencioso</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Pueden los agentes de código verificar sus propios diagnósticos?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="f7a2e817fd7a" data-version="1" data-id="f7a2e817fd7a" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">25</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 25 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">¿Pueden los agentes de código verificar sus propios diagnósticos?</h1>
+      <p class="titulo-original" lang="en">Can Coding Agents Verify Their Own Diagnoses?</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.09483">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="f7a2e817fd7a" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="f7a2e817fd7a" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="f7a2e817fd7a" data-titulo="¿Pueden los agentes de código verificar sus propios diagnósticos?" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-pueden-los-agentes-de-codigo-verificar-sus-propios-d">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>157 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un test fallido identifica una discrepancia observable. Varios cambios de código diferentes pueden eliminar esa discrepancia mientras implican un comportamiento distinto en otras partes. Un agente que anuncia una causa y edita inmediatamente el programa puede confundir un síntoma reproducible con evidencia sobre su diagnóstico.</p>
+<p>Trabajos previos mostraron que una explicación engañosa añadida a un registro de ejecución fijo podía desplazar las preferencias entre candidatas. El presente estudio va más lejos: el modelo genera su propio diagnóstico provisional y sugiere una observación que podría distinguir dos ediciones.</p>
+<p>Una autoverificación puede fallar en dos pasos distintos. El agente puede elegir una entrada sobre la cual ambas hipótesis predicen el mismo comportamiento. También puede observar una diferencia decisiva y malinterpretar qué hipótesis respalda la evidencia. Una segunda llamada al modelo, texto adicional o una salida de test familiar pueden cambiar una decisión incluso cuando no añaden evidencia relevante.</p>
+<p>El estudio pregunta, por tanto, con qué frecuencia los agentes eligen entradas distinguibles, interpretan correctamente las observaciones y seleccionan ediciones independientes válidas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Construcción de tareas</h3>
+<p>El experimento utiliza 12 familias de pipelines en Python, cada una con dos especificaciones. Los dos mundos de una familia comparten el mismo programa defectuoso, el registro de fallo y dos ediciones candidatas. Difieren en qué entradas requieren una corrección de salida. Una edición aplica la corrección aguas arriba bajo un predicado. La otra aplica una corrección compensatoria aguas abajo bajo un predicado diferente. Ambas superan el disparador público.</p>
+<p>Cada tarea ofrece cuatro entradas. Dos distinguen las candidatas y dos producen resultados idénticos entre candidatas. La herramienta de diagnóstico devuelve salidas numéricas para el programa sin modificar, cada candidata y el comportamiento esperado especificado.</p>
+<h3>Verificación independiente</h3>
+<p>El código de verificación ejecuta el parche seleccionado sobre el disparador público y 39 entradas adicionales. Compara la salida con un contrato de tarea expresado de forma independiente. Solo una candidata pasa.</p>
+<h3>Cuatro condiciones de revisión</h3>
+<p>El modelo produce primero una causa provisional, una entrada de sonda propuesta y las salidas predichas de ambas candidatas. A continuación, cuatro llamadas de segunda etapa se bifurcan desde ese historial común:</p>
+<ul class="lista">
+<li><strong>Texto.</strong> Revisar la respuesta inicial sin una nueva ejecución.</li>
+<li><strong>No distinguible.</strong> Observar una ejecución con formato equivalente en la que las dos candidatas coinciden.</li>
+<li><strong>Seleccionada por el modelo.</strong> Observar el resultado para la entrada que el modelo propuso antes de la retroalimentación de la herramienta.</li>
+<li><strong>Distinguible preseleccionada.</strong> Observar una entrada seleccionada de antemano entre las dos en las que las candidatas discrepan.</li>
+</ul>
+<p>Todas las llamadas de revisión comparten el mismo límite de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> y el mismo esquema. Cada brazo de herramienta recibe como máximo un resultado mostrado. El brazo preseleccionado sirve como control positivo para proporcionar evidencia útil.</p>
+<h3>Modelos y decodificación</h3>
+<p>El estudio evalúa los checkpoints locales Qwen3-1.7B y Qwen3.5-9B Q4_K_M mediante decodificación greedy y el mismo límite de generación de 150 tokens. Los checkpoints difieren en arquitectura y entrenamiento, por lo que la comparación no puede identificar un efecto de escala.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Selección de parche verificado</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Condición</th>
+<th>Qwen3-1.7B</th>
+<th>Qwen3.5-9B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elección provisional</td>
+<td>13/24</td>
+<td>24/24</td>
+</tr>
+<tr>
+<td>Revisión por texto</td>
+<td>13/24</td>
+<td>23/24</td>
+</tr>
+<tr>
+<td>Ejecución no distinguible</td>
+<td>15/24</td>
+<td>23/24</td>
+</tr>
+<tr>
+<td>Ejecución seleccionada por el modelo</td>
+<td>15/24</td>
+<td>23/24</td>
+</tr>
+<tr>
+<td>Ejecución distinguible preseleccionada</td>
+<td>18/24</td>
+<td>24/24</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Observaciones clave</h3>
+<p><strong>Selección de sonda.</strong> Ambos checkpoints seleccionan entradas distinguibles en 11/24 tareas. Esto está cerca de las 12 esperadas bajo una selección uniforme a partir de los mismos menús.</p>
+<p><strong>Previsión de salidas.</strong> Ningún checkpoint predice correctamente ambos resultados numéricos en ningún caso (0/24 para ambos).</p>
+<p><strong>Interpretación de evidencias.</strong> Cuando la sonda del modelo 1.7B distingue las candidatas, lee correctamente la evidencia en 7 de 11 casos. El modelo 9B lee correctamente en 9 de 11 casos distinguibles. Bajo preselección, el modelo 1.7B lee correctamente en 18/24 casos y el modelo 9B en 19/24.</p>
+<p><strong>Ganancias netas.</strong> Para Qwen3-1.7B, la ejecución seleccionada por el modelo gana cuatro y pierde dos casos respecto a la revisión por texto, un cambio neto de 8.3 puntos porcentuales (intervalo descriptivo de familia de 0.0 a 20.8). Respecto a la ejecución no distinguible, el cambio neto es cero. Para Qwen3.5-9B, no hay pares discordantes respecto ni a la revisión por texto ni a la ejecución no distinguible.</p>
+<p><strong>Efecto techo.</strong> El checkpoint 9B ya selecciona el parche verificado en las 24 tareas en la etapa provisional, dejando casi ningún margen para mejorar la selección de parche bajo esta interfaz.</p>
+<h3>Demostraciones en repositorios</h3>
+<p>Dos casos históricos de repositorios Python (caso 3 de PySnooper y caso 3 de Cookiecutter de BugsInPy) ilustran cómo estas comparaciones se extienden a la generación de parches acotada. En el caso de PySnooper, la revisión seleccionada por el modelo pasa mientras que las revisiones por texto y no distinguible fallan. En el caso de Cookiecutter, las cuatro condiciones de revisión pasan.</p>
+<h3>Limitaciones</h3>
+<ul class="lista">
+<li>Las tareas sintéticas utilizan dos ediciones, predicados simples, un oráculo de valor esperado y una elección forzada de sonda.</li>
+<li>El modelo 9B resuelve las 24 selecciones provisionales, lo que limita el margen de mejora.</li>
+<li>El modelo puede inferir la respuesta a partir de la tarea antes de la ejecución.</li>
+<li>El experimento estima el efecto de la observación mostrada bajo esta interfaz, no bajo la depuración abierta.</li>
+<li>La extensión de generación en repositorios permite una edición en un punto de llamada suministrado en solo dos casos seleccionados.</li>
+<li>La evidencia no establece efectos de tests escritos por el agente, reparación sin restricciones ni actualizaciones de parámetros entre repositorios.</li>
+<li>Los intervalos descriptivos del 95 % provienen de 10,000 remuestreos percentílicos emparejados de las 12 familias. Describen ejecuciones de desarrollo y no seleccionan hipótesis ni umbrales para un estudio confirmatorio.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Los resultados motivan medir tres resultados por separado: selección de sonda, interpretación de evidencias y corrección del parche. Una ejecución confirmatoria debería evaluar defectos conductuales ordinarios en repositorios recién incorporados con entornos de ejecución fijados y evaluación independiente.</p>
+<p>El trabajo futuro propone un experimento de transferencia de contexto a pesos. Un maestro dotado de una buena sonda puede mejorar su respuesta actual leyendo la respuesta en el contexto. Un estudiante entrenado con esa respuesta podría aprender dónde mirar o cómo interpretar evidencias. Demostrar esto requiere una intervención de entrenamiento y una evaluación con la evidencia del maestro eliminada.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un defecto simple.</strong> Escribe una pequeña función Python con un bug condicional (p. ej., un error de uno fuera de rango en un límite de bucle). Crea dos correcciones candidatas: una aguas arriba y otra aguas abajo.</li>
+<li><strong>Define un disparador y una entrada distinguible.</strong> Elige una entrada que exponga el bug y una entrada donde ambas correcciones produzcan salidas diferentes.</li>
+<li><strong>Ejecuta una revisión solo de texto.</strong> Pide a un modelo de lenguaje que diagnostique el fallo y elija una corrección, sin ejecutar ningún código. Registra su elección.</li>
+<li><strong>Ejecuta una revisión no distinguible.</strong> Ejecuta el programa con una entrada donde ambas correcciones coincidan. Muestra al modelo las salidas idénticas y pídele que reevalúe.</li>
+<li><strong>Ejecuta una revisión distinguible.</strong> Ejecuta el programa con la entrada donde las correcciones divergen. Muestra al modelo las salidas diferentes y pídele que reevalúe.</li>
+<li><strong>Compara.</strong> Comprueba si la elección final del modelo coincide con la corrección independiente correcta. Anota si el modelo eligió por sí solo una entrada distinguible y si leyó correctamente la evidencia.</li>
+</ol>
+<p>Esto replica en miniatura el diseño de cuatro brazos del artículo y revela si la selección de sondas y la interpretación de evidencias son cuellos de botella para tu modelo.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-goodcodebench-evaluar-la-mantenibilidad-de-agentes-c.html">GoodCodeBench: evaluar la mantenibilidad de agentes con revisiones de código reales</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html">Cuando un diagnóstico plausible empeora la reparación de código verificada</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-evaluacion-de-generacion-de-tests-con-llm-bajo-cambi.html"><span>Anterior, edición del 14 de diciembre</span><b>Evaluación de generación de tests con LLM bajo cambios atómicos de código</b></a>
+      <a class="siguiente" href="2026-12-15-organizar-agentes-de-codigo-en-paralelo-sin-ahogarse.html"><span>Siguiente, edición del 15 de diciembre</span><b>Organizar agentes de código en paralelo sin ahogarse en revisiones</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

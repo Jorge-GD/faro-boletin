@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Spring AI introduce ModelGraphAgent: agentes como grafos tipados de nodos y aristas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="8e284f426b33" data-version="1" data-id="8e284f426b33" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">32</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 32 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Spring AI introduce ModelGraphAgent: agentes como grafos tipados de nodos y aristas</h1>
+      <p class="titulo-original" lang="en">This Week in Spring - December 15th, 2026</p>
+      <div class="acciones">
+  <a class="boton" href="https://spring.io/blog/2026/12/15/this-week-in-spring-december-15th-2026">Original en spring.io</a>
+  <button type="button" class="boton" data-fav="8e284f426b33" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="8e284f426b33" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="8e284f426b33" data-titulo="Spring AI introduce ModelGraphAgent: agentes como grafos tipados de nodos y aristas" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-spring-ai-introduce-modelgraphagent-agentes-como-gra">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Doce cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Construir agentes de IA como un simple bucle alrededor de un modelo de lenguaje limita el control, la observabilidad y la durabilidad. Cuando un agente llama a herramientas, requiere aprobación humana o debe recuperarse de un fallo a mitad de la ejecución, un bucle plano no ofrece una forma estructurada de guardar el progreso ni de reanudar desde un punto de fallo.</p>
+<p>Los desarrolladores también se enfrentan a un problema de rigidez: no todos los pasos en un flujo de trabajo agéntico necesitan un modelo de IA. Algunos pasos son deterministas — enrutamiento, validación, transformación de datos — pero forzarlos a través de una llamada al modelo añade latencia, coste e impredecibilidad.</p>
+<p>En el ecosistema Java más amplio, los ataques a la cadena de suministro se están acelerando. El malware puede llegar sin ningún CVE, y las vulnerabilidades conocidas están siendo explotadas más rápido de lo que se distribuyen los parches. El escaneo tradicional de CVE por sí solo ya no es suficiente para defender las aplicaciones Java.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>ModelGraphAgent: agentes como grafos tipados</h3>
+<p>El <strong>ModelGraphAgent</strong> de Spring AI representa un agente como un grafo dirigido. Cada nodo del grafo puede ser:</p>
+<ul class="lista">
+<li>Una <strong>llamada al modelo</strong> (invocación de LLM)</li>
+<li>Una <strong>herramienta</strong> (función externa)</li>
+<li>Una <strong>función Java</strong> (lógica determinista)</li>
+<li>Un <strong>sub-agente</strong> (otro grafo)</li>
+</ul>
+<p>Los nodos están conectados por <strong>aristas</strong> que definen el flujo de ejecución. Dado que el grafo está fuertemente tipado en Java, el compilador aplica la seguridad de tipos en cada frontera de nodo. Esto significa que las discrepancias en los tipos de entrada/salida se detectan en tiempo de compilación, no en tiempo de ejecución.</p>
+<h3>Checkpointing y recuperación ante fallos</h3>
+<p>Tras la finalización de cada nodo, el framework puede guardar un <strong>checkpoint</strong> del estado de ejecución. Si el proceso falla, la ejecución puede reanudarse desde el último checkpoint sin repetir el trabajo ya completado. Esto hace que los flujos de trabajo de agente largos y multipaso sean duraderos.</p>
+<h3>Pausas human-in-the-loop</h3>
+<p>El grafo admite checkpoints <strong>human-in-the-loop</strong>. La ejecución puede pausarse en un nodo designado, esperar la aprobación humana y luego continuar. Esto es útil para flujos de trabajo que requieren una confirmación antes de proceder — por ejemplo, un agente de planificación de viajes que necesita la confirmación del usuario antes de reservar.</p>
+<h3>Ramas paralelas y subgrafos</h3>
+<p>ModelGraphAgent admite <strong>ramas paralelas</strong> y <strong>subgrafos</strong>, permitiendo que múltiples nodos se ejecuten de forma concurrente. Las preocupaciones transversales como el trazado y el checkpointing pueden aplicarse en todo el grafo.</p>
+<h3>Nodos deterministas y estado de ejecución compartido</h3>
+<p>No todos los pasos necesitan un agente de IA. Los <strong>nodos deterministas</strong> de Spring AI Agent permiten a los desarrolladores insertar lógica Java sencilla en el grafo. Un <strong>estado de ejecución compartido</strong> permite que los nodos transmitan datos de forma selectiva, en lugar de forzar que todos los datos pasen por cada nodo.</p>
+<h3>Integración con DSL de Groovy</h3>
+<p>Un DSL de Groovy hace que los grafos de agentes tipados sean más legibles manteniendo al mismo tiempo la verificación estática de tipos. La integración con Groovy demuestra herramientas, nodos condicionales, eventos de streaming, ejecuciones paralelas asíncronas, aprobación humana mediante checkpoints y <button type="button" class="glosario-termino" data-termino="structured-outputs" aria-expanded="false">salidas estructuradas</button>. También muestra una ruta de Apache Camel expuesta como agente A2A y compuesta con un agente de Spring AI.</p>
+<h3>Interoperabilidad entre frameworks mediante AgentSpaces</h3>
+<p>Una demo mostró <strong>seis frameworks</strong> — Spring AI Agent, Embabel, LangChain4j, Micronaut, Groovy y Clojure — cooperando en un único caso de soporte al cliente a través de <strong>AgentSpaces</strong>, un espacio de tuplas peer-to-peer. Cada framework mantiene su propio rol y puntos de extensión. Las tarjetas compartidas gestionan el descubrimiento, un registro de sesión común preserva la conversación y una tarjeta de modelo apunta a todos al mismo modelo. La coordinación es tipada, basada en arrendamientos y segura ante fallos entre dos JVM sin modificar el código de ningún framework.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li><strong>ModelGraphAgent es experimental.</strong> El equipo busca retroalimentación antes de Spring AI 3.0, con objetivo de mayo de 2027.</li>
+<li>El ejemplo de planificación de viajes demuestra el uso de herramientas, la aprobación humana, los checkpoints y la recuperación ante fallos en un único grafo.</li>
+<li>Los ejemplos de Groovy utilizan Ollama local y la pasarela ASF llmao, demostrando que el framework funciona con modelos locales.</li>
+<li>La demo de AgentSpaces demuestra una coordinación tipada, basada en arrendamientos y segura ante fallos entre dos JVM sin cambios en el código del framework.</li>
+<li>Broadcom revisó miles de informes de vulnerabilidades y descubrió que los parches generados automáticamente por IA pueden pasar por alto fallos más profundos o introducir inestabilidad, especialmente en versiones antiguas con soporte activo. Su estrategia combina el triaje asistido por IA con correcciones CVE retroporteadas, contribuciones upstream y revisión experta.</li>
+<li>El escaneo tradicional de CVE pasa por alto amenazas como dependencias Jackson falsas, paquetes npm envenenados reempaquetados en Maven, fallos de confianza en repositorios de Gradle y etiquetas de GitHub Actions comprometidas.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>ModelGraphAgent está diseñado para desarrolladores que construyen flujos de trabajo de agentes de IA multipaso en Java y que necesitan durabilidad, seguridad de tipos y supervisión humana. Apunta a casos de uso como la planificación de viajes, la orquestación de soporte al cliente y cualquier flujo de trabajo que combine llamadas a LLM con lógica determinista y herramientas externas.</p>
+<p>Las características experimentales anunciadas junto con ModelGraphAgent incluyen sub-agentes paralelos, soporte human-in-the-loop, checkpoints de reanudación tras fallo, soporte del protocolo A2A y pruebas sin conexión sin necesidad de un LLM.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura un proyecto Spring AI</strong> con las dependencias experimentales del agente.</li>
+<li><strong>Define un grafo sencillo</strong> con dos nodos: una llamada al modelo y una función Java determinista.</li>
+<li><strong>Añade un checkpoint</strong> después del nodo de llamada al modelo para persistir el estado de ejecución.</li>
+<li><strong>Simula un fallo</strong> deteniendo la aplicación después de que el primer nodo se complete.</li>
+<li><strong>Reinicia y reanuda</strong> — verifica que la ejecución retoma desde el checkpoint sin repetir la llamada al modelo.</li>
+<li><strong>Añade una pausa human-in-the-loop</strong> antes del segundo nodo y confirma que la ejecución espera la aprobación.</li>
+<li>Opcionalmente, explora el <strong>DSL de Groovy</strong> para reescribir el mismo grafo en un formato más legible y compara la salida.</li>
+</ol>
+<p>El repositorio Chess Intelligence Platform (construido con Java/Spring Boot, PostgreSQL, React/TypeScript y Docker Compose) y la demo de Spring Stream Source (con Kafka embebido e hilos virtuales) también están disponibles como proyectos local-first para explorar junto con las funcionalidades del agente.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-04-spring-ai-agent-fundamentos-de-agentes-tipados-para.html">Spring AI Agent: fundamentos de agentes tipados para Java y Kotlin</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-modelgraphagent-un-agente-como-grafo.html">ModelGraphAgent: un agente como grafo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-los-sdks-de-anthropic-y-openai-inflaron-mi-binario-g.html"><span>Anterior, edición del 16 de diciembre</span><b>Los SDKs de Anthropic y OpenAI inflaron mi binario Go en 75 MB</b></a>
+      <a class="siguiente" href="2026-12-16-agentes-con-memoria-logran-mejora-continua-en-cienci.html"><span>Siguiente, edición del 16 de diciembre</span><b>Agentes con memoria logran mejora continua en ciencia biomédica</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

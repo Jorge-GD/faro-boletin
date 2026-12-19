@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thanks for Failing: mejor búsqueda en tiempo de inferencia aprovechando intentos erróneos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="344720415c7b" data-version="1" data-id="344720415c7b" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">13</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 13 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Thanks for Failing: mejor búsqueda en tiempo de inferencia aprovechando intentos erróneos</h1>
+      <p class="titulo-original" lang="en">Thanks for Failing: Better Test-Time Search from Wrong Attempts</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.21487">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="344720415c7b" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="344720415c7b" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="344720415c7b" data-titulo="Thanks for Failing: mejor búsqueda en tiempo de inferencia aprovechando intentos erróneos" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-thanks-for-failing-mejor-busqueda-en-tiempo-de-infer">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>769 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los grandes modelos de lenguaje se despliegan cada vez más en tareas intensivas en razonamiento dentro de las áreas de matemáticas, programación y seguimiento de instrucciones. Los métodos de escalado en tiempo de prueba (TTS) mejoran la precisión en tiempo de inferencia generando múltiples soluciones candidatas y seleccionando la mejor. Estas mismas primitivas también alimentan pipelines de post-entrenamiento como el rejection sampling y el aprendizaje por refuerzo.</p>
+<p>Dos primitivas centrales dominan la generación de rollouts:</p>
+<ul class="lista">
+<li><strong>Muestreo independiente</strong> (pass@k) genera múltiples soluciones en paralelo a partir del contexto original del problema. Explora soluciones diversas pero no puede aprovechar los fallos previos.</li>
+<li><strong>Revisión secuencial</strong> (rev@k) condiciona cada nuevo intento a los intentos anteriores y sus comentarios. Puede aprender de los fallos pero produce soluciones menos diversas y a menudo queda atrapado en un razonamiento fallido.</li>
+</ul>
+<p>Trabajo reciente encuentra que la revisión secuencial a menudo rinde peor que el muestreo independiente. Los intentos previos pueden sesgar las generaciones posteriores hacia errores similares, reducir la exploración y reforzar el comportamiento existente. Sin embargo, el muestreo independiente también tiene una debilidad: puede explorar repetidamente los mismos modos de razonamiento dominantes sin corregir nunca los errores pasados.</p>
+<p>La pregunta central es: <strong>¿Puede un modelo aprender de la experiencia fallida sin quedar atrapado por ella?</strong></p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Dos contextos en paralelo</h3>
+<p>FLEx mantiene dos copias del contexto del problema durante la decodificación:</p>
+<ol class="lista">
+<li><strong>Contexto limpio (H_c):</strong> Contiene únicamente el enunciado original del problema, similar al muestreo independiente.</li>
+<li><strong>Contexto condicionado por fallos (H_f):</strong> Contiene el enunciado del problema más los intentos fallidos previos y sus comentarios, similar a la revisión secuencial.</li>
+</ol>
+<p>Para el primer intento, ambos contextos son idénticos, por lo que FLEx se reduce al muestreo ordinario. Tras un intento fallido, el contexto limpio permanece sin cambios mientras el contexto condicionado por fallos acumula el intento fallido y su comentario.</p>
+<h3>Extrapilación contrastiva de logits</h3>
+<p>En cada paso de decodificación, el modelo produce logits a partir de ambos contextos. FLEx calcula entonces un vector de logit extrapolado:</p>
+<p><strong>z = z_c + λ · (z_c − z_f)</strong></p>
+<p>donde z_c es el logit del contexto limpio, z_f es el logit del contexto condicionado por fallos, y λ es un parámetro de intensidad de guía. Esta fórmula dirige la generación <em>lejos</em> del desplazamiento predictivo inducido por los fallos. Una máscara de plausibilidad retiene entonces solo los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> que siguen siendo plausibles bajo la política limpia.</p>
+<p>Ambas ramas comparten un mismo conjunto de pesos del modelo, por lo que no se necesita un modelo auxiliar. Los intentos verificados como correctos finalizan la cadena. Los incorrectos se añaden con su comentario al contexto condicionado por fallos para los intentos posteriores.</p>
+<h3>Decisiones clave de diseño</h3>
+<p>Los autores estudian sistemáticamente cuatro formas de combinar las predicciones de las dos fuentes. FLEx se diferencia de métodos de decodificación contrastiva anteriores al construir su contraste a partir del propio historial de búsqueda del modelo, en lugar de a partir de diferentes modelos, diferentes capas o predicciones condicionales frente a incondicionales. Existe una variante direccional para configuraciones donde el contexto condicionado por fallos contiene comentarios correctivos suficientemente informativos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Ganancias de precisión</h3>
+<p>En seis benchmarks de matemáticas, programación y seguimiento de instrucciones, y ocho modelos que van desde 4B hasta 235B parámetros:</p>
+<ul class="lista">
+<li>FLEx mejora solve@8 frente al muestreo independiente en <strong>3.3 pp</strong> en promedio.</li>
+<li>FLEx mejora solve@8 frente al muestreo secuencial en <strong>11.5 pp</strong> en promedio.</li>
+</ul>
+<p>FLEx logra la mayor precisión promedio en relación con ambas primitivas de muestreo en los modelos Qwen3 densos y mixture-of-experts, así como en otras dos familias de modelos (Ministral 3 y Granite 3.3 a escala 8B).</p>
+<h3>Ganancias de diversidad</h3>
+<p>En los cuatro benchmarks de matemáticas, FLEx aumenta la diversidad de respuestas — medida por la fracción de respuestas únicas — en <strong>5.9 pp</strong> sobre las líneas base. En problemas que los tres métodos no logran resolver, esta ventaja de diversidad crece hasta <strong>7.3 pp</strong>.</p>
+<h3>Comportamiento de escalado</h3>
+<p>Las ganancias de FLEx aumentan de forma consistente a medida que se retienen más intentos fallidos en su contexto y se proporciona un mayor presupuesto de muestreo. Esto demuestra que FLEx continúa extrayendo beneficio de fallos adicionales y de intentos adicionales.</p>
+<h3>Beneficios para el post-entrenamiento</h3>
+<p>Cuando se usa para rejection sampling, las trayectorias recogidas con FLEx resultan en mayor precisión aguas abajo que las trayectorias muestreadas de forma independiente. En experimentos de <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> de Qwen3-4B sobre 20,000 problemas matemáticos de OpenR1-Math-220k, los datos recogidos con FLEx generalmente superan a los datos recogidos con pass@8 en cuatro benchmarks de matemáticas fuera de distribución (AIME 2025, AIME 2026, HMMT 2026, IMO-AnswerBench), evaluados tanto con presupuestos de tokens de entrenamiento equiparados como tras una época completa.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El método requiere un verificador para determinar la corrección de cada intento.</li>
+<li>La intensidad de guía λ y el umbral de plausibilidad α son hiperparámetros.</li>
+<li>El algoritmo predeterminado usa fallos en línea (los intentos fallidos del propio modelo en el problema específico) en lugar de un prompt negativo fijo.</li>
+<li>El operador de extrapolación supera a la interpolación y a la decodificación contrastiva sustractiva en el estudio de ablación.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>FLEx está diseñado para cualquier configuración donde un modelo genere múltiples soluciones candidatas a un problema verificable y pueda identificar fallos. Sus aplicaciones principales incluyen:</p>
+<ul class="lista">
+<li><strong>Escalado en tiempo de prueba:</strong> Mejorar las tasas de resolución generando soluciones candidatas más diversas y de mayor calidad dentro de un presupuesto de intentos fijo.</li>
+<li><strong>Rejection sampling para post-entrenamiento:</strong> Producir trayectorias de entrenamiento de mayor calidad que conduzcan a modelos mejor ajustados.</li>
+<li><strong>Rollouts de aprendizaje por refuerzo:</strong> Generar trayectorias de exploración diversas que eviten quedar atrapados en modos de fallo.</li>
+</ul>
+<p>El método es libre de entrenamiento y agnóstico del modelo. Funciona con cualquier modelo individual que pueda ejecutarse simultáneamente sobre dos contextos diferentes.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Plantea un problema de matemáticas</strong> con un verificador conocido (p. ej., comprobar si la respuesta final coincide con la respuesta correcta).</li>
+<li><strong>Ejecuta el intento 1</strong> con muestreo estándar a partir del enunciado del problema únicamente.</li>
+<li><strong>Si el intento 1 falla</strong>, construye dos contextos para el intento 2:
+   - Contexto limpio: solo el enunciado original del problema.
+   - Contexto condicionado por fallos: el enunciado del problema más el intento fallido y una señal de corrección.</li>
+<li><strong>En cada posición de token</strong>, calcula los logits a partir de ambos contextos usando el mismo modelo.</li>
+<li><strong>Aplica la fórmula de extrapolación:</strong> z = z_c + λ(z_c − z_f), con λ como intensidad de guía (p. ej., 0.45 como se usa en el artículo).</li>
+<li><strong>Enmascara los tokens implausibles</strong> reteniendo solo aquellos con probabilidad no despreciable bajo el contexto limpio.</li>
+<li><strong>Muestrea de la distribución resultante</strong> y verifica el nuevo intento.</li>
+<li><strong>Repite</strong>, añadiendo cada fallo al contexto condicionado por fallos.</li>
+</ol>
+<p>Compara la tasa de resolución y la diversidad de respuestas frente al muestreo independiente simple (múltiples intentos solo desde el contexto limpio) y la revisión secuencial (todos los intentos condicionados a los fallos previos). Deberías observar que FLEx produce más respuestas únicas que la revisión secuencial, logrando al mismo tiempo una tasa de resolución superior a la del muestreo independiente.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de Contexto</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Scaffolding Modelos Debiles</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-pueden-los-modelos-de-lenguaje-aprender-solo-de-sus.html">¿Pueden los modelos de lenguaje aprender solo de sus fallos en tiempo de prueba?</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-copilot-automations-compartir-mas-facilmente-y-nueva.html"><span>Anterior, edición del 16 de diciembre</span><b>Copilot Automations: compartir más fácilmente y nuevas herramientas</b></a>
+      <a class="siguiente" href="2026-12-16-cuando-el-trace-culpaba-al-all-reduce-verificar-un-p.html"><span>Siguiente, edición del 16 de diciembre</span><b>Cuando el trace culpaba al all-reduce: verificar un profiler contra límites físicos en vLLM</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

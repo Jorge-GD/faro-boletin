@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RoVeRSI: auto-mejora recursiva verificada con feedback ruidoso en streams de datos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="4724d75ce05f" data-version="1" data-id="4724d75ce05f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">12</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 12 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">RoVeRSI: auto-mejora recursiva verificada con feedback ruidoso en streams de datos</h1>
+      <p class="titulo-original" lang="en">RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.25282">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="4724d75ce05f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="4724d75ce05f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="4724d75ce05f" data-titulo="RoVeRSI: auto-mejora recursiva verificada con feedback ruidoso en streams de datos" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-roversi-auto-mejora-recursiva-verificada-con-feedbac">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>282 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La auto-mejora recursiva (RSI) permite a los agentes de IA revisar sus propias configuraciones utilizando retroalimentación sobre su comportamiento. En sistemas industriales, esta mejora debe continuar a medida que cambian las necesidades de los usuarios y las condiciones operativas. La fuente de retroalimentación más natural—las interacciones cotidianas de usuarios y sistemas—suele ser ruidosa: incompleta, inconsistente o incorrecta.</p>
+<p>Cuando la retroalimentación ruidosa guía tanto un cambio propuesto como su selección, emerge un modo de fallo peligroso. El cambio puede ser recompensado por reproducir un error de la retroalimentación en lugar de mejorar genuinamente el comportamiento del agente. Una vez retenido, dicho cambio puede propagar el error de retroalimentación a decisiones posteriores.</p>
+<p>El artículo ilustra esto con un asistente de correo electrónico. Un usuario que restaura una factura archivada por error proporciona una corrección útil. Pero una acción accidental de "Marcar como correo no deseado" puede en cambio fomentar cambios que envíen facturas legibles a la carpeta de spam. La misma señal ruidosa que posibilita la mejora también puede causar daño.</p>
+<p>Los métodos RSI existentes utilizan la retroalimentación tanto para generar modificaciones como para seleccionar qué cambios retener. Esta doble dependencia significa que una mejora efectiva depende de una retroalimentación suficientemente fiable, un requisito difícil de cumplir a escala en entornos industriales. Obtener retroalimentación de mayor calidad puede requerir revisión humana costosa o infraestructura de evaluación especializada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>RoVeRSI organiza la auto-mejora en torno a cambios en la configuración del agente, operando sobre lotes sucesivos de tareas y retroalimentación. El agente mantiene su configuración fija dentro de cada lote y aplica actualizaciones en los límites de lote.</p>
+<p>El método consta de tres etapas:</p>
+<p><strong>Propuesta.</strong> La etapa de propuesta convierte la experiencia de cada lote en cambios candidatos. Cada cambio candidato apunta a una parte editable y nombrada de la configuración del agente—llamada <em>componente</em>—como un bloque de instrucciones, una regla operativa, una habilidad o un módulo de código. Se admiten tres operaciones: Añadir, Reemplazar y Eliminar. Resultados de verificación anteriores y la memoria de cambios rechazados o eliminados guían las revisiones y ayudan a evitar repetir la misma propuesta.</p>
+<p><strong>Verificación de candidatos.</strong> Los cambios candidatos se evalúan en tareas de lotes <em>posteriores</em>: tareas que no informaron su generación ni selección. El agente se ejecuta con y sin el cambio propuesto, y ambas salidas se puntúan contra la misma retroalimentación observada. La evidencia acumulada a través de estas tareas posteriores guía si un cambio debe fusionarse. Un cambio se fusiona cuando la evidencia de apoyo alcanza un umbral de fusión.</p>
+<p><strong>Verificación continua y monitorización.</strong> Los cambios fusionados permanecen bajo verificación. Evidencia posterior puede provocar su eliminación a medida que el agente y sus tareas evolucionan. La eliminación es consciente de dependencias: cuando un cambio se elimina, sus dependientes se eliminan junto con él. Los cambios rechazados y eliminados, junto con su evidencia, informan propuestas futuras mediante memoria.</p>
+<p>El principio de diseño clave es la separación: la retroalimentación que motiva una propuesta es distinta de la evidencia utilizada para fusionarla. Tanto el aprendizaje como la verificación utilizan el mismo flujo de retroalimentación ruidosa, sin requerir una fuente separada de supervisión limpia.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Los experimentos se realizaron sobre un conjunto de datos industrial interno de Análisis de Causa Raíz (RCA) y el escenario Banking L1 de ServeLearnBench. El entorno limpio de RCA contiene 148 ejemplos con retroalimentación correcta; el entorno ruidoso añade 48 variantes con retroalimentación ausente, vaga, incompleta o incorrecta, dando un total de 196 observaciones. Ambos entornos de ServeLearnBench utilizan los mismos 336 ejemplos; en 28 de ellos, el entorno ruidoso reemplaza la referencia correcta con una decisión incorrecta.</p>
+<p>Toda la evaluación de pruebas utiliza retroalimentación limpia sobre 76 casos de RCA y 178 tareas de prueba específicas de ventana de Banking L1. Las puntuaciones se reportan como la puntuación media multiplicada por 100.</p>
+<p>Resultados clave bajo retroalimentación ruidosa durante la evolución:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Método</th>
+<th>RCA (Ruidoso)</th>
+<th>ServeLearnBench (Ruidoso)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RoVeRSI</td>
+<td>64.25</td>
+<td>92.70</td>
+</tr>
+<tr>
+<td>RRSI</td>
+<td>61.84</td>
+<td>70.22</td>
+</tr>
+<tr>
+<td>Meta-<button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">Harness</button></td>
+<td>57.89</td>
+<td>88.20</td>
+</tr>
+<tr>
+<td>DREAM-RSI</td>
+<td>55.92</td>
+<td>89.89</td>
+</tr>
+<tr>
+<td>GEPA</td>
+<td>53.95</td>
+<td>69.10</td>
+</tr>
+<tr>
+<td>ACE</td>
+<td>58.99</td>
+<td>52.81</td>
+</tr>
+<tr>
+<td>Agente Inicial</td>
+<td>50.44</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se desprenden tres patrones principales:</p>
+<ol class="lista">
+<li>
+<p><strong>La retroalimentación ruidosa generalmente debilita la evolución del agente.</strong> Los agentes evolucionados con retroalimentación ruidosa generalmente alcanzan puntuaciones más bajas que los evolucionados con retroalimentación limpia. Por ejemplo, Meta-Harness pierde 10.09 puntos en RCA y GEPA pierde 24.16 puntos en ServeLearnBench con respecto a sus resultados con retroalimentación limpia.</p>
+</li>
+<li>
+<p><strong>Todos los métodos evaluados siguen superando al agente inicial bajo retroalimentación ruidosa.</strong> La retroalimentación sigue siendo útil para la evolución, pero los métodos difieren en lo eficaz que la utilizan cuando algunas observaciones no son fiables.</p>
+</li>
+<li>
+<p><strong>Un rendimiento sólido con retroalimentación limpia no garantiza robustez ante el ruido.</strong> El efecto del ruido varía entre métodos y puede cambiar su clasificación relativa.</p>
+</li>
+</ol>
+<p>RoVeRSI alcanza las puntuaciones más altas en pruebas con retroalimentación ruidosa entre los métodos comparados en ambos conjuntos de datos, manteniéndose competitivo con retroalimentación limpia. Los análisis de ablación y las trayectorias de cambio respaldan el uso de evidencia de tareas posteriores para guiar qué cambios se adoptan y retienen. El análisis de costes sitúa a RoVeRSI en la frontera de Pareto de retroalimentación ruidosa observada en ambos conjuntos de datos.</p>
+<p><strong>Limitaciones.</strong> Aplicar RoVeRSI a una nueva tarea sigue requiriendo adaptación específica de la tarea. Los componentes editables del agente, el procedimiento para puntuar salidas contra la retroalimentación y la selección de tareas de verificación relevantes deben adaptarse a los datos y a los requisitos de la tarea. Reducir este esfuerzo de configuración mediante una configuración más automatizada se identifica como trabajo futuro.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>RoVeRSI está dirigido a sistemas de IA industriales que deben evolucionar continuamente a partir de retroalimentación imperfecta del mundo real. Está diseñado para escenarios de despliegue donde:</p>
+<ul class="lista">
+<li>El comportamiento del usuario cambia con el tiempo y las políticas operativas se revisan.</li>
+<li>La retroalimentación etiquetada de alta calidad es costosa o no está disponible.</li>
+<li>La configuración del agente (prompts, reglas, habilidades, módulos de código) puede editarse programáticamente.</li>
+<li>Las tareas llegan en lotes secuenciales en lugar de un único conjunto fijo.</li>
+</ul>
+<p>El método es aplicable siempre que un agente pueda ejecutarse con y sin un cambio candidato y las salidas puedan puntuarse contra la retroalimentación disponible, aunque esa retroalimentación sea ruidosa.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<p>Para comprender el mecanismo central de RoVeRSI, simula su lógica de verificación sobre un conjunto pequeño de tareas:</p>
+<ol class="lista">
+<li>
+<p><strong>Define una configuración de agente sencilla.</strong> Escribe un prompt de instrucciones breve para una tarea de clasificación (por ejemplo, enrutar correos electrónicos a carpetas).</p>
+</li>
+<li>
+<p><strong>Crea dos lotes de tareas.</strong> El Lote 1 tiene 10 ejemplos; el Lote 2 tiene 10 ejemplos diferentes. Introduce ruido corrompiendo 3 etiquetas de retroalimentación en el Lote 1 (invirtiendo una etiqueta correcta por una incorrecta).</p>
+</li>
+<li>
+<p><strong>Propón un cambio a partir del Lote 1.</strong> Ejecuta el agente en el Lote 1, puntúa las salidas contra la retroalimentación ruidosa e identifica un patrón que sugiera una modificación de regla (por ejemplo, "enrutar siempre las facturas que contengan 'urgente' a la carpeta de prioridad").</p>
+</li>
+<li>
+<p><strong>Verifica en el Lote 2.</strong> Ejecuta el agente con y sin la regla propuesta en el Lote 2. Puntúa ambas salidas contra la retroalimentación del Lote 2. Si la regla mejora la puntuación en el Lote 2, fusiona la regla; de lo contrario, recházala.</p>
+</li>
+<li>
+<p><strong>Observa la separación.</strong> La etiqueta ruidosa del Lote 1 que motivó la regla no tiene la última palabra sobre si se conserva. Solo la evidencia del Lote 2 determina el resultado. Esta es la idea central: la propuesta y la verificación utilizan tareas diferentes, evitando errores de auto-refuerzo derivados de señales ruidosas.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-hinge-aprendizaje-eficiente-para-agentes-de-software.html">Hinge: aprendizaje eficiente para agentes de software de largo horizonte mediante fronteras de compactación</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-11-25-evolink-bench-evaluar-agentes-que-evolucionan-en-sec.html">EvoLink-Bench: evaluar agentes que evolucionan en secuencias de tareas largas y dependientes</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-07-31-autofyn-iteracion-experta-no-parametrica-para-agente.html">AutoFyn: iteración experta no paramétrica para agentes de largo horizonte con memoria persistente</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-tu-tipo-no-es-tu-contrato.html"><span>Anterior, edición del 18 de diciembre</span><b>Tu tipo no es tu contrato</b></a>
+      <a class="siguiente" href="2026-12-18-auraworld-arnes-de-agente-para-modelos-de-mundo-auto.html"><span>Siguiente, edición del 18 de diciembre</span><b>AuraWorld: arnés de agente para modelos de mundo auto-evolutivos basados en código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

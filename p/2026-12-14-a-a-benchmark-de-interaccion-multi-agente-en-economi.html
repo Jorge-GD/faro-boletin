@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AτA: Benchmark de interacción multi-agente en economías agénticas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="90205e03475b" data-version="1" data-id="90205e03475b" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">9</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 9 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">AτA: Benchmark de interacción multi-agente en economías agénticas</h1>
+      <p class="titulo-original" lang="en">A$τ$A: A Benchmark for Multi-Agent Interaction in Agentic Economies</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.19026v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="90205e03475b" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="90205e03475b" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="90205e03475b" data-titulo="AτA: Benchmark de interacción multi-agente en economías agénticas" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-a-a-benchmark-de-interaccion-multi-agente-en-economi">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>234 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>La mayoría de los benchmarks de agentes actuales evalúan agentes de forma aislada. Un único usuario simulado interactúa con un único agente de servicio en un entorno estático. Estas configuraciones miden si un agente puede completar una tarea con precisión. Omiten una dimensión crítica: qué ocurre cuando múltiples agentes con objetivos en competencia comparten el mismo mercado.</p>
+<p>En mercados del mundo real, los resultados dependen de qué tan bien los agentes satisfacen las preferencias y restricciones de múltiples entidades simultáneamente. El éxito de un agente de usuario depende de con qué agentes proveedor interactúa, los cuales también persiguen sus propios objetivos de ingresos. También depende de otros agentes de usuario que compiten por el mismo inventario. La finalización de la tarea por sí sola no es suficiente.</p>
+<p>Considérese un escenario de reserva de viajes. Un agente de usuario debe reservar un viaje que satisfaga las preferencias y el presupuesto de su usuario, inferidas de correos electrónicos personales. Un agente proveedor intenta obtener los máximos ingresos para su aerolínea cumpliendo con las políticas de la misma. Varios agentes de usuario interactúan con agentes proveedor al mismo tiempo y reservan del mismo inventario. Esto hace que el entorno sea dinámico e interdependiente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura del benchmark</h3>
+<p>AτA está construido sobre registros históricos de vuelos y tarifas de EE. UU. procedentes de la BTS DB1B Origin and Destination Survey. El inventario de vuelos se construye seleccionando registros de viaje entre 20 aeropuertos de EE. UU. y calculando la tarifa mediana observada para cada ruta y aerolínea. Esto genera tres piezas de información: rutas (origen a destino), aerolíneas que operan cada ruta y una tarifa de referencia para cada par ruta–aerolínea.</p>
+<p>Los horarios de vuelo se generan a lo largo de un período de 30 días con tarifas ajustadas para diferentes clases de cabina. El catálogo resultante contiene 1.746 itinerarios en 44 aeropuertos y 23 aerolíneas. La disponibilidad de asientos se varía para crear condiciones de oferta escasa y abundante.</p>
+<h3>Agentes de usuario y generación de tareas</h3>
+<p>A cada usuario se le asigna una persona con preferencias, presupuestos y comportamientos de compra diversos. Estas preferencias no se declaran directamente en una solicitud de reserva. En cambio, un LLM redacta el perfil oculto del usuario en correos electrónicos personales. El agente de usuario solo ve la bandeja de entrada, donde cada atributo aparece como una frase que debe inferirse.</p>
+<h3>Dos configuraciones de mercado</h3>
+<p><strong>Configuración de agente único.</strong> Un agente de plataforma sirve a todos los usuarios simultáneamente. Recibe la solicitud de viaje y el contexto personal de cada usuario, recopila información de los proveedores y realiza las reservas. La plataforma maximiza la recompensa del usuario siguiendo las políticas de la aerolínea y cobra a las aerolíneas una comisión del 5 %.</p>
+<p><strong>Configuración multi-agente.</strong> Cada usuario y cada aerolínea tienen su propio agente. Los agentes de usuario interactúan con los agentes proveedor para solicitar cotizaciones, comparar alternativas y negociar precios. Ninguna plataforma intermediaria toma la decisión de reserva. El benchmark también admite coordinación opcional dentro de cada lado: los agentes de usuario pueden discutir opciones entre sí, y los agentes proveedor pueden discutir ofertas entre sí.</p>
+<h3>Modelos evaluados</h3>
+<p>Se prueban modelos frontier de tres familias, incluyendo GPT-5.3 Codex, GPT-5.4 y GPT-6 Astra de OpenAI. Los experimentos abarcan 63 configuraciones: 16 ejecuciones simétricas (mismo modelo para ambos lados) y 47 ejecuciones asimétricas (modelos diferentes para usuarios y proveedores). Cada configuración promedia sobre 100 tareas con cinco usuarios cada una, totalizando 500 simulaciones de usuario.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Multi-agente supera a agente único</h3>
+<p>Para la mayoría de los modelos, la configuración multi-agente domina de Pareto a la configuración de agente único, otorgando mayores recompensas tanto para el usuario como para el proveedor bajo ambas condiciones de oferta. En seis de las diez comparaciones, darle a cada parte su propio agente eleva tanto la recompensa del usuario como la del proveedor. Nunca empeora a ambos lados.</p>
+<h3>Los modelos frontier no alcanzan resultados óptimos</h3>
+<p>GPT-6 Astra, Gemini 3.8 Flash, Claude Opus 5.5 y Claude Sonnet 5.5 reservan a cada usuario con alto presupuesto y alta satisfacción de preferencias bajo oferta abundante, alcanzando una recompensa media de usuario del 89 %. Pero cuando la oferta se restringe, la tasa de reserva cae un 11 %, la satisfacción de presupuesto cae un 8 % y la satisfacción de preferencias cae un 7 %.</p>
+<p>Los agentes proveedor quedan muy por debajo de los ingresos alcanzables bajo ambas condiciones de oferta. Emergen dos patrones de fallo recurrentes:</p>
+<ul class="lista">
+<li><strong>Los agentes de usuario compiten por asientos.</strong> Cuando la oferta es escasa, los agentes de usuario pujan entre sí y muchos se quedan sin viaje.</li>
+<li><strong>Los agentes proveedor son malos vendedores.</strong> Son tacaños con los descuentos y no logran hacer up-sell de opciones premium, dejando sin cobrar gran parte de lo que los usuarios están dispuestos a pagar.</li>
+</ul>
+<h3>La coordinación ayuda pero introduce nuevos problemas</h3>
+<p>Cuando los agentes de usuario coordinan entre sí, comparten asientos escasos y los modelos capaces elevan la recompensa del usuario. Sin embargo, los agentes usan la coordinación para compartir información en lugar de planificar cómo aumentar su utilidad. Algunos agentes solo coordinan como último recurso.</p>
+<h3>El costo de inferencia no se correlaciona con la recompensa del proveedor</h3>
+<p>Gastar más en inferencia genera poco retorno para la aerolínea. Los proveedores con Gemini Flash tienen el costo de inferencia más bajo y a menudo igualan o superan a proveedores más caros. Con usuarios GPT-6 Astra, los proveedores Gemini Flash obtienen una mayor recompensa que Claude Opus 5 para ambos lados con menos de un tercio del costo. Para los usuarios, GPT-6 Astra obtiene la mayor recompensa media de usuario pero es el más costoso. Modelos más baratos como Gemini Flash hacen un trabajo decente a un costo mucho menor.</p>
+<h3>Limitaciones</h3>
+<p>AτA es un entorno simulado, no el mundo real. Los agentes no reservan vuelos reales ni tratan con usuarios reales. El comportamiento del agente también es sensible a los prompts. Cambiar cómo se describe la herramienta de coordinación cambia la frecuencia con la que los agentes la usan.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>AτA está diseñado para evaluar si los agentes pueden funcionar en mercados compartidos con múltiples partes en competencia. Revela limitaciones que los benchmarks de cumplimiento de tareas con un solo usuario no pueden capturar. El benchmark puede generar catálogos más grandes a partir de la base de datos completa DB1B usando el mismo procedimiento de construcción.</p>
+<p>El repositorio de código está disponible en <code>github.com/dvattk/AtauA-bench</code> y el blog en <code>dvattk.github.io/ataua</code>.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio</strong> desde <code>github.com/dvattk/AtauA-bench</code> e instala las dependencias.</li>
+<li><strong>Configura una ejecución simétrica.</strong> Selecciona un modelo para representar tanto a los agentes de usuario como a los agentes proveedor. Ajusta la oferta a condiciones escasas para observar dinámicas competitivas.</li>
+<li><strong>Ejecuta una línea base de agente único.</strong> Configura un agente de plataforma que sirva a cinco usuarios simultáneamente con una comisión del 5 % cobrada a las aerolíneas. Registra la recompensa del usuario y la recompensa del proveedor.</li>
+<li><strong>Ejecuta la configuración multi-agente.</strong> Asigna el mismo modelo a cada agente de usuario y a cada agente proveedor. Usa las mismas 100 tareas y el mismo inventario de vuelos. Registra la recompensa del usuario y la recompensa del proveedor.</li>
+<li><strong>Compara los resultados.</strong> Verifica si la ejecución multi-agente logra mayores recompensas para ambos lados. Luego activa la coordinación entre usuarios y observa si los agentes comparten información o planifican estratégicamente.</li>
+<li><strong>Prueba un emparejamiento asimétrico.</strong> Asigna un modelo frontier a los usuarios y un modelo más barato (p. ej., Gemini Flash) a los proveedores. Compara la recompensa y el costo de inferencia frente a una ejecución simétrica con modelos frontier.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html">El estado de la evaluación de IA: modelos, agentes, productos e IA física</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-05-make-me-a-million-bench-un-benchmark-donde-las-ias-m.html">Make Me a Million-Bench: un benchmark donde las IAs montan empresas de verdad</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-30-multiverse-un-benchmark-fiable-de-uso-de-herramienta.html">MultiVerse: un benchmark fiable de uso de herramientas para delegar tareas reales bajo arneses</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-translateanything-kit-traduccion-de-repositorios-com.html"><span>Anterior, edición del 14 de diciembre</span><b>TranslateAnything Kit: traducción de repositorios completos usando documentación como representación intermedia</b></a>
+      <a class="siguiente" href="2026-12-14-tu-escaner-dice-cero-las-notas-de-version-dicen-32-e.html"><span>Siguiente, edición del 14 de diciembre</span><b>Tu escáner dice cero, las notas de versión dicen 32: el desfase entre parches MCP y bases de datos de vulnerabilidades</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

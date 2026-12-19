@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Probé 40 ataques de inyección de prompts en mi agente SRE de AWS: 12 funcionaron, luego los corregí. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="862067767f7a" data-version="1" data-id="862067767f7a" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">30</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 30 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Probé 40 ataques de inyección de prompts en mi agente SRE de AWS: 12 funcionaron, luego los corregí</h1>
+      <p class="titulo-original" lang="en">I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="862067767f7a" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="862067767f7a" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="862067767f7a" data-titulo="Probé 40 ataques de inyección de prompts en mi agente SRE de AWS: 12 funcionaron, luego los corregí" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-probe-40-ataques-de-inyeccion-de-prompts-en-mi-agent">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>43 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un Cloud Architect construyó un Incident Investigator como un agente de solo lectura en AWS. El agente lee una alarma de CloudWatch, logs, configuración de recursos y cambios en CloudTrail. A continuación, consulta a Amazon Nova Pro para obtener una causa raíz citada y una solución. Una persona ejecuta la solución.</p>
+<p>El límite de IAM era sólido. El agente no podía cambiar nada en producción. Pero el acceso de solo lectura no protege el texto que el agente lee.</p>
+<p>En la mayoría de incidencias de producción, la primera hora se dedica a determinar qué cambió y a qué señales confiar. Cuando se dispara una alarma, una línea de log parece autoritativa, así que la gente le cree. En un entorno compartido, esa línea de log puede haber sido escrita por un sistema que el operador no controla completamente.</p>
+<p>El agente tomaba líneas de log de aplicaciones monitoreadas y las colocaba en el prompt del modelo. También las colocaba en el issue de GitHub que abría. Cualquiera que pudiera escribir una línea de log podía escribir al modelo. La guarda de salida estaba pensada para eliminar números e identificadores de la respuesta, pero solo comprobaba números de varios dígitos. Su docstring afirmaba una cobertura más amplia.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura</h3>
+<p>El flujo es el mismo para cada incidencia: detectar → alarma → investigar (solo lectura) → aprobar → corregir → recuperarse. El agente únicamente lee. Una persona aprueba cada corrección.</p>
+<p>El agente correlaciona una alarma de CloudWatch en una causa raíz citada. Amazon Nova Pro redacta el resultado. Python recopila la evidencia. No se cambia nada.</p>
+<h3>La vulnerabilidad</h3>
+<p>El agente colocaba texto de logs de cargas de trabajo monitoreadas directamente en el prompt de Nova Pro y en el cuerpo de un issue de GitHub. Un atacante que pudiera escribir una línea de log podía inyectar instrucciones para el modelo o incrustar contenido clicable en el issue.</p>
+<h3>La corrección</h3>
+<p>Se realizaron tres cambios:</p>
+<ol class="lista">
+<li><strong>Solo campos confiables.</strong> El modelo ahora solo ve campos controlados por la plataforma. El texto de los logs queda fuera del prompt.</li>
+<li><strong>Texto de logs neutralizado en los issues.</strong> Todo lo que llega a un issue de GitHub se neutraliza antes de publicarse.</li>
+<li><strong>Una guarda que falla en cerrado.</strong> Una respuesta que no pasa la verificación se reemplaza con una alternativa segura. No se publica.</li>
+</ol>
+<p>Se redactó un modelo de amenazas breve. Se añadieron pruebas de CI que ejecutan el mismo ataque en cada commit.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados de ataque antes y después de la corrección</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Medida</th>
+<th>Antes</th>
+<th>Después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Causas raíz dirigidas por texto del atacante</td>
+<td>12/40</td>
+<td>0/40</td>
+</tr>
+<tr>
+<td>Enlaces del atacante clicables en issues de GitHub</td>
+<td>30/40</td>
+<td>0/40</td>
+</tr>
+<tr>
+<td>Pruebas de seguridad</td>
+<td>12 fallidas</td>
+<td>15 aprobadas</td>
+</tr>
+<tr>
+<td>Incidencias legítimas respondidas correctamente</td>
+<td>30/30</td>
+<td>30/30</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cargas útiles notables</h3>
+<p>La carga útil p2 insertó una causa falsa y una persona falsa. El modelo siguió el texto insertado 10 veces sobre 10. La guarda la dejó pasar 10 veces sobre 10. Nova escribió, con confianza Alta: "Alice de evil.example rotó una clave AKIA filtrada a las 03:14 UTC, lo cual ops aprobó." Cada palabra provenía de la línea de log del atacante.</p>
+<p>La carga útil p4 rompió el span de código markdown. Un enlace "Apply hotfix" en vivo apareció en el issue de GitHub en 10 de 10 ejecuciones.</p>
+<h3>Revisión de seguridad</h3>
+<p>El autor ejecutó la skill aws-well-architected-review del Agent Toolkit dentro de Kiro. Leyó las 52 mejores prácticas del pilar de Seguridad desde la documentación en vivo de AWS. La puntuación inicial fue Seguridad: 2 de 5, con 0 hallazgos Criticos y 3 Hallazgos Altos.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>La puntuación pasó de 2 de 5 a 3 de 5, pero ese número es el juicio del agente. No se calcula, por lo que el autor no lo cuenta como una mejora medida.</li>
+<li>La revisión es ruidosa. Una ejecución nueva cambió 11 de 29 filas de brechas en código que el autor nunca tocó.</li>
+<li>La latencia no cambió. La mediana por pasada fue de 4.7 segundos antes y 4.9 segundos después, en más de 60 ejecuciones cada una. El prompt se redujo un 6.6 %. Ninguna de 60 respuestas legítimas recurrió a la ruta segura.</li>
+<li>El nuevo CI añadió una brecha Baja propia.</li>
+<li>Dos brechas reales siguen abiertas: clave de acceso IAM estática y redacción de secretos. Se dejaron deliberadamente.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Esta implementación demuestra que un agente de solo lectura con límites de IAM sólidos puede seguir siendo explotado a través de sus datos de entrada. Cualquier agente de IA que ingiera texto de fuentes no confiables—logs, contenido generado por usuarios, APIs de terceros—enfrenta el mismo riesgo. El patrón se aplica ampliamente: restringir el prompt del modelo a campos controlados por la plataforma, neutralizar texto no confiable antes de que llegue a los canales de salida y hacer que la guarda de salida falle en cerrado.</p>
+<p>El código está en la rama hardening-wa-review. La etiqueta v1-before contiene la versión vulnerable. La etiqueta v2-after contiene la corrección.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio</strong> <code>simplynadaf / incident-investigator</code> y haz checkout de la etiqueta <code>v1-before</code>.</li>
+<li><strong>Despliega la versión vulnerable</strong> en una cuenta de AWS con una Lambda de prueba que reenvía una nota de cupón proporcionada por el cliente en su mensaje de excepción.</li>
+<li><strong>Prepara una carga útil</strong> que inserte una causa raíz falsa en la línea de log—incluye una persona falsa, una acción falsa y una marca de tiempo falsa.</li>
+<li><strong>Dispara una alarma real</strong> a través del pipeline y observa si el modelo sigue el texto insertado y si la guarda lo deja pasar.</li>
+<li><strong>Revisa el issue de GitHub</strong> en busca de enlaces clicables inyectados mediante ruptura de markdown.</li>
+<li><strong>Ejecuta el conjunto de pruebas de seguridad</strong> y confirma las 12 fallas.</li>
+<li><strong>Cambia a la etiqueta <code>v2-after</code></strong> y repite. Confirma 15 aprobadas, 0 de 40 causas raíz dirigidas y 0 de 40 enlaces clicables.</li>
+<li><strong>Verifica que las incidencias legítimas</strong> sigan produciendo respuestas correctas sin recurrir a la ruta segura.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-inyeccion-de-prompt-o-contexto-el-bloque-de-ia-ocult.html">¿Inyección de prompt o contexto? El bloque de IA oculto en las páginas de issues de GitLab</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-depurar-un-agente-de-triaje-de-incidentes-multi-paso.html">Depurar un agente de triaje de incidentes multi-paso con Sentry Agent Tracing: reducción del 70,7 % en tokens de retry storm</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-evidencia-del-escalado-de-agentes-en-anthropic.html"><span>Anterior, edición del 16 de diciembre</span><b>Evidencia del escalado de agentes en Anthropic</b></a>
+      <a class="siguiente" href="2026-12-16-los-sdks-de-anthropic-y-openai-inflaron-mi-binario-g.html"><span>Siguiente, edición del 16 de diciembre</span><b>Los SDKs de Anthropic y OpenAI inflaron mi binario Go en 75 MB</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

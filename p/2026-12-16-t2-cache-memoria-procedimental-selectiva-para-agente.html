@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>T²-Cache: memoria procedimental selectiva para agentes de búsqueda. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d1639ad2dfea" data-version="1" data-id="d1639ad2dfea" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">41</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 41 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">T²-Cache: memoria procedimental selectiva para agentes de búsqueda</h1>
+      <p class="titulo-original" lang="en">T$^2$-Cache: Selective Procedural Memory Intervention for Search Agents</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.24730v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="d1639ad2dfea" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d1639ad2dfea" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d1639ad2dfea" data-titulo="T²-Cache: memoria procedimental selectiva para agentes de búsqueda" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-t2-cache-memoria-procedimental-selectiva-para-agente">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>716 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes de búsqueda basados en grandes modelos de lenguaje responden preguntas complejas alternando razonamiento con búsqueda web o en corpus. Sistemas como ReAct, IRCoT, Search-o1 y Search-R1 han mejorado la forma en que los agentes redactan consultas y combinan la evidencia recuperada. Sin embargo, estos agentes no recuerdan cómo resolvieron problemas anteriores. Cada nueva pregunta empieza desde cero, incluso cuando muchas preguntas multi-hop siguen el mismo patrón de búsqueda.</p>
+<p>La memoria procedimental aborda este vacío guardando <em>cómo</em> buscar en lugar de memorizar respuestas pasadas. Las rutinas almacenadas pueden guiar a un agente para que encuentre primero una entidad puente o para buscar dos entidades por separado antes de compararlas. No obstante, recuperar un procedimiento relevante no garantiza que añadirlo vaya a ayudar.</p>
+<p>Insertar cada procedimiento recuperado sin verificar puede dañar el rendimiento por tres razones:</p>
+<ol class="lista">
+<li><strong>La similitud temática no implica utilidad.</strong> Una tarjeta de comparación puede llevar al agente a omitir una búsqueda de película necesaria, convirtiendo una respuesta correcta en una errónea.</li>
+<li><strong>La precisión media oculta errores dañinos.</strong> Un procedimiento que ayuda en promedio puede igualmente convertir algunas respuestas correctas en erróneas, provocar una caída brusca en crédito parcial o romper las reglas de formato de herramientas. Los autores denominan a estos reveses <em>daño direccional</em>.</li>
+<li><strong>El ensayo y error online es demasiado lento.</strong> El agente debe decidir si usar una memoria después de ver la pregunta pero antes de ejecutar cualquier herramienta de búsqueda.</li>
+</ol>
+<p>Los métodos existentes conscientes del riesgo evitan esta limitación actualizando el modelo actor, entrenando un controlador de memoria RL o probando memorias candidatas online durante la ejecución. T²-Cache, en cambio, mantiene tanto el modelo actor como el banco de memorias congelados, sin aprendizaje por refuerzo y sin rollouts adicionales en tiempo de prueba.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Tarjetas procedimentales y recuperación</h3>
+<p>Cada estrategia de búsqueda reutilizable se almacena como una tarjeta de memoria estructurada de cinco campos: <strong>Trigger</strong>, <strong>Action</strong>, <strong>Avoid</strong>, <strong>Stop</strong> y <strong>Evidence</strong>. Estos campos indican cuándo usar la estrategia, qué pasos de búsqueda realizar, qué errores evitar, cuándo detenerse y qué evidencia verificar. Un escritor Qwen2.5-7B-Instruct congelado genera cada tarjeta a partir de trayectorias verificadas, eliminando los nombres de entidades fuente, las respuestas y las pistas específicas de la pregunta. Solo las tarjetas validadas entran al banco versionado. Dada una consulta, un recuperador bge-small-en-v1.5 congelado selecciona las 5 tarjetas candidatas principales por similitud coseno.</p>
+<h3>Supervisión offline emparejada</h3>
+<p>Para medir si una tarjeta realmente ayuda en una consulta dada, el sistema ejecuta una prueba offline controlada. El mismo agente congelado resuelve la consulta tanto con como sin la tarjeta candidata, manteniendo fijos el checkpoint, el prompt, el índice de búsqueda y el presupuesto de herramientas. Ambas ejecuciones comparten el mismo estado aleatorio, de modo que la presencia de la tarjeta es la única diferencia. Cada trayectoria se evalúa mediante precisión de respuesta, cobertura de evidencia y coste de búsqueda. Comparar los dos resultados produce etiquetas de entrenamiento directas para utilidad esperada y daño direccional.</p>
+<h3>Selector de dos cabezales y admisión con puerta de riesgo</h3>
+<p>Ejecutar rollouts emparejados en tiempo de prueba es demasiado lento y costoso. En su lugar, T²-Cache entrena un pequeño selector de dos cabezales para predecir por separado la ganancia de utilidad esperada y el daño direccional. En el despliegue, el selector puntúa las cinco tarjetas recuperadas principales. Una puerta dual con umbrales calibrados entonces bien inserta como máximo una tarjeta segura o bien omite la memoria por completo (se abstiene). Tanto el modelo actor como el banco de memorias permanecen congelados en tiempo de prueba.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados principales</h3>
+<p>En cuatro benchmarks multi-hop, T²-Cache eleva el Macro EM respecto a Search-R1 sin memoria de 25.1 % a 32.0 % en 3B y de 32.5 % a 38.1 % en 7B. En comparación con Contextual Risk de cobertura equivalente, añade +1.26 y +1.99 de Macro EM mientras reduce el daño unionizado de 3.0 % a 2.4 % en 3B y de 2.8 % a 2.1 % en 7B.</p>
+<h3>Desglose detallado por benchmark</h3>
+<p>En el modelo 3B, T²-Cache alcanza 38.6 % en HotpotQA, 38.2 % en 2Wiki, 16.2 % en MuSiQue y 34.9 % en Bamboogle. En el modelo 7B, alcanza 43.1 %, 43.4 %, 19.4 % y 46.4 % en los mismos benchmarks respectivamente. La tasa de correcto-a-erróneo desciende a 2.1 % en 3B y 1.6 % en 7B.</p>
+<h3>Hallazgos de ablación</h3>
+<p>Eliminar las etiquetas emparejadas provoca la mayor pérdida de precisión y el mayor aumento de riesgo. Eliminar el cabezal de daño o la disposición de cinco campos también perjudica la calidad o el riesgo. Los márgenes aditivos desplazan los umbrales, por lo que la brecha sin calibración refleja el espaciado de la rejilla de búsqueda.</p>
+<h3>Limitaciones</h3>
+<ul class="lista">
+<li><strong>Coste offline.</strong> Cada checkpoint aún necesita su propio ajuste offline emparejado, aunque la inferencia en tiempo de prueba no requiere rollouts adicionales.</li>
+<li><strong>Alcance de tarjeta única.</strong> Admitir como máximo una tarjeta mantiene la utilidad y el daño fáciles de interpretar, pero las interacciones entre múltiples tarjetas siguen sin explorarse.</li>
+<li><strong>Sin garantías formales OOD.</strong> Los umbrales se eligen in-domain, por lo que no ofrecen garantías formales de riesgo out-of-domain. Los desgloses OOD por dataset y de riesgo single-hop quedan como verificaciones futuras.</li>
+<li><strong>Alcance de tarea.</strong> El marco se dirige a tareas de QA verificables; las tareas de tipo abierto más allá del QA aún no se han explorado.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>T²-Cache está diseñado para cualquier agente de búsqueda congelado que se beneficie de la memoria procedimental. Resulta útil cuando existe un banco amplio de estrategias de búsqueda y el agente necesita decidir selectivamente cuáles aplicar. El marco reduce tanto las llamadas a herramientas como los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> generados en 11 de 12 agentes de búsqueda probados, al tiempo que mejora el Macro EM en los 12.</p>
+<p>El enfoque resulta más valioso a medida que los bancos de memoria procedimental crecen. Las ganancias fiables dependen menos de recuperar más candidatos y más de una admisión cuidadosa y consciente del riesgo.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Configura el agente congelado.</strong> Carga un checkpoint de Search-R1 (3B o 7B) y congélalo. No se necesita <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> ni RL.</li>
+<li><strong>Construye un banco de tarjetas.</strong> Usa trayectorias de búsqueda verificadas de HotpotQA o 2Wiki. Solicita a un escritor Qwen2.5-7B-Instruct congelado que genere tarjetas procedimentales de cinco campos (Trigger, Action, Avoid, Stop, Evidence). Elimina los nombres de entidades y las respuestas. Valida y almacena en un banco versionado.</li>
+<li><strong>Ejecuta rollouts offline emparejados.</strong> Para cada consulta de entrenamiento, ejecuta el agente congelado con y sin cada tarjeta candidata bajo ajustes de decodificación idénticos y la misma semilla aleatoria. Puntúa ambas trayectorias en exact match normalizado, recall de párrafo dorado y coste de búsqueda. Esto produce ~90,000 pares emparejados para etiquetas de utilidad y daño.</li>
+<li><strong>Entrena el selector de dos cabezales.</strong> Usa las etiquetas emparejadas para entrenar un modelo pequeño con cabezales separados para ganancia de utilidad esperada y daño direccional. Usa un encoder DeBERTa. Calibra los umbrales duales en un split de desarrollo.</li>
+<li><strong>Despliega y evalúa.</strong> En tiempo de prueba, recupera las 5 tarjetas principales por consulta usando bge-small-en-v1.5. Puntúalas con el selector entrenado. Aplica la puerta de umbral dual: inserta como máximo una tarjeta o abstente. Mide Macro EM, tasa de correcto-a-erróneo y tasa de daño unionizado en los benchmarks multi-hop. Compara contra baselines sin memoria y alternativas de cobertura equivalente como Contextual Risk.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-evohint-pistas-entrenables-que-evolucionan-con-el-ar.html">EvoHint: pistas entrenables que evolucionan con el arnés del agente</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-harnesskg-memoria-de-hipercgrafo-evolutiva-para-inge.html">HarnessKG: Memoria de hipercgrafo evolutiva para ingeniería de contexto en LLMs</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-06-los-componentes-de-la-memoria-de-un-agente-como-deci.html">Los componentes de la memoria de un agente: cómo decidir qué recordar y cómo «soñar» para corregir errores</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-prompts-directos-superan-a-los-corteses-tras-reinten.html"><span>Anterior, edición del 16 de diciembre</span><b>Prompts directos superan a los corteses tras reintentos en generación de código multilingüe</b></a>
+      <a class="siguiente" href="2026-12-16-agent-merge-en-la-nube-anade-correcciones-de-revisio.html"><span>Siguiente, edición del 16 de diciembre</span><b>Agent Merge en la nube añade correcciones de revisión y despliegue más sencillo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

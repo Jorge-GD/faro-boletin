@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Unsloth v0.1.934-beta: correcciones para Qwen4, monitor en vivo y mejoras de rendimiento. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="daf31231c7c4" data-version="1" data-id="daf31231c7c4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">20</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 20 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Unsloth v0.1.934-beta: correcciones para Qwen4, monitor en vivo y mejoras de rendimiento</h1>
+      <p class="titulo-original" lang="en">Qwen4 Fixes + Monitor</p>
+      <div class="acciones">
+  <a class="boton" href="https://github.com/unslothai/unsloth/releases/tag/v0.1.934-beta">Original en github.com</a>
+  <button type="button" class="boton" data-fav="daf31231c7c4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="daf31231c7c4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="daf31231c7c4" data-titulo="Unsloth v0.1.934-beta: correcciones para Qwen4, monitor en vivo y mejoras de rendimiento" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-unsloth-v0-1-934-beta-correcciones-para-qwen4-monito">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>96 cifras coinciden con la fuente. Sin respaldo en la fuente: 34%, 1.6x.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los usuarios reportaron problemas de rendimiento con Qwen4 tras una actualización reciente. Varios puntos de dolor concretos existían antes de este parche:</p>
+<ul class="lista">
+<li><strong>El entrenamiento <button type="button" class="glosario-termino" data-termino="gguf" aria-expanded="false">GGUF</button> fallaba en Kaggle.</strong> El modelo Qwen4-35B-A3B UD-Q4_K_XL no podía cargarse en las dos T4 de Kaggle, provocando fallos en la carga.</li>
+<li><strong>Tiempos de paso lentos en GPUs de 22 GB.</strong> Las capas transmitidas desde la RAM del sistema no se almacenaban en caché en la VRAM sobrante, forzando transferencias repetidas. Qwen4-35B-A3B tardaba 12.6 segundos por paso.</li>
+<li><strong>Errores de memoria insuficiente en GPUs L4 de 22 GB.</strong> El modelo Qwen3.8-27B UD-Q4_K_XL agotaba la memoria durante la carga.</li>
+<li><strong>Brecha de pérdida alta con <button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">cuantización</button> de 4 bits.</strong> Usar <code>load_in_4bit = True</code> en Qwen4-35B-A3B producía una brecha de pérdida de 0.026 comparado con BF16, degradando la calidad del entrenamiento.</li>
+<li><strong>Inferencia lenta en Mac.</strong> Qwen4 en MLX carecía de las optimizaciones de Unsloth, rindiendo solo 96 <button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tok/s</button>.</li>
+<li><strong>QLoRA lento en GPUs RTX.</strong> El entrenamiento no usaba kernels <button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button> int8 en tarjetas RTX más recientes, dejando rendimiento sin aprovechar.</li>
+<li><strong>Sin monitoreo en vivo del sistema.</strong> Los usuarios no tenían una forma integrada de observar tokens/s, uso de GPU o memoria durante las sesiones.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El parche aborda cada cuello de botella mediante cambios específicos en cuatro áreas.</p>
+<h3>Mejoras en entrenamiento GGUF</h3>
+<ul class="lista">
+<li><strong>Soporte para T4 en Kaggle.</strong> Qwen4-35B-A3B UD-Q4_K_XL ahora entrena en las dos T4 de Kaggle usando <code>offload_layers = "auto"</code>, eliminando el fallo en la carga.</li>
+<li><strong>Caché de VRAM en GPUs de 22 GB.</strong> La VRAM sobrante ahora almacena capas que antes se transmitían desde la RAM del sistema. Esto redujo el tiempo de paso de Qwen4-35B-A3B de 12.6 a 8.8 segundos por paso.</li>
+<li><strong>Cuantización selectiva de expertos.</strong> Con <code>load_in_4bit = True</code>, solo se cuantizan los expertos enrutados cuando la GPU tiene espacio disponible. En Qwen4-35B-A3B, la brecha de pérdida respecto a BF16 cayó de 0.026 a 0.0065.</li>
+<li><strong>Guardado directo en GGUF.</strong> Guardar un LoRA fusionado en un GGUF dividido ahora transmite directamente al formato GGUF en lugar de pasar por 16 bits, y funciona con <code>offload_layers</code>.</li>
+</ul>
+<h3>Velocidad de inferencia y chat</h3>
+<ul class="lista">
+<li><strong>Optimizaciones MTP y DFlash2.</strong> La inferencia de Qwen4 con MTP y DFlash2 es un 10–20 % más rápida en GPUs NVIDIA.</li>
+<li><strong>Selección más inteligente del drafter.</strong> El modo Auto elige MTP o DFlash2 según cuánto del modelo se desborda a la RAM del sistema. Cuando el drafter apenas cabe, Auto recorta ligeramente el contexto en lugar de desactivarlo.</li>
+<li><strong>Soporte para AMD APU.</strong> En AMD APUs como Strix Halo, Qwen4 genera 3 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> MTP de borrador, logrando hasta un 10 % más de velocidad de generación en ROCm y Vulkan.</li>
+<li><strong>Aceleración Mac MLX.</strong> Qwen4 en MLX ahora usa las optimizaciones de Unsloth. En un M3 Max, MTP pasó de 96 a 129 tok/s y DFlash2 de 96 a 165 tok/s. En un M5 Max, los GGUF generan borradores más profundos: MTP es aproximadamente un 4 % más rápido, y DFlash genera 5 tokens en lugar de 2, haciendo el chat aproximadamente 1.3x más rápido.</li>
+</ul>
+<h3>Aceleración del entrenamiento QLoRA</h3>
+<ul class="lista">
+<li><strong>Kernels LoRA int8 en RTX.</strong> QLoRA ahora cambia a kernels LoRA int8 en RTX 5090, 4090, 3090 y L4. Qwen3-8B en una RTX 5090 pasó de 2.06 a 1.25 segundos por paso.</li>
+<li><strong>LoRA <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> con objetivos regex.</strong> Usar una regex en <code>target_modules</code> ahora entrena también los expertos enrutados.</li>
+<li><strong>Mejores diagnósticos de fallos.</strong> En Linux, un entrenamiento que falla ahora informa si el sistema agotó la RAM o si la GPU tuvo un error.</li>
+</ul>
+<h3>Funciones de chat e interfaz</h3>
+<ul class="lista">
+<li><strong>Página Monitor.</strong> Una nueva página (barra lateral Más &gt; Monitor) muestra velocidad de generación en vivo, velocidad de prompt, CPU, memoria, cada GPU, disco y solicitudes recientes.</li>
+<li><strong>Voces de personajes.</strong> Los personajes pueden tener voces individuales, seleccionadas en el editor o clonadas desde una muestra corta. Los chats grupales leen cada respuesta con la voz de su hablante.</li>
+<li><strong>Diez nuevos personajes iniciales</strong> con retratos, incluyendo Kip, Magnus Fairweather y Elowen.</li>
+<li><strong>Transcripciones de YouTube.</strong> Con la búsqueda web activada, los enlaces de YouTube ahora proporcionan la transcripción del video al modelo.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados medidos clave</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Antes</th>
+<th>Después</th>
+<th>Mejora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiempo de paso Qwen4-35B-A3B (GPU 22 GB)</td>
+<td>12.6 s/paso</td>
+<td>8.8 s/paso</td>
+<td>~1.4x más rápido</td>
+</tr>
+<tr>
+<td>Brecha de pérdida Qwen4-35B-A3B vs BF16 (4-bit)</td>
+<td>0.026</td>
+<td>0.0065</td>
+<td>4x reducción</td>
+</tr>
+<tr>
+<td>Qwen4 en M3 Max, DFlash2</td>
+<td>96 tok/s</td>
+<td>165 tok/s</td>
+<td>hasta 72 % más rápido</td>
+</tr>
+<tr>
+<td>Qwen4 en M3 Max, MTP</td>
+<td>96 tok/s</td>
+<td>129 tok/s</td>
+<td>~34 % más rápido <em>cifra no hallada en la fuente</em></td>
+</tr>
+<tr>
+<td>Qwen3-8B QLoRA (RTX 5090)</td>
+<td>2.06 s/paso</td>
+<td>1.25 s/paso</td>
+<td>~1.6x más rápido <em>cifra no hallada en la fuente</em></td>
+</tr>
+<tr>
+<td>Inferencia MTP / DFlash2 (NVIDIA)</td>
+<td>—</td>
+<td>—</td>
+<td>10–20 % más rápido</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Letra pequeña y advertencias</h3>
+<ul class="lista">
+<li><strong>Reinicio necesario.</strong> Los usuarios que experimenten inferencia más lenta tras la actualización deben reiniciar Unsloth para restaurar la velocidad esperada.</li>
+<li><strong>La cuantización selectiva es condicional.</strong> La cuantización solo de expertos enrutados con <code>load_in_4bit = True</code> se aplica únicamente cuando la GPU tiene espacio disponible.</li>
+<li><strong>Las mejoras en Mac varían según el chip.</strong> La cifra del 72 % aplica a DFlash2 en un M3 Max. El M5 Max muestra mejoras diferentes (~4 % para MTP, ~1.3x para chat con DFlash).</li>
+<li><strong>Las mejoras en AMD son específicas de plataforma.</strong> La mejora de hasta un 10 % en AMD APUs aplica a los backends ROCm y Vulkan en hardware de clase Strix Halo.</li>
+<li><strong>ExLlamaV3 requiere actualización manual.</strong> Los cuants Qwen4 MoE EXL3 solo funcionan tras actualizar ExLlamaV3 en Ajustes.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este parche apunta a tres audiencias:</p>
+<ol class="lista">
+<li><strong>Ajustadores de modelos</strong> que trabajan con modelos Qwen4 GGUF en hardware limitado (T4 de Kaggle, GPUs de 22 GB) y necesitan un entrenamiento más rápido y estable.</li>
+<li><strong>Usuarios de inferencia local</strong> en Mac o GPUs NVIDIA/AMD que quieren un chat Qwen4 más rápido con MTP o DFlash2.</li>
+<li><strong>Usuarios de la interfaz de chat</strong> que se benefician de la página Monitor, las voces de personajes y la integración mejorada con YouTube.</li>
+</ol>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Actualiza Unsloth</strong> a la última versión y reinicia la aplicación.</li>
+<li><strong>Abre la página Monitor</strong> (barra lateral → Más → Monitor). Observa los tokens/s en vivo, la memoria de GPU y el uso de CPU en estado inactivo.</li>
+<li><strong>Ejecuta un paso rápido de entrenamiento QLoRA</strong> en cualquier GPU disponible. Comprueba el tiempo de paso. Si tienes una RTX 5090, 4090, 3090 o L4, confirma que los kernels LoRA int8 están activos.</li>
+<li><strong>Si estás en Mac con MLX</strong>, carga Qwen4 y compara los tokens/s contra la línea base anterior de 96 tok/s. Con DFlash2 en un M3 Max, espera hasta 165 tok/s.</li>
+<li><strong>Si tienes una GPU de 22 GB</strong>, carga Qwen4-35B-A3B UD-Q4_K_XL y mide el tiempo de paso. Espera alrededor de 8.8 segundos por paso en lugar de 12.6.</li>
+<li><strong>Prueba una voz de personaje</strong> en la interfaz de chat. Abre el editor de personajes, asigna o clona una voz, y envía un mensaje para escuchar el resultado.</li>
+<li><strong>Pega un enlace de YouTube</strong> en el chat con la búsqueda web activada. Confirma que el modelo recibe la transcripción.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-04-qwen4-35b-a3b-modelo-moe-multimodal-con-licencia-apa.html">Qwen4-35B-A3B: modelo MoE multimodal con licencia Apache-2.0 y contexto de 1M tokens</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-r3trace-razonamiento-de-contexto-largo-inspeccionabl.html"><span>Anterior, edición del 14 de diciembre</span><b>R3Trace: Razonamiento de contexto largo inspeccionable con atribución de evidencia</b></a>
+      <a class="siguiente" href="2026-12-14-cogrow-co-evolucion-agentica-para-dominar-tareas-de.html"><span>Siguiente, edición del 14 de diciembre</span><b>CoGrow: Co-evolución agéntica para dominar tareas de largo horizonte</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9d21a9707997" data-version="1" data-id="9d21a9707997" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">24</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 24 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness</h1>
+      <p class="titulo-original" lang="en">Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.19499v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="9d21a9707997" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9d21a9707997" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9d21a9707997" data-titulo="Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-just-redefine-the-portal-freeing-agent-context-manag">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>782 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes LLM multi-turno intercalan razonamiento con uso de herramientas a lo largo de decenas o cientos de turnos. Dos capas gestionan esta complejidad:</p>
+<ul class="lista">
+<li><strong>Capa de <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> del agente</strong> — las políticas de gestión de contexto podan, restauran o compactan texto histórico para mantener los prompts concisos y relevantes para la tarea.</li>
+<li><strong>Capa de sistema de inferencia</strong> — el prefix caching almacena y reutiliza KV caches entre turnos, omitiendo cómputo de prefill redundante.</li>
+</ul>
+<p>Estas dos capas entran en conflicto. El prefix caching depende de una coincidencia exacta de la secuencia de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. Cuando el harness edita texto histórico —eliminando salidas de herramientas desactualizadas, restaurando contenido eliminado previamente o resumiendo turnos anteriores— el prefijo se rompe. El motor debe re-prefillizar desde el punto de edición en adelante, destruyendo la reutilización de caché.</p>
+<p>Para mitigar esto, los harnesses modernos adoptan <strong>heurísticas conscientes del prefijo</strong>. <code>clear_at_least</code> de Anthropic, OpenHands y Gemini CLI retrasan la poda hasta que se acumula suficiente contenido. Headroom restringe las ediciones únicamente a salidas recién añadidas. Estas heurísticas preservan las tasas de acierto de caché pero imponen dos costes:</p>
+<ol class="lista">
+<li><strong>Degradación de calidad.</strong> El contenido desactualizado o irrelevante permanece en el prompt, distrae la atención del LLM y perjudica la precisión del razonamiento.</li>
+<li><strong>Sobrecarga de memoria y latencia.</strong> Retener historial sin podar obliga al motor a almacenar y atender sobre un <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button> más largo, aumentando la presión de memoria GPU y el coste de atención.</li>
+</ol>
+<p>La pregunta central: ¿pueden los harnesses construir libremente prompts concisos y relevantes para la tarea en cada turno preservando al mismo tiempo una alta reutilización del KV-cache y una baja sobrecarga de memoria?</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Idea clave: una primitiva de control de visibilidad</h3>
+<p>PORTAL redefine la interfaz («portal») entre el harness y el motor de inferencia. En lugar de enviar un prompt de texto modificado, el harness envía el <strong>prompt inalterado</strong> junto con una <strong>secuencia binaria de visibilidad</strong>. Los tokens marcados como visibles participan en la atención; los tokens marcados como invisibles quedan enmascarados. El texto del prompt nunca cambia, por lo que el prefix matching nunca se rompe.</p>
+<h3>Interfaz sin estado</h3>
+<p>En el turno <em>t</em>, el harness envía una 3-tupla <em>(H_t, V_t, s_t)</em>:</p>
+<ul class="lista">
+<li><strong>H_t</strong> — la secuencia completa de tokens del prompt (inalterada respecto a turnos anteriores).</li>
+<li><strong>V_t</strong> — una secuencia binaria donde <em>v_j = 1</em> significa que el token <em>x_j</em> es visible y <em>v_j = 0</em> significa que está oculto.</li>
+<li><strong>s_t</strong> — un indicador de conmutación que marca el último índice de token antes de que la sesión cambiara de una primitiva ordinaria a control de visibilidad.</li>
+</ul>
+<p>Las solicitudes que omiten <em>V_t</em> y <em>s_t</em> evitan toda la lógica de visibilidad y se ejecutan en la ruta nativa con sobrecarga cero.</p>
+<h3>Radix tree compartida de dos colores</h3>
+<p>Un diseño ingenuo mantendría un radix tree separado para solicitudes con control de visibilidad. Esto crea sobrecarga y riesgo de «contaminación silenciosa de caché» —una solicitud de poda posterior podría reutilizar accidentalmente un KV cache calculado bajo semánticas enmascaradas. PORTAL utiliza en cambio una única radix tree compartida con dos colores (estándar y controlada por visibilidad). Esto evita ramas adicionales y previene la contaminación entre primitivas manteniendo la interfaz sin estado.</p>
+<h3>Tendiendo un puente entre visibilidad a nivel de token y ejecución paginada</h3>
+<p>Los motores modernos gestionan los KV caches en páginas de tamaño fijo (p. ej., 64 tokens por página). Los límites de visibilidad a nivel de token rara vez se alinean con los límites de página. PORTAL introduce una <strong>tabla <code>view_req_to_token</code> con ámbito de pool</strong> que mapea cada solicitud a sus tokens visibles dentro del pool físico de páginas. Esto permite la ejecución con FlashAttention-3 y CUDA-Graph sin cambiar tamaños de página ni kernels CUDA. El motor conmuta entre el tamaño de página lógico <em>P</em> y el tamaño de página 1 mediante vistas de tensor de copia cero sobre el mismo pool físico de KV-cache.</p>
+<h3>Gestión de caché consciente de la visibilidad</h3>
+<p>PORTAL desacopla el eviction de HBM GPU de la eliminación en el radix tree. Las páginas KV invisibles pueden evictarse desde la HBM GPU escasa hacia DRAM del host sin romper la continuidad del prefijo en el radix tree. Un planificador consciente de la dispersión prioriza solicitudes cuyos tokens visibles ya residen en HBM. Cuando un token oculto se restaura posteriormente, su KV cache se recarga desde DRAM en lugar de recomputarse.</p>
+<h3>Soporte para modelos híbridos y de atención dispersa</h3>
+<p>Para modelos híbridos (p. ej., Qwen3.8 con capas GDN/Mamba), PORTAL aplica la lógica consciente de visibilidad solo a los componentes de atención completa. Los checkpoints de estado recurrente permanecen intactos a lo largo de los prefijos canónicos. Para modelos nativos de atención dispersa (p. ej., Qwen4), PORTAL excluye los tokens invisibles tanto de la selección top-<em>k</em> del indexador como del posterior cómputo de atención dispersa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Configuración de evaluación</h3>
+<ul class="lista">
+<li><strong>Modelos:</strong> Qwen3-Coder-30B-A3B (<button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> de atención completa), Qwen3.8-27B-FP8 (GDN híbrido), Qwen3-Coder-Next (GDN híbrido), Kimi-Linear-48B-A3B (KDA híbrido). Qwen4-35B-A3B-FP8 evaluado por separado para atención dispersa.</li>
+<li><strong>Hardware:</strong> Paralelismo de tensor 4 sobre cuatro GPUs NVIDIA H100 80 GB conectadas por NVLink, 2,0 TiB de DRAM del host, pool fijado HiCache L2 de 24 GB.</li>
+<li><strong>Sistema:</strong> SGLang 0.5.22 con FlashAttention-3, UnifiedRadixCache, HiCache L2 y Decode CUDA Graphs. Tamaño de página física <em>P = 64</em>.</li>
+<li><strong>Benchmarks:</strong> SWE-bench Lite y Verified, τ²-bench, AppWorld, AsyncTool.</li>
+<li><strong>Trazas de serving:</strong> Una traza de repositorio de 1.063 turnos y 94K tokens (56 % de contexto oculto medio) y una traza SWE-bench de 245 turnos y 36K tokens (14 % de contexto oculto medio).</li>
+</ul>
+<h3>Resultados principales</h3>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasa de acierto de caché</td>
+<td>~98 % sostenida</td>
+</tr>
+<tr>
+<td>Reducción de prefill sin caché</td>
+<td>63,3 %–86,0 %</td>
+</tr>
+<tr>
+<td>Aceleración frente a re-prefill</td>
+<td>1,60×–2,45×</td>
+</tr>
+<tr>
+<td>Aceleración frente a AKV</td>
+<td>1,62×–18,12×</td>
+</tr>
+<tr>
+<td>Sobrecarga de TPOT</td>
+<td>&lt;0,6 %</td>
+</tr>
+<tr>
+<td>Tasas de éxito en tareas</td>
+<td>Comparables o superiores a las líneas base</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Variantes de ablación</h3>
+<ul class="lista">
+<li><strong>PORTAL sin Sched</strong> — conserva el prefix matching de dos colores y la ejecución con vista persistente, pero utiliza el planificador longest-prefix nativo de SGLang.</li>
+<li><strong>PORTAL sin Cache</strong> — desactiva la carga dispersa consciente de visibilidad y el eviction de páginas ocultas; conserva el planificador consciente de dispersión.</li>
+<li><strong>PORTAL sin Cache ni Sched</strong> — desactiva tanto la recuperación de caché como la adaptación del planificador; conserva solo el prefix matching de dos colores y la ejecución con vista a nivel de token.</li>
+</ul>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>La comparación con AKV utiliza una configuración restringida: <em>P = 1</em> en memoria solo HBM sin HiCache L2 ni soporte para modelos híbridos. También se evalúan por equidad las configuraciones de PORTAL y re-prefill con <em>P = 1</em> solo HBM.</li>
+<li>El sistema está implementado sobre SGLang; la portabilidad a otros motores no se demuestra.</li>
+<li>Las políticas de gestión de contexto (qué tokens ocultar) son ortogonales a PORTAL —no decide qué podar, solo cómo servir eficientemente la decisión.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>A quién beneficia</h3>
+<p>PORTAL está dirigido a equipos que despliegan agentes LLM multi-turno que necesitan una gestión agresiva de contexto (poda, restauración, compactación) sin sacrificar la eficiencia de serving. Resulta especialmente valioso cuando:</p>
+<ul class="lista">
+<li>Las salidas de herramientas son grandes y con frecuencia quedan obsoletas.</li>
+<li>Las sesiones abarcan cientos de turnos con altos conteos de tokens.</li>
+<li>Se utilizan múltiples políticas de contexto (poda + control de visibilidad) en la misma sesión.</li>
+</ul>
+<h3>Ruta de integración</h3>
+<p>PORTAL está implementado como una extensión de SGLang. La interfaz sin estado <em>(H_t, V_t, s_t)</em> se expone a través de la API HTTP compatible con OpenAI de SGLang. Las solicitudes que omiten los campos de visibilidad se ejecutan en la ruta nativa con sobrecarga cero, lo que hace que la adopción sea incremental.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Configura SGLang con PORTAL.</strong> Clona la rama PORTAL de SGLang e instala las dependencias (PyTorch 2.14.1, CUDA 13.0, sglang-kernel 0.4.9, FlashInfer 0.7.1, Triton 3.8.0). Arranca el servidor con <code>UnifiedRadixCache</code>, HiCache L2 y Decode CUDA Graphs activados en <code>P = 64</code>.</p>
+</li>
+<li>
+<p><strong>Envía una solicitud multi-turno de referencia.</strong> Utiliza la API estándar compatible con OpenAI para enviar una conversación multi-turno. Registra el <button type="button" class="glosario-termino" data-termino="ttft" aria-expanded="false">TTFT</button> y la tasa de acierto de caché desde los logs del servidor.</p>
+</li>
+<li>
+<p><strong>Activa el control de visibilidad.</strong> En un turno posterior, envía el mismo prompt inalterado pero incluye una secuencia binaria <code>V_t</code> que oculte un segmento de tokens (p. ej., una salida antigua de una herramienta). Establece <code>s_t</code> para marcar el punto de conmutación. Observa que el prefix cache se reutiliza completamente —no se produce re-prefill.</p>
+</li>
+<li>
+<p><strong>Compara métricas.</strong> Comprueba que:
+   - La tasa de acierto de caché se mantiene en ~98 % sobre los tokens visibles del prompt.
+   - Los tokens de prefill sin caché disminuyen proporcionalmente al tamaño del segmento oculto.
+   - La sobrecarga de TPOT se mantiene por debajo del 0,6 %.
+   - La calidad de la salida del modelo no se ve afectada (los tokens ocultos están enmascarados en la atención, no eliminados).</p>
+</li>
+<li>
+<p><strong>Prueba la restauración.</strong> En un turno posterior, invierte el bit de visibilidad a 1 para el segmento previamente oculto. Confirma que el KV cache se recarga desde DRAM (no se recomputa) comprobando el desglose de origen de tokens en las métricas del servidor.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingenieria de Contexto</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-delta-softmax-attention-borrado-selectivo-de-claves.html">Delta-Softmax Attention: borrado selectivo de claves con memoria constante para contexto largo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-draftbridge-puente-entre-borradores-neuronales-y-reu.html">DraftBridge: puente entre borradores neuronales y reutilización de contexto para decodificación especulativa</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-11-28-que-los-modelos-gestionen-su-propio-contexto-estado.html">Que los modelos gestionen su propio contexto: estado de la cuestión</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-cokv-aceleracion-de-serving-multi-agente-mediante-pr.html">CoKV: aceleración de serving multi-agente mediante propiedad de páginas KV</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-12-infire-lecciones-de-construir-un-motor-de-inferencia.html">Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-portal-gestion-de-contexto-para-agentes-multi-turno.html"><span>Anterior, edición del 15 de diciembre</span><b>Portal: gestión de contexto para agentes multi-turno sin depender de prefix-cache</b></a>
+      <a class="siguiente" href="2026-12-15-resumen-semanal-de-artefactos-abiertos-kimi-k3-1-pro.html"><span>Siguiente, edición del 15 de diciembre</span><b>Resumen semanal de artefactos abiertos: Kimi K3.1 Pro, Qwen 4 y nuevos modelos ligeros</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

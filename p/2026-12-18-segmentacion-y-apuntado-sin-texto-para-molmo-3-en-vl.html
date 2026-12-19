@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Segmentación y apuntado sin texto para Molmo 3 en vLLM. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="826ff95d406e" data-version="1" data-id="826ff95d406e" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">26</span></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 18 de diciembre de 2026</a><span>Pieza 26 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Segmentación y apuntado sin texto para Molmo 3 en vLLM</h1>
+      <p class="titulo-original" lang="en">Adding segmentation and text-free pointing to vLLM for Molmo 3</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/allenai/molmo3-vllm">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="826ff95d406e" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="826ff95d406e" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="826ff95d406e" data-titulo="Segmentación y apuntado sin texto para Molmo 3 en vLLM" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-segmentacion-y-apuntado-sin-texto-para-molmo-3-en-vl">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>42 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los modelos de visión-lenguaje típicos señalan objetos generando coordenadas de texto literales, como "x=64.2, y=45.2". Este enfoque es torpe e ineficiente. Molmo 3 en cambio usa cabezales de pointing y segmentación basados en atención que seleccionan ubicaciones de la imagen directamente mediante atención por producto escalar, eliminando la necesidad de coordenadas codificadas en texto.</p>
+<p>Molmo 3 sigue una arquitectura VLM estándar que combina un modelo de lenguaje, un vision transformer (ViT) y un conector. El ViT procesa la imagen en features para cada patch de 14x14. El conector agrupa estos en features que cubren patches de 28x28, que se convierten en <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> visuales para el modelo de lenguaje.</p>
+<p>El desafío surge al adaptar Molmo 3 a vLLM, un codebase de inferencia optimizado para LLMs y VLMs. El pipeline de vLLM está reglamentado: cada etapa tiene un rol fijo y un contrato de salida. Los cabezales de pointing y segmentación de Molmo 3 añaden solo unos pocos parámetros extra pero crean dependencias significativas entre pasos que la estructura de vLLM no soporta de forma nativa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Cabezales de pointing y segmentación</h3>
+<p>Molmo 3 construye keys de imagen en tres niveles de granularidad:</p>
+<ul class="lista">
+<li><strong>Patch keys</strong> — una por token visual, representando un patch de 28x28, construida a partir del estado oculto final de ese token.</li>
+<li><strong>Subpatch keys</strong> — construidas a partir de las features del ViT antes del pooling del conector, representando regiones de 14x14.</li>
+<li><strong>Location keys</strong> — 16 regiones dentro de cada subpatch, cada una marcando una región de 3.5x3.5 píxeles, construidas a partir de las features del ViT.</li>
+</ul>
+<p>Se añaden cuatro tokens de grounding al vocabulario: <code>&lt;|PATCH|&gt;</code>, <code>&lt;|SUBPATCH|&gt;</code>, <code>&lt;|LOCATION|&gt;</code> para pointing, y <code>&lt;|MASK|&gt;</code> para segmentación. Cuando el modelo emite un token de pointing, un cabezal de pointing construye un vector query a partir del estado oculto del token y puntúa las keys del nivel de granularidad correspondiente mediante atención por producto escalar. El índice de la key con mayor puntuación se convierte en un location ID. El pointing progresa de grueso a fino: <code>&lt;|PATCH|&gt;</code> → <code>&lt;|SUBPATCH|&gt;</code> → <code>&lt;|LOCATION|&gt;</code>.</p>
+<p>Para la segmentación, el modelo emite <code>&lt;|PATCH|&gt;</code> para generar un punto ancla grueso, y luego <code>&lt;|MASK|&gt;</code> para activar un cabezal de máscara. Este cabezal puntúa queries de patch, subpatch y location contra las mismas keys. Las puntuaciones sumadas producen una máscara de segmentación, que se reescala al tamaño original de la imagen.</p>
+<h3>Canalización paralela a través de vLLM</h3>
+<p>Dado que las etapas del pipeline de vLLM no están diseñadas para compartir estado arbitrario, el port usa varios hacks:</p>
+<p><strong>pre_process</strong> introduce location IDs en la secuencia de tokens añadiendo tokens falsos del tokenizer (p. ej., <code>&lt;|PATCH_591|&gt;</code> codificando un location ID de 591). También reenvía el mapeo de ubicaciones y el tamaño de imagen aguas abajo.</p>
+<p><strong>embed_multimodal</strong> empaqueta el <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embedding</button> de imagen, las features del ViT, el mapeo de ubicaciones y el tamaño de imagen en un único tensor extendido. Dado que vLLM no comprueba el ancho del tensor, este tensor más ancho pasa desapercibido. Como el tensor es bf16 (enteros exactos solo hasta 256), los enteros se dividen en dígitos base-256 almacenados como valores bf16 individuales. Esto funciona bien con el caching por imagen de vLLM.</p>
+<p><strong>embed_input_ids</strong> desempaqueta el tensor extendido y los token IDs extendidos para recuperar los embeddings originales y los location IDs. Almacena los datos canalizados en un campo del modelo, dependiendo de que vLLM llame a <code>forward</code> inmediatamente después.</p>
+<p><strong>forward</strong> ejecuta el LLM y además: construye las image keys, las cachea, incrusta las entradas de tokens de grounding usando location IDs y features del ViT, y rastrea el estado de grounding a través de los pasos de decodificación. Usa el diccionario por-request de vLLM-Omni para almacenar este estado. Los tensores grandes se descargan a CPU por defecto, o se mantienen en GPU mediante <code>MOLMO3_GROUNDING_STORE=kv</code>.</p>
+<p><strong>compute_logits</strong> lee el estado de grounding desde un campo del modelo para enmascarar predicciones de tokens inválidas (p. ej., imponiendo el orden <code>&lt;|PATCH|&gt;</code> → <code>&lt;|SUBPATCH|&gt;</code> → <code>&lt;|LOCATION|&gt;</code>).</p>
+<p><strong>post_process</strong> recibe los location IDs, el mapeo de ubicaciones y el tamaño de imagen a través del campo <code>multimodal_outputs</code> de vLLM-Omni. Decodifica los location IDs en coordenadas de píxeles y redimensiona las máscaras de segmentación.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El port demuestra que Molmo 3 puede ejecutarse dentro de vLLM como un plugin sin bifurcar el codebase. Sin embargo, los hacks introducen varias limitaciones:</p>
+<ul class="lista">
+<li>Los modos de compilación <code>FULL_AND_PIECEWISE</code> y <code>FULL</code> por defecto de vLLM no están soportados debido a conflictos de pre-asignación de memoria con los cabezales de grounding.</li>
+<li>Prefix caching, pipeline parallelism y <button type="button" class="glosario-termino" data-termino="speculative-decoding" aria-expanded="false">speculative decoding</button> no están soportados.</li>
+<li>Beam search no está soportado.</li>
+</ul>
+<p>El autor usó Claude Opus 5.1 a 5.4 para el trabajo de programación y no escribió prácticamente nada del código a mano. El agente a veces afirmó que algo era imposible antes de encontrar soluciones existentes cuando se le pedía mirar implementaciones de otros modelos. También a veces se conformó con soluciones de bajo ajuste y las parcheó iterativamente en lugar de encontrar enfoques más limpios.</p>
+<p>Durante las pruebas de estrés, el port descubrió un bug central de vLLM donde los tokens de imagen podían ser divididos incorrectamente y alimentados en <code>forward</code> en fragmentos. Esto degrada los modelos que usan atención bidireccional sobre tokens de imagen y rompe críticamente la configuración de Molmo 3.</p>
+<p>El autor plantea la preocupación del <strong>lock-in de infraestructura</strong>: cuando la infraestructura de software se optimiza fuertemente para ciertos tipos de modelos, crea un desincentivo para explorar arquitecturas alternativas. Esta presión puede inclinar a la comunidad de investigación hacia un mínimo local en el diseño de modelos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Este trabajo permite que el pointing y la segmentación basados en atención de Molmo 3 se beneficien de la inferencia optimizada de vLLM, incluyendo batching eficiente, KV caching y continuous serving. El enfoque de plugin significa que el modelo puede desplegarse sin mantener un fork separado de vLLM.</p>
+<p>La contribución más amplia es una demostración de cómo extender un pipeline de inferencia rígido con dependencias complejas entre pasos usando canales paralelos, campos del modelo y diccionarios de estado por-request de vLLM-Omni.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Instala el plugin de vLLM</strong> para Molmo 3 desde el repositorio enlazado.</li>
+<li><strong>Lanza un servidor vLLM</strong> con el modelo Molmo 3, asegurándote de usar el modo de compilación estándar (no <code>FULL_AND_PIECEWISE</code> ni <code>FULL</code>).</li>
+<li><strong>Envía una petición de pointing</strong> proporcionando una imagen y un prompt de texto pidiendo al modelo que localice un objeto. Observa que el modelo emite tokens <code>&lt;|PATCH|&gt;</code>, <code>&lt;|SUBPATCH|&gt;</code> y <code>&lt;|LOCATION|&gt;</code> en lugar de coordenadas de texto.</li>
+<li><strong>Envía una petición de segmentación</strong> usando el token <code>&lt;|MASK|&gt;</code> y verifica que la salida incluye una máscara de segmentación redimensionada a las dimensiones originales de la imagen.</li>
+<li><strong>Prueba el formato de entrada JSON</strong> enviando un objeto JSON que contenga objetos de grounding en lugar de texto de tokens extendidos, confirmando que el preprocesador maneja ambos estilos de entrada.</li>
+<li><strong>Comprueba las limitaciones</strong>: intenta prefix caching o beam search para confirmar que no están soportados, y verifica que las conversaciones multi-turno funcionan usando el formato de tokens extendidos para continuidad de contexto.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Viernes, 18 de diciembre de 2026</a>: 35 piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-18.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-sirviendo-deepseek-v4-1-flash-en-atlas-950-superpod.html">Sirviendo DeepSeek-V4.1-Flash en Atlas 950 SuperPoD con vLLM Ascend: benchmarks de decodificación</a> <span class="rotulo">Esta pieza la contradice. Sin revisar.</span></li>
+          <li><a href="2026-12-12-infire-lecciones-de-construir-un-motor-de-inferencia.html">Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-smolswarm-aprender-a-colaborar-mediante-auto-destila.html"><span>Anterior, edición del 18 de diciembre</span><b>SmolSwarm: aprender a colaborar mediante auto-destilación</b></a>
+      <a class="siguiente" href="2026-12-18-github-cli-2-108-tokens-caducables-por-defecto-en-nu.html"><span>Siguiente, edición del 18 de diciembre</span><b>GitHub CLI 2.108: tokens caducables por defecto en nuevos inicios de sesión</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

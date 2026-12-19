@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Depurar un agente de triaje de incidentes multi-paso con Sentry Agent Tracing: reducción del 70,7 % en tokens de retry storm. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 14 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-14" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b3f86e166af6" data-version="1" data-id="b3f86e166af6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">14</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 14 de diciembre de 2026</span><span>Pieza 14 de 25</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Depurar un agente de triaje de incidentes multi-paso con Sentry Agent Tracing: reducción del 70,7 % en tokens de retry storm</h1>
+      <p class="titulo-original" lang="en">Debugging a Multi-Step Incident Triage Agent with Sentry Agent Tracing: Cutting Retry Storm Tokens by 70.7 %</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/mutizumi/debugging-a-multi-step-incident-triage-agent-with-sentry-agent-tracing-cutting-retry-storm-tokens-1578">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="b3f86e166af6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b3f86e166af6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b3f86e166af6" data-titulo="Depurar un agente de triaje de incidentes multi-paso con Sentry Agent Tracing: reducción del 70,7% en tokens de retry storm" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-14-depurar-un-agente-de-triaje-de-incidentes-multi-paso">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>257 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los logs de aplicación tradicionales te dicen que un agente de IA falló, pero casi nunca por qué consumió 5x los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> esperados o se quedó colgado 3.7 segundos antes de responder. En flujos de trabajo SRE en producción, los agentes llaman a múltiples herramientas — sistemas de tickets, almacenes de métricas, búsqueda en runbooks — y cualquiera de ellas puede fallar silenciosamente.</p>
+<p>Tres modos de fallo concretos ilustran la brecha:</p>
+<ul class="lista">
+<li><strong>Tormentas silenciosas de reintentos por parámetro.</strong> Un agente al que se le pide crear un ticket de incidente P1 envía repetidamente la severidad <code>"P1"</code> a una herramienta que solo acepta <code>["SEV1", "SEV2", "SEV3"]</code>. Sin protección de bucle, el agente reintenta cinco veces, inflando los tokens de entrada un 4.86x y desperdiciando 5,062 tokens de reintento — todo para producir cero tickets.</li>
+<li><strong>Timeouts de herramienta enmascarados.</strong> Una consulta a un almacén de métricas expira tras 2,500 ms debido a saturación del pool al 99.4 %. El agente recurre con elegancia a herramientas alternativas y aún devuelve una respuesta plausible. Un monitor de disponibilidad HTTP-200 reporta "saludable", ocultando la degradación.</li>
+<li><strong>Riesgo de filtración de credenciales.</strong> Un shard de telemetría corrupto lanza una excepción estructurada cuyos argumentos de herramienta incluyen un <code>api_key</code> sensible. Capturar payloads crudos a ciegas filtraría secretos al almacenamiento de observabilidad.</li>
+</ul>
+<p>Sin tracing a nivel de span, ninguna de estas causas raíz es visible desde los logs estándar por sí solos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>TriageGuard empareja tres componentes en un único agente Python:</p>
+<h3>Instrumentación dual de Sentry Agent (AgentTracer)</h3>
+<p>Cuando <code>SENTRY_DSN</code> está configurado, AgentTracer transmite transacciones reales, spans hermanos de modelo/herramienta, IDs de conversación, breadcrumbs y excepciones redactadas directamente a Sentry. Cada span se espeja simultáneamente en un <code>LocalSpanCollector</code> determinista, de modo que cualquiera — incluidos pipelines de CI — puede reproducir cada traza, diagnóstico de anomalía y waterfall SVG al 100 % sin conexión.</p>
+<p>Dos detalles de implementación son críticos para agentes CLI/worker:</p>
+<ol class="lista">
+<li><strong>Transacción raíz vs. span suelto.</strong> Llamar a <code>sentry_sdk.start_span()</code> fuera de una petición web activa descarta trazas en scripts worker independientes. TriageGuard abre explícitamente el bloque raíz <code>gen_ai.invoke_agent</code> con <code>sentry_sdk.start_transaction(op="gen_ai.invoke_agent", ...)</code> para que cada ejecución CLI aterrice limpiamente en el Agents Dashboard de Sentry.</li>
+<li><strong>Separación entre spans hermanos de modelo y herramienta.</strong> Cada span <code>gen_ai.chat</code> se cierra antes de lanzar los spans <code>gen_ai.execute_tool</code>. Esto evita que timeouts lentos de herramientas aguas abajo inflen las métricas de latencia del modelo.</li>
+</ol>
+<h3>Cuatro escenarios de modo de fallo en producción con reproducción antes/después</h3>
+<p>El agente ejecuta cinco trazas a través de cuatro escenarios canónicos:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Qué prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 — Triaje <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> saludable</td>
+<td>Flujo de triaje normal multi-herramienta</td>
+</tr>
+<tr>
+<td>S2 — Fallback por timeout de herramienta</td>
+<td>Timeout del almacén aguas abajo con degradación elegante</td>
+</tr>
+<tr>
+<td>S3 — Tormenta de reintentos por parámetro</td>
+<td>Bucle de reintento sin mitigar con hinchazón de tokens</td>
+</tr>
+<tr>
+<td>S3-FIX — Reproducción endurecida</td>
+<td>Mismo ID de conversación tras aplicar correcciones</td>
+</tr>
+<tr>
+<td>S4 — Excepción por shard corrupto</td>
+<td>Error estructurado con redacción de credenciales</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Diagnóstico automatizado de trazas y exportación de waterfall SVG</h3>
+<p>El <code>TraceAnalyzer</code> marca programáticamente cinco tipos de anomalía: <code>TOOL_TIMEOUT</code>, <code>RETRY_STORM</code>, <code>DEAD_LOOP</code>, <code>TOKEN_BLOAT</code> y <code>STRUCTURED_TOOL_EXCEPTION</code>. A continuación renderiza un waterfall Gantt de tema oscuro (<code>results/trace_waterfall.svg</code>) junto con telemetría legible por máquina (<code>results/trace_summary.json</code>).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Resultados agregados del benchmark</h3>
+<p>A lo largo de las 5 trazas, TriageGuard emitió 35 spans (16 llamadas a LLM, 14 llamadas a herramientas, 5 spans raíz del agente), consumió 11,796 tokens con un coste total estimado de USD 0.006499, capturó 8 errores y marcó 5 hallazgos diagnósticos accionables. La tarificación usa las tarifas de referencia de gpt-4.1-mini: USD 0.40 por 1M de tokens de entrada, USD 1.60 por 1M de tokens de salida.</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Resultado</th>
+<th>Latencia total</th>
+<th>Spans</th>
+<th>Tokens</th>
+<th>Coste est.</th>
+<th>Errores</th>
+<th>Hallazgos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 Triaje RAG saludable</td>
+<td>ok</td>
+<td>1,425 ms</td>
+<td>7</td>
+<td>1,894</td>
+<td>USD 0.001089</td>
+<td>0</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>S2 Fallback por timeout de herramienta</td>
+<td>degraded_ok</td>
+<td>3,760 ms</td>
+<td>7</td>
+<td>1,831</td>
+<td>USD 0.001073</td>
+<td>1</td>
+<td>TOOL_TIMEOUT</td>
+</tr>
+<tr>
+<td>S3 Tormenta de reintentos (Antes)</td>
+<td>max_steps_exhausted</td>
+<td>2,525 ms</td>
+<td>11</td>
+<td>5,475</td>
+<td>USD 0.002802</td>
+<td>5</td>
+<td>RETRY_STORM, DEAD_LOOP, TOKEN_BLOAT</td>
+</tr>
+<tr>
+<td>S3-FIX Endurecido (Después)</td>
+<td>ok</td>
+<td>1,130 ms</td>
+<td>6</td>
+<td>1,606</td>
+<td>USD 0.000928</td>
+<td>1</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>S4 Shard corrupto</td>
+<td>escalated_safely</td>
+<td>760 ms</td>
+<td>4</td>
+<td>990</td>
+<td>USD 0.000607</td>
+<td>1</td>
+<td>STRUCTURED_TOOL_EXCEPTION</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Lo que revela el desglose de spans hermanos</h3>
+<ul class="lista">
+<li>En S1, el triaje saludable se completa en 1,425 ms con un 70.5 % del tiempo en razonamiento del LLM (1,005 ms) y un 29.5 % en herramientas (420 ms).</li>
+<li>En S2, la latencia total se dispara 2.64x hasta 3,760 ms, pero la latencia del LLM apenas cambia (1,025 ms). El waterfall aísla un único span <code>gen_ai.execute_tool</code> (<code>query_metrics_db</code>, estado <code>deadline_exceeded</code>, 2,500 ms) que representa el 66.5 % de la latencia de extremo a extremo.</li>
+<li>En S3, el tiempo de herramienta es mínimo (275 ms en 5 rechazos rápidos), pero la latencia del LLM se duplica hasta 2,250 ms y el consumo de tokens explota hasta 5,475 tokens — el 46.4 % de toda la suite de 5 trazas.</li>
+</ul>
+<h3>Antes vs. después de la remediación en S3</h3>
+<p>Se aplicaron tres correcciones dirigidas sin cambiar el prompt del usuario:</p>
+<ol class="lista">
+<li><strong>Indicios de esquema de herramienta accionables.</strong> <code>ToolValidationError</code> ahora devuelve el contrato enum permitido, permitiendo auto-reparación del LLM en un solo turno en el intento 2.</li>
+<li><strong>Poda de contexto con ventana deslizante.</strong> Limita el historial retenido para que los turnos de reintento no puedan provocar hinchazón cuadrática del prompt.</li>
+<li><strong>Cortacircuitos de fallos consecutivos.</strong> Limita los fallos consecutivos de validación de herramienta a 2, protegiendo los presupuestos de producción incluso cuando las APIs externas se niegan a devolver mensajes de error útiles.</li>
+</ol>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Antes (S3)</th>
+<th>Después (S3-FIX)</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resultado</td>
+<td>max_steps_exhausted</td>
+<td>ok (ticket INC-4092 abierto)</td>
+<td>Resuelto</td>
+</tr>
+<tr>
+<td>Tokens totales</td>
+<td>5,475</td>
+<td>1,606</td>
+<td>−70.7 %</td>
+</tr>
+<tr>
+<td>Coste estimado</td>
+<td>USD 0.002802</td>
+<td>USD 0.000928</td>
+<td>−66.9 %</td>
+</tr>
+<tr>
+<td>Latencia total</td>
+<td>2,525 ms</td>
+<td>1,130 ms</td>
+<td>−55.2 %</td>
+</tr>
+<tr>
+<td>Llamadas a herramienta fallidas</td>
+<td>5</td>
+<td>1 (auto-reparado en intento 2)</td>
+<td>−80.0 %</td>
+</tr>
+<tr>
+<td>Hallazgos diagnósticos</td>
+<td>3 activos</td>
+<td>0</td>
+<td>100 % despejados</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Letra pequeña y advertencias</h3>
+<ul class="lista">
+<li>Todas las mediciones provienen de una reproducción offline determinista (<code>python run_demo.py</code>), no de tráfico real de producción.</li>
+<li>Las estimaciones de coste usan la tarificación de referencia de gpt-4.1-mini y pueden no reflejar la facturación real.</li>
+<li>El agente es compatible con las APIs de sentry-sdk 2.x y 3.x, pero la verificación en la nube en vivo se realizó con sentry-sdk 3.1.0 sobre Python 3.12.</li>
+<li>La redacción de credenciales usa limpieza recursiva de claves y patrones (<code>redact_sensitive</code>) antes de adjuntar campos de entrada de herramienta o extra de excepción. Tanto la redacción en el lado del cliente (<code>[REDACTED]</code>) como el filtrado en el servidor de Sentry (<code>[Filtered]</code>) protegen los valores sensibles.</li>
+<li>15 pruebas pytest aplican invariantes padre-hijo de spans, atributos <code>gen_ai.*</code>, precisión de detección de anomalías, salidas deterministas y geometría no superpuesta del waterfall SVG.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>TriageGuard sirve como implementación de referencia para cualquiera que construya agentes de IA que necesiten observabilidad de grado productivo. Demuestra cómo las convenciones semánticas OpenTelemetry GenAI (<code>gen_ai.invoke_agent</code>, <code>gen_ai.chat</code>, <code>gen_ai.execute_tool</code>, <code>gen_ai.conversation.id</code>) se mapean a diagnóstico real de fallos. La arquitectura dual — streaming en vivo a Sentry más reproducción offline determinista — lo hace adecuado tanto para iteración en desarrollo como para pruebas de regresión en CI.</p>
+<p>Casos de uso clave incluyen:</p>
+<ul class="lista">
+<li><strong>Depurar fallos de agentes</strong> aislando qué span (modelo vs. herramienta) causó picos de latencia o hinchazón de tokens.</li>
+<li><strong>Validar estrategias de remediación</strong> reproduciendo el mismo ID de conversación antes y después de las correcciones.</li>
+<li><strong>Proteger credenciales</strong> en pipelines de observabilidad mediante redacción estructurada.</li>
+<li><strong>Agrupar ejecuciones relacionadas</strong> a través de la vista Conversations de Sentry para comparar ejecuciones base y endurecidas lado a lado.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Clona el repositorio</strong> desde <code>mutizumi-netizen/triageguard-sentry-agent</code> en GitHub.</li>
+<li><strong>Ejecuta el benchmark offline</strong> con <code>python run_demo.py</code>. Se completa en menos de 1 segundo y genera <code>results/trace_summary.json</code> y <code>results/trace_waterfall.svg</code> sin ninguna dependencia externa.</li>
+<li><strong>Ejecuta la suite de pruebas</strong> con <code>python -m pytest -v</code> para verificar que las 15 comprobaciones automatizadas pasan, cubriendo invariantes de spans, detección de anomalías y geometría SVG.</li>
+<li><strong>Inspecciona el waterfall.</strong> Abre <code>results/trace_waterfall.svg</code> para ver el desglose estilo Gantt de los 35 spans a lo largo de 5 trazas. Busca la escalera de tormenta de reintentos de S3 y el aislamiento del timeout de S2.</li>
+<li><strong>Opcionalmente transmite a Sentry Cloud.</strong> Instala <code>sentry-sdk&gt;=2.30.0</code>, configura <code>SENTRY_DSN</code> y ejecuta <code>python run_demo.py --wall-clock</code>. Las 5 trazas raíz <code>gen_ai.invoke_agent</code>, los 35 spans y las 8 excepciones estructuradas aparecerán en el Agents Dashboard y la vista Conversations de Sentry.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y Flujos IA</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-14.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-dos-modelos-de-3b-como-becarios-del-foro-sentry-eval.html">Dos modelos de 3B como becarios del foro: Sentry evaluó su rendimiento</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-trazar-una-decision-de-agente-hasta-dos-eventos-inde.html">Trazar una decisión de agente hasta dos eventos independientes con OpenTelemetry</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-18-depurando-un-agente-on-call-sentry-agent-tracing-det.html">Depurando un agente on-call: Sentry Agent Tracing detectó una explosión de tokens del 99 % y un bucle de reintentos silencioso</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-probe-40-ataques-de-inyeccion-de-prompts-en-mi-agent.html">Probé 40 ataques de inyección de prompts en mi agente SRE de AWS: 12 funcionaron, luego los corregí</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-14-100-http-200-ok-0-exito-de-tarea-detectando-bucles-s.html">100 % HTTP 200 OK, 0 % éxito de tarea: detectando bucles silenciosos de retry MCP con Sentry Agent Tracing</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-100-http-200-ok-0-exito-de-tarea-detectando-bucles-s.html">100 % HTTP 200 OK, 0 % éxito de tarea: detectando bucles silenciosos de retry MCP con Sentry Agent Tracing</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-12-trazar-un-curso-de-cuatro-agentes-adk-en-cloud-run-c.html">Trazar un curso de cuatro agentes ADK en Cloud Run con Sentry</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-14-cuanto-ayudan-las-herramientas-estructurales-a-agent.html"><span>Anterior, edición del 14 de diciembre</span><b>¿Cuánto ayudan las herramientas estructurales a agentes de código pequeños? Estudio con placebo a escala</b></a>
+      <a class="siguiente" href="2026-12-14-framework-camel-infraestructura-integral-para-escala.html"><span>Siguiente, edición del 14 de diciembre</span><b>Framework CAMEL: Infraestructura integral para escalar sistemas multi-agente</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

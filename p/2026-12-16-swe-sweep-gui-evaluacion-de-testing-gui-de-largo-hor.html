@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SWE-sweep-GUI: evaluación de testing GUI de largo horizonte para agentes de código. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="71dad22d7a49" data-version="1" data-id="71dad22d7a49" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">26</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 26 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">SWE-sweep-GUI: evaluación de testing GUI de largo horizonte para agentes de código</h1>
+      <p class="titulo-original" lang="en">SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.23840v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="71dad22d7a49" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="71dad22d7a49" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="71dad22d7a49" data-titulo="SWE-sweep-GUI: evaluación de testing GUI de largo horizonte para agentes de código" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-swe-sweep-gui-evaluacion-de-testing-gui-de-largo-hor">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>547 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Agentes de coding como Codex y Claude Code pueden corregir bugs y completar tareas de escritorio, pero las evaluaciones existentes especifican siempre el objetivo y el criterio de éxito de antemano. El testing real de software es fundamentalmente diferente. Un tester enfrenta un software que parece funcionar con normalidad y debe decidir por sí mismo qué probar, cómo probarlo y si los resultados son anómalos.</p>
+<p>Este problema plantea tres desafíos distintos:</p>
+<ul class="lista">
+<li><strong>Exploración abierta de horizonte largo.</strong> El software de escritorio maduro ofrece una amplia variedad de funcionalidades y un enorme espacio de combinaciones de estados. Con el máximo esfuerzo de razonamiento, la duración mediana de una sesión de prueba única es de 5.4 horas, con unas 460 llamadas a herramientas.</li>
+<li><strong>Construcción de condiciones de activación a través de la GUI.</strong> Los bugs reales a menudo dependen de entradas específicas, secuencias de operaciones y estados históricos. Aproximadamente un tercio de los bugs recopilados requieren rastrear el estado a través de los pasos, aproximadamente una cuarta parte requieren control preciso de la GUI y otra cuarta parte requieren interpretar salida visual o auditiva.</li>
+<li><strong>Juicio de anomalías sin código fuente.</strong> Los bugs funcionales a menudo se manifiestan como resultados incorrectos con aspecto plausible en lugar de crashes. Un estudio en Android encontró que el 66.7 % de los bugs funcionales solo pueden reconocerse con conocimiento específico de la aplicación.</li>
+</ul>
+<p>Los benchmarks existentes no cubren todos estos desafíos simultáneamente. Los benchmarks a nivel de código permiten a los agentes leer el código fuente directamente. Los benchmarks de testing GUI utilizan bien aplicaciones generadas bien tareas de navegación que predeterminan qué probar. Los benchmarks de escritorio evalúan la finalización de tareas en lugar del descubrimiento de bugs.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>SWE-sweep-GUI evalúa la capacidad de un agente para realizar testing autónomo de horizonte largo sobre software GUI de escritorio real. El agente asume el rol de un tester.</p>
+<p><strong>Configuración de la tarea.</strong> Cada tarea proporciona al agente cuatro entradas: el software bajo prueba, su manual de usuario, el conjunto de herramientas disponibles y un presupuesto de prueba de hasta 6 horas. El agente no tiene acceso a la red y no puede leer el código fuente del software ni analizarlo mediante decompilación. Debe diseñar y ejecutar pruebas de forma autónoma, decidir cuándo parar y enviar un informe de bug.</p>
+<p><strong>Construcción del benchmark.</strong> El pipeline se desarrolla en cinco etapas:</p>
+<ol class="lista">
+<li><strong>Selección de software.</strong> Se recopila software GUI de código abierto de cuatro dominios desde GitHub. Tras la compilación y validación, se retienen 110 aplicaciones en ingeniería y computación científica, gráficos y multimedia, oficina y documentos, y gestión de sistemas y datos. 22 de ellas tienen más de 10,000 estrellas en GitHub.</li>
+<li><strong>Selección de versión.</strong> Se estima el ciclo de vida de cada bug. Se selecciona la instantánea con la mayor coexistencia de bugs conocidos, y el commit se fija y se empareja con el manual correspondiente.</li>
+<li><strong>Recopilación de bugs candidatos.</strong> Los bugs se recopilan de issues, pull requests e historiales de commits, y luego se filtran.</li>
+<li><strong>Reproducción y confirmación.</strong> Los bugs candidatos se someten a pruebas de reproducción, registrando los resultados observados, las condiciones de reproducción y las restricciones de repetibilidad. Esto produce 2,312 bugs de referencia.</li>
+<li><strong>Empaquetado de la tarea.</strong> Cada aplicación se empaqueta como una máquina virtual aislada. Los informes de referencia, el código fuente y los registros de correcciones son invisibles para el agente.</li>
+</ol>
+<p><strong>Evaluación.</strong> Un juez LLM compara el informe de bugs del agente con los bugs de referencia uno a uno y calcula la fracción de bugs de referencia descubiertos. La métrica principal es la tasa de descubrimiento: el número de bugs de referencia emparejados dividido por el total de 2,312.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>El rendimiento general es bajo.</strong> A través de 21 configuraciones de 11 modelos frontier, el sistema con mejor rendimiento (GPT-6.2-Astra con esfuerzo de razonamiento máximo) descubre solo el 13.06 % de los bugs de referencia. La mayoría de los modelos encuentran menos del 5 %. Incluso combinando las 21 configuraciones solo se cubre aproximadamente el 22 % de los bugs de referencia; el restante casi 80 % nunca es encontrado por ningún sistema.</p>
+<p><strong>El esfuerzo de razonamiento importa, pero la duración por sí sola no explica el rendimiento.</strong> Para los cinco modelos evaluados con múltiples niveles de esfuerzo de razonamiento, la tasa de descubrimiento aumenta monótonamente de bajo a alto a máximo. Sin embargo, GPT-6.2-Astra alcanza la tasa de descubrimiento más alta con una duración mediana de solo 2.4 horas y unas 320 llamadas a herramientas, mientras que otros modelos operan durante 5.4 horas con 570–660 llamadas a herramientas y sin embargo solo alcanzan el 2.6 %–3.6 %. Lo que determina el rendimiento es lo que el agente elige probar y cómo construye las pruebas.</p>
+<p><strong>Los sistemas líderes son complementarios.</strong> Los tres sistemas principales encuentran 244 bugs de referencia de media, más de cuatro veces la media de los ocho modelos restantes. Más allá de los 302 bugs encontrados por GPT-6.2-Astra, GPT-6.2-Sol aporta 82 adicionales y Claude Opus 5.5 otros 48.</p>
+<p><strong>El experimento diagnóstico revela el cuello de botella.</strong> Sobre 24 bugs objetivo con información proporcionada de forma incremental:</p>
+<ul class="lista">
+<li>Condición por defecto (sin pistas): tasa de descubrimiento baja.</li>
+<li>Revelando el área funcional a probar: la tasa de descubrimiento sube solo al 25 %.</li>
+<li>Proporcionando el escenario concreto de activación: la tasa de descubrimiento alcanza el 92 %.</li>
+</ul>
+<p>Esto muestra que el principal cuello de botella reside en diseñar escenarios de prueba que expongan bugs. Los agentes también son notablemente débiles en control de la GUI y en percepción visual y auditiva.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>SWE-sweep-GUI está diseñado para servir como base para avanzar los agentes de testing de "ejecutar pruebas" a "diseñar pruebas". Apunta a la brecha entre la corrección de bugs (donde el objetivo está dado) y el testing autónomo (donde el agente debe decidir qué probar y cómo).</p>
+<p>El benchmark está destinado a:</p>
+<ul class="lista">
+<li>Evaluar las capacidades de testing autónomo de horizonte largo de los agentes sobre software real.</li>
+<li>Diagnosticar debilidades específicas en control de la GUI, percepción visual y diseño de escenarios de prueba.</li>
+<li>Comparar estrategias de agente complementarias para el descubrimiento combinado de bugs.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Obtén el benchmark.</strong> Accede al repositorio de SWE-sweep-GUI y descarga la máquina virtual aislada de una aplicación objetivo (por ejemplo, una de las 110 aplicaciones incluidas como Godot Engine o KeePassXC).</li>
+<li><strong>Configura el entorno del agente.</strong> Configura tu agente de coding con acceso a la GUI, terminal y scripts. Asegúrate de que no haya acceso a la red ni visibilidad del código fuente. Proporciona únicamente el manual de usuario.</li>
+<li><strong>Ejecuta una sesión de prueba corta.</strong> Dale al agente un presupuesto de 15 minutos sobre una única aplicación. Instrúyele que explore el software, intente operaciones y envíe cualquier bug sospechado como informe.</li>
+<li><strong>Compara contra los bugs de referencia.</strong> Utiliza el protocolo del juez LLM para comparar el informe del agente con los bugs de referencia conocidos de esa aplicación. Calcula la tasa de descubrimiento para ese subconjunto.</li>
+<li><strong>Analiza el modo de fallo.</strong> Comprueba si el agente no exploró el área funcional correcta, no construyó el escenario de activación o no reconoció la anomalía. Esto refleja el enfoque de información incremental del experimento diagnóstico.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html">El estado de la evaluación de IA: modelos, agentes, productos e IA física</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-23-como-construir-y-mantener-una-evaluacion-agentica.html">Cómo construir y mantener una evaluación agéntica</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-swe-sessionsift-extraer-tareas-de-agente-a-partir-de.html">SWE-SessionSift: extraer tareas de agente a partir de sesiones reales de desarrollo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-pull-request-artifacts-are-now-in-public-preview.html"><span>Anterior, edición del 16 de diciembre</span><b>Pull request artifacts are now in public preview</b></a>
+      <a class="siguiente" href="2026-12-16-nuestro-clasificador-de-ia-detectaba-cada-operador-m.html"><span>Siguiente, edición del 16 de diciembre</span><b>Nuestro clasificador de IA detectaba cada operador malicioso… y también a cada operador honesto</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

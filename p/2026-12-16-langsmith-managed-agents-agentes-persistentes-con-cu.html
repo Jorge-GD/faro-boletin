@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="ab2461e977ac" data-version="1" data-id="ab2461e977ac" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">35</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 35 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo</h1>
+      <p class="titulo-original" lang="en">Build persistent agents with LangSmith Managed Agents</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/langsmith-managed-agents">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="ab2461e977ac" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="ab2461e977ac" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="ab2461e977ac" data-titulo="LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-langsmith-managed-agents-agentes-persistentes-con-cu">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cero cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las organizaciones necesitan cada vez más agentes de IA que vayan más allá de la completación de tareas de un solo turno. Estos agentes deben perseguir objetivos durante períodos largos, sobrevivir a interrupciones, aprender del trabajo previo e interactuar a través de múltiples canales como Slack y Gmail. Construir tales <strong>agentes persistentes</strong> desde cero requiere una infraestructura significativa de <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> y runtime: ejecución duradera, recuperación ante fallos, ámbito de memoria, autenticación, programación y controles de gobernanza.</p>
+<p>Los equipos en industrias reguladas enfrentan restricciones adicionales sobre residencia de datos, privacidad y auditabilidad. Sin infraestructura gestionada, cada capacidad —programaciones, adaptadores de canal, memoria, controles de egreso— suele implicar levantar y operar un servicio separado. Esto genera meses de sobrecarga de ingeniería antes de que un agente aporte cualquier valor al negocio.</p>
+<p>LangChain mismo utiliza agentes persistentes internamente. Su GTM Agent vigila nuevos leads, responde, envía briefings diarios y redacta correos salientes. Su agente de ingeniería, Robin, redacta y revisa pull requests. Su LangSmith Engine revisa traces y recomienda mejoras hacia objetivos definidos por el usuario.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>LangSmith Managed Agents combina dos componentes centrales:</p>
+<ul class="lista">
+<li><strong>Deep Agents</strong>: Un harness de agentes diseñado específicamente para tareas de larga duración orientadas a objetivos.</li>
+<li><strong>LangSmith Agent Server</strong>: Una capa de runtime que proporciona memoria, programaciones y autenticación.</li>
+</ul>
+<p>La plataforma se organiza en torno a cuatro propiedades que definen un agente persistente:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Orientado a objetivos</strong></td>
+<td>Trabaja hacia resultados objetivo, no hacia tareas individuales.</td>
+</tr>
+<tr>
+<td><strong>Siempre activo</strong></td>
+<td>Opera durante períodos largos a través de interrupciones y tiempos de espera de aprobación.</td>
+</tr>
+<tr>
+<td><strong>Autoaprendizaje</strong></td>
+<td>Mejora a partir del trabajo previo y la retroalimentación del usuario mediante memoria y "dreaming".</td>
+</tr>
+<tr>
+<td><strong>Multiusuario y multicanal</strong></td>
+<td>Interactúa con múltiples usuarios simultáneamente a través de canales.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Capacidades de infraestructura</h3>
+<p>Managed Agents proporciona la siguiente infraestructura integrada:</p>
+<ul class="lista">
+<li><strong>Ejecución y estado duraderos</strong> con recuperación ante fallos, escalado a cero en inactividad y redirección en tiempo de ejecución.</li>
+<li><strong>Sandboxes aislados</strong> y <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> asíncronos para la persecución de objetivos.</li>
+<li><strong>Hilos duraderos con interrupciones humanas</strong> para flujos de aprobación.</li>
+<li><strong>Memoria con ámbito por usuario y por agente</strong>, más un mecanismo de "dreaming" para aprender del trabajo previo.</li>
+<li><strong>Programaciones y disparadores</strong> aprovisionados añadiendo un archivo a una carpeta <code>schedules</code>.</li>
+<li><strong>Adaptadores de canal y webhooks</strong> para Slack, Gmail, Outlook e integraciones personalizadas.</li>
+<li><strong>Autenticación y memoria a nivel de usuario</strong> para interacciones multiusuario.</li>
+</ul>
+<h3>Gobernanza</h3>
+<p>La gobernanza se incluye de forma predeterminada. Los controles incluyen pasarelas de modelos y herramientas, controles de egreso, interruptores de apagado, registros de auditoría y un registro centralizado de agentes. Una lista de permitidos de egreso restringe a qué hosts puede acceder un sandbox, aplicado en tiempo de ejecución en lugar de a través de las instrucciones del agente.</p>
+<h3>Flujo de construcción</h3>
+<p>El producto admite tres caminos desde el prototipo hasta producción:</p>
+<ol class="lista">
+<li><strong>Prototipar en Studio</strong>: Describa un agente en lenguaje natural. LangSmith redacta su configuración—instrucciones, modelo, conexiones y canales. Despliegue de inmediato y pruebe en LangSmith, Slack o correo electrónico.</li>
+<li><strong>Exportar a código</strong>: Exporte un agente construido en Studio a un proyecto de Python o TypeScript. La exportación conserva la configuración existente para que los ingenieros puedan añadir herramientas, middleware y canales personalizados sin reconstruir desde cero.</li>
+<li><strong>Código completo con CLI</strong>: Defina el agente como un proyecto y despliegue con la CLI <code>mda</code>. El comportamiento del agente reside en archivos planos—un <code>instructions.md</code> y una carpeta <code>skills/</code>—versionados en Context Hub al desplegar. Los no ingenieros pueden editar habilidades o instrucciones en Context Hub sin necesidad de un nuevo despliegue de código.</li>
+</ol>
+<h3>Opciones de despliegue</h3>
+<p>Managed Agents puede ejecutarse en:</p>
+<ul class="lista">
+<li><strong>LangSmith Cloud</strong> (totalmente gestionado, la vía más rápida a producción).</li>
+<li><strong>BYOC</strong> (bring-your-own-cloud, para requisitos de red privada y residencia de datos).</li>
+<li><strong>Instancias LangSmith self-hosted</strong> (control total sobre dónde se ejecutan los agentes, dónde se almacenan los traces y cómo se gestionan los secretos).</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Se trata de un lanzamiento de producto, no de un artículo de investigación. No se proporcionan benchmarks, resultados de evaluación ni datos comparativos de rendimiento en el anuncio.</p>
+<p><strong>Lo que se demuestra mediante casos de uso internos:</strong></p>
+<ul class="lista">
+<li>El GTM Agent de LangChain gestiona de forma autónoma la respuesta a leads, briefings diarios y redacción de correos salientes.</li>
+<li>Robin (agente de ingeniería) redacta y revisa pull requests de forma continua.</li>
+<li>LangSmith Engine revisa traces y recomienda mejoras para los agentes.</li>
+</ul>
+<p><strong>Letra pequeña y advertencias:</strong></p>
+<ul class="lista">
+<li>La capacidad de "dreaming" (aprender del trabajo previo) está descrita pero no detallada técnicamente.</li>
+<li>El acceso gratuito a LangSmith Plus se ofrece a <strong>nuevos suscriptores hasta finales de 2026</strong>.</li>
+<li>El producto funciona con <strong>cualquier proveedor de modelos</strong>, pero no se indican recomendaciones ni limitaciones específicas de modelos.</li>
+<li>Se mencionan barreras entre las ediciones en Context Hub y las ediciones en control de fuentes para prevenir conflictos, pero el mecanismo no se detalla.</li>
+<li>No se divulgan detalles de precios más allá de la promoción del nivel gratuito.</li>
+<li>No se proporcionan métricas de latencia, rendimiento ni coste por agente.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p><strong>Usuarios objetivo:</strong></p>
+<ul class="lista">
+<li>Equipos de ingeniería que construyen agentes persistentes internos (ventas, ingeniería, gestión de proyectos).</li>
+<li>Empresas en industrias reguladas que necesitan residencia de datos y controles de gobernanza.</li>
+<li>Equipos que quieren prototipar agentes rápidamente sin construir infraestructura de runtime.</li>
+</ul>
+<p><strong>Casos de uso clave:</strong></p>
+<ul class="lista">
+<li>Automatización de ventas (seguimiento de leads, correo saliente, briefings diarios).</li>
+<li>Flujos de ingeniería (revisión de PRs, asistencia de código).</li>
+<li>Gestión de proyectos (seguimiento de bloqueos, actualizaciones semanales de estado vía Slack).</li>
+<li>Ingeniería de agentes (revisión de traces, recomendaciones de mejora).</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Regístrate en LangSmith</strong> y accede a LangSmith Studio.</li>
+<li><strong>Describe un agente en lenguaje natural.</strong> Por ejemplo: "Haz seguimiento de nuestro proyecto en Linear. Cada semana, lee el tablero del proyecto y alerta al equipo en Slack sobre lo que se lanzó, lo que está bloqueado y quién es responsable."</li>
+<li><strong>Revisa la configuración generada.</strong> LangSmith redacta instrucciones, selecciona un modelo y sugiere conexiones y canales.</li>
+<li><strong>Guarda y despliega.</strong> El agente se activa de inmediato.</li>
+<li><strong>Pruébalo.</strong> Interactúa mediante la interfaz de LangSmith, Slack o correo electrónico (Gmail/Outlook). Cada ejecución se registra automáticamente como trace.</li>
+<li><strong>Itera.</strong> Vuelve a la configuración del agente para cambiar instrucciones o conexiones en cualquier momento.</li>
+<li><strong>Exporta a código</strong> si necesitas herramientas o middleware personalizados. El proyecto exportado conserva tu configuración de Studio como punto de partida.</li>
+</ol>
+<p><strong>Para explorar la gobernanza:</strong> Configura una lista de permitidos de egreso para restringir a qué hosts puede acceder el sandbox del agente. Esto se aplica en tiempo de ejecución, independientemente de las instrucciones del agente.</p>
+<p><strong>Para explorar la flexibilidad de despliegue:</strong> Evalúa si LangSmith Cloud, BYOC o self-hosted se ajusta mejor a tus requisitos de residencia de datos y seguridad.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y Orquestacion</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de Agentes</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-16.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-construir-agentes-persistentes-white-paper-de-langch.html">Construir agentes persistentes (white paper de LangChain)</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-como-reconstruimos-langsmith-chat-como-agente-persis.html">Cómo reconstruimos LangSmith Chat como agente persistente con memoria y herramientas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-el-runtime-detras-de-agentes-de-produccion-ejecucion.html">El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-phonon-se-reduce-tres-modelos-open-source-de-texto-a.html"><span>Anterior, edición del 16 de diciembre</span><b>Phonon se reduce: tres modelos open-source de texto a voz de 12 a 22 MB</b></a>
+      <a class="siguiente" href="2026-12-16-como-meesho-usa-ia-para-aprobar-pull-requests-de-baj.html"><span>Siguiente, edición del 16 de diciembre</span><b>Cómo Meesho usa IA para aprobar pull requests de bajo riesgo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

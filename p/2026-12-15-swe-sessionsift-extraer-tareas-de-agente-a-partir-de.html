@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SWE-SessionSift: extraer tareas de agente a partir de sesiones reales de desarrollo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="db73d17468a4" data-version="1" data-id="db73d17468a4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">32</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 32 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">SWE-SessionSift: extraer tareas de agente a partir de sesiones reales de desarrollo</h1>
+      <p class="titulo-original" lang="en">SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.20146v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="db73d17468a4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="db73d17468a4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="db73d17468a4" data-titulo="SWE-SessionSift: extraer tareas de agente a partir de sesiones reales de desarrollo" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-swe-sessionsift-extraer-tareas-de-agente-a-partir-de">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>613 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los desarrolladores usan agentes de codificación para mucho más que escribir parches. Les piden que expliquen código desconocido, depuren fallos, revisen cambios y sugieran soluciones. Los autores agrupan estas solicitudes en dos tipos:</p>
+<ul class="lista">
+<li><strong>Tareas de modificación</strong> cambian código, configuración o documentación mantenida.</li>
+<li><strong>Tareas analíticas</strong> proporcionan explicaciones, diagnósticos, revisiones, planes o resultados de consultas.</li>
+</ul>
+<p>En sesiones de 23 repositorios internos de producto de Microsoft, dos tercios de las solicitudes son tareas analíticas. Estas tareas dependen de evidencia y contexto que ningún repositorio público contiene — dependencias de servicios internos, registros de tiempo de ejecución, propiedad y permisos.</p>
+<p>Los benchmarks existentes capturan solo fragmentos de este trabajo. Evalúan cambios de código con tests, un solo tipo de tarea analítica, o un único modo de interacción. Ninguno combina ambos tipos de tarea, presentación de un solo turno y multi-turno, y fuentes industriales.</p>
+<p>Una complicación adicional es el factor temporal. Los desarrolladores rara vez declaran todos los requisitos en el primer mensaje. Refinan las solicitudes y reaccionan a respuestas intermedias durante una sesión. Un benchmark que concentra todos los detalles al inicio sobreestima el rendimiento de los agentes en trabajo interactivo.</p>
+<p>Construir casos de evaluación a partir de sesiones reales plantea tres desafíos:</p>
+<ol class="lista">
+<li><strong>Intención.</strong> Una sesión puede contener varios objetivos, y los mensajes posteriores pueden revisar requisitos anteriores. La construcción debe decidir qué mensajes pertenecen a una misma solicitud.</li>
+<li><strong>Aceptación.</strong> Las tareas de modificación necesitan verificaciones de comportamiento y regresión. Las tareas analíticas necesitan evidencia procedente del código, tests, especificaciones o registros de tiempo de ejecución para cada hecho y conclusión.</li>
+<li><strong>Temporalidad.</strong> La retroalimentación que llegó tarde en la sesión debe alcanzar al agente solo en el paso correspondiente. De lo contrario, la solicitud inicial contendría ya respuestas posteriores e indicaciones correctivas.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>SWE-SessionSift convierte una sesión histórica en un caso de evaluación en tres etapas. El diseño sigue cinco requisitos: intención fiel, temporalidad preservada, aceptación fundamentada, aislamiento ejecutable y privacidad.</p>
+<h3>Etapa A — Recuperación de la intención</h3>
+<p>El pipeline identifica una solicitud del desarrollador dentro de la sesión, recopila los mensajes que definen sus requisitos y escribe la consulta de la tarea. Cuando todos los requisitos se conocen al inicio, la consulta es una solicitud de un solo turno. De lo contrario, consta de una solicitud inicial y una <strong>política de usuario</strong> que libera información posterior cuando el agente alcanza el paso correspondiente. Cada requisito se marca con el turno de la conversación en el que apareció.</p>
+<h3>Etapa B — Fundamentación de la aceptación y congelación del caso</h3>
+<p>Los criterios de aceptación se fundamentan en el código, los tests y los registros de tiempo de ejecución del propio proyecto. Para tareas de modificación, el pipeline genera tests. Para tareas analíticas, genera afirmaciones respaldadas por evidencia. Cada afirmación de aceptación se rastrea hasta un requisito registrado y hasta la evidencia de origen. El caso se congela entonces en un espacio de trabajo reproducible. El material interno se limita al repositorio objetivo y se anonimiza allí donde se reproduce.</p>
+<h3>Etapa C — Evaluación</h3>
+<p>Un agente se ejecuta dentro del espacio de trabajo del caso congelado. Recibe la consulta del caso como primer mensaje. En un caso multi-turno, la política de usuario responde a los mensajes del agente y libera información cuando el agente la solicita. La ejecución termina cuando el agente envía su parche o respuesta, o cuando se agota el presupuesto. Una ejecución se considera completada cuando todas las afirmaciones obligatorias aplicables pasan.</p>
+<h3>Representación del caso</h3>
+<p>Cada caso se representa como una tupla <strong>(q, X, π, A, V)</strong>:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Componente</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>q</strong></td>
+<td>Consulta inicial</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>Entradas versionadas (repositorio, registros de tiempo de ejecución)</td>
+</tr>
+<tr>
+<td><strong>π</strong></td>
+<td>Política de usuario que decide qué información liberar y cuándo</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>Conjunto de afirmaciones de aceptación</td>
+</tr>
+<tr>
+<td><strong>V</strong></td>
+<td>Procedimiento de verificación para cada afirmación</td>
+</tr>
+</tbody>
+</table></div>
+<p>El tipo de tarea determina A y V. El modo de interacción determina q y π. Un caso de un solo turno tiene una política vacía.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Rendimiento de la construcción</h3>
+<p>A partir de 12,660 sesiones (2,184 de producto interno y 10,476 de código abierto), SWE-SessionSift construye SiftBench con 6,713 casos listos para ejecución en diez categorías. Esto representa aproximadamente un caso por cada dos sesiones — el mayor rendimiento entre pipelines de construcción comparables.</p>
+<h3>Evaluación de agentes (RQ2)</h3>
+<p>Cuatro configuraciones de agente fueron evaluadas sobre una cohorte muestreada aleatoriamente de 1,560 casos listos para ejecución (360 de producto interno, 1,200 de código abierto):</p>
+<ul class="lista">
+<li>Codex CLI con GPT-6.1-sol</li>
+<li>Codex CLI con GPT-5.6-luna</li>
+<li>Copilot CLI con GPT-6-astra</li>
+<li>Grok CLI con Grok 4.7</li>
+</ul>
+<p>Todas las configuraciones recibieron las mismas entradas, permisos, criterios de aceptación y un presupuesto de 128k <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>.</p>
+<p><strong>Hallazgo clave:</strong> Los agentes completan tareas analíticas de producto interno 17 puntos porcentuales menos a menudo que las de código abierto. Las cuatro configuraciones mantienen el mismo ranking en ambas fuentes, por lo que los benchmarks de código abierto siguen siendo razonables para elegir entre agentes. Sin embargo, las tasas de completado en tareas de producto interno son sustancialmente más bajas.</p>
+<h3>Efecto de la entrega por etapas (RQ3)</h3>
+<p>Una cohorte emparejada separada de 480 familias de tareas (180 de producto interno, 300 de código abierto) comparó vistas de un solo turno y multi-turno de la misma tarea. Ambas vistas compartían los mismos objetivos, evidencia y criterios de aceptación, diferenciándose únicamente en el momento en que la información alcanzaba al agente.</p>
+<p><strong>Hallazgo clave:</strong> Entregar la misma información a lo largo de varios turnos en lugar de de forma anticipada reduce el completado de producto interno en 11.9 puntos. Una evaluación que concentra todos los detalles al inicio sobreestima por tanto el completado en trabajo interactivo.</p>
+<h3>Lo que las respuestas fallidas omiten (RQ4)</h3>
+<p>Los análisis fallidos a menudo están construidos enteramente a partir de afirmaciones respaldadas. Lo que omiten es la dependencia, la evidencia del incidente o la autorización que el desarrollador necesita para actuar. El diagnóstico de incidentes es la categoría individual más grande entre los casos de producto interno, con un 20.3 %.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>La reconstrucción del entorno fue a menudo más difícil que escribir la tarea en sí. Muchos repositorios dependen de configuraciones de compilación complejas, servicios internos y estados de datos específicos.</li>
+<li>Para servicios internos que no se pueden iniciar fuera de producción, la reproducción estructural con servicios simulados fue la opción práctica.</li>
+<li>La sección de conclusión cita 6,952 casos admitidos, mientras que el resumen y la sección de experimentos citan 6,713 casos listos para ejecución. La diferencia refleja casos admitidos que no superaron la cualificación de ejecución de extremo a extremo.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<h3>Para quién es</h3>
+<p>SWE-SessionSift está diseñado para equipos que quieren evaluar agentes de codificación sobre el trabajo que los desarrolladores realmente solicitan — no solo parches. Es especialmente relevante para organizaciones con repositorios, servicios y reglas de acceso internos que los benchmarks públicos no pueden capturar.</p>
+<h3>Implicaciones prácticas</h3>
+<ul class="lista">
+<li><strong>Evalúa sobre trabajo real.</strong> Dos tercios de los casos de producto interno son tareas analíticas. Un equipo que juzga agentes solo por tests de parches deja la mayor parte de este trabajo sin medir.</li>
+<li><strong>Usa resultados de código abierto para clasificar agentes y casos internos para estimar el completado.</strong> Los rankings son consistentes entre fuentes, pero las tasas absolutas de completado difieren en unos 17 pp.</li>
+<li><strong>Preserva el momento en que la información se vuelve disponible.</strong> Registrar el turno en el que apareció cada requisito tiene un coste bajo durante la construcción y permite ejecutar el mismo caso en un turno o en varios.</li>
+<li><strong>Planifica la reconstrucción del entorno como el principal coste de construcción.</strong> Automatizar este paso con herramientas como RepoLaunch hizo viable la construcción a escala.</li>
+</ul>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Obtén SiftBench.</strong> Descarga el benchmark desde la publicación pública del proyecto. Contiene 6,713 casos listos para ejecución en diez categorías.</li>
+<li><strong>Selecciona un caso.</strong> Elige un caso analítico del subconjunto de producto interno. Inspecciona la tupla del caso: lee la consulta inicial <strong>q</strong>, revisa la política de usuario <strong>π</strong> y lista las afirmaciones de aceptación <strong>A</strong>.</li>
+<li><strong>Ejecuta un agente.</strong> Lanza un agente de codificación CLI dentro del espacio de trabajo del caso. Envía la consulta inicial como primer mensaje. Si el caso es multi-turno, deja que la política de usuario responda cuando el agente solicite información adicional.</li>
+<li><strong>Comprueba el completado.</strong> Después de que el agente envíe su respuesta, ejecuta el procedimiento de verificación <strong>V</strong>. Revisa qué afirmaciones obligatorias pasaron y cuáles fallaron.</li>
+<li><strong>Inspecciona el fallo.</strong> Para una ejecución analítica fallida, examina la Ground Truth Card. Identifica si el agente omitió una dependencia, pasó por alto la evidencia del incidente o no solicitó una autorización. Esto revela la brecha específica entre una respuesta técnicamente correcta y una que permite al desarrollador actuar.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluacion y Benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificacion Ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-25-cuanto-sobreeditan-los-agentes-de-codigo-y-por-que-e.html">¿Cuánto sobreeditan los agentes de código y por qué? Estudio empírico de ediciones innecesarias en parches de repositorio</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-goodcodebench-evaluar-la-mantenibilidad-de-agentes-c.html">GoodCodeBench: evaluar la mantenibilidad de agentes con revisiones de código reales</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-swe-sweep-gui-evaluacion-de-testing-gui-de-largo-hor.html">SWE-sweep-GUI: evaluación de testing GUI de largo horizonte para agentes de código</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-deepseek-publica-los-pesos-de-v4-1-flash-1214.html"><span>Anterior, edición del 15 de diciembre</span><b>DeepSeek publica los pesos de V4.1-Flash-1214</b></a>
+      <a class="siguiente" href="2026-12-15-como-reconstruimos-langsmith-chat-como-agente-persis.html"><span>Siguiente, edición del 15 de diciembre</span><b>Cómo reconstruimos LangSmith Chat como agente persistente con memoria y herramientas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

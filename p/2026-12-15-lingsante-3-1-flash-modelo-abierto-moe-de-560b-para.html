@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LingSante-3.1-flash: modelo abierto MoE de 560B para razonamiento médico. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="ca3df5909018" data-version="1" data-id="ca3df5909018" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">30</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 30 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">LingSante-3.1-flash: modelo abierto MoE de 560B para razonamiento médico</h1>
+      <p class="titulo-original" lang="en">LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.16318">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="ca3df5909018" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="ca3df5909018" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="ca3df5909018" data-titulo="LingSante-3.1-flash: modelo abierto MoE de 560B para razonamiento médico" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-lingsante-3-1-flash-modelo-abierto-moe-de-560b-para">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>848 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Se espera cada vez más que los grandes modelos de lenguaje hagan más que responder preguntas. En atención clínica e investigación biomédica, deben buscar en la literatura, analizar datos, emitir juicios basados en evidencia y entregar resultados, todo dentro de un único flujo de trabajo. Una tarea clínica real puede requerir que un modelo busque en el historial de un paciente, interprete evidencia en evolución, determine el curso de acción apropiado y ejecute los pasos necesarios en un entorno.</p>
+<p>El desafío central es que el razonamiento, la búsqueda y la ejecución normalmente se adquieren de forma aislada. Un modelo entrenado en razonamiento médico puede carecer de habilidades de uso de herramientas, mientras que un modelo entrenado en tareas agénticas puede carecer de juicio clínico. No existe una receta establecida para formular tareas y retroalimentación de modo que un único modelo aprenda a integrar coherentemente las tres capacidades.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura</h3>
+<p>LingSante-3.1-flash utiliza un backbone híbrido-lineal de tipo Mixture-of-Experts con 560B parámetros totales y 25B parámetros activados por <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button>. Soporta una <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> de 1M tokens. La arquitectura consta de 63 capas KDA y 9 capas MLA con gating (ratio 7:1), más 4 capas densas. La configuración <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> incluye 512 expertos enrutados, 1 experto compartido y 8 expertos activados. El modelo tiene 64 cabezales de atención, un tamaño oculto de 4096, un tamaño intermedio de FFN experto de 1280, un tamaño intermedio de FFN denso de 10240 y un tamaño de vocabulario de 157,184.</p>
+<h3>Pipeline de entrenamiento en cuatro etapas</h3>
+<p><strong>Preentrenamiento y midtraining.</strong> El modelo se entrena sobre una mezcla de corpus médicos y generales. Un corpus médico curado de 2.4T tokens se obtiene a partir de texto web, libros, libros de texto médicos, guías clínicas, referencias farmacológicas, reportes de casos, enciclopedias médicas y literatura académica. La calidad de los datos se controla mediante reglas estrictas, modelos semánticos ligeros y puntuación multidimensional (coherencia, relevancia al dominio, densidad de conocimiento, nivel educativo y más). El midtraining incorpora adicionalmente rutas de razonamiento diagnóstico, reportes de casos y trayectorias de interacción agéntica.</p>
+<p><strong>Supervised <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> (SFT).</strong> El SFT proporciona la política inicial para el reinforcement learning especialista. Los datos de entrenamiento se sintetizan mediante Evidence-to-Capability Matching (ECM), que identifica la evidencia que una tarea requiere y selecciona material fuente que la respalda. El pipeline incluye perfilado, emparejamiento, generación, alineación, refinamiento mediante MEDPAR, revisión médica y ensamblaje de la mezcla.</p>
+<p><strong>Reinforcement learning especializado por dominio.</strong> Ejecuciones RL separadas producen teachers especialistas para distintos dominios de capacidad: razonamiento médico, coding, uso de herramientas y tareas agénticas. Las tareas se diseñan de modo que el modelo no pueda tener éxito siguiendo una secuencia fija de acciones. Debe observar el estado actual, decidir qué hacer a continuación y ser evaluado según si sus acciones conducen a resultados correctos.</p>
+<p><strong><button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">Destilación</button> on-policy multi-teacher (MOPD).</strong> El modelo student genera sus propias trayectorias. El teacher asignado a cada tarea puntúa los tokens muestreados en contexto. Dado que diferentes capacidades alcanzan su punto máximo en distintas etapas de entrenamiento, las proporciones de muestreo por tarea y los pesos de destilación se ajustan según el rendimiento en validación.</p>
+<h3>E-MOPD: solución a dos problemas de destilación</h3>
+<p>El MOPD estándar tiene dos problemas. Primero, dentro de una trayectoria exitosa, puede penalizar un token muestreado si el teacher le asigna una probabilidad menor que la del student. Segundo, entre tareas, un muestreo uniforme produce una supervisión desigual porque los teachers difieren en la magnitud de sus correcciones a nivel de token.</p>
+<p>El MOPD exploratorio (E-MOPD) aborda el primer problema poniendo a cero los coeficientes negativos de tokens en rollouts exitosos para tareas seleccionadas, manteniendo los coeficientes positivos en su magnitud original. El segundo problema se aborda ajustando la proporción de muestreo y el peso de destilación de cada tarea.</p>
+<h3>Entornos de agente sanitario</h3>
+<p>El modelo se entrena en tres tipos de entorno: un simulador de consulta para diálogos clínicos interactivos, consultas longitudinales de registros basadas en SQL/Python y entornos de aplicaciones sanitarias para flujos de trabajo clínicos y administrativos. Las tareas de consulta se modelan como problemas de decisión parcialmente observables donde el agente puede hacer preguntas, consultar registros o formular recomendaciones basándose en la evidencia disponible.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Transferencia entre tareas desde el RL de coding</h3>
+<p>El reinforcement learning en tareas de coding (Code RL) se utilizó como ejemplo representativo de entrenamiento en dominio general. La ejecución de Code RL ganó 4.7 % en SWE y 12.0 % en TerminalBench 2.1. Más allá del coding, el modelo mostró una transferencia más amplia:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Dominio de evaluación</th>
+<th>Cambio de puntuación</th>
+<th>Menos tokens</th>
+<th>Menos llamadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPQA-Diamond (razonamiento general)</td>
+<td>+5.6 pp</td>
+<td>26.7 %</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Cinco benchmarks médicos (media)</td>
+<td>+1.38 pp</td>
+<td>12.1 %</td>
+<td>—</td>
+</tr>
+<tr>
+<td>BrowseComp, primer intento (agente general)</td>
+<td>+2.01 pp</td>
+<td>—</td>
+<td>29.8 %</td>
+</tr>
+<tr>
+<td>PhysicianBench, éxito de caso completo (agente médico)</td>
+<td>+2.0 pp</td>
+<td>21.3 %</td>
+<td>22.2 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los cinco benchmarks médicos son ReDisQA, MedXpertQA, MedQA, MedMCQA y DiagnosisArena.</p>
+<h3>Cómo la evidencia cambia una respuesta</h3>
+<p>El modelo inicial y el modelo Code RL a menudo utilizaron el mismo enfoque general, representando el 83.0 % de los pares médicos y el 79.2 % de los pares GPQA-Diamond con estrategias clasificables. Sin embargo, los modelos difirieron en cómo verificaron la evidencia y eligieron una respuesta final.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El modelo es de pesos abiertos pero sigue por detrás de los modelos frontera en razonamiento médico a nivel experto y calidad de salida profesional.</li>
+<li>Los benchmarks existentes no capturan plenamente la continuidad de la atención entre visitas.</li>
+<li>La búsqueda adicional, el razonamiento más largo y la coordinación multi-agente aumentan la latencia y el coste; los compromisos bajo presupuestos de razonamiento equiparados aún no están resueltos.</li>
+<li>La selección de trayectorias para SFT descarta trazas donde la evidencia es insuficiente, incluso cuando la respuesta es correcta.</li>
+<li>Para tareas de uso de herramientas, MixRL ajusta el muestreo de grupos de tareas según las recompensas medias recientes, con una proporción mínima de muestreo para cada grupo.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>LingSante-3.1-flash está orientado a aplicaciones sanitarias que abarcan consultas con pacientes, consultas de registros clínicos, flujos de trabajo administrativos y asistencia en investigación biomédica. Está diseñado para entornos donde un único modelo debe razonar sobre evidencia clínica, usar herramientas y ejecutar tareas de múltiples pasos. El trabajo futuro busca mejorar el razonamiento por especialidad, evaluar flujos de trabajo clínicos longitudinales y apoyar investigación clínica reproducible como estudios de cohortes retrospectivos.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li>
+<p><strong>Carga el modelo.</strong> Dado que LingSante-3.1-flash es de pesos abiertos, descarga los pesos del modelo desde el canal de distribución del proyecto. El modelo requiere memoria GPU sustancial dados sus 560B parámetros totales, aunque solo 25B se activan por token.</p>
+</li>
+<li>
+<p><strong>Ejecuta un prompt de razonamiento médico.</strong> Proporciona un caso clínico con un hallazgo decisivo y pide al modelo que distinga entre diagnósticos plausibles. Comprueba si el modelo utiliza el hallazgo decisivo para descartar alternativas en lugar de recurrir a un diagnóstico diferencial genérico.</p>
+</li>
+<li>
+<p><strong>Prueba el comportamiento de uso de herramientas.</strong> Asigna al modelo una tarea que requiera consultar el historial de un paciente antes de formular una recomendación. Verifica que consulta el registro antes de actuar, en lugar de proceder sobre la base de suposiciones.</p>
+</li>
+<li>
+<p><strong>Evalúa la dependencia de largo horizonte.</strong> Construye una tarea de dos pasos donde el segundo dependa de información recuperada en el primero. Confirma que el modelo no omite el paso de recuperación ni fabrica resultados intermedios.</p>
+</li>
+<li>
+<p><strong>Compara la eficiencia de tokens.</strong> Ejecuta el mismo prompt con y sin razonamiento chain-of-thought. Mide si el modelo utiliza menos tokens y llamadas a herramientas cuando la evidencia está claramente disponible frente a cuando debe buscar de forma más amplia.</p>
+</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de Modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos Locales y Open Weights</a></li>
+        </ul>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-15.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-dige-destilacion-on-policy-con-granularidad-desacopl.html">DIGE: destilación on-policy con granularidad desacoplada para tareas de razonamiento</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-deepseek-publica-los-pesos-de-v4-1-flash-1214.html">DeepSeek publica los pesos de V4.1-Flash-1214</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-04-qwen4-35b-a3b-modelo-moe-multimodal-con-licencia-apa.html">Qwen4-35B-A3B: modelo MoE multimodal con licencia Apache-2.0 y contexto de 1M tokens</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-governance-de-agentes-ia-mediante-verificacion-forma.html"><span>Anterior, edición del 15 de diciembre</span><b>Governance de agentes IA mediante verificación formal del arnés de software</b></a>
+      <a class="siguiente" href="2026-12-15-deepseek-publica-los-pesos-de-v4-1-flash-1214.html"><span>Siguiente, edición del 15 de diciembre</span><b>DeepSeek publica los pesos de V4.1-Flash-1214</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>

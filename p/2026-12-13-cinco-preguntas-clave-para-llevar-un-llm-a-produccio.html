@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tF8sPa5kE7kI9qsLOmq3Bb0v8PMhNdV7Dw63TiE6bFA='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cinco preguntas clave para llevar un LLM a producción. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 13 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg">
+<script>(function(){var t='dia';try{if(localStorage.getItem('faro-permiso')==='si'){t=localStorage.getItem('faro-tema')||'dia'}}catch(e){}document.documentElement.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-13" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <a class="marca" href="../index.html"><svg viewBox="0 0 32 34" class="marca-faro" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 31.5h21"/><path d="M9 31.5 10.2 25h11.6L23 31.5"/><path d="M14.2 31.5v-3a1.8 1.8 0 0 1 3.6 0v3"/><path d="M11.2 25 12.3 15.2h7.4L20.8 25"/><path d="M16 18.2v2.4M10.6 15.2h10.8"/><path d="M12.6 15.2V9.4h6.8v5.8"/><path d="M12.1 9.4h7.8L16 4.8z"/><path d="M16 4.8V3.2"/><circle cx="16" cy="12.1" r="1.8" class="marca-foco"/><path d="M9.8 12.1H3.4M10.5 9.7 5.6 7.5M10.5 14.5 5.6 16.7M22.2 12.1h6.4M21.5 9.7l4.9-2.2M21.5 14.5l4.9 2.2" class="marca-haces"/></svg>Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA aplicada al desarrollo, resumidas en español</span><button type="button" class="boton" data-cambiar-tema aria-pressed="false">Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../criba.html">Criba</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../local.html">Local</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7539147fb3a4" data-version="1" data-id="7539147fb3a4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="globo globo-grande" aria-hidden="true">6</span></div>
+    <div>
+      <p class="rastro"><span>Edición del 13 de diciembre de 2026</span><span>Pieza 6 de 9</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cinco preguntas clave para llevar un LLM a producción</h1>
+      <p class="titulo-original" lang="en">Five Questions for Putting an LLM in Production</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/tomerbendavid/five-questions-for-putting-an-llm-in-production-3hcp">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="7539147fb3a4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7539147fb3a4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7539147fb3a4" data-titulo="Cinco preguntas clave para llevar un LLM a producción" data-version="1" data-receta="en-es-c829ffd8" data-slug="2026-12-13-cinco-preguntas-clave-para-llevar-un-llm-a-produccio">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>39 cifras coinciden con la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Integrar un LLM en una decisión real de producto se puede montar en una tarde. Resulta sorprendentemente fácil de romper cuando llegan el tráfico real, los casos límite poco frecuentes y los cambios de prompt.</p>
+<p>Una única puntuación de precisión global oculta categorías rotas siempre que las clases estén desequilibradas. Un enrutador que acierta 950 de 1,000 tickets de soporte parece limpio con una precisión global del 95.0 %. Sin embargo, los informes de seguridad representan solo el 3 % del tráfico, y 12 de esos 30 informes (40 %) fueron mal enrutados como preguntas generales. Enviar una pregunta general a facturación desperdicia dos minutos del tiempo de un agente. Descartar el 40 % de los informes de vulnerabilidades en una bandeja de baja prioridad es un incidente real.</p>
+<p>Las discrepancias sutiles entre lo que un modelo acierta la mayoría de las veces y lo que los sistemas aguas abajo asumen que garantiza son el modo en que empiezan los fallos silenciosos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El enfoque parte del resultado de negocio hacia la métrica de producto, y solo después elige una métrica de modelo. Cinco comprobaciones estructuran este proceso.</p>
+<p><strong>Comprobación 1 — Usa un modelo pequeño ajustado cuando tengas datos etiquetados.</strong> Si ya dispones de unos miles de ejemplos limpios, un modelo pequeño de deep learning ajustado, como un encoder moderno estilo BERT, a menudo supera al prompting de un LLM frontier en precisión. Además, reduce la latencia y el coste por llamada en uno o dos órdenes de magnitud. El LLM sigue teniendo un papel: etiquetar el primer lote semilla, gestionar la cola larga desordenada, o actuar como respaldo cuando el clasificador pequeño tiene baja confianza.</p>
+<p><strong>Comprobación 2 — Dimensiona el radio de impacto de una respuesta errónea.</strong> Las decisiones de bajo riesgo, como etiquetar un ticket de soporte, pueden ejecutarse de forma totalmente automatizada. Las decisiones de riesgo medio, como enrutar solicitudes de facturación, necesitan umbrales de confianza, validadores deterministas y muestreo periódico. Las decisiones de alto riesgo, como emitir reembolsos o dar asesoramiento legal, pertenecen detrás de una revisión humana en el bucle (human in the loop).</p>
+<p><strong>Comprobación 3 — Lee la matriz de confusión.</strong> Cada fila es la clase verdadera y cada columna es la clase predicha. Cada celda fuera de la diagonal nombra un error concreto. Pondera las celdas fuera de la diagonal que más daño hacen.</p>
+<p><strong>Comprobación 4 — Evalúa trazas reales y monitoriza el tráfico en vivo.</strong> Saca unas pocas docenas de ejecuciones de producción, escribe notas en lenguaje claro sobre cada fallo, agrúpalas en una taxonomía de fallos concreta, y cuenta cada categoría. Trabajar con un conjunto diverso de unas 100 trazas reales revela más modos de fallo reales que cualquier benchmark genérico.</p>
+<p><strong>Comprobación 5 — Protégete contra regresiones.</strong> Trata los prompts como código de producción. Consérvalos en control de versiones. Ejecuta pruebas de regresión de prompt en cada edición. Despliega los cambios por etapas: modo sombra, luego una pequeña porción canario, y después expansión completa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Un estudio de 2026 sobre selección de modelos consciente del coste para clasificación de texto (arXiv 2602.06370) midió encoders de la familia BERT ajustados frente a prompting <button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button> y few-shot de LLMs en IMDB, SST 2, AG News y DBPedia. Los encoders pequeños ajustados igualaron o superaron a los LLMs funcionando de forma drásticamente más rápida y barata.</p>
+<p>El ejemplo de la matriz de confusión usa 1,000 tickets de soporte reales enrutados en cuatro categorías:</p>
+<div class="tabla-desplazable"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Verdadero / Predicho</th>
+<th>Pregunta general</th>
+<th>Problema de facturación</th>
+<th>Cancelar cuenta</th>
+<th>Informe de seguridad</th>
+<th>Recall de clase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pregunta general (720)</td>
+<td>704</td>
+<td>11</td>
+<td>4</td>
+<td>1</td>
+<td>97.8 %</td>
+</tr>
+<tr>
+<td>Problema de facturación (200)</td>
+<td>10</td>
+<td>186</td>
+<td>4</td>
+<td>0</td>
+<td>93.0 %</td>
+</tr>
+<tr>
+<td>Cancelar cuenta (50)</td>
+<td>6</td>
+<td>2</td>
+<td>42</td>
+<td>0</td>
+<td>84.0 %</td>
+</tr>
+<tr>
+<td>Informe de seguridad (30)</td>
+<td>12</td>
+<td>0</td>
+<td>0</td>
+<td>18</td>
+<td>60.0 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>El enrutador acertó 950 de 1,000 tickets, lo que parece una limpia precisión global del 95.0 %. Sin embargo, los informes de seguridad representan solo el 3 % del tráfico, y 12 de esos 30 informes (40 %) fueron mal enrutados como preguntas generales.</p>
+<p>Para la medición de fiabilidad, importan dos métricas. pass@k mide si al menos uno de k intentos tiene éxito, lo que importa cuando tu sistema puede reintentar. pass^k mide si los k intentos tienen éxito consecutivos, lo que coincide con lo que un usuario experimenta a diario. Una tasa de éxito del 75 % en un solo intento parece aceptable de forma aislada, pero tres ejecuciones consecutivas tienen éxito todas solo alrededor del 42 % de las veces.</p>
+<p>La letra pequeña: siempre que un suite de evaluación se sitúe cerca del 100 %, solo protege contra bugs antiguos. Sigue añadiendo fallos frescos de producción al conjunto dorado. Los proveedores actualizan modelos y las entradas de usuario cambian con el tiempo, así que sigue vigilando la deriva (drift) incluso cuando tu equipo no publica ningún cambio de código.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Estas cinco comprobaciones se aplican a cualquier equipo que integre un LLM en una decisión de producto en producción. Funcionan para clasificación, enrutamiento, extracción y flujos de trabajo de agentes. El objetivo es detectar fallos silenciosos antes de que los usuarios los encuentren.</p>
+<h3>Experimento: pruébalo en 15 minutos</h3>
+<ol class="lista">
+<li><strong>Saca 20 trazas reales de producción.</strong> Abre tus logs y copia 20 interacciones recientes con el LLM de principio a fin.</li>
+<li><strong>Etiqueta cada fallo.</strong> Para cada traza, escribe una frase describiendo qué salió mal, o márcala como correcta.</li>
+<li><strong>Agrupa los fallos en categorías.</strong> Clusteriza tus notas en 3–5 tipos de fallo. Cuenta cuántos caen en cada categoría.</li>
+<li><strong>Construye una mini matriz de confusión.</strong> Si tienes una tarea de clasificación, tabula la clase verdadera frente a la clase predicha para tus 20 trazas. Busca celdas fuera de la diagonal donde una clase rara pero de alto riesgo se esté pasando por alto.</li>
+<li><strong>Comprueba tu radio de impacto.</strong> Para cada categoría de fallo, pregúntate: ¿cuál es el coste aguas abajo? Una pregunta general mal enrutada cuesta minutos. Un informe de seguridad perdido cuesta un incidente.</li>
+<li><strong>Establece una salvaguarda.</strong> Elige tu modo de fallo de mayor coste. Añade un validador determinista o un umbral de confianza que enrute los casos de baja confianza a una cola humana antes del lanzamiento.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su criba</h2>
+        <ul><li><a href="../criba/2026-12-13.html">Qué más se miró ese día y por qué quedó fuera</a></li></ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-13-informe-de-determinismo-tres-ejecuciones-una-tabla-c.html">Informe de determinismo: tres ejecuciones, una tabla, cero impresiones subjetivas</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-11-modelos-de-decision-para-seguridad-gemini-lidera-jev.html">Modelos de decisión para seguridad: Gemini lidera, Jev filtra y Clef duplica el coste</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-23-como-construir-y-mantener-una-evaluacion-agentica.html">Cómo construir y mantener una evaluación agéntica</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-nuestro-clasificador-de-ia-detectaba-cada-operador-m.html">Nuestro clasificador de IA detectaba cada operador malicioso… y también a cada operador honesto</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-13-como-los-llms-de-ee-uu-y-china-se-influyen-mutuament.html"><span>Anterior, edición del 13 de diciembre</span><b>Cómo los LLMs de EE. UU. y China se influyen mutuamente: el origen de los componentes en las arquitecturas modernas</b></a>
+      <a class="siguiente" href="2026-12-13-tu-agente-de-ia-se-recupero-de-un-fallo-pero-recuper.html"><span>Siguiente, edición del 13 de diciembre</span><b>Tu agente de IA se recuperó de un fallo, pero ¿recuperó el estado correcto?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA aplicada al desarrollo; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js"></script>
+<script src="../assets/faro.js"></script>
+</body>
+</html>
