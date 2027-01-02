@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo Google construyó una plataforma de IA para la cadena de suministro de data centers con ADK y MCP. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 26 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-26" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9148e31342dd" data-version="1" data-id="9148e31342dd" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 26 de diciembre de 2026</span><span>Pieza 13 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo Google construyó una plataforma de IA para la cadena de suministro de data centers con ADK y MCP</h1>
+      <p class="titulo-original" lang="en">How Google builds a data center supply chain AI platform with ADK and MCP</p>
+      <p class="en-treinta">Google construyó una plataforma interna de IA para la cadena de suministro sobre Google Cloud con el fin de gestionar activos eléctricos y mecánicos de largo plazo para la construcción de centros de datos. La plataforma utiliza Agent Development Kit (ADK), Gemini 4 Hydrogen, BigQuery, Spanner, agent search en Gemini y <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">Model Context Protocol</button> (MCP). En pocas semanas desde su lanzamiento, detectó un déficit no señalado de unidades de enfriadoras y aceleró el desarrollo interno de herramientas mediante una capa Remote MCP gobernada.</p>
+      <div class="acciones">
+  <a class="boton" href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/">Original en developers.googleblog.com</a>
+  <button type="button" class="boton" data-fav="9148e31342dd" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9148e31342dd" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9148e31342dd" data-titulo="Cómo Google construyó una plataforma de IA para la cadena de suministro de data centers con ADK y MCP" data-version="1" data-receta="en-es-8fbdb338" data-slug="2026-12-26-como-google-construyo-una-plataforma-de-ia-para-la-c">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué ha pasado</h2>
+        <div>
+<p>Google construyó una plataforma interna de IA para abordar dos cuellos de botella paralelos en la gestión de la cadena de suministro de centros de datos. Los centros de datos dependen de miles de activos eléctricos y mecánicos de largo plazo —enfriadoras, generadores, transformadores— que se mueven a través de órdenes de compra en ERP, portales de compromiso de proveedores, acuerdos marco, listas de materiales (BOMs) de ingeniería y cronogramas de construcción cambiantes. La infraestructura pesada tiene plazos de fabricación de 9 a 12+ meses, lo que significa que un lote de equipos faltante puede retrasar la preparación de la sala de servidores.</p>
+<p>La planificación y el seguimiento de estos activos abarca más de 100 fuentes de datos en más de una docena de sistemas operativos, de planificación y comerciales. Los equipos de operaciones tienen dificultades para responder preguntas entre sistemas porque la conciliación de sistemas desconectados permite que pequeñas brechas de sincronización pasen desapercibidas. Los equipos de ingeniería enfrentan la carga de rastrear tablas autoritativas entre innumerables fuentes de datos, solicitar accesos dispares y enseñar manualmente a los agentes de codificación esquemas complejos y reglas de negocio no escritas.</p>
+<p>La plataforma fue construida sobre Google Cloud utilizando Agent Development Kit (ADK), Gemini 4 Hydrogen, BigQuery, Spanner, agent search en Gemini y Model Context Protocol (MCP). Cada flujo de trabajo comienza con un enrutador semántico de concepto-primero. Los conceptos de negocio viven como contratos semánticos versionados que codifican tablas autoritativas, filtros WHERE obligatorios, fijación de instantáneas y precedencia de fuentes. Esto previene uniones alucinadas y código generado frágil que resultaría de volcar esquemas amplios de ERP, planificación y BOM en un prompt monolítico.</p>
+<p>El ADK orquesta dos rutas complementarias. La ruta transaccional estructurada pasa cada consulta GoogleSQL generada a través de un traductor y validador de AST sqlglot antes de llegar a Spanner o BigQuery. La ruta paralela de documentos map-reduce utiliza agent search en Gemini para reducir candidatos, luego distribuye workers paralelos sobre Cloud Storage para extraer campos JSON estructurados de los contratos.</p>
+<p>El mismo enrutador semántico ADK, catálogo de esquemas y herramientas SQL protegidas se exponen a través de un servidor Remote MCP alojado y un plugin de agente detrás de SSO corporativo e IAM de dos niveles. Los equipos de operaciones obtienen un asistente interactivo y Control Tower. Los ingenieros y analistas que construyen paneles personalizados, alertas o pipelines dentro de IDEs asistidos por IA se conectan directamente al servidor Remote MCP, donde los agentes de codificación descubren automáticamente tablas autoritativas y prueban consultas bajo el nivel IAM del desarrollador.</p>
+<p>En sus primeras semanas de producción, la plataforma detectó un problema crítico en la cadena de suministro. Una sincronización de planificación ascendente eliminó silenciosamente filas de envío directo a sitio de una vista prospectiva, duplicando el conteo de decenas de unidades ya entregadas como búferes disponibles para un campus próximo. El agente ADK concilió órdenes de compra ERP, recibos de proveedores en vivo, tickets de problemas de entrega y registros de planificación en una sola pasada. Señalizó el déficit no proyectado e individualizó cada unidad enviada directamente para verificación humana, permitiendo a los líderes modificar la orden de compra meses antes de la preparación del campus.</p>
+<p>La plataforma también transformó la modelación de costos comerciales. Los equipos de negocio por categoría construyeron un motor de precios en vivo centrado en BOM sobre la capa de datos gobernada. Los analistas seleccionan cualquier ensamblaje de nivel superior para extraer cantidades BOM autoritativas, aplicar automáticamente Schedules of Rates contractuales y señalar líneas BOM faltantes antes de la liberación de la orden de compra. Los equipos también construyeron paneles agénticos regionales que concilian órdenes de compra, planes de suministro y aprobaciones bajo confirmación humana.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>A quién afecta</h2>
+        <div>
+<ul class="lista">
+<li><strong>Equipos de operaciones de centros de datos</strong> responsables de la conciliación entre sistemas de activos eléctricos y mecánicos de largo plazo a través de sistemas desconectados.</li>
+<li><strong>Equipos de ingeniería</strong> que deben crear paneles personalizados, alertas y herramientas de flujo de trabajo rastreando entre más de 100 fuentes de datos y innumerables esquemas.</li>
+<li><strong>Gerentes de cadena de suministro y planificadores de suministro</strong> que necesitan conciliar órdenes de compra ERP, recibos de proveedores, tickets de entrega y registros de planificación.</li>
+<li><strong>Equipos de negocio por categoría y analistas</strong> que realizan modelación de costos comerciales, aplanamiento de BOM y conciliación de cotizaciones de proveedores.</li>
+<li><strong>Programas de construcción de campus de centros de datos</strong> donde un solo lote de equipos faltante puede retrasar la preparación de la sala de servidores dados los plazos de fabricación de 9 a 12+ meses.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué hacer ya</h2>
+        <div>
+<p>La fuente no proporciona pasos.</p>
+<p>Enlace oficial: https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué falta por saber</h2>
+        <div>
+<ul class="lista">
+<li>La plataforma se describe como interna de Google; no se proporciona disponibilidad pública, términos de licencia ni orientación para despliegue externo.</li>
+<li>No se divulgan ahorros de costos específicos, métricas de tiempo de despliegue ni cifras cuantitativas de ROI más allá de declaraciones cualitativas como "significativamente más rápido que los ciclos tradicionales".</li>
+<li>No se detalla la identidad exacta del modelo "Gemini 4 Hydrogen" ni su estado de disponibilidad general.</li>
+<li>No se da información sobre cómo las organizaciones fuera de Google podrían replicar esta arquitectura o acceder al tooling de ADK y MCP a escala de producción.</li>
+<li>No se aborda la carga de mantenimiento a largo plazo de los contratos semánticos versionados a medida que los esquemas y las reglas de negocio evolucionan.</li>
+<li>No se cuantifican la tasa de errores de la plataforma, las tasas de falsos positivos/negativos para la detección del déficit de enfriadoras ni la precisión de auditoría más amplia.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-langsmith-tool-gateway-gobernanza-segura-de-herramie.html">LangSmith Tool Gateway: gobernanza segura de herramientas para agentes</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-02-esta-muerto-mcp-en-2026-por-que-las-empresas-siguen.html">¿Está muerto MCP en 2026? Por qué las empresas siguen necesitándolo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-12-trazar-un-curso-de-cuatro-agentes-adk-en-cloud-run-c.html">Trazar un curso de cuatro agentes ADK en Cloud Run con Sentry</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-26-cuantas-veces-deberia-hacer-loop-un-agente-dos-ronda.html"><span>Anterior, edición del 26 de diciembre</span><b>¿Cuántas veces debería hacer loop un agente? Dos rondas y para</b></a>
+      <a class="siguiente" href="2026-12-26-neutrino-2-razonamiento-de-frontera-26b-comprimido-e.html"><span>Siguiente, edición del 26 de diciembre</span><b>Neutrino-2: razonamiento de frontera 26B comprimido en 4,8 GB</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

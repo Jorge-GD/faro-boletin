@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="63971af433a6" data-version="1" data-id="63971af433a6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 23 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?</h1>
+      <p class="titulo-original" lang="en">AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?</p>
+      <p class="en-treinta">AutoCV-Bench es un benchmark de 46 problemas de visión por computador a nivel de aplicación que evalúa si los modelos frontier pueden actuar como ingenieros autónomos de CV — diseñando, entrenando y refinando pipelines de visión desplegables — en lugar de servir como predictores visuales directos. Se evaluaron cuatro modelos frontier en dos configuraciones (agente end-to-end frente a delegación planificador–implementador). En promedio, los modelos alcanzan el rendimiento de referencia de expertos humanos, pero las clasificaciones se invierten según la configuración. La delegación eleva las puntuaciones de 68.9 a 69.5 con un 59 % menos de coste en <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. Los principales cuellos de botella incluyen el cambio de distribución oculto y los pipelines multi-modelo entrenados.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.29408">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="63971af433a6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="63971af433a6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="63971af433a6" data-titulo="AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-20-autocv-bench-can-frontier-models-autonomously-solve">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Doce cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un ingeniero de visión por computador a menudo se enfrenta a tareas donde un modelo multimodal puede <em>diagnosticar</em> un problema pero no <em>resolverlo</em> directamente. Por ejemplo, un modelo frontier puede tener dificultades para contar cientos de células en una imagen de microscopía, pero sí puede detectar dónde un detector fusiona células adyacentes. A continuación, podría reformular el conteo como estimación de densidad, entrenar una red y probar si integrar el mapa de densidad produce mejores conteos.</p>
+<p>Ejecutar modelos frontier en cada nueva consulta visual también resulta prohibitivamente costoso a escala. Trabajos previos (Hard Vision, Easy Vision) encontraron que los modelos frontier exhiben una fuerte comprensión semántica pero siguen teniendo dificultades con precisión métrica, predicción densa e imágenes especializadas. La pregunta práctica es: ¿pueden estos modelos utilizar su capacidad de programación y su conocimiento de la investigación en CV para <em>construir</em> sistemas de visión especializados que superen al propio modelo?</p>
+<p>Los benchmarks existentes evalúan bien predicciones directas o experimentación ML end-to-end (por ejemplo, MLE-bench en tareas de Kaggle), pero ninguno captura las decisiones específicas que determinan el éxito en visión por computador — como elegir el detector adecuado, evitar redimensionamientos destructivos o gestionar eficazmente un presupuesto de entrenamiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Diseño del benchmark.</strong> AutoCV-Bench comprende 46 problemas a nivel de aplicación que abarcan seis dominios (industria y logística, ecología y agricultura, comercio, sanidad, observación de la Tierra, movilidad urbana) y ocho categorías de tareas de CV. Los problemas se extraen de 77 conjuntos de datos de acceso público. Las entradas visuales van más allá de las imágenes RGB estáticas estándar en el 74 % de los problemas, cubriendo vídeo, sensores médicos, imágenes aéreas y datos satelitales multitemporales. Cada problema incluye una solución de referencia de un experto humano, un protocolo de evaluación específico de la tarea y un presupuesto fijo de GPU y tiempo (uno de tres niveles: 1 GPU/4 h, 2 GPUs/8 h o 4 GPUs/8 h).</p>
+<p><strong>Dos configuraciones de evaluación.</strong></p>
+<ul class="lista">
+<li><strong>Agente CV independiente:</strong> Un único agente autónomo impulsado por el modelo evaluado gestiona todo de extremo a extremo — inspección de datos, selección de método, programación, entrenamiento, depuración y refinamiento.</li>
+<li><strong>Experto en CV:</strong> Un bucle planificador–implementador desacopla el razonamiento de la programación. El modelo evaluado actúa como planificador, tomando decisiones metodológicas e interpretando resultados, mientras un agente de programación fijo (Claude Code con Claude Sonnet 5.5) implementa y ejecuta. Esto aísla la experiencia en CV de la ejecución del sistema.</li>
+</ul>
+<p><strong>Modelos evaluados.</strong> Se probaron cuatro modelos frontier de cuatro familias: GPT-6 Astra, Claude Fable 5.2, Gemini 4 Neon y Muse Wonder Full. Una línea base de agente de programación puro y referencias de expertos humanos sirven como puntos de comparación.</p>
+<p><strong>Puntuación unificada.</strong> Cada problema utiliza su métrica estándar del dominio (abarca 40 métricas en 13 familias). Para la agregación entre tareas, se calcula una puntuación unificada de 0–100 donde un valor más alto indica mejor rendimiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Rendimiento general.</strong> A lo largo del benchmark, los modelos frontier superan la línea base de agente de programación y alcanzan en promedio las referencias humanas. Sin embargo, las clasificaciones dependen de la configuración: Claude Fable 5.2 lidera en Agente CV independiente, mientras que Gemini 4 Neon obtiene el mejor rendimiento en Experto en CV. La delegación (Experto en CV) eleva las puntuaciones de 68.9 a 69.5 con un 59 % menos de coste en tokens.</p>
+<p><strong>Dificultad del enfoque de modelado.</strong> Surgió una clasificación de dificultad consistente en ambas configuraciones. En Experto en CV, los modelos rinden bien en pipelines multi-modelo sin entrenamiento (121.3 % de la referencia humana), diseño de modelo personalizado (108.8 %) y adaptación de modelo único con validación fiel (104.9 %). El rendimiento cae por debajo de la referencia humana en pipelines multi-modelo entrenados (98.7 %) y desciende drásticamente ante cambio de distribución oculto (85.7 %).</p>
+<p><strong>Principales cuellos de botella.</strong></p>
+<ul class="lista">
+<li><em>Cambio de distribución oculto (SMA-Shift):</em> Los modelos sufren de «ceguera de validación» — ajustan en particiones de validación in-distribución que no reflejan los cambios en condiciones de cámara, sensor o adquisición de imágenes en el momento de prueba. Ningún modelo alcanza la referencia humana en Experto en CV, aunque Gemini 4 Neon reduce la brecha más (91.9 % de la referencia humana frente a 79.5–86.3 % para los demás).</li>
+<li><em>Pipelines multi-modelo entrenados (MMP-Train):</em> Aunque los modelos descomponen problemas eficazmente y encadenan bien modelos especialistas congelados, entrenar múltiples componentes de forma conjunta resulta sustancialmente más difícil.</li>
+</ul>
+<p><strong>Selección de especialista frente a ejecución.</strong> Aunque el 75 % de las ejecuciones con menor rendimiento seleccionan una familia de modelo especialista adecuada, la calidad de la solución depende de la formulación del problema, las representaciones visuales, la descomposición espacial y la adaptación — no solo de la elección del modelo.</p>
+<p><strong>Lo que los autores no probaron.</strong> El estudio evalúa cuatro modelos frontier específicos en un único punto temporal. El benchmark cubre 46 problemas; los autores señalan que las aplicaciones prácticas a menudo combinan múltiples capacidades (el 72 % de los problemas abarca dos o más categorías de tareas), pero el benchmark no cubre exhaustivamente todas las sub-tareas de CV. Los autores sugieren que un papel prometedor para los modelos frontier no es reemplazar los modelos de visión especializados, sino desarrollarlos y mejorarlos de forma autónoma.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si trabajas en sistemas de visión por computador, AutoCV-Bench sugiere un cambio práctico: en lugar de depender de un modelo frontier para responder directamente cada consulta visual, podrías utilizarlo como un <em>ingeniero autónomo</em> que diseñe, entrene y refina un pipeline desplegable. El coste de desarrollo se amortiza a lo largo de las predicciones futuras.</p>
+<p>Los resultados indican que la delegación importa. Separar el razonamiento de alto nivel en CV de la programación de bajo nivel (la configuración Experto en CV) puede generar mejores decisiones metodológicas con un menor coste en tokens. El mejor modelo para autonomía end-to-end puede no ser el mejor planificador.</p>
+<p>Ten cuidado con el cambio de distribución oculto. Los modelos pueden ajustar en datos de validación que no reflejan las condiciones reales de despliegue. Si tu pipeline enfrenta un cambio de dominio, espera que los agentes frontier rindan por debajo de las referencias humanas a menos que adopten explícitamente estrategias de validación cruzada.</p>
+<p>El benchmark y el código están disponibles públicamente en <code>github.com/mbzuai-oryx/autocv-bench</code>.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de contexto</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-16-swe-sweep-gui-evaluacion-de-testing-gui-de-largo-hor.html">SWE-sweep-GUI: evaluación de testing GUI de largo horizonte para agentes de código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-30-multiverse-un-benchmark-fiable-de-uso-de-herramienta.html">MultiVerse: un benchmark fiable de uso de herramientas para delegar tareas reales bajo arneses</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-gemini-helium-disponible-en-github-copilot-para-codi.html"><span>Anterior, edición del 20 de diciembre</span><b>Gemini Helium disponible en GitHub Copilot para coding agéntico</b></a>
+      <a class="siguiente" href="2026-12-20-unsloth-v0-1-937-beta-conexion-con-26-apps-inferenci.html"><span>Siguiente, edición del 20 de diciembre</span><b>Unsloth v0.1.937-beta: Connected Apps, entrenamiento GRPO y un rediseño navideño</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

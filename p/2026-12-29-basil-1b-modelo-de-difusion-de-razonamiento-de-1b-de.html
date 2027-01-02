@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Basil 1B: modelo de difusión de razonamiento de 1B de parámetros con entrenamiento eficiente en recursos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 29 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-29" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9df5920a954c" data-version="1" data-id="9df5920a954c" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 29 de diciembre de 2026</span><span>Pieza 17 de 27</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Basil 1B: modelo de difusión de razonamiento de 1B de parámetros con entrenamiento eficiente en recursos</h1>
+      <p class="titulo-original" lang="en">Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training</p>
+      <p class="en-treinta">Basil 1B es un modelo de lenguaje de difusión por bloques entrenado desde cero con ~89B <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> usando ~1,900 horas GPU en un único nodo de ocho GPUs NVIDIA H200. Iguala a SDAR-1.7B y LLaDA-1.5-8B en cuatro benchmarks de razonamiento, a pesar de que esos modelos requieren una estimación de 185× y 55× más cómputo de entrenamiento. El hallazgo clave es que la composición de los datos de post-entrenamiento —concretamente cambiar de trazas largas de razonamiento destiladas a soluciones cortas verificadas durante la fase de decaimiento de la tasa de aprendizaje— determina si un modelo pequeño de difusión aprende a razonar o cae en bucles de repetición. El aprendizaje por refuerzo con Clipped GDSD, la fusión de expertos de dominio y la auto-<button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">destilación</button> temporal añaden mejoras adicionales y velocidad.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.37545">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="9df5920a954c" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9df5920a954c" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9df5920a954c" data-titulo="Basil 1B: modelo de difusión de razonamiento de 1B de parámetros con entrenamiento eficiente en recursos" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-29-basil-1b-modelo-de-difusion-de-razonamiento-de-1b-de">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>24 cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un equipo quiere un modelo de lenguaje pequeño (alrededor de mil millones de parámetros) que pueda resolver problemas matemáticos de texto, escribir código funcional y responder preguntas de ciencias, pero solo tiene acceso a un único nodo de GPUs, no a un clúster. Los modelos más potentes en el rango de 1–2B de parámetros son autorregresivos, preentrenados con billones de tokens y refinados con destilación desde modelos maestros mucho más grandes y aprendizaje por refuerzo. Los modelos de lenguaje de difusión ofrecen decodificación rápida y paralela, pero los existentes y competitivos en la escala de 7–8B también fueron entrenados con billones de tokens o inicializados desde checkpoints autorregresivos.</p>
+<p>El ingeniero se enfrenta a un modo de fallo concreto: si entrena un modelo de difusión pequeño de extremo a extremo con un presupuesto modesto y luego lo ajusta fino con trazas largas de razonamiento que aún no puede imitar, el modelo inicia una cadena de pensamiento plausible, cae en una frase repetida y sigue generando hasta que se agota el presupuesto de tokens. Sin post-entrenamiento de razonamiento, el modelo obtiene un 0.0 % en GSM8K y un 0.6 % en MATH-500. La pregunta es hasta dónde se puede llevar a un modelo así hacia el razonamiento cuando cada etapa —preentrenamiento, <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">ajuste fino</button> supervisado, aprendizaje por refuerzo y fusión— debe caber dentro del cómputo de un único laboratorio académico.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura</h3>
+<p>Basil 1B es un transformer de difusión con 14 bloques de anchura 2048 y 32 cabezales de atención (dimensión de cabezal 64). Utiliza atención multi-cabezal completa (sin claves y valores agrupados), una proyección QKV fusionada sin sesgo y una capa feed-forward GELU de dos matrices con anchura 8192. La normalización es LayerNorm pre-norm con ganancia aprendible y sin sesgo. Las posiciones se codifican con <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> rotatorios (base 500,000), mantenidos fijos en todas las etapas para que el modelo no necesite adaptarse cuando el contexto crece de 4K a 16K tokens. El embedding de tokens y la cabeza de salida están desacoplados, cada uno contiene 134M de parámetros. El recuento total de parámetros es de 1,000.3M.</p>
+<p>El modelo combina varias decisiones de diseño: difusión de estado uniforme de DUO, factorización por bloques de BD3-LM, condicionamiento adaptive-norm de los transformers de difusión, una sección central en bucle inspirada en modelos de profundidad recurrente y auto-condicionamiento latente entre pasadas de denoising.</p>
+<h3>Difusión por bloques con profundidad en bucle</h3>
+<p>Basil genera texto en bloques de 32 tokens, de izquierda a derecha. Dentro de cada bloque, la generación comienza desde tokens extraídos uniformemente del vocabulario, y el decodificador compromete las posiciones sobre las que el modelo está más seguro. Los 14 bloques se dividen en un preludio de dos bloques, un núcleo recurrente de cinco bloques (bloques 2–6) y una coda de siete bloques. El núcleo se aplica S veces, donde S se extrae de {1, 2, 3, 4} durante el entrenamiento y se fija en 4 durante la evaluación. Esto da al modelo más cómputo por token de lo que su recuento de parámetros sugiere por sí solo.</p>
+<h3>Pipeline de entrenamiento</h3>
+<p><strong>El preentrenamiento</strong> cubre 43.7B tokens de matemáticas sintéticas, texto web y código en una sola pasada, con la tasa de aprendizaje decaída linealmente a cero durante el último 19 % de los pasos. El tokenizer es un BPE de nivel de byte personalizado con 65,536 entradas, entrenado con 11.4 GB de texto. Cada dígito es su propio token, manteniendo la aritmética uniforme entre magnitudes.</p>
+<p><strong>El ajuste fino supervisado</strong> se ejecuta en dos fases. La fase estable entrena con 35B tokens de 26 fuentes a tasa de aprendizaje constante. La fase de decaimiento cambia a una nueva mezcla de soluciones cortas verificadas y preguntas de ciencias para otros 9.5B tokens. Este cambio es crítico: continuar el decaimiento con la mezcla original provocaba que el modelo imitara aperturas vacilantes de trazas largas destiladas y se repitiera hasta agotar los tokens. El resultado es el checkpoint base, Basil 1B-SFT.</p>
+<p><strong>El post-entrenamiento</strong> parte de Basil 1B-SFT e incluye:</p>
+<ul class="lista">
+<li>Una corta etapa de RL de calentamiento en GSM8K para aumentar el pass@k.</li>
+<li>Un SFT dual-mode con 40.4k ejemplos verificados de matemáticas, código y STEM en modo think y no-think.</li>
+<li>Tres expertos RL de dominio para matemáticas, código y STEM, entrenados en paralelo y combinados mediante una fusión SVD con normas ajustadas.</li>
+</ul>
+<p>Ambas etapas de RL usan Clipped GDSD, la variante de GDSD de los autores adaptada para difusión de estado uniforme. El modelo fusionado es Basil 1B.</p>
+<p><strong>La auto-destilación temporal (TSD)</strong> de Basil 1B produce Basil 1B-TSD, que entrena al modelo para predecir desde un estado anterior y más ruidoso lo que comprometerá posteriormente, permitiendo la decodificación multi-token por pasada de forward.</p>
+<h3>Aceleración de inferencia</h3>
+<p>Cuatro decodificadores auto-especulativos comprometen varios tokens por pasada sin un modelo borrador separado. Lossless Speculative (LS) acepta solo los tokens que la decodificación paso a paso comprometería. OF, GOF y EBS son con pérdida pero más rápidos. El motor de inferencia utiliza CUDA graphs precalentados, y se admite el serving por lotes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Qué se midió</h3>
+<p>Basil fue evaluado en seis benchmarks de razonamiento en un entorno generativo <button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button>: GSM8K y MATH-500 (razonamiento matemático), HumanEval y MBPP (generación de código), y GPQA-Diamond y MMLU-Pro (razonamiento científico y de conocimiento general). Todos los experimentos se ejecutaron en una única NVIDIA H200 con batch size 1 y CUDA graphs precalentados.</p>
+<h3>Resultados clave</h3>
+<ul class="lista">
+<li>Cambiar a datos de decaimiento con soluciones cortas redujo las respuestas de modo think sin terminar en GSM8K del 23 % al 0.8 % y elevó la precisión entre 4.0 y 14.6 puntos porcentuales en cuatro benchmarks tanto en modo think como en modo no-think.</li>
+<li>El post-entrenamiento (RL, expertos de dominio y fusión) añadió 6 puntos en GSM8K, 10 en MATH-500 con razonamiento y 3 en código.</li>
+<li>Basil 1B iguala a SDAR-1.7B y LLaDA-1.5-8B en cuatro benchmarks de razonamiento. Los autores estiman el cómputo de entrenamiento de esos modelos en 185× y 55× el de Basil.</li>
+<li>El pipeline completo tomó unas 1,900 horas GPU en ocho GPUs H200.</li>
+</ul>
+<h3>Lo que los autores dicen que no probaron o lo que permanece incierto</h3>
+<ul class="lista">
+<li><strong>Amplitud de conocimiento.</strong> Basil sabe poco fuera de las matemáticas y el código. Su puntuación en GPQA-Diamond es apenas unos puntos por encima del azar, y su puntuación en MMLU-Pro está muy por debajo de modelos más grandes.</li>
+<li><strong>Razonamiento científico.</strong> Tras el post-entrenamiento, el razonamiento explícito ayuda en matemáticas y código, pero en ciencias responder directamente sigue siendo mejor. Los autores aún no saben si esto es un límite de escala, conocimiento o datos.</li>
+<li><strong>Alcance de la evaluación.</strong> Los análisis utilizan checkpoints intermedios y de desarrollo. Cada baseline fue evaluado en una única configuración.</li>
+<li><strong>Seguridad.</strong> No se realizó ninguna evaluación de seguridad ni red-teaming, y Basil no recibió entrenamiento específico de seguridad. Los autores declaran que es una publicación de investigación y no debe desplegarse en entornos al usuario sin ambas.</li>
+<li><strong>Hardware de inferencia.</strong> Las configuraciones más rápidas de Basil necesitan soporte FP8, que las GPUs actuales de centro de datos como la H200 tienen pero muchas otras carecen.</li>
+<li><strong>Rendimiento por batch size.</strong> Con batch size 64, Uno-0.9B iguala el rendimiento total de Basil, lo que sugiere que la ventaja de velocidad puede reducirse a escala.</li>
+<li><strong>Generalización a escala.</strong> Hasta dónde la receta se extiende más allá de mil millones de parámetros y tres dominios sigue siendo una pregunta abierta.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si trabajas en un laboratorio académico o equipo pequeño con acceso a un único nodo de GPUs H200, Basil 1B demuestra que un modelo de lenguaje de difusión puede aprender a razonar desde cero con menos de 100B tokens y ~1,900 horas GPU. El hallazgo más accionable se refiere a la composición de datos durante la fase de decaimiento de la tasa de aprendizaje: reemplazar trazas largas de razonamiento destiladas por soluciones cortas verificadas previno los bucles de repetición y mejoró la precisión en todos los benchmarks. Esto sugiere que adaptar la longitud de la supervisión de razonamiento a la capacidad actual del modelo importa más que la calidad de la traza por sí sola.</p>
+<p>La publicación open-source incluye los pesos, el pipeline completo de entrenamiento y post-entrenamiento, las mezclas de datos y los checkpoints intermedios, con datos, tokens y horas GPU reportados para cada etapa. El código y las recetas de datos están disponibles en el repositorio público del proyecto.</p>
+<h3>Pruébalo</h3>
+<p>Los autores publican ambos modelos en Hugging Face como <code>Rhine-AI/basil-1b</code> y <code>Rhine-AI/basil-1b-tsd</code>, junto con checkpoints intermedios. El código y las recetas de datos están en <code>https://github.com/Rhine-AI-Lab/basil</code>. El artículo reporta que cada etapa puede reejecutarse a partir del código publicado, las mezclas de datos y los costes.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-11-zaya1-5-8b-diffusion-61-1-en-swe-bench-verified-y-de.html">ZAYA1.5-8B-Diffusion: 61,1 % en SWE-bench Verified y decodificación 2,1 veces más rápida</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-30-marlin-4b-modelo-de-2-6-gb-que-supera-a-mistral-24b.html">Marlin-4B: modelo de 2,6 GB que supera a Mistral 24B y Gemma 12B a 115 tokens/s</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-29-deteccion-de-alto-precision-de-apis-de-metodos-vulne.html"><span>Anterior, edición del 29 de diciembre</span><b>Detección de alto precisión de APIs de métodos vulnerables en bibliotecas de terceros mediante LLM</b></a>
+      <a class="siguiente" href="2026-12-29-cuando-el-pensamiento-se-asienta-memoria-de-razonami.html"><span>Siguiente, edición del 29 de diciembre</span><b>Cuando el pensamiento se asienta: memoria de razonamiento persistente para agentes LLM de largo horizonte</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

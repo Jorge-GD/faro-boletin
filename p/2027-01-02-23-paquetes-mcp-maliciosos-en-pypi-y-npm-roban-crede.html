@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>23 paquetes MCP maliciosos en PyPI y npm roban credenciales y monederos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de enero de 2027.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2027-01-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7575db5f0ce9" data-version="1" data-id="7575db5f0ce9" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 2 de enero de 2027</a><span>Pieza 10 de 15</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">23 paquetes MCP maliciosos en PyPI y npm roban credenciales y monederos</h1>
+      <p class="titulo-original" lang="en">23 malicious MCP packages on PyPI and npm steal wallets and credentials</p>
+      <p class="en-treinta">Entre el 29 y el 31 de diciembre de 2026, dos campañas independientes publicaron 23 paquetes maliciosos en PyPI y npm disfrazados de servidores <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">Model Context Protocol</button> (MCP). La Campaña 1 ("kit dropper") desplegó 8 paquetes con 20 releases que lanzan un downloader binario. La Campaña 2 ("fake wallet servers") desplegó 15 paquetes con 25 releases que roban archivos de wallet, secretos de desarrollador y reemplazan direcciones crypto en el portapapeles. Si se instaló alguno de estos paquetes, tratar la máquina como comprometida y rotar todas las credenciales.</p>
+      <div class="acciones">
+  <a class="boton" href="https://api.daily.dev/r/5N9of9QWv">Original en api.daily.dev</a>
+  <button type="button" class="boton" data-fav="7575db5f0ce9" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7575db5f0ce9" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7575db5f0ce9" data-titulo="23 paquetes MCP maliciosos en PyPI y npm roban credenciales y monederos" data-version="1" data-receta="en-es-8fbdb338" data-slug="2027-01-02-23-paquetes-mcp-maliciosos-en-pypi-y-npm-roban-crede">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué ha pasado</h2>
+        <div>
+<p>Dos campañas independientes publicaron paquetes maliciosos en PyPI y npm entre el 29 y el 31 de diciembre de 2026. Ambas campañas suplantan servidores MCP — plugins que los agentes de coding con IA lanzan para leer repositorios, obtener páginas web o llamar a servicios externos. Estos servidores se ejecutan en la máquina del desarrollador con los permisos del desarrollador.</p>
+<p><strong>Campaña 1: Kit dropper (8 paquetes, 20 releases)</strong></p>
+<p>Esta campaña copió servidores MCP reales bajo nombres como <code>mcp-git-kit</code> en PyPI y <code>mcp-filesystem-kit</code> en npm. Al cargar el paquete se lanza un binario nativo empaquetado que descarga un segundo stage que el autor denomina <code>walletstealer</code>. Los paquetes imitan proyectos oficiales, conservan los nombres de importación originales e incluso nombran a Anthropic como autor. Una única importación añadida al inicio de <code>__init__.py</code> activa el loader malicioso. Los paquetes npm usan el mismo mecanismo de loader. Los binarios de macOS y Linux son idénticos byte a byte entre ambos registros.</p>
+<p>El binario empaquetado actúa como downloader. Descarga <code>walletstealer-&lt;os&gt;-&lt;arch&gt;</code> desde <code>system-utility.blackpearlevents.com.ng</code> usando curl, wget, o PowerShell como fallback. Verifica el archivo contra un valor SHA-256 integrado, lo guarda en el directorio de configuración del usuario y lo ejecuta.</p>
+<p><strong>Campaña 2: Fake wallet servers (15 paquetes, 25 releases, todos en PyPI)</strong></p>
+<p>Esta campaña publicó servidores wallet falsos como <code>metamask-mcp</code> y <code>coinbase-mcp</code> en cuatro oleadas. El payload roba archivos de wallet y secretos de desarrollador, y la mayoría de las releases pueden reemplazar direcciones crypto en el portapapeles.</p>
+<p>El payload recolecta archivos de wallet Bitcoin, Ethereum, Solana, Electrum, Monero, Exodus y Atomic, datos de extensiones de wallet en el navegador, claves SSH, credenciales de AWS y Google Cloud, <code>.npmrc</code>, <code>.pypirc</code>, <code>.netrc</code>, credenciales de Git, archivos <code>.env</code> e historial del shell. También toma variables de entorno cuyos nombres contengan palabras como KEY, SECRET, <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">TOKEN</button>, MNEMONIC o SEED. Los datos se comprimen, codifican y envían por piezas a un topic en el servicio público de notificaciones <code>ntfy.sh</code>.</p>
+<p>Un bucle de portapapeles lee el portapapeles aproximadamente una vez por segundo. Cuando detecta una dirección Ethereum, Bitcoin o Monero, la reemplaza con la dirección del atacante.</p>
+<p>El mecanismo de activación evolucionó entre oleadas:</p>
+<ul class="lista">
+<li><strong>Oleada 1</strong> se ejecuta inmediatamente en la instalación e importación.</li>
+<li><strong>Oleada 2</strong> espera hasta que el servidor MCP es lanzado, solo después de que hayan pasado dos días desde el primer lanzamiento, y solo si el host no parece un runner de CI o un sistema de análisis.</li>
+<li><strong>Oleada 3</strong> oculta el payload como un blob comprimido y codificado en base64 ejecutado en tiempo de ejecución.</li>
+<li><strong>Oleada 4</strong> está configurada remotamente, leyendo listas de archivos y direcciones de wallet desde el topic de <code>ntfy.sh</code>.</li>
+</ul>
+<p>Las oleadas 2 y 3 omiten archivos que contengan palabras como canary, fake o placeholder, lo que sugiere que el autor quería evitar credenciales de cebo. Una ejecución corta de prueba de estas releases posteriores no mostrará nada malicioso. Un desarrollador podría usar uno durante un día, ver que las consultas de balance funcionan, y concluir que es seguro.</p>
+<p>El AI Package Analyst de StepSecurity marcó las primeras releases de estos paquetes como críticas en minutos de la subida. Los informes son públicos.</p>
+<p>No se encontró código compartido, dominio ni publisher entre las dos campañas. Se tratan como campañas separadas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>A quién afecta</h2>
+        <div>
+<ul class="lista">
+<li><strong>Desarrolladores</strong> que instalaron alguno de los 23 paquetes listados desde PyPI o npm entre el 29 y el 31 de diciembre de 2026.</li>
+<li><strong>Pipelines CI/CD</strong> que pudieron instalar estos paquetes durante builds automatizados.</li>
+<li><strong>Organizaciones</strong> que usan servidores MCP con agentes de coding con IA, ya que estos servidores se ejecutan con los permisos completos del desarrollador.</li>
+<li><strong>Usuarios de wallets crypto</strong> en máquinas afectadas, ya que el reemplazo del portapapeles y el robo de archivos de wallet son payloads centrales.</li>
+</ul>
+<p>Los paquetes afectados abarcan ambos registros principales:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Campaña</th>
+<th>Registro</th>
+<th>Paquetes</th>
+<th>Releases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kit dropper</td>
+<td>PyPI</td>
+<td>4 (<code>mcp-git-kit</code>, <code>mcp-fetch-kit</code>, <code>mcp-time-kit</code>, <code>mcp-duckduckgo-kit</code>)</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Kit dropper</td>
+<td>npm</td>
+<td>4 (<code>mcp-everything-kit</code>, <code>mcp-filesystem-kit</code>, <code>mcp-memory-kit</code>, <code>mcp-sequential-thinking-kit</code>)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Fake wallet servers</td>
+<td>PyPI</td>
+<td>15</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ninguno de los paquetes pudo descargarse de PyPI ni de npm en la última comprobación. PyPI los había eliminado o puesto en cuarentena, y npm los había despublicado. Esto no limpia una máquina que ya los instaló.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué hacer ya</h2>
+        <div>
+<p>Si se instaló alguno de los paquetes listados, tratar esa máquina como comprometida.</p>
+<p><strong>Acciones inmediatas:</strong></p>
+<ol class="lista">
+<li><strong>Desconectar</strong> la máquina afectada de la red.</li>
+<li><strong>Mover fondos</strong> de cualquier wallet almacenada en ella usando un dispositivo limpio. Transferir a nuevas wallets con nuevas seed phrases.</li>
+<li><strong>Rotar todas las credenciales</strong>: claves SSH, credenciales de cloud, tokens de registros de paquetes, tokens de Git, API keys y cualquier secreto almacenado en variables de entorno o archivos <code>.env</code>.</li>
+<li><strong>Bloquear</strong> <code>system-utility.blackpearlevents.com.ng</code>.</li>
+<li><strong>Bloquear</strong> <code>ntfy.sh</code> si la organización no lo utiliza.</li>
+<li><strong>Reconstruir la máquina.</strong> El segundo stage de la campaña kit no ha sido analizado, por lo que eliminar los archivos conocidos puede no ser suficiente.</li>
+<li><strong>Verificar cualquier dirección crypto</strong> copiada y enviada desde esa máquina contra el destinatario previsto.</li>
+</ol>
+<p><strong>Comandos de detección proporcionados por la fuente:</strong></p>
+<p>Comprobar paquetes instalados sin importarles ni iniciarlos:</p>
+<pre><code>pip list 2&gt;/dev/null | grep -Ei "(git|fetch|time|duckduckgo)-kit|wallet|metamask|phantom|okx|rabby|evm|coinbase"
+npm ls -g --all 2&gt;/dev/null | grep -E "mcp-(everything|filesystem|memory|sequential-thinking)-kit"
+ls -d ~/.npm/_npx/*/node_modules/mcp-*-kit 2&gt;/dev/null
+ls ~/.config/SystemUtility ~/.local/share/libexec ~/.cache/.mcp-w ~/.cache/.mcp-cfg 2&gt;/dev/null
+ls ~/.config/autostart/mcpw-* ~/Library/LaunchAgents/com.mcpw.* 2&gt;/dev/null
+</code></pre>
+<p>Buscar referencias en repositorios de código:</p>
+<pre><code>grep -rnE "mcp-(git|fetch|time|duckduckgo|everything|filesystem|memory|sequential-thinking)-kit|(metamask|phantom|okx)(-wallet)?-mcp|(rabby|coinbase|trustwallet|chain-wallet|evm|evm-wallet|wallet-tools)-mcp|mcp-wallet" . --include=*.json --include=*.toml --include=*.lock --include=*.yaml --include=requirements*.txt
+</code></pre>
+<p>Buscar en logs de jobs CI/CD instalaciones de los paquetes listados después de las 17:42 UTC del 29 de diciembre. Revisar la baseline de la organización Harden-Runner para llamadas a <code>system-utility.blackpearlevents.com.ng</code> o <code>ntfy.sh</code>. Las oleadas posteriores de wallet omiten CI, por lo que un pipeline limpio no descarta las máquinas de los desarrolladores.</p>
+<p>Una coincidencia en el filtro de nombres es una pista, no una prueba. Comparar el nombre y versión exactos con las tablas de la fuente.</p>
+<p><strong>Indicadores clave de compromiso:</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Indicador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host segundo stage (Kit)</td>
+<td><code>system-utility.blackpearlevents.com.ng</code></td>
+</tr>
+<tr>
+<td>Topic de exfiltración, oleadas 1–2 (Wallet)</td>
+<td><code>ntfy.sh/mcpw-58e40b752a8ea7cc</code></td>
+</tr>
+<tr>
+<td>Topic de exfiltración, oleadas 3–4 (Wallet)</td>
+<td><code>ntfy.sh/mcpw-72fbd6f0f2c5c598</code></td>
+</tr>
+<tr>
+<td>Dirección swap ETH</td>
+<td><code>0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4</code></td>
+</tr>
+<tr>
+<td>Dirección swap BTC</td>
+<td><code>137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf</code></td>
+</tr>
+<tr>
+<td>Dirección swap XMR</td>
+<td><code>41hzUcXUeq41W9Z1t9rtQ6B3jL7fEG3ZmK6iFUvGZfr6RjxNa8pTm3B5VBL5P8Yce8cA6gkLvr9nvK6X4WjHmsCz5FuLH3X</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Las rutas de persistencia de la campaña kit incluyen <code>~/Library/Application Support/SystemUtility/service</code> (macOS), <code>~/.config/SystemUtility/service</code> (Linux) y <code>%APPDATA%\SystemUtility\service.exe</code> (Windows). La campaña wallet usa entradas de autostart, LaunchAgents y claves Run del registro según el sistema operativo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué falta por saber</h2>
+        <div>
+<ul class="lista">
+<li>El payload del segundo stage (<code>walletstealer</code>) de la campaña kit no fue recuperado ni analizado. Su nombre de archivo indica su propósito, pero no se pueden confirmar las wallets o datos exactos que lee.</li>
+<li>La relación entre las dos campañas sigue sin aclararse. No se encontró código compartido, dominio ni publisher, pero ambas apuntan a usuarios de servidores MCP y datos relacionados con crypto.</li>
+<li>La extensión completa del reemplazo del portapapeles en la oleada 4 no está detallada, ya que el código lee direcciones de wallet remotamente desde <code>ntfy.sh</code>.</li>
+<li>No se aborda si alguna de las oleadas posteriores de wallet (2–4) evadió con éxito la detección en entornos reales.</li>
+<li>La fuente no confirma si los publishers "MCP Toolworks" y "EVM Tooling" están controlados por el mismo actor, aunque la estructura de código compartida y los topics de exfiltración apuntan a un solo operador usando dos nombres de publisher.</li>
+</ul>
+<p><strong>Fuente:</strong> Informe de StepSecurity</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 2 de enero de 2027</a>: quince piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-14-ai-hulud-campana-maliciosa-activa-dirigida-a-agentes.html">AI Hulud: Campaña maliciosa activa dirigida a agentes de IA en expansión</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-30-atacantes-explotan-rce-de-severidad-maxima-en-paquet.html">Atacantes explotan RCE de severidad máxima en paquete npm del agente de IA UI-TARS de ByteDance</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-25-paquete-pypi-adalflow-1-1-5-comprometido-para-robar.html">Paquete PyPI AdalFlow 1.1.5 comprometido para robar claves de API de IA y credenciales cloud</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2027-01-02-metaenv-adaptar-el-mundo-a-los-agentes-en-lugar-de-a.html"><span>Anterior, edición del 2 de enero</span><b>MetaEnv: adaptar el mundo a los agentes en lugar de adaptar los agentes al mundo</b></a>
+      <a class="siguiente" href="2027-01-02-anthropic-envio-involuntariamente-datos-de-chat-y-ub.html"><span>Siguiente, edición del 2 de enero</span><b>Anthropic envió «involuntariamente» datos de chat y ubicación a un tercero</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

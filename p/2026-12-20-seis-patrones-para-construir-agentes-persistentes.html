@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seis patrones para construir agentes persistentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0796146374e5" data-version="1" data-id="0796146374e5" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 1 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Seis patrones para construir agentes persistentes</h1>
+      <p class="titulo-original" lang="en">Patterns for building persistent agents</p>
+      <p class="en-treinta">LangChain presenta <strong>LangSmith Managed Agents</strong>, un framework para construir agentes persistentes que permanecen activos en espacios de trabajo como Slack. En lugar de esperar pings explícitos, estos agentes monitorizan conversaciones, gestionan objetivos de largo horizonte, ejecutan habilidades programadas, despiertan mediante heartbeats, consolidan memoria a través del "dreaming" y delegan trabajo a enjambres de <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button>. El artículo recorre cada primitiva con ejemplos de código y orientación de configuración.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="0796146374e5" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0796146374e5" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0796146374e5" data-titulo="Seis patrones para construir agentes persistentes" data-version="1" data-receta="en-es-f5e503b7" data-slug="2026-12-20-seis-patrones-para-construir-agentes-persistentes">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-capas">
+  <div class="esquema-cabeza"><span class="esquema-sello">Arquitectura</span><strong class="esquema-titulo">Seis primitivas de agentes persistentes</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 444" role="img" aria-labelledby="esq-a-0796146374e5-t esq-a-0796146374e5-d">
+    <title id="esq-a-0796146374e5-t">Seis primitivas de agentes persistentes</title>
+    <desc id="esq-a-0796146374e5-d">LangSmith Managed Agents: framework componible para agentes que permanecen activos en espacios de trabajo</desc>
+    <rect x="12" y="12" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="36" class="esq-etiq"><tspan x="28" dy="0">Watch mode</tspan></text>
+    <text x="28" y="67" class="esq-det"><tspan x="28" dy="0">Monitoriza cada mensaje y decide cuándo responder</tspan><tspan x="28" dy="19">sin mención manual</tspan></text>
+    <line x1="230" y1="106" x2="230" y2="120" class="esq-linea"/>
+    <rect x="12" y="120" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="144" class="esq-etiq"><tspan x="28" dy="0">Goals y Skills</tspan></text>
+    <text x="28" y="175" class="esq-det"><tspan x="28" dy="0">Objetivos de largo horizonte con estado + playbooks</tspan><tspan x="28" dy="19">programados compartidos</tspan></text>
+    <line x1="230" y1="214" x2="230" y2="228" class="esq-linea"/>
+    <rect x="12" y="228" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="252" class="esq-etiq"><tspan x="28" dy="0">Heartbeat y Dreaming</tspan></text>
+    <text x="28" y="283" class="esq-det"><tspan x="28" dy="0">Despertar horario que avanza goals + consolidación</tspan><tspan x="28" dy="19">nocturna de memoria</tspan></text>
+    <line x1="230" y1="322" x2="230" y2="336" class="esq-linea"/>
+    <rect x="12" y="336" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="360" class="esq-etiq"><tspan x="28" dy="0">Agent swarms</tspan></text>
+    <text x="28" y="391" class="esq-det"><tspan x="28" dy="0">Subagentes asíncronos (investigador, revisor, clon)</tspan><tspan x="28" dy="19">delegados en paralelo</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">LangSmith Managed Agents: framework componible para agentes que permanecen activos en espacios de trabajo</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>Los agentes estándar de petición-respuesta ejecutan una tarea a la vez e interrumpen los flujos de trabajo al necesitar constantemente entrada del usuario. Los agentes persistentes resuelven esto permaneciendo activos en los espacios de trabajo, haciendo seguimiento de tareas de largo horizonte, ejecutando trabajos recurrentes, recordando contexto y transmitiendo problemas complejos a subagentes — hablando contigo solo cuando es necesario.</p>
+<p>LangSmith Managed Agents proporciona un framework componible construido sobre seis primitivas:</p>
+<ul class="lista">
+<li><strong>Watch mode</strong> — el agente monitoriza cada mensaje y decide cuándo responder, en lugar de requerir una mención manual.</li>
+<li><strong>Goals</strong> — tareas de largo horizonte rastreadas en la memoria del usuario con estado, resultado deseado, estado actual y siguiente paso.</li>
+<li><strong>Skills</strong> — flujos de trabajo programados y reutilizables (p. ej., un resumen matutino) desplegados con el agente y compartidos en un equipo.</li>
+<li><strong>Heartbeat</strong> — un despertar horario que hace avanzar los objetivos y descubre oportunidades proactivas.</li>
+<li><strong>Dreaming</strong> — un trabajo nocturno de consolidación que fusiona notas en búfer en archivos de memoria duraderos y organizados.</li>
+<li><strong>Agent swarms</strong> — subagentes asíncronos (investigador, revisor, clon) a los que el orquestador delega mientras continúa la conversación.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<h3>Watch mode y programación</h3>
+<p>Establecer <code>trigger_mode="all"</code> en un canal de Slack permite que cada nuevo mensaje inicie una ejecución. El agente usa las instrucciones para decidir si responder o contestar con <code>[quiet]</code>. Una herramienta de programación admite tanto verificaciones puntuales (<code>in_minutes</code>) como trabajo recurrente (<code>cron</code>). Las verificaciones en un canal compartido pertenecen al agente; las verificaciones en un DM pertenecen a la persona que las solicitó.</p>
+<h3>Goals como archivos de memoria</h3>
+<p>Los goals se almacenan como archivos individuales en <code>/memories/user/goals/&lt;slug&gt;.md</code> con un estado (<code>active</code>, <code>paused</code>, <code>completed</code> o <code>abandoned</code>), resultado deseado, estado actual y siguiente paso. El bucle de heartbeat hace avanzar todos los goals mantenidos. El artículo advierte explícitamente contra la creación de un esquema de polling por goal — el trabajo recurrente como un resumen diario es una tarea, no un goal.</p>
+<h3>Skills como playbooks compartidos</h3>
+<p>Las skills se despliegan con el agente como playbooks con nombre. Una skill de resumen matutino, por ejemplo, usa por defecto una programación cron de <code>30 7 * * 1-5</code> y se ejecuta en modo solo lectura. Los usuarios pueden adoptar una programación simplemente solicitándolo al agente, que llama a la herramienta de programación con la expresión cron adecuada.</p>
+<h3>Heartbeat con protección de atención</h3>
+<p>Un heartbeat horario se crea mediante middleware la primera vez que alguien envía un DM al agente. El prompt de heartbeat instruye al agente para que haga avanzar los goals activos y ocasionalmente realice ofertas concretas. Un presupuesto estricto rige la proactividad:</p>
+<ul class="lista">
+<li>Como máximo una oferta no solicitada en cualquier período de 24 horas.</li>
+<li>Ofertas solo durante horas de trabajo conocidas.</li>
+<li>Si una oferta queda sin respuesta, esperar al menos siete días antes de otra oferta no solicitada.</li>
+<li>Un tema rechazado permanece excluido a menos que el usuario lo reabra.</li>
+</ul>
+<p>El agente rastrea el historial de ofertas en <code>/memories/user/proactivity.md</code> y se mantiene en silencio si no puede determinar cuándo ofreció algo por última vez.</p>
+<h3>Dreaming para la consolidación de memoria</h3>
+<p>Durante los DMs, el agente añade notas concisas a <code>/memories/user/buffer.md</code>. Un trabajo nocturno de dreaming lee el búfer, fusiona las notas duraderas en archivos temáticos y <code>/memories/user/AGENTS.md</code>, deduplica y reconcilia correcciones usando fechas y fuentes. Nunca vacía el búfer completo y deja en su lugar las contradicciones inciertas. Managed Agents también proporciona almacenamiento de trazas de grado de producción mediante LangSmith, por lo que la lectura del búfer puede sustituirse por una consulta de trazas delimitada a la identidad de la persona.</p>
+<h3>Agent swarms con subagentes con nombre</h3>
+<p>Un agente persistente puede configurar subagentes con nombre — un investigador, un revisor y un clon bifurcado — todos ejecutándose de forma asíncrona. El orquestador sigue conversando con el usuario mientras los subagentes trabajan. Cada Managed Agent también incluye un subagente de propósito general integrado que hereda el modelo, las herramientas y las skills del agente principal, utilizable mediante la herramienta <code>start_async_task</code> sin instrucciones adicionales.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li>Los agentes persistentes representan un cambio de herramientas reactivas de un solo turno a colaboradores proactivos que mantienen el contexto a través de conversaciones y del tiempo.</li>
+<li>Las seis primitivas (watch mode, goals, skills, heartbeat, dreaming, swarms) son componibles — puedes adoptarlas de forma incremental.</li>
+<li>La protección de atención es una preocupación de primer nivel: el framework impone presupuestos y períodos de enfriamiento para evitar que un agente siempre activo se convierta en ruido.</li>
+<li>La memoria está en capas: un búfer en vivo captura notas durante el trabajo, y un trabajo de dreaming las consolida en archivos duraderos y organizados.</li>
+<li>El artículo reconoce que los principios básicos para los agentes persistentes aún se están definiendo. Las preguntas abiertas incluyen si los subagentes persistirán a medida que las ventanas de contexto se expandan, si la búsqueda semántica podría reemplazar el dreaming y cuán proactivo debe ser un agente siempre activo antes de convertirse en ruido.</li>
+<li>La forma más rápida de empezar a experimentar es con LangSmith, personalizando el comportamiento del agente en código posteriormente.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-25-todo-lo-que-necesitas-para-llevar-un-agente-a-produc.html">Todo lo que necesitas para llevar un agente a producción según LangChain</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-10-construir-agentes-persistentes-white-paper-de-langch.html">Construir agentes persistentes (white paper de LangChain)</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-20-los-agentes-van-async-subagentes-en-segundo-plano-pa.html">Los agentes van async: subagentes en segundo plano para tareas largas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-23-como-construir-un-agente-de-codigo-empresarial-con-l.html">Cómo construir un agente de código empresarial con LangSmith</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-langsmith-managed-agents-agentes-persistentes-con-cu.html">LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-20-nuevos-retos-de-ingenieria-de-contexto-a-finales-de.html">Nuevos retos de ingeniería de contexto a finales de 2026</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-granite-switch-4-1-2-ampliar-modelos-frontier-con-en.html"><span>Anterior, edición del 18 de diciembre</span><b>Granite Switch 4.1.2: ampliar modelos frontier con enrutado dinámico de IBM</b></a>
+      <a class="siguiente" href="2026-12-20-swelsp-navegacion-por-simbolos-para-agentes-de-codig.html"><span>Siguiente, edición del 20 de diciembre</span><b>SWELSP: navegación por símbolos para agentes de código que reduce el gasto en tokens de exploración de repositorio</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

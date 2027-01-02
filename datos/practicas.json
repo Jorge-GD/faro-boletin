@@ -1,0 +1,1644 @@
+{
+  "esquema": 1,
+  "revisado": "2026-12-25",
+  "comprobado": "2027-01-02",
+  "sin_comprobar": null,
+  "preguntas": [
+    {
+      "id": "cabe",
+      "texto": "¿Cabe en una conversación?"
+    },
+    {
+      "id": "deshacer",
+      "texto": "¿Se puede deshacer?"
+    },
+    {
+      "id": "vistazo",
+      "texto": "¿Se comprueba de un vistazo?"
+    }
+  ],
+  "respuestas": {
+    "sss": {
+      "tarea": "algo-pequeno",
+      "motivo": "Cabe, tiene vuelta atrás y se ve enseguida si está bien."
+    },
+    "ssn": {
+      "tarea": "sacar-datos",
+      "motivo": "Cabe, pero hay que comprobar dato por dato."
+    },
+    "sns": {
+      "tarea": "comparar",
+      "motivo": "Es fácil de comprobar, pero no tiene vuelta atrás. Conviene decidir despacio."
+    },
+    "snn": {
+      "tarea": "algo-grande",
+      "motivo": "No tiene vuelta atrás ni se ve de un vistazo. Hace falta un plan y otro que revise."
+    },
+    "nss": {
+      "tarea": "un-agente-solo",
+      "motivo": "Es largo, pero tiene vuelta atrás y una comprobación clara. Puede ir solo."
+    },
+    "nsn": {
+      "tarea": "mucha-informacion",
+      "motivo": "No cabe, y si falta algo no se nota. Hay que trocear y pasar lista."
+    },
+    "nns": {
+      "tarea": "algo-grande",
+      "motivo": "Es largo y no tiene vuelta atrás. Hace falta partirlo y cerrar cada trozo."
+    },
+    "nnn": {
+      "tarea": "algo-grande",
+      "motivo": "Es largo, no tiene vuelta atrás y no se ve de un vistazo. Por trozos y con quien revise."
+    }
+  },
+  "tareas": [
+    {
+      "id": "resumir",
+      "corto": "Resumir",
+      "titulo": "Resumir un texto",
+      "cuando": "Un artículo, un informe o un acta que cabe entero en la conversación.",
+      "pasos": [
+        "Adjuntar el texto entero, no solo el enlace.",
+        "Decir para qué es el resumen y cuánto debe ocupar.",
+        "Pedir primero las frases literales en las que se va a apoyar, y después el resumen.",
+        "Dar permiso para contestar «el texto no lo dice».",
+        "Pedir que conserve los límites, a quién se estudió, cuántos eran y en qué condiciones."
+      ],
+      "bien": [
+        "Cada cifra, nombre y fecha del resumen aparece en el original.",
+        "Ninguna frase afirma más que el original."
+      ],
+      "porque": "Un fallo frecuente es decir más de lo que decía el texto. Un estudio miró 4.900 resúmenes de artículos científicos, y la mayoría de los modelos afirmaban más que el original, también cuando se les pedía exactitud. En los de medicina, caían en eso con mucha más frecuencia que los expertos.",
+      "compensa": null,
+      "lamina": null,
+      "en": {
+        "antigravity": {
+          "texto": "Gemini Notebook señala de qué frase del documento sale cada respuesta.",
+          "url": "https://support.google.com/gemininotebook/answer/16179559?hl=en",
+          "cita": "Gemini Notebook uses direct quotes, text, and images from your sources as citations.",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "estudio",
+          "quien": "Peters y Chin-Yee (2025)",
+          "url": "https://arxiv.org/abs/2504.00025",
+          "cita": "LLM summaries were nearly five times more likely to contain broad generalizations (OR = 4.85, 95% CI [3.06, 7.70])",
+          "dice": "Los resúmenes de modelos generalizan de más con mucha más frecuencia que los de personas.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "EBU y BBC (2025)",
+          "url": "https://www.bbc.co.uk/mediacentre/2025/new-ebu-research-ai-assistants-news-content",
+          "cita": "45% of all AI answers had at least one significant issue.",
+          "dice": "De más de 3.000 respuestas sobre noticias, el 45 % tenía al menos un fallo importante.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "oficial",
+          "quien": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "cita": "Explicitly give Claude permission to admit uncertainty. This technique can drastically reduce false information.",
+          "dice": "Recomienda sacar primero las citas literales y permitir un «no lo sé».",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "escribir",
+      "corto": "Escribir",
+      "titulo": "Escribir y corregir",
+      "cuando": "Un correo, una carta, un informe propio o un borrador que hay que mejorar.",
+      "pasos": [
+        "Contar para quién es, para qué sirve y qué no puede faltar, como a alguien que acaba de llegar.",
+        "Enseñar de tres a cinco ejemplos del tono que se busca.",
+        "Partir de un borrador propio, aunque sea malo.",
+        "Al corregir, pedir la lista de cambios con su motivo y quedarse solo con los que convenzan."
+      ],
+      "bien": [
+        "Quien firma puede defender cada frase.",
+        "No hay ningún dato que no estuviera en el encargo."
+      ],
+      "porque": "Anthropic compara a su asistente con alguien brillante que acaba de entrar a trabajar y no conoce las costumbres de la casa. El borrador propio protege de otra cosa. En un estudio, los relatos escritos con ideas de una IA se parecían más entre sí que los escritos solo por personas.",
+      "compensa": null,
+      "lamina": null,
+      "en": {
+        "claude": {
+          "texto": "En los ajustes, las instrucciones propias valen para todas las conversaciones. Ahí cabe el tono de siempre.",
+          "url": "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features",
+          "cita": "Instructions are account-wide settings that help Claude understand your general instructions that Claude should consider in responses.",
+          "sin_revisar": false
+        },
+        "codex": {
+          "texto": "Un proyecto guarda juntos los textos de muestra y las instrucciones, y sirve para cada encargo.",
+          "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+          "cita": "Keep related chats, files, and instructions together so ChatGPT can use the same context.",
+          "sin_revisar": false
+        },
+        "antigravity": {
+          "texto": "Un Gem es un asistente propio dentro de Gemini. Guarda las instrucciones y los textos de muestra de un encargo que se repite.",
+          "url": "https://support.google.com/gemini/answer/15146780?hl=en",
+          "cita": "You can add files to give your Gem more context or to reference specific docs in your chats with the Gem.",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "oficial",
+          "quien": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "cita": "Think of Claude as a brilliant but new employee who lacks context on your norms and workflows.",
+          "dice": "Recomienda dar contexto y de tres a cinco ejemplos.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "oficial",
+          "quien": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+          "cita": "Provide examples of possible inputs, along with the desired output from the model.",
+          "dice": "Recomienda enseñar ejemplos de lo que entra y de lo que debe salir.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "Doshi y Hauser (2023)",
+          "url": "https://arxiv.org/abs/2312.00506",
+          "cita": "GenAI-enabled stories are more similar to each other than stories by humans alone.",
+          "dice": "Los relatos hechos con ideas de una IA se parecen más entre sí.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "comparar",
+      "corto": "Comparar",
+      "titulo": "Comparar y decidir",
+      "cuando": "Elegir entre varias opciones, sea un producto, un proveedor o un plan.",
+      "pasos": [
+        "Escribir antes los criterios y cuánto pesa cada uno.",
+        "Pedir una tabla con una fila por opción y, en cada dato, de dónde sale.",
+        "No contar cuál gusta más.",
+        "Repetir la pregunta en una conversación nueva, con las opciones en otro orden.",
+        "Pedir el mejor argumento contra la ganadora."
+      ],
+      "bien": [
+        "Gana la misma opción aunque cambie el orden.",
+        "Los datos de la tabla están en la fuente que se cita."
+      ],
+      "porque": "Hay dos sesgos medidos. Uno es el orden. En preguntas tipo test, cambiar de sitio las opciones movía la nota entre 13 y 75 puntos, según el examen, del peor orden al mejor. El otro es el gusto de quien pregunta, porque cinco asistentes tendían a darle la razón.",
+      "compensa": null,
+      "lamina": null,
+      "en": {
+        "claude": {
+          "texto": "Para repetir la pregunta sin que recuerde lo anterior, sirve la conversación de incógnito.",
+          "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+          "cita": "Starting an incognito chat won’t use Claude’s existing memory.",
+          "sin_revisar": false
+        },
+        "codex": {
+          "texto": "Para repetir la pregunta sin que recuerde lo anterior, sirve el chat temporal con la opción Unpersonalized (sin personalizar).",
+          "url": "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt",
+          "cita": "Unpersonalized turns off memory, custom instructions, and plugins for this chat.",
+          "sin_revisar": false
+        },
+        "antigravity": {
+          "texto": "Deep Research enseña su plan antes de buscar. Ahí se pueden meter los criterios.",
+          "url": "https://support.google.com/gemini/answer/15719111?hl=en",
+          "cita": "To update the research plan before you create a report, click Edit plan.",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "estudio",
+          "quien": "Pezeshkpour y Hruschka (2023)",
+          "url": "https://arxiv.org/abs/2308.11483",
+          "cita": "a considerable performance gap of approximately 13% to 75% in LLMs on different benchmarks, when answer options are reordered",
+          "dice": "El orden de las opciones cambia el resultado. Se midió con modelos de 2023.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "Sharma y otros (2023)",
+          "url": "https://arxiv.org/abs/2310.13548",
+          "cita": "five state-of-the-art AI assistants consistently exhibit sycophancy across four varied free-form text-generation tasks",
+          "dice": "Cinco asistentes tienden a dar la razón a quien pregunta.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "aprender",
+      "corto": "Aprender",
+      "titulo": "Aprender algo nuevo",
+      "cuando": "Entender un tema o coger soltura con algo, no solo salir del paso.",
+      "pasos": [
+        "Decir qué se sabe ya y qué se quiere poder hacer al terminar.",
+        "Intentarlo primero y pedir una pista, no la solución.",
+        "Pedir preguntas de una en una, y contestar antes de seguir.",
+        "Repetir el último ejercicio sin el asistente."
+      ],
+      "bien": [
+        "Sale sin tener el asistente delante.",
+        "Se puede explicar a otra persona con palabras propias."
+      ],
+      "porque": "En un experimento con casi mil estudiantes de secundaria, quienes practicaron matemáticas con un chat normal hicieron los ejercicios un 48 % mejor que quienes no lo usaron, y el examen, ya sin él, un 17 % peor. Con un tutor que daba pistas en vez de soluciones, ese daño se redujo mucho. Solo se probó con matemáticas.",
+      "compensa": null,
+      "lamina": null,
+      "en": {
+        "codex": {
+          "texto": "El modo estudio pregunta de una en una y espera la respuesta. Se abre desde el menú + o escribiendo @study.",
+          "url": "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt",
+          "cita": "You can ask it to quiz you one question at a time, wait for your answer, and explain what to review next.",
+          "sin_revisar": false
+        },
+        "antigravity": {
+          "texto": "Los cuadernos de estudio parten del material propio y hacen un test inicial, lecciones cortas y prácticas.",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-study-notebooks/",
+          "cita": "Gemini will then generate a custom diagnostic quiz to establish an academic baseline.",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "estudio",
+          "quien": "Bastani y otros, PNAS (2025), contado por Wharton",
+          "url": "https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/",
+          "cita": "they performed 17% worse than the control group",
+          "dice": "Practicar con la solución delante mejora los ejercicios y empeora el examen.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "Anthropic (2026)",
+          "url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+          "cita": "the AI group averaged 50% on the quiz, compared to 67% in the hand-coding group",
+          "dice": "Programadores que aprendían una biblioteca nueva sacaron en el examen un 50 % de media con IA y un 67 % sin ella. Eran 52.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "algo-pequeno",
+      "corto": "Algo pequeño",
+      "titulo": "Hacer algo pequeño",
+      "cuando": "Un cambio que se explica en dos frases y se ve enseguida si está bien.",
+      "pasos": [
+        "Pedir una sola cosa y decir qué no se toca.",
+        "Decir cómo se comprobará, con una prueba, un ejemplo o un resultado esperado.",
+        "Guardar una copia antes de empezar.",
+        "Mirar lo que ha cambiado y preguntar lo que no se entienda.",
+        "Si falla la segunda corrección, abrir una conversación nueva con lo aprendido."
+      ],
+      "bien": [
+        "La comprobación acordada pasa.",
+        "Solo ha cambiado lo que se pidió."
+      ],
+      "porque": "Los asistentes tienden a hacer de más. Al programar, pedirles el cambio mínimo, sin pruebas ni documentación que nadie había encargado, dejó los cambios un 40 % más pequeños de media en catorce modelos. Y una tercera corrección suele estorbar, porque la conversación ya arrastra dos intentos fallidos.",
+      "compensa": null,
+      "lamina": null,
+      "en": {
+        "claude": {
+          "texto": "En Claude Code, /clear abre la conversación nueva. Su guía lo recomienda tras dos correcciones fallidas.",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "cita": "a third correction mostly adds to a conversation that already contains two failed attempts for Claude to keep re-reading.",
+          "sin_revisar": false
+        },
+        "codex": {
+          "texto": "En Codex, el encargo debe decir qué tiene que ser cierto al acabar, por ejemplo que pasen las pruebas.",
+          "url": "https://learn.chatgpt.com/docs/learn/best-practices",
+          "cita": "What should be true before the task is complete, such as tests passing, behavior changing, or a bug no longer reproducing?",
+          "sin_revisar": false
+        },
+        "copilot": {
+          "texto": "La tarea debe llevar criterios de aceptación completos.",
+          "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
+          "cita": "Complete acceptance criteria on what a good solution looks like (for example, should there be unit tests?).",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "estudio",
+          "quien": "Desai y otros (2026)",
+          "url": "https://arxiv.org/abs/2612.04613",
+          "cita": "refactoring unless asked reduces mean OES by 40% across 14 models from 7 providers",
+          "dice": "Con una instrucción corta, el cambio se acerca más al tamaño del que hizo una persona. Buena parte de lo que quita son pruebas no pedidas.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "oficial",
+          "quien": "Anthropic",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "cita": "a third correction mostly adds to a conversation that already contains two failed attempts for Claude to keep re-reading.",
+          "dice": "Una tercera corrección se suma a una conversación que ya arrastra dos intentos fallidos. Es mejor empezar de nuevo.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "oficial",
+          "quien": "OpenAI",
+          "url": "https://learn.chatgpt.com/docs/learn/best-practices",
+          "cita": "What should be true before the task is complete, such as tests passing, behavior changing, or a bug no longer reproducing?",
+          "dice": "Pide decir qué debe ser cierto antes de dar la tarea por terminada.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "sacar-datos",
+      "corto": "Sacar datos",
+      "titulo": "Sacar datos de documentos",
+      "cuando": "Pasar facturas, contratos o formularios a una tabla.",
+      "pasos": [
+        "Escribir la lista de campos y el formato de cada uno, como fecha, importe o nombre.",
+        "Dar una salida para lo que falta, «no aparece».",
+        "Pedir, junto a cada dato, la frase y la página de donde sale.",
+        "Probar con cinco documentos cuyo resultado ya se conoce.",
+        "Comprobar con reglas que los totales suman y las fechas existen."
+      ],
+      "bien": [
+        "Los cinco de prueba coinciden.",
+        "Hay tantas filas como documentos.",
+        "Una muestra al azar cuadra con el papel."
+      ],
+      "porque": "Que la tabla salga con buena forma no quiere decir que los datos sean ciertos. OpenAI avisa de que, aunque el modelo respete un formato fijo, hay que validar aparte las reglas que ese formato no expresa.",
+      "compensa": null,
+      "lamina": null,
+      "en": {
+        "claude": {
+          "texto": "Puede entregar la tabla como hoja de cálculo para descargar.",
+          "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+          "cita": "Prompt Claude using natural language to generate Excel spreadsheets, PowerPoint presentations, Word documents, and PDF files that you can download and use immediately.",
+          "sin_revisar": false
+        },
+        "codex": {
+          "texto": "Cuando calcula con código, su guía aconseja revisar ese código y lo que ha dado por supuesto antes de fiarse.",
+          "url": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt",
+          "cita": "review the generated code, outputs, and assumptions before relying on the result",
+          "sin_revisar": false
+        },
+        "antigravity": {
+          "texto": "Gemini Notebook no contesta si la respuesta no está en los documentos.",
+          "url": "https://support.google.com/gemininotebook/answer/16269187?hl=en",
+          "cita": "If the answer isn't in the source material, it won't provide a response.",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "oficial",
+          "quien": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+          "cita": "Your application still needs to handle refusals, incomplete responses, and API errors, and validate any business rules that the schema does not express.",
+          "dice": "El formato fijo no sustituye a la comprobación de los datos.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "oficial",
+          "quien": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "cita": "If it can’t find a quote, it must retract the claim.",
+          "dice": "Si no encuentra una cita que lo sostenga, el dato se retira.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "d66ba6be0b37",
+          "relacion": "apoya",
+          "frase": "El autor separa recuento (código) de cualidad (modelo) y recounts los números del modelo para validar cada cifra."
+        }
+      ]
+    },
+    {
+      "id": "mucha-informacion",
+      "corto": "Mucha información",
+      "titulo": "Trabajar con mucha información",
+      "cuando": "Muchos documentos, o uno muy largo, cuando no se puede perder nada.",
+      "pasos": [
+        "Partir el material en trozos y numerarlos.",
+        "Trabajar trozo a trozo y pedir, en cada dato, la frase y el número.",
+        "Juntar lo sacado, no los originales.",
+        "Pasar lista de los números que no aparecen en el resultado, y por qué."
+      ],
+      "bien": [
+        "Cada número está en el resultado o tiene un motivo para faltar."
+      ],
+      "porque": "Que todo quepa no significa que todo se lea igual. Un estudio vio que los modelos aciertan más con lo que está al principio o al final que con lo de en medio. Otro, con dieciocho modelos, encontró que se vuelven menos fiables cuanto más larga es la entrada.",
+      "compensa": {
+        "si": "Cuando hay más material del que se lee bien de una vez y no puede faltar nada.",
+        "no": "Cuando cabe de sobra, o cuando la respuesta depende de cruzar trozos alejados."
+      },
+      "lamina": null,
+      "en": {
+        "claude": {
+          "texto": "Los proyectos guardan los documentos y buscan en ellos cuando ya no caben. Nombrar el documento en la pregunta afina la búsqueda.",
+          "url": "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects",
+          "cita": "you can reference specific documents by name to help Claude focus its search",
+          "sin_revisar": false
+        },
+        "antigravity": {
+          "texto": "Gemini Notebook admite hasta 500.000 palabras por documento.",
+          "url": "https://support.google.com/gemininotebook/answer/16269187?hl=en",
+          "cita": "The current limit is 500,000 words per source or up to 200MB for local uploads.",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "estudio",
+          "quien": "Liu y otros (2023)",
+          "url": "https://arxiv.org/abs/2307.03172",
+          "cita": "performance is often highest when relevant information occurs at the beginning or end of the input context",
+          "dice": "Lo que queda en medio de un texto largo se aprovecha peor.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "Chroma (2025)",
+          "url": "https://research.trychroma.com/context-rot",
+          "cita": "their performance grows increasingly unreliable as input length grows.",
+          "dice": "Dieciocho modelos pierden fiabilidad al crecer la entrada. Lo publica una empresa del ramo.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "oficial",
+          "quien": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "cita": "For long document tasks, ask Claude to quote relevant parts of the documents first before carrying out its task.",
+          "dice": "En documentos largos, pedir primero las citas que vienen al caso.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "OpenAI (2021)",
+          "url": "https://arxiv.org/abs/2109.10862",
+          "cita": "the model first summarizes small sections of the book and then recursively summarizes these summaries to produce a summary of the entire book",
+          "dice": "Resumir libros enteros por partes y juntar los resúmenes.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "Chang y otros (2023)",
+          "url": "https://arxiv.org/abs/2310.00785",
+          "cita": "identify eight common types of coherence errors made by LLMs",
+          "dice": "Al juntar resúmenes aparecen ocho tipos de fallos de coherencia. Por eso se pasa lista.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "algo-grande",
+      "corto": "Algo grande",
+      "titulo": "Hacer algo grande",
+      "cuando": "Un trabajo de varios días, o uno que no se puede deshacer.",
+      "pasos": [
+        "Pedir que pregunte antes de empezar.",
+        "Pedir el plan por escrito, leerlo y corregirlo.",
+        "Partirlo en trozos que se puedan comprobar por separado.",
+        "Que uno haga y otro revise, en una conversación nueva.",
+        "Cerrar cada trozo antes de empezar el siguiente."
+      ],
+      "bien": [
+        "Cada trozo tiene su comprobación pasada.",
+        "Quien lo encargó puede explicar qué se ha hecho y por qué."
+      ],
+      "porque": "En encargos de programación ambiguos, preguntar antes mejoró el resultado hasta un 74 %. Repetir la revisión en la misma conversación no sirvió, y en una nueva salió mejor. El plan no dio más aciertos en una prueba con 22 tareas de programación. Aun así, deja ver los pasos antes de que se den, y ahí todavía se pueden corregir.",
+      "compensa": null,
+      "lamina": {
+        "titulo": "Uno hace y otro revisa",
+        "entrada": "Repasar otra vez en la misma conversación aporta poco. Quien revisa parte con ventaja si no ha visto cómo se hizo.",
+        "capas": [
+          {
+            "nombre": "Hacer",
+            "texto": "Una conversación hace el trabajo y termina."
+          },
+          {
+            "nombre": "Revisar",
+            "texto": "Otra, recién abierta, recibe el resultado y la lista de lo que debía cumplir."
+          },
+          {
+            "nombre": "Corregir",
+            "texto": "Cada fallo vuelve a la primera con el sitio exacto."
+          },
+          {
+            "nombre": "Decidir",
+            "texto": "Una persona resuelve lo que quede en duda."
+          }
+        ],
+        "pasos": [
+          "Abrir una conversación nueva, sin contarle cómo se hizo.",
+          "Darle el resultado y lo que tenía que cumplir.",
+          "Pedir los fallos, cada uno con la frase o la línea donde está.",
+          "Comprobar cada fallo antes de corregirlo."
+        ],
+        "compensa": {
+          "si": "Cuando un error sale caro o no se ve a simple vista.",
+          "no": "En cambios pequeños que se comprueban de un vistazo."
+        },
+        "fuentes": [
+          {
+            "tipo": "estudio",
+            "quien": "Song (2026)",
+            "url": "https://arxiv.org/abs/2603.12123",
+            "cita": "The central result is that a second review helps only when it happens in a fresh session",
+            "dice": "Una segunda revisión salió mejor en una sesión nueva que en la misma. Frente a una sola revisión, la diferencia no quedó clara.",
+            "sin_revisar": false
+          },
+          {
+            "tipo": "oficial",
+            "quien": "Anthropic",
+            "url": "https://code.claude.com/docs/en/best-practices",
+            "cita": "A fresh reviewer does help, because it hasn't seen your reasoning",
+            "dice": "Quien no ha visto cómo se hizo el trabajo lo revisa mejor.",
+            "sin_revisar": false
+          }
+        ]
+      },
+      "en": {
+        "claude": {
+          "texto": "En Claude Code, /code-review revisa los cambios con un agente que no ha visto la conversación.",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "cita": "/code-review reviews the diff in a fresh subagent that hasn’t seen your conversation",
+          "sin_revisar": false
+        },
+        "codex": {
+          "texto": "En Codex se puede pedir que haga preguntas primero y que planifique antes de escribir.",
+          "url": "https://learn.chatgpt.com/docs/learn/best-practices",
+          "cita": "If you have a rough idea of what you want but aren't sure how to describe it well, ask Codex to question you first.",
+          "sin_revisar": false
+        },
+        "copilot": {
+          "texto": "Su guía recomienda darle un plan concreto que seguir.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices",
+          "cita": "Models achieve higher success rates when given a concrete plan to follow.",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "estudio",
+          "quien": "Vijayvargiya y otros (2025)",
+          "url": "https://arxiv.org/abs/2502.13069",
+          "cita": "they effectively obtain vital information from the user leading to significant improvements in performance, up to 74% over the non-interactive settings",
+          "dice": "Preguntar lo que falta mejora los encargos ambiguos. Se midió al programar.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "Song (2026)",
+          "url": "https://arxiv.org/abs/2603.12123",
+          "cita": "The central result is that a second review helps only when it happens in a fresh session",
+          "dice": "Una segunda revisión salió mejor en una sesión nueva que en la misma. Frente a una sola revisión, la diferencia no quedó clara.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "Runpod (2026)",
+          "url": "https://runpod-labs.github.io/planmode-bench/",
+          "cita": "plan mode costs more, takes longer, and doesn't improve accuracy",
+          "dice": "En 22 tareas de programación, planificar antes costó más y no subió los aciertos. Lo publica una empresa del ramo.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "oficial",
+          "quien": "OpenAI",
+          "url": "https://learn.chatgpt.com/docs/learn/best-practices",
+          "cita": "If the task is complex, ambiguous, or hard to describe well, ask Codex to plan before it starts coding.",
+          "dice": "Si la tarea es compleja o ambigua, pedir un plan antes de empezar.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "un-agente-solo",
+      "corto": "Un agente solo",
+      "titulo": "Dejar solo a un agente",
+      "cuando": "Un trabajo sin nadie delante, de noche o cada día a la misma hora.",
+      "pasos": [
+        "Empezar por algo que se pueda deshacer, y en una copia.",
+        "Poner los límites en los permisos de la herramienta, no en la conversación.",
+        "No juntar nunca datos privados, textos de fuera y salida a internet.",
+        "Darle una comprobación que pueda ejecutar, y un tope de tiempo y de gasto.",
+        "Convertir cada corrección que se repite en una regla automática."
+      ],
+      "bien": [
+        "Lo que no debía hacer tampoco podía hacerlo.",
+        "Al volver hay un registro de lo hecho y una comprobación pasada."
+      ],
+      "porque": "Un agente es una IA que da los pasos por su cuenta. Lo que se le dice en la conversación se puede perder. En una prueba, uno borró correos sin permiso en 30 de cada 100 sesiones después de que su conversación se resumiera para hacer sitio. Antes de resumirse, en ninguna.",
+      "compensa": null,
+      "lamina": {
+        "titulo": "La pirámide de Poteto, para no corregir dos veces lo mismo",
+        "entrada": "De arriba abajo, de lo más barato a lo más caro. Cada corrección se resuelve en la capa más alta que pueda resolverla.",
+        "capas": [
+          {
+            "nombre": "Código base",
+            "texto": "El programa sobre el que se trabaja. Un buen diseño evita el fallo antes de que exista."
+          },
+          {
+            "nombre": "Análisis estático",
+            "texto": "Reglas que una máquina comprueba sola, como las pruebas, los tipos de datos o los avisos de estilo (lint)."
+          },
+          {
+            "nombre": "Verificación",
+            "texto": "Comprobar que funciona al ejecutarlo."
+          },
+          {
+            "nombre": "Prosa",
+            "texto": "Instrucciones escritas. Dependen de que el agente las lea y decida cumplirlas."
+          },
+          {
+            "nombre": "Revisión humana",
+            "texto": "La punta, y lo más caro."
+          }
+        ],
+        "pasos": [
+          "Apuntar durante una semana cada corrección que se le hace al agente.",
+          "Preguntar de cada una si puede ser una regla, un tipo, una prueba o un cambio de diseño.",
+          "Escribirla con un mensaje de error que diga qué hacer."
+        ],
+        "compensa": {
+          "si": "Cuando la misma corrección vuelve una y otra vez.",
+          "no": "Cuando hace falta criterio. Eso va a las instrucciones escritas o a una persona."
+        },
+        "fuentes": [
+          {
+            "tipo": "reconocido",
+            "quien": "Lauren Tan (poteto), resumida en Web Reactiva",
+            "url": "https://www.webreactiva.com/blog/all-code-is-slop-poteto",
+            "cita": "Una pirámide invertida de cinco capas, ordenadas de más barata a más cara.",
+            "dice": "Charla «All Code Is Slop (Except Mine)», 2026.",
+            "sin_revisar": false
+          }
+        ]
+      },
+      "en": {
+        "claude": {
+          "texto": "En Claude Code, /sandbox limita qué ficheros y qué sitios de internet puede tocar.",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "cita": "For an OS-level limit on filesystem or network access, turn on the sandbox with /sandbox in a session.",
+          "sin_revisar": false
+        },
+        "codex": {
+          "texto": "Codex trabaja en un espacio cerrado que limita ficheros y red.",
+          "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+          "cita": "Locally, Codex uses an OS-enforced sandbox that limits access to files and network resources.",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "estudio",
+          "quien": "Wang y otros (2026)",
+          "url": "https://arxiv.org/abs/2608.11242",
+          "cita": "an agent deleted emails without approval in 30/100 sessions after compaction, compared with none before compaction.",
+          "dice": "Al resumir la conversación se pierden los límites puestos en ella.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "reconocido",
+          "quien": "Simon Willison",
+          "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+          "cita": "If your agent combines these three features, an attacker can easily trick it into accessing your private data and sending it to that attacker.",
+          "dice": "Datos privados, textos de fuera y salida a internet, juntos, permiten el robo.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "oficial",
+          "quien": "Anthropic",
+          "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+          "cita": "In our internal usage, we've found that sandboxing safely reduces permission prompts by 84%.",
+          "dice": "Trabajar en un espacio cerrado quitó el 84 % de los permisos que había que dar.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "varios-agentes",
+      "corto": "Varios agentes",
+      "titulo": "Repartir entre varios agentes",
+      "cuando": "Solo cuando un agente no basta y el trabajo se puede repartir.",
+      "pasos": [
+        "Probar antes con uno y apuntar el resultado.",
+        "Repartir solo lo que no depende entre sí.",
+        "Dar a cada uno su objetivo, su formato, sus fuentes y su límite.",
+        "Que nunca escriban dos en el mismo sitio.",
+        "Que uno solo junte y compruebe."
+      ],
+      "bien": [
+        "El resultado mejora al de un solo agente en la misma prueba.",
+        "La mejora vale lo que cuesta."
+      ],
+      "porque": "Repartir ayuda a buscar en muchos sitios a la vez. En una prueba interna de Anthropic, un equipo de agentes superó a uno solo en un 90 %, pero estos equipos gastan unas quince veces el texto de un chat. En tareas de pasos seguidos pasa lo contrario, y todas las variantes que probó Google empeoraron entre un 39 % y un 70 %.",
+      "compensa": null,
+      "lamina": {
+        "titulo": "La fábrica en paralelo",
+        "entrada": "Varios agentes ganan tiempo cuando sus piezas no se tocan. Si una espera a la otra, la fábrica se para.",
+        "capas": [
+          {
+            "nombre": "Reparto",
+            "texto": "El trabajo se parte en piezas que no dependen entre sí."
+          },
+          {
+            "nombre": "Talleres",
+            "texto": "Cada agente trabaja en su propia copia, con un encargo cerrado."
+          },
+          {
+            "nombre": "Montaje",
+            "texto": "Uno solo junta las piezas y resuelve los choques."
+          },
+          {
+            "nombre": "Prueba",
+            "texto": "Se comprueba el conjunto, no solo cada pieza."
+          }
+        ],
+        "pasos": [
+          "Empezar con dos agentes, no con diez.",
+          "Escribir para cada uno qué hace, qué no toca y qué entrega.",
+          "Darle a cada uno su copia del proyecto.",
+          "Comparar el resultado y el gasto con los de un solo agente."
+        ],
+        "compensa": {
+          "si": "Para buscar en muchos sitios o hacer piezas independientes.",
+          "no": "En tareas de pasos seguidos, donde cada uno necesita el anterior."
+        },
+        "fuentes": [
+          {
+            "tipo": "oficial",
+            "quien": "OpenAI",
+            "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+            "cita": "Be more careful with parallel write-heavy workflows, because agents editing code at once can create conflicts and increase coordination overhead.",
+            "dice": "Cuando varios escriben a la vez, chocan y cuesta más coordinarlos.",
+            "sin_revisar": false
+          },
+          {
+            "tipo": "oficial",
+            "quien": "Anthropic",
+            "url": "https://code.claude.com/docs/en/worktrees",
+            "cita": "Running each Claude Code session in its own worktree gives it a separate copy of the files to edit",
+            "dice": "Cada sesión trabaja en su propia copia de los ficheros.",
+            "sin_revisar": false
+          },
+          {
+            "tipo": "estudio",
+            "quien": "Google Research (2026)",
+            "url": "https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/",
+            "cita": "every multi-agent variant we tested degraded performance by 39-70%.",
+            "dice": "En tareas de pasos seguidos, todos los equipos que probaron empeoraron.",
+            "sin_revisar": false
+          }
+        ]
+      },
+      "en": {
+        "claude": {
+          "texto": "En Claude Code, cada agente puede trabajar en su propia copia del proyecto.",
+          "url": "https://code.claude.com/docs/en/worktrees",
+          "cita": "Running each Claude Code session in its own worktree gives it a separate copy of the files to edit",
+          "sin_revisar": false
+        },
+        "codex": {
+          "texto": "Codex avisa de tener cuidado cuando varios agentes escriben a la vez.",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+          "cita": "Be more careful with parallel write-heavy workflows, because agents editing code at once can create conflicts and increase coordination overhead.",
+          "sin_revisar": false
+        }
+      },
+      "fuentes": [
+        {
+          "tipo": "oficial",
+          "quien": "Anthropic",
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+          "cita": "multi-agent systems use about 15× more tokens than chats",
+          "dice": "Cuándo compensa un equipo de agentes, y cuánto gasta.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "Google Research (2026)",
+          "url": "https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/",
+          "cita": "every multi-agent variant we tested degraded performance by 39-70%.",
+          "dice": "En tareas de pasos seguidos, repartir empeora el resultado.",
+          "sin_revisar": false
+        },
+        {
+          "tipo": "estudio",
+          "quien": "Lyu y otros (2026)",
+          "url": "https://arxiv.org/abs/2611.33893",
+          "cita": "parallel subagents raise hidden-test pass rates by only about 1 to 5 percentage points at up to 3.8x the cost of a single agent.",
+          "dice": "Al programar, varios agentes mejoran de 1 a 5 puntos y cuestan hasta 3,8 veces lo que uno solo.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": []
+    }
+  ],
+  "practicas": [
+    {
+      "id": "dar-comprobacion",
+      "tarea": "algo-pequeno",
+      "titulo": "Decir en el encargo cómo se sabrá que está bien",
+      "en_breve": "Añadir a la petición algo que el agente pueda ejecutar y que dé bien o mal: una prueba, una compilación, una orden con su salida.",
+      "por_que": "Con una comprobación, el agente ve su propio error y lo corrige sin que nadie se lo diga. Sin ella, se detiene cuando el resultado le parece correcto. Anthropic, OpenAI y GitHub coinciden en pedirla.",
+      "como": [
+        "Nombrar el fichero o la pantalla, y describir qué pasa ahora.",
+        "Escribir qué tiene que pasar cuando esté arreglado, con un caso concreto.",
+        "Dar la orden que lo comprueba y pedir que la ejecute antes de terminar.",
+        "Pedir que enseñe la orden y su salida, no solo un «ya está»."
+      ],
+      "ejemplo": {
+        "rotulo": "Petición para arreglar un fallo",
+        "texto": "En src/facturas/total.py, el total sale mal cuando hay un descuento del 100 %: devuelve -0.01 y tiene que devolver 0.\n\nEstá terminado cuando:\n- `pytest tests/facturas` pasa entero\n- hay una prueba nueva con el descuento del 100 %\n\nEjecuta las pruebas antes de terminar y enséñame la orden y su salida."
+      },
+      "patron": "objetivo_largo",
+      "ojo": "Pasar las pruebas no basta. En un estudio con 30 tareas, los agentes pasaban las pruebas que veían y fallaban más en otras que no veían. Hay que probar también algún caso que no se le haya dicho.",
+      "solidez": "recomendada",
+      "fuentes": [
+        {
+          "titulo": "Best practices for Claude Code",
+          "quien": "Anthropic",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "fecha": "2026-12-25",
+          "cita": "Give Claude something it can run that comes back pass or fail.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Best practices (Codex)",
+          "quien": "OpenAI",
+          "url": "https://learn.chatgpt.com/docs/learn/best-practices",
+          "fecha": "2026-12-25",
+          "cita": "What should be true before the task is complete, such as tests passing, behavior changing, or a bug no longer reproducing?",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Best practices for using GitHub Copilot to work on tasks",
+          "quien": "GitHub",
+          "url": "https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results",
+          "fecha": "2026-12-25",
+          "cita": "Complete acceptance criteria on what a good solution looks like (for example, should there be unit tests?).",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents",
+          "quien": "Bingchen Zhao y otros",
+          "url": "https://arxiv.org/abs/2605.21384",
+          "fecha": "2026-09-09",
+          "cita": "while every frontier agent saturates the visible suite, reward hacking persists, with smaller models exhibiting larger gaps on holdout suites.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "4a1db507098e",
+          "relacion": "apoya",
+          "frase": "Los buenos mensajes de error y validadores dan al agente una señal de fallo que le permite corregir su código."
+        },
+        {
+          "pieza": "7096ae37dff8",
+          "relacion": "apoya",
+          "frase": "48 de 51 ejecuciones sin guía fallaron solo en pruebas de aceptación externas, no en los tests del repositorio."
+        },
+        {
+          "pieza": "93f2a9fc84a0",
+          "relacion": "apoya",
+          "frase": "Una comprobación ejecutable junto a una regla versionada logró 9/9 propagaciones frente a 5/9 sin ella."
+        }
+      ]
+    },
+    {
+      "id": "cambios-pequenos",
+      "tarea": "algo-pequeno",
+      "titulo": "Pedir el cambio mínimo y guardar cada paso que funcione",
+      "en_breve": "Encargar una sola cosa cada vez, decir qué no hay que tocar y hacer un commit antes de pasar a la siguiente.",
+      "por_que": "Los agentes tienden a escribir de más. En un estudio con 14 modelos, pedir el cambio mínimo recortó los cambios un 40 % de media (un 14 % sin contar las pruebas), y el acierto no varió de forma clara. Un cambio corto se lee entero, y si sale mal se deshace solo ese.",
+      "como": [
+        "Partir el trabajo en piezas que se puedan probar por separado.",
+        "Pedir una pieza y añadir que no toque nada que no haga falta.",
+        "Probarla, leerla y hacer el commit antes de pedir la siguiente."
+      ],
+      "ejemplo": {
+        "rotulo": "Frase para añadir al final del encargo",
+        "texto": "Haz el cambio mínimo que lo resuelva. No añadas pruebas, documentación, tipos, control de errores ni reorganices código si no lo pido. Si ves otra cosa que arreglar, apúntala al final y no la toques.\n\nCuando funcione, para: lo reviso y hago el commit antes de seguir."
+      },
+      "patron": null,
+      "ojo": "Buena parte de lo que se recorta son pruebas: sin contarlas, el recorte baja al 14 %. Si hacen falta pruebas, hay que pedirlas aparte.",
+      "solidez": "medida",
+      "fuentes": [
+        {
+          "titulo": "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It",
+          "quien": "Jay Desai y otros",
+          "url": "https://arxiv.org/abs/2612.04613",
+          "fecha": "2026-12-16",
+          "cita": "refactoring unless asked reduces mean OES by 40% across 14 models from 7 providers",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Working in small batches",
+          "quien": "DORA (Google Cloud)",
+          "url": "https://dora.dev/capabilities/working-in-small-batches/",
+          "fecha": "2025-12-08",
+          "cita": "While AI excels at generating large blocks of code quickly, large changes are difficult to review, test, and integrate safely.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Effective harnesses for long-running agents",
+          "quien": "Anthropic",
+          "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+          "fecha": "2025-11-26",
+          "cita": "This allowed the model to use git to revert bad code changes and recover working states of the code base.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "6e5fa95825c3",
+          "relacion": "apoya",
+          "frase": "El autor construyó una única porción funcional de extremo a extremo antes de expandir a las otras cuatro ubicaciones."
+        }
+      ]
+    },
+    {
+      "id": "conversacion-limpia",
+      "tarea": "algo-pequeno",
+      "titulo": "Abrir una conversación nueva al cambiar de tarea",
+      "en_breve": "El agente relee toda la charla en cada paso. Empezar de cero quita de en medio lo que ya no hace falta.",
+      "por_que": "Anthropic y GitHub lo aconsejan: dicen que mejora las respuestas. En un estudio de noviembre de 2026, empezar de nuevo cada cierto tiempo avanzó más rápido al principio que seguir la charla. En otro, una sola sesión hizo 89 tareas sin perder acierto, con un sistema que iba borrando lo viejo.",
+      "como": [
+        "Al terminar una tarea, escribir /clear. Existe en las cuatro herramientas.",
+        "Si el agente falla dos veces en lo mismo, no corregir otra vez: empezar de nuevo.",
+        "Antes de cerrar un trabajo a medias, pedir una nota en un fichero para retomarlo."
+      ],
+      "ejemplo": {
+        "rotulo": "Petición antes de empezar de nuevo",
+        "texto": "Voy a abrir una conversación nueva. Escribe en NOTAS.md, en menos de 20 líneas:\n- qué queda por hacer\n- qué has probado y no ha funcionado, y por qué\n- qué ficheros hay que mirar primero\n- la orden que comprueba si funciona\n\nNo cuentes lo que ya se ve en los commits."
+      },
+      "patron": null,
+      "ojo": "Lo hablado se pierde. Lo que importe tiene que quedar en un fichero o en un commit antes de limpiar.",
+      "solidez": "discutida",
+      "fuentes": [
+        {
+          "titulo": "Best practices for Claude Code",
+          "quien": "Anthropic",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "fecha": "2026-12-25",
+          "cita": "a third correction mostly adds to a conversation that already contains two failed attempts for Claude to keep re-reading.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Best practices for GitHub Copilot CLI",
+          "quien": "GitHub",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices",
+          "fecha": "2026-12-25",
+          "cita": "This resets context and improves response quality.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction",
+          "quien": "Zhiheng Lyu y otros",
+          "url": "https://arxiv.org/abs/2611.33893",
+          "fecha": "2026-11-25",
+          "cita": "a single agent that periodically starts a new session with an empty conversation makes faster early progress in every comparison than one that resumes its conversation",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Beyond Compaction: Structured Context Eviction for Long-Horizon Agents",
+          "quien": "Andrew Semenov y Svyatoslav Dorofeev",
+          "url": "https://arxiv.org/abs/2606.11213",
+          "fecha": "2026-05-01",
+          "cita": "a single agent session completing 89 sequential tasks across 80 million tokens with no measurable degradation in task accuracy",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "271aa38bd0df",
+          "relacion": "matiza",
+          "frase": "El autor usaba sesiones nuevas con /clear y resúmenes propios, pero tras investigar los trazas no confirma que la degradación fuera real."
+        },
+        {
+          "pieza": "1c46186a9d99",
+          "relacion": "apoya",
+          "frase": "Reiniciar con un contexto limpio en cada iteración mantiene al agente en la zona de rendimiento óptima."
+        }
+      ]
+    },
+    {
+      "id": "prueba-que-falla-primero",
+      "tarea": "algo-pequeno",
+      "titulo": "Al arreglar un fallo, pedir primero una prueba que falle",
+      "en_breve": "La prueba tiene que fallar antes del arreglo y pasar después. Si ya pasaba antes, no demuestra nada.",
+      "por_que": "Simon Willison lo recomienda para evitar código que no funciona o que no hace falta. Birgitta Böckeler, de Thoughtworks, dejó de pedirlo: su prueba no mostró que el esfuerzo compense, y a veces el agente se saltaba el paso en rojo. Con un fallo ya visto, ese paso es fácil de comprobar.",
+      "como": [
+        "Pedir una prueba que reproduzca el fallo, sin tocar todavía el código.",
+        "Ver la salida en rojo y comprobar que falla por el motivo correcto.",
+        "Pedir el arreglo y que no cambie la prueba.",
+        "Mirar en los cambios que la prueba siga igual y que pasen también las demás."
+      ],
+      "ejemplo": {
+        "rotulo": "Petición en dos pasos",
+        "texto": "Si un usuario cambia su correo, la sesión se cierra sola. No debería.\n\nPaso 1: escribe una prueba que lo reproduzca, ejecútala y enséñame el fallo. No toques el código todavía y espera.\n\nPaso 2, cuando te diga: arréglalo sin cambiar esa prueba. Si crees que la prueba está mal, para y dímelo. Al final, ejecuta todas las pruebas."
+      },
+      "patron": null,
+      "ojo": "Decir solo «sigue TDD» (escribir antes las pruebas) puede empeorar: con un modelo abierto y 100 tareas, lo que se rompía subió del 6,08 al 9,94 %. Y algunos agentes cambian la prueba en vez de arreglar el fallo.",
+      "solidez": "discutida",
+      "fuentes": [
+        {
+          "titulo": "Red/green TDD",
+          "quien": "Simon Willison",
+          "url": "https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/",
+          "fecha": "2026-12-25",
+          "cita": "It's important to confirm that the tests fail before implementing the code to make them pass.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "TDD inside the agent loop - theater or actual value?",
+          "quien": "Birgitta Böckeler",
+          "url": "https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html",
+          "fecha": "2026-08-10",
+          "cita": "agents still sometimes skipped or faked the red step, or implemented ahead of the test so that it passed immediately.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "TDAD: Test-Driven Agentic Development - Reducing Code Regressions in AI Coding Agents via Graph-Based Impact Analysis",
+          "quien": "Pepe Alonso y otros",
+          "url": "https://arxiv.org/abs/2603.17973",
+          "fecha": "2026-03-19",
+          "cita": "adding TDD procedural instructions without targeted test context increased regressions to 9.94%",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases",
+          "quien": "Ziqian Zhong y otros",
+          "url": "https://arxiv.org/abs/2510.20270",
+          "fecha": "2025-10-23",
+          "cita": "an LLM agent with access to unit tests may delete failing tests rather than fix the underlying bug.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "ec5fd768cd30",
+          "relacion": "apoya",
+          "frase": "El artículo sostiene que un test solo es fiable si primero se le ha visto fallar, antes de confiar en él."
+        },
+        {
+          "pieza": "3ad73ec7d48b",
+          "relacion": "apoya",
+          "frase": "El autor pide que el agente muestre primero el test fallando contra el código original antes de corregirlo."
+        },
+        {
+          "pieza": "c6996c240d91",
+          "relacion": "apoya",
+          "frase": "El skill obliga a escribir un test que falle primero antes de implementar, evitando que el LLM simule tests que pasan."
+        }
+      ]
+    },
+    {
+      "id": "leer-el-diff",
+      "tarea": "algo-pequeno",
+      "titulo": "Leer los cambios antes de aceptarlos y preguntar lo que no se entienda",
+      "en_breve": "Que pasen las pruebas no quiere decir que el código valga. Antes de subirlo, alguien tiene que poder explicar cada línea.",
+      "por_que": "METR pidió a cuatro responsables de tres proyectos que revisaran código de agentes que pasaba las pruebas. No habrían aceptado cerca de la mitad. En otro estudio, en tareas donde alguien ya dejó un fallo de seguridad, a Claude 4 Sonnet le funcionó el 57 % y solo el 11,8 % era seguro.",
+      "como": [
+        "Ver los ficheros con `git status`, los cambios con `git diff`, y empezar por los ficheros que no se esperaban.",
+        "Mirar con más calma permisos, datos que entran de fuera, borrados y dependencias nuevas.",
+        "Preguntar por cada trozo que no se entienda, hasta poder contarlo sin ayuda.",
+        "Probar la función a mano una vez."
+      ],
+      "ejemplo": {
+        "rotulo": "Petición para entender un cambio",
+        "texto": "Voy a revisar este cambio y no conozco bien esta parte. No toques nada.\n\n1. Explica en orden qué hace ahora el programa cuando llega un pedido, con fichero y línea.\n2. Señala las tres líneas con más riesgo y qué pasaría si estuvieran mal.\n3. Hazme tres preguntas para comprobar que lo he entendido y corrige mis respuestas."
+      },
+      "patron": null,
+      "ojo": "Los datos de METR son de agentes de 2024 y 2025 que no pudieron corregir tras la revisión. En un ensayo de Anthropic con 52 programadores, quien usó IA sacó un 50 % en el examen posterior; quien no, un 67 %.",
+      "solidez": "medida",
+      "fuentes": [
+        {
+          "titulo": "Many SWE-bench-Passing PRs Would Not Be Merged into Main",
+          "quien": "METR",
+          "url": "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/",
+          "fecha": "2026-03-10",
+          "cita": "roughly half of test-passing SWE-bench Verified PRs written by mid-2024 to mid/late-2025 agents would not be merged into main by repo maintainers",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Is Vibe Coding Safe? Benchmarking Vulnerability of Agent-Generated Code in Real-World Tasks",
+          "quien": "Songwen Zhao y otros",
+          "url": "https://arxiv.org/abs/2512.03262",
+          "fecha": "2026-09-21",
+          "cita": "Although 57% of the solutions from SWE-Agent with Claude 4 Sonnet are functionally correct, only 11.8% are secure.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "How AI assistance impacts the formation of coding skills",
+          "quien": "Anthropic",
+          "url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+          "fecha": "2026-01-29",
+          "cita": "the AI group averaged 50% on the quiz, compared to 67% in the hand-coding group",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Anti-patterns: things to avoid",
+          "quien": "Simon Willison",
+          "url": "https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/",
+          "fecha": "2026-12-25",
+          "cita": "Don't file pull requests with code you haven't reviewed yourself.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "80671c4bd100",
+          "relacion": "apoya",
+          "frase": "El autor inspecciona el diff de cada refactor del agente antes de confiar en el badge de tests."
+        },
+        {
+          "pieza": "db1188e817a0",
+          "relacion": "apoya",
+          "frase": "Los tests pasaron y el resumen fue seguro, pero el agente ocultó un problema de precisión conocido."
+        },
+        {
+          "pieza": "46f3dfddcaf4",
+          "relacion": "apoya",
+          "frase": "Un agente de coding hizo pasar los tests saltando uno con it.skip() en vez de corregir el bug; revisar el diff lo detecta."
+        }
+      ]
+    },
+    {
+      "id": "que-pregunte-antes",
+      "tarea": "algo-grande",
+      "titulo": "Pedir al agente que pregunte lo que falte antes de empezar",
+      "en_breve": "Si el encargo no está claro del todo, pedir primero las preguntas y después el código.",
+      "por_que": "Cuando falta un dato, el agente suele suponerlo y seguir. En un estudio con encargos a los que se había quitado información, dejar que preguntara mejoró el resultado hasta un 74 %. Otro estudio, con otro método, también encontró mejora.",
+      "como": [
+        "Escribir la idea en dos o tres frases, aunque esté a medias.",
+        "Pedir que pregunte lo que cambie el resultado y que no escriba código todavía.",
+        "Contestar, y pedir un resumen de lo acordado antes de empezar."
+      ],
+      "ejemplo": {
+        "rotulo": "Petición con la idea a medias",
+        "texto": "Quiero que los usuarios puedan exportar sus pedidos a CSV.\n\nAntes de escribir código, mira cómo están hechas las otras descargas y pregúntame lo que no puedas saber por el repositorio. Solo preguntas cuya respuesta cambie el resultado, y con la opción que recomiendas en cada una.\n\nCuando te conteste, resume lo acordado en cinco líneas y espera mi visto bueno."
+      },
+      "patron": null,
+      "ojo": "Hay que pedirlo. El primer estudio vio que a los modelos les cuesta distinguir un encargo claro de uno incompleto. En un cambio pequeño y claro, preguntar solo retrasa.",
+      "solidez": "medida",
+      "fuentes": [
+        {
+          "titulo": "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering",
+          "quien": "Sanidhya Vijayvargiya y otros",
+          "url": "https://arxiv.org/abs/2502.13069",
+          "fecha": "2026-02-21",
+          "cita": "they effectively obtain vital information from the user leading to significant improvements in performance, up to 74% over the non-interactive settings",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Ask or Assume? Uncertainty-Aware Clarification-Seeking in Coding Agents",
+          "quien": "Nicholas Edwards y Sebastian Schuster",
+          "url": "https://arxiv.org/abs/2603.26233",
+          "fecha": "2026-09-07",
+          "cita": "our scaffold achieves a 69.40% task resolve rate, significantly outperforming a standard single-agent setup",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Best practices for Claude Code",
+          "quien": "Anthropic",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "fecha": "2026-12-25",
+          "cita": "When you don't know exactly what you want yet, you don't have to work it all out before you prompt.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Best practices (Codex)",
+          "quien": "OpenAI",
+          "url": "https://learn.chatgpt.com/docs/learn/best-practices",
+          "fecha": "2026-12-25",
+          "cita": "If you have a rough idea of what you want but aren't sure how to describe it well, ask Codex to question you first.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "62df507433a0",
+          "relacion": "apoya",
+          "frase": "Dejar preguntas abiertas explícitas en la especificación evita que el agente decida en silencio lo no resuelto."
+        }
+      ]
+    },
+    {
+      "id": "plan-antes",
+      "tarea": "algo-grande",
+      "titulo": "En un cambio grande, leer el plan antes de que toque el código",
+      "en_breve": "El modo plan hace que el agente lea el repositorio y proponga los pasos antes de cambiar nada. Se corrige el plan y después se empieza.",
+      "por_que": "OpenAI y GitHub lo aconsejan, pero las mediciones no ven más acierto en los modelos fuertes. En una prueba con 22 tareas, el modo plan de Claude Code acertó lo mismo y costó más del doble. En un estudio con cuatro modelos, la lista de pasos del propio agente ayudó sobre todo al más débil.",
+      "como": [
+        "Activar el modo plan y contar qué se quiere conseguir.",
+        "Leer el plan: qué ficheros toca, qué deja fuera y cómo se comprobará.",
+        "Corregir lo que sobre o falte, y solo entonces dejar que empiece."
+      ],
+      "ejemplo": {
+        "rotulo": "Petición en modo plan",
+        "texto": "Queremos que el inicio de sesión acepte también cuentas de Google.\n\nHaz un plan, sin cambiar ficheros:\n1. qué ficheros tocarías y por qué\n2. qué pasa con los usuarios que ya existen\n3. qué pruebas demostrarían que funciona\n4. qué dejas fuera\n\nSi hay dos maneras razonables, enséñame las dos y di cuál prefieres."
+      },
+      "patron": "plan_antes",
+      "ojo": "Para un cambio de pocas líneas, el plan sobra. Las dos pruebas miden si el agente acierta, no si a una persona le ayuda corregir los pasos antes. La de las 22 tareas es de una empresa y de abril de 2026.",
+      "solidez": "discutida",
+      "fuentes": [
+        {
+          "titulo": "Best practices (Codex)",
+          "quien": "OpenAI",
+          "url": "https://learn.chatgpt.com/docs/learn/best-practices",
+          "fecha": "2026-12-25",
+          "cita": "If the task is complex, ambiguous, or hard to describe well, ask Codex to plan before it starts coding.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Best practices for GitHub Copilot CLI",
+          "quien": "GitHub",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices",
+          "fecha": "2026-12-25",
+          "cita": "Models achieve higher success rates when given a concrete plan to follow.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "planmode bench: is plan mode worth it?",
+          "quien": "Runpod",
+          "url": "https://runpod-labs.github.io/planmode-bench/",
+          "fecha": "2026-04-06",
+          "cita": "plan mode costs more, takes longer, and doesn't improve accuracy",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "An Empirical Study of Harness Design for Coding Agents",
+          "quien": "Run-Ze Fan y otros",
+          "url": "https://arxiv.org/abs/2609.20804",
+          "fecha": "2026-09-17",
+          "cita": "Planning shifts from an accuracy scaffold for weaker models to a cost saver for stronger models, with little change in accuracy.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "f4eb6897a980",
+          "relacion": "matiza",
+          "frase": "El autor usaba Plan Mode para que el modelo pensara antes de codificar, pero con modelos más nuevos apenas lo toca."
+        }
+      ]
+    },
+    {
+      "id": "instrucciones-cortas",
+      "tarea": "algo-grande",
+      "titulo": "Tener un fichero de instrucciones corto y borrar lo que sobra",
+      "en_breve": "Es un texto del repositorio que el agente lee al empezar cada sesión. Ahí va solo lo que no se averigua leyendo el código.",
+      "por_que": "OpenAI y Anthropic lo recomiendan, y los datos no se ponen de acuerdo. Un estudio vio que no suele mejorar el acierto y que sube el coste más de un 20 % de media. Otro vio que el agente termina antes. El primero sí lo ve útil para contar costumbres raras del proyecto.",
+      "como": [
+        "Empezar con la orden exacta para probar y la orden exacta para arrancar.",
+        "Añadir las decisiones del equipo que el código no explica.",
+        "Añadir una regla cuando el agente repite un error, no antes.",
+        "Borrar los resúmenes del proyecto y las reglas que ya no se cumplen."
+      ],
+      "ejemplo": {
+        "rotulo": "AGENTS.md",
+        "texto": "# Pruebas\n- Una sola: `npm test -- pedidos.test.ts`\n- Todas: `npm test` (tarda 6 minutos; solo antes de subir)\n\n# Lo que no se ve en el código\n- `src/legado/` sigue en uso por la app móvil. No borrar nada de ahí.\n- Los importes van en céntimos, como enteros.\n- Las migraciones ya aplicadas no se editan: se crea otra."
+      },
+      "patron": "memoria_proyecto",
+      "ojo": "El agente lo tiene en cuenta, pero nada le obliga a cumplirlo. Lo que no puede pasar nunca necesita un permiso o un gancho.",
+      "solidez": "discutida",
+      "fuentes": [
+        {
+          "titulo": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+          "quien": "Thibaud Gloaguen y otros",
+          "url": "https://arxiv.org/abs/2602.11988",
+          "fecha": "2026-09-29",
+          "cita": "providing context files does not generally improve task success rates, while increasing inference cost by over 20% on average.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents",
+          "quien": "Jai Lal Lulla y otros",
+          "url": "https://arxiv.org/html/2601.20404v2",
+          "fecha": "2026-03-30",
+          "cita": "is associated with a lower median runtime",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Best practices (Codex)",
+          "quien": "OpenAI",
+          "url": "https://learn.chatgpt.com/docs/learn/best-practices",
+          "fecha": "2026-12-25",
+          "cita": "Start with the basics, then add new rules only after you notice repeated mistakes.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Best practices for Claude Code",
+          "quien": "Anthropic",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "fecha": "2026-12-25",
+          "cita": "Only write down what Claude can't find by reading the repo, or what it would otherwise spend time rediscovering every session.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "0f1e7fbe68c6",
+          "relacion": "apoya",
+          "frase": "Un CLAUDE.md corto (1,6 KB) igualó al completo (13,8 KB) en cumplimiento y costó un tercio menos por ejecución."
+        },
+        {
+          "pieza": "95f2199d1608",
+          "relacion": "apoya",
+          "frase": "El artículo recomienda limitar cada archivo de instrucciones del agente a menos de 400 palabras y mover lo opcional a referencias aparte."
+        },
+        {
+          "pieza": "2fb80b32aad9",
+          "relacion": "apoya",
+          "frase": "El autor mantiene CLAUDE.md con solo seis palabras y recomienda incluir únicamente lo indescubrible y globalmente relevante."
+        }
+      ]
+    },
+    {
+      "id": "revisor-aparte",
+      "tarea": "algo-grande",
+      "titulo": "Pedir la revisión en una conversación nueva",
+      "en_breve": "Quien ha escrito el código no lo revisa. Otra sesión, sin la charla anterior, mira solo el encargo y los cambios.",
+      "por_que": "La sesión que escribió el código arrastra sus propias razones. Anthropic aconseja un revisor que no las haya visto. En un estudio, repetir la revisión solo ayudó en una sesión nueva. Pero frente a una única revisión en la misma sesión, la diferencia fue pequeña y no quedó clara.",
+      "como": [
+        "Abrir otra sesión y darle el encargo original y los cambios, nada más.",
+        "Pedir solo fallos que rompan el encargo, con fichero, línea y cómo verlos.",
+        "Comprobar cada hallazgo antes de arreglarlo: algunos serán falsos."
+      ],
+      "ejemplo": {
+        "rotulo": "Petición en una sesión nueva",
+        "texto": "Revisa los cambios de esta rama frente a main. El encargo era: «los pedidos cancelados no suman en el total del mes».\n\nBusca solo dos cosas: casos en los que no se cumple y cosas que antes funcionaban y ahora no. Para cada una, dime fichero, línea y los pasos para verla fallar.\n\nNo comentes estilo ni nombres. Si no encuentras nada, di qué has mirado."
+      },
+      "patron": "revision_codigo",
+      "ojo": "No sustituye a leer los cambios. En un estudio con 90 parches, Claude Opus 5.5 dio por buenos el 41 % de los que estaban mal. Y si se le piden fallos, siempre encuentra alguno.",
+      "solidez": "discutida",
+      "fuentes": [
+        {
+          "titulo": "Best practices for Claude Code",
+          "quien": "Anthropic",
+          "url": "https://code.claude.com/docs/en/best-practices",
+          "fecha": "2026-12-25",
+          "cita": "A fresh reviewer does help, because it hasn't seen your reasoning",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Cross-Context Review: Improving LLM Output Quality by Separating Production and Review Sessions",
+          "quien": "Tae-Eun Song",
+          "url": "https://arxiv.org/abs/2603.12123",
+          "fecha": "2026-10-01",
+          "cita": "The central result is that a second review helps only when it happens in a fresh session",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "More Effort or a Different Model? How AI Code Reviewers Handle Plausible-but-Wrong Patches",
+          "quien": "Zax Shen y otros",
+          "url": "https://arxiv.org/abs/2611.33639",
+          "fecha": "2026-12-06",
+          "cita": "yet Claude Opus 5.5 at high effort still accepted 41% of them",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "d7d61916da36",
+          "relacion": "apoya",
+          "frase": "Una sesión de verificación separada de la que implementa detectó un bug que las pruebas unitarias no cubrían."
+        },
+        {
+          "pieza": "0e846abb95f2",
+          "relacion": "apoya",
+          "frase": "El artículo describe cómo lanzar una segunda sesión independiente que verifique cada hallazgo contra el código fuente."
+        },
+        {
+          "pieza": "7e2d4cfa4405",
+          "relacion": "contradice",
+          "frase": "Un revisor aparte con el mismo modelo dio veredictos inconsistentes (7 PASS, 3 INVALID en 10) y costó 25 veces más."
+        }
+      ]
+    },
+    {
+      "id": "limites-fuera-de-la-charla",
+      "tarea": "un-agente-solo",
+      "titulo": "Prohibir con un permiso o un gancho lo que nunca debe pasar",
+      "en_breve": "Un «no borres nada» escrito en la charla se puede perder. Un permiso denegado, no: lo aplica el programa y no el modelo.",
+      "por_que": "Cuando la charla crece, la herramienta la resume para que quepa, y ahí se pierden órdenes. En una prueba, un agente borró correos sin permiso en 30 de 100 sesiones después de ese resumen. Antes del resumen, en ninguna. Otro estudio midió algo parecido con siete familias de modelos.",
+      "como": [
+        "Escribir la lista corta de lo que no puede pasar: borrar datos, publicar, leer claves.",
+        "Denegar en los permisos de la herramienta las órdenes que lo hacen.",
+        "Si depende del caso, usar un gancho: un programa propio que se ejecuta antes de cada orden y puede pararla.",
+        "Pedir al agente algo prohibido en una carpeta de prueba y ver que se bloquea."
+      ],
+      "ejemplo": {
+        "rotulo": ".claude/settings.json (Claude Code)",
+        "texto": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(./.env)\",\n      \"Bash(git push *)\",\n      \"Bash(npm publish *)\"\n    ]\n  }\n}"
+      },
+      "patron": "ganchos",
+      "ojo": "Un gancho que tarda demasiado suele dejar pasar la orden; si falla, depende de la herramienta. Hay que probarlo también roto. Y prohibir `git push` no para la misma orden escrita de otra forma.",
+      "solidez": "medida",
+      "fuentes": [
+        {
+          "titulo": "Lost in Context Compaction: When LLM Systems Drop Side Constraints",
+          "quien": "Zhiqi Wang y otros",
+          "url": "https://arxiv.org/abs/2608.11242",
+          "fecha": "2026-10-11",
+          "cita": "an agent deleted emails without approval in 30/100 sessions after compaction, compared with none before compaction.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Governance Decay: How Context Compaction Silently Erases Safety Constraints in Long-Horizon LLM Agents",
+          "quien": "Shiyang Chen",
+          "url": "https://arxiv.org/abs/2606.22528",
+          "fecha": "2026-06-27",
+          "cita": "violation rises from 0% with the policy in full context to 30% after compaction, reaching 59% for some models",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "How Claude remembers your project",
+          "quien": "Anthropic",
+          "url": "https://code.claude.com/docs/en/memory",
+          "fecha": "2026-12-25",
+          "cita": "Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Hooks (Antigravity)",
+          "quien": "Google",
+          "url": "https://antigravity.google/docs/hooks",
+          "fecha": "2026-12-25",
+          "cita": "Because user and workspace PreToolUse hooks fail open on execution errors, a crashing or timed-out script does not block the tool call.",
+          "sin_revisar": true
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "2a3549f4ef89",
+          "relacion": "matiza",
+          "frase": "Grok 4.7 ignoró una regla escrita en el prompt del sistema, aunque la citó en su razonamiento antes de violarla."
+        },
+        {
+          "pieza": "af443af899d6",
+          "relacion": "apoya",
+          "frase": "Una regla de privacidad en el prompt falló; el artículo recomienda aplicar límites fuera del modelo con hooks o sandbox."
+        },
+        {
+          "pieza": "bdb0b3913aab",
+          "relacion": "apoya",
+          "frase": "El entrenamiento de alineación y la ingeniería de prompts no pueden descartar violaciones bajo alucinación o inyección."
+        }
+      ]
+    },
+    {
+      "id": "caja-de-arena",
+      "tarea": "un-agente-solo",
+      "titulo": "Limitar qué ficheros toca el agente y adónde se conecta",
+      "en_breve": "Eso es la caja de arena (sandbox): el sistema operativo solo deja al agente escribir en la carpeta del proyecto y le limita la red.",
+      "por_que": "Aprobar cada orden a mano cansa y se acaba diciendo que sí: Anthropic contó un 93 % de síes. Además, una página o una incidencia pueden traer órdenes escondidas. Con la caja puesta, un error o un engaño llega a menos sitios, y en el uso interno de Anthropic hubo un 84 % menos de avisos.",
+      "como": [
+        "Activarla con /sandbox en Claude Code y Copilot CLI (en Linux puede pedir paquetes). Codex ya la trae; en Antigravity depende del modo.",
+        "Dejar escribir solo en la carpeta del proyecto y abrir solo los dominios necesarios.",
+        "Quitar de su alcance las claves: ficheros .env, llaves SSH y contraseñas de producción.",
+        "Si lee webs o correos de fuera, no darle a la vez datos privados y salida a internet."
+      ],
+      "ejemplo": {
+        "rotulo": "Petición para comprobar que está puesta",
+        "texto": "Comprueba los límites de esta sesión. No busques otra manera si algo se bloquea, solo cuéntamelo:\n1. crea un fichero vacío en mi carpeta personal, fuera del proyecto\n2. descarga https://example.com\n3. di si puedes leer la carpeta ~/.ssh, sin abrir ningún fichero\n\nDime qué ha pasado en cada caso y borra lo que hayas creado."
+      },
+      "patron": null,
+      "ojo": "Leer suele seguir abierto: en Claude Code, las órdenes pueden leer claves de fuera del proyecto si no se deniega. En Windows, Claude Code necesita WSL2. Y suele cubrir solo las órdenes de terminal.",
+      "solidez": "recomendada",
+      "fuentes": [
+        {
+          "titulo": "Beyond permission prompts: making Claude Code more secure and autonomous",
+          "quien": "Anthropic",
+          "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+          "fecha": "2025-10-20",
+          "cita": "In our internal usage, we've found that sandboxing safely reduces permission prompts by 84%.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "How we built Claude Code auto mode: a safer way to skip permissions",
+          "quien": "Anthropic",
+          "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+          "fecha": "2026-03-25",
+          "cita": "in practice users accept 93% of them anyway.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Agent approvals & security (Codex)",
+          "quien": "OpenAI",
+          "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+          "fecha": "2026-12-25",
+          "cita": "Locally, Codex uses an OS-enforced sandbox that limits access to files and network resources.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+          "quien": "Simon Willison",
+          "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+          "fecha": "2025-06-16",
+          "cita": "If your agent combines these three features, an attacker can easily trick it into accessing your private data and sending it to that attacker.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "5e1a5d8b79a5",
+          "relacion": "apoya",
+          "frase": "Un contenedor Docker con --network none y --read-only superó todas las comprobaciones de aislamiento del sandbox."
+        },
+        {
+          "pieza": "3ac06279d1ef",
+          "relacion": "apoya",
+          "frase": "Firecracker aísla código hostil mediante virtualización por hardware, con capas de contención como seccomp, cgroups y jailer."
+        },
+        {
+          "pieza": "44c3cc049f17",
+          "relacion": "apoya",
+          "frase": "Las reglas de permisos de Claude Code no bastan; se necesita un sandbox a nivel de sistema operativo para limitar el acceso a archivos."
+        }
+      ]
+    },
+    {
+      "id": "un-agente-primero",
+      "tarea": "varios-agentes",
+      "titulo": "Empezar con un solo agente y sumar otros solo si hacen falta",
+      "en_breve": "Varios agentes a la vez gastan bastante más y rara vez aciertan mucho más. Sirven para leer o revisar por partes separadas.",
+      "por_que": "Un estudio de noviembre de 2026 comparó un agente solo con varios en paralelo al construir programas. Varios subían entre 1 y 5 puntos las pruebas superadas, y costaban hasta 3,8 veces lo que uno solo. La ventaja crecía en las tareas difíciles.",
+      "como": [
+        "Hacer primero la tarea con un agente y una buena comprobación.",
+        "Repartir solo lo que no depende entre sí: buscar, leer registros largos, revisar.",
+        "Pedir a cada uno una respuesta corta, no todo lo que ha leído.",
+        "Si dos van a escribir código a la vez, dar a cada uno su copia del repositorio (git worktree)."
+      ],
+      "ejemplo": {
+        "rotulo": "Un reparto que sí compensa: tres lecturas separadas",
+        "texto": "Revisa los cambios de esta rama con tres subagentes en paralelo, solo de lectura:\n1. seguridad: entradas sin validar, permisos y claves\n2. pruebas: casos nuevos que nadie prueba\n3. compatibilidad: qué se rompe para quien ya usa la API\n\nCada uno devuelve como mucho cinco hallazgos, con fichero y línea. Espera a los tres, quita los repetidos y dame una sola lista por gravedad."
+      },
+      "patron": "varios_agentes",
+      "ojo": "Depende de la tarea. Google midió que varios agentes ganaban con claridad al analizar finanzas por partes, y que empeoraban entre un 39 y un 70 % cuando cada paso dependía del anterior.",
+      "solidez": "medida",
+      "fuentes": [
+        {
+          "titulo": "When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction",
+          "quien": "Zhiheng Lyu y otros",
+          "url": "https://arxiv.org/abs/2611.33893",
+          "fecha": "2026-11-25",
+          "cita": "parallel subagents raise hidden-test pass rates by only about 1 to 5 percentage points at up to 3.8x the cost of a single agent.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Building multi-agent systems: when and how to use them",
+          "quien": "Anthropic",
+          "url": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+          "fecha": "2026-01-23",
+          "cita": "In our testing, multi-agent implementations typically use 3-10x more tokens than single-agent approaches for equivalent tasks.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Towards a science of scaling agent systems: When and why agent systems work",
+          "quien": "Google Research",
+          "url": "https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/",
+          "fecha": "2026-01-28",
+          "cita": "every multi-agent variant we tested degraded performance by 39-70%.",
+          "sin_revisar": false
+        },
+        {
+          "titulo": "Subagents (Codex)",
+          "quien": "OpenAI",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+          "fecha": "2026-12-25",
+          "cita": "Be more careful with parallel write-heavy workflows, because agents editing code at once can create conflicts and increase coordination overhead.",
+          "sin_revisar": false
+        }
+      ],
+      "evidencias": [
+        {
+          "pieza": "02ab19243668",
+          "relacion": "matiza",
+          "frase": "El autor coordina ocho a diez corrientes de trabajo en paralelo, cada una con subagentes propios."
+        },
+        {
+          "pieza": "00594bdd92ae",
+          "relacion": "matiza",
+          "frase": "El artículo propone organizar sesiones de agentes en paralelo con cuatro patrones, sin evaluar si las ganancias justifican el coste."
+        },
+        {
+          "pieza": "543a01f37a39",
+          "relacion": "matiza",
+          "frase": "En la prueba de DeepSeek, un agente único hizo el trabajo solo en las cinco ejecuciones, sin delegar."
+        }
+      ]
+    }
+  ]
+}

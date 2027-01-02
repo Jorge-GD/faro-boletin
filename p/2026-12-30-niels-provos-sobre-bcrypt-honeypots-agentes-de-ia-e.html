@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Niels Provos sobre bcrypt, honeypots, agentes de IA e imaginar cómo las cosas salen mal. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="50f336f457de" data-version="1" data-id="50f336f457de" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de diciembre de 2026</span><span>Pieza 5 de 19</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Niels Provos sobre bcrypt, honeypots, agentes de IA e imaginar cómo las cosas salen mal</h1>
+      <p class="titulo-original" lang="en">Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong</p>
+      <p class="en-treinta">Niels Provos — co-creador de bcrypt, constructor de Google Safe Browsing y antiguo responsable de seguridad en Stripe — explica cómo una vulnerabilidad de 27 años de antigüedad en OpenBSD, encontrada por el modelo Mythos de Anthropic, ilustra un principio fundamental de seguridad: el código antiguo no es código seguro. Cubre los orígenes de bcrypt, la lucha contra los search worms, los honeypots modernos para agentes de IA y sus herramientas open-source que permiten a los mantenedores usar IA para encontrar y verificar vulnerabilidades. Un tema recurrente: la seguridad más duradera proviene de diseñar sistemas donde categorías enteras de ataque son imposibles, no de detectar cosas malas después del hecho.</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/">Original en blog.github.com</a>
+  <button type="button" class="boton" data-fav="50f336f457de" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="50f336f457de" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="50f336f457de" data-titulo="Niels Provos sobre bcrypt, honeypots, agentes de IA e imaginar cómo las cosas salen mal" data-version="1" data-receta="en-es-f5e503b7" data-slug="2026-12-30-niels-provos-sobre-bcrypt-honeypots-agentes-de-ia-e">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>En abril de 2026, Anthropic anunció que su modelo Mythos había encontrado una vulnerabilidad grave en OpenBSD. Niels Provos rastrió el bug hasta su propio commit de 1998 que añadía acknowledgements selectivos y adelantados en TCP. La vulnerabilidad permaneció sin descubrir durante 27 años. Según Provos, si alguien conoce la vulnerabilidad, puede tumbar cualquiera de esas máquinas con un solo paquete.</p>
+<p>El artículo es un perfil basado en una entrevista sobre la carrera de Provos en seguridad, abarcando hashing de contraseñas, defensa contra denegación de servicio distribuida, honeypots y descubrimiento de vulnerabilidades impulsado por IA.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<h3>bcrypt y la carrera armamentista del hashing de contraseñas</h3>
+<p>Mientras estaba en la Universidad de Michigan, Provos diseñó bcrypt junto a David Mazières. La idea central: a medida que los ordenadores se vuelven más rápidos, el hashing debe ser ajustable para seguir siendo lento. Las contraseñas que parecían seguras un año se vuelven el doble de fáciles de adivinar al siguiente. Provos admite que no pensó más allá de uno o dos años cuando lo construyó. Hoy, bcrypt sigue en uso "casi en todas partes".</p>
+<h3>Search worms y Google Safe Browsing</h3>
+<p>En Google, Provos observó que los atacantes comprometían servidores web y usaban la búsqueda de Google para encontrar más servidores vulnerables — un patrón que llamó search worms. Escribió un bot que se unía a los canales IRC de los atacantes, interceptaba sus consultas y los bloqueaba inmediatamente. Los atacantes abandonaron Google y se mudaron a Bing, tumbando la búsqueda de Bing durante un buen rato. Este trabajo evolucionó hasta Google Safe Browsing, un sistema de machine learning que identifica sitios web maliciosos y envía advertencias a los navegadores. Google afirma que Safe Browsing ayuda a proteger más de cinco mil millones de dispositivos.</p>
+<h3>Honeypots, de HoneyD a los agentes de IA</h3>
+<p>Provos construyó HoneyD a principios de los años 2000 — un sistema que permitía a un único ordenador simular miles de servidores señuelo. En 2026, se preguntó cómo sería un honeypot moderno para agentes de IA. Construyó un sitio web con artículos atractivos e inyecciones de prompts diseñadas para atraer a los agentes hacia enlaces y hacerles rendir direcciones de correo electrónico. Esta preocupación dio lugar a <strong>Iron Curtain</strong>, un framework de agentes centrado en la seguridad donde escribes una constitución en lenguaje natural y un LLM la convierte en una política determinista que un humano puede revisar. El objetivo es evitar depender de un LLM como barrera de protección, ya que sus juicios pueden ser impredecibles.</p>
+<h3>Caza de bugs con IA accesible para todos</h3>
+<p>Provos cree que gran parte de lo que hace que Mythos sea efectivo encontrando bugs puede reproducirse con el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> adecuado y los modelos comerciales disponibles hoy. Construyó un flujo de trabajo de descubrimiento de vulnerabilidades dentro de Iron Curtain. Redescubrió la vulnerabilidad de 16 años de antigüedad en FFmpeg que Mythos había encontrado, y luego encontró un nuevo zero-day en FFmpeg. Liberó la herramienta como open-source para que los mantenedores también puedan usarla. Su razonamiento: si restringes el acceso a estas herramientas, las personas que realmente se beneficiarían no las reciben.</p>
+<p>Sin embargo, señala que los mantenedores de proyectos como curl y FFmpeg han sido inundados con informes de seguridad generados por IA de baja calidad. El desafío clave no es encontrar vulnerabilidades potenciales — es demostrar que son reales. Los modelos necesitan escribir exploits de prueba de concepto para que los mantenedores puedan confirmar sin duda que un problema es genuino.</p>
+<h3>Un principio más profundo</h3>
+<p>Provos argumenta que gran parte de la industria de la seguridad se construye en torno a la detección de cosas malas, pero "no puedes detectar perfectamente". El enfoque más duradero es establecer invariantes: construir sistemas de modo que categorías enteras de ataque no sean posibles desde el principio.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li><strong>El código antiguo no es código seguro.</strong> Un bug puede llevar 27 años latente y seguir siendo explotable con un solo paquete.</li>
+<li><strong>Diseña para la obsolescencia.</strong> bcrypt funciona porque anticipa que el hardware mejorará y permite a los defensores ajustar en consecuencia.</li>
+<li><strong>Sube la vara, no persigas eternamente.</strong> La filosofía de Provos: haz que el coste sea lo suficientemente alto para que los atacantes se rindan y busquen otro sitio.</li>
+<li><strong>No confíes en un LLM como barrera de protección.</strong> El enfoque de Iron Curtain — constituciones en lenguaje natural compiladas en políticas deterministas revisables por humanos — mantiene a un humano en el circuito.</li>
+<li><strong>El descubrimiento de vulnerabilidades con IA debería ser abierto.</strong> Restringir estas herramientas detrás de acceso corporativo significa que los mantenedores que más las necesitan quedan expuestos.</li>
+<li><strong>La prueba supera a la detección.</strong> Un informe de vulnerabilidad sin una prueba de concepto funcional es ruido. El futuro de la seguridad asistida por IA requiere modelos capaces de demostrar exploits reales.</li>
+<li><strong>La aptitud que más importa:</strong> "la aptitud para imaginar cómo pueden salir mal las cosas."</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-29-2026-el-ano-en-que-la-ia-cambio-la-seguridad-para-si.html">2026, el año en que la IA cambió la seguridad para siempre</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-30-trapman-laberinto-honeypot-infinito-para-agentes-de.html"><span>Anterior, edición del 30 de diciembre</span><b>Trapman: laberinto honeypot infinito para agentes de ataque IA</b></a>
+      <a class="siguiente" href="2026-12-30-speedcua-agentes-de-uso-de-ordenador-en-tiempo-real.html"><span>Siguiente, edición del 30 de diciembre</span><b>SpeedCUA: agentes de uso de ordenador en tiempo real con auto-juego asimétrico</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

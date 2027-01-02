@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>De forks de proveedor a plugins nativos: la evolución de la arquitectura de hardware de vLLM Ascend. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 29 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-29" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2eaec0b3ceb4" data-version="1" data-id="2eaec0b3ceb4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="puerta" aria-hidden="true"></span><a href="../biblioteca.html?tema=open-source-y-local">Modelos abiertos</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 29 de diciembre de 2026</span><span>Pieza 4 de 27</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">De forks de proveedor a plugins nativos: la evolución de la arquitectura de hardware de vLLM Ascend</h1>
+      <p class="titulo-original" lang="en">From Vendor Forks to Native Plugins: Inside vLLM Ascend&#x27;s Plugin Architecture and Evolution</p>
+      <p class="en-treinta">El equipo de vLLM Ascend describe cómo su plugin out-of-tree (vllm-ascend) ejecuta NPUs Ascend de forma nativa sobre vLLM sin mantener un fork que queda siempre por detrás. El plugin implementa hooks de Platform, Worker, ModelRunner, AttentionBackend y Communicator, y desde entonces ha sido adoptado por los backends de TPU, Gaudi, Spyre y Tenstorrent. La publicación detalla la arquitectura en cinco capas — plataforma/runtime, modelo/operator, <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button>, grafo estático y CI — y esboza el trabajo futuro sobre contratos de disponibilidad de datos en Model Runner V2.</p>
+      <div class="acciones">
+  <a class="boton" href="https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin">Original en vllm.ai</a>
+  <button type="button" class="boton" data-fav="2eaec0b3ceb4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2eaec0b3ceb4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2eaec0b3ceb4" data-titulo="De forks de proveedor a plugins nativos: la evolución de la arquitectura de hardware de vLLM Ascend" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-29-de-forks-de-proveedor-a-plugins-nativos-la-evolucion">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-capas">
+  <div class="esquema-cabeza"><span class="esquema-sello">Arquitectura</span><strong class="esquema-titulo">Arquitectura del plugin vllm-ascend en cinco capas</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 444" role="img" aria-labelledby="esq-a-2eaec0b3ceb4-t esq-a-2eaec0b3ceb4-d">
+    <title id="esq-a-2eaec0b3ceb4-t">Arquitectura del plugin vllm-ascend en cinco capas</title>
+    <desc id="esq-a-2eaec0b3ceb4-d">El plugin out-of-tree organiza la integración de NPUs Ascend en vLLM sin mantener un fork del núcleo</desc>
+    <rect x="12" y="12" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="36" class="esq-etiq"><tspan x="28" dy="0">Plataforma / Runtime</tspan></text>
+    <text x="28" y="67" class="esq-det"><tspan x="28" dy="0">NPUPlatform, HardwareProfile, descubrimiento por</tspan><tspan x="28" dy="19">entry_points y comunicador HCCL</tspan></text>
+    <line x1="230" y1="106" x2="230" y2="120" class="esq-linea"/>
+    <rect x="12" y="120" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="144" class="esq-etiq"><tspan x="28" dy="0">Modelo / Operador</tspan></text>
+    <text x="28" y="175" class="esq-det"><tspan x="28" dy="0">CustomOp.register_oot, PluggableLayer, Triton</tspan><tspan x="28" dy="19">Dispatcher y ModelRegistry out-of-tree</tspan></text>
+    <line x1="230" y1="214" x2="230" y2="228" class="esq-linea"/>
+    <rect x="12" y="228" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="252" class="esq-etiq"><tspan x="28" dy="0">KV Cache</tspan></text>
+    <text x="28" y="283" class="esq-det"><tspan x="28" dy="0">Diseños personalizados de KV cache y cuantización</tspan><tspan x="28" dy="19">W8A8, W4A8 y W4A4</tspan></text>
+    <line x1="230" y1="322" x2="230" y2="336" class="esq-linea"/>
+    <rect x="12" y="336" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="360" class="esq-etiq"><tspan x="28" dy="0">Grafo estático y CI</tspan></text>
+    <text x="28" y="391" class="esq-det"><tspan x="28" dy="0">Reproducción de grafo estático ACLGraph y</tspan><tspan x="28" dy="19">pipeline de integración continua</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">El plugin out-of-tree organiza la integración de NPUs Ascend en vLLM sin mantener un fork del núcleo</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor sostiene que un modelo de plugin Python out-of-tree es la forma correcta de incorporar nuevos backends de hardware a vLLM, evitando tanto los forks de proveedor que quedan rezagados como las ramas dispersas específicas de cada dispositivo en el núcleo de vLLM. El autor afirma que los hooks bien situados a nivel de operador, capa y KV cache permiten que los modelos compartidos recojan directamente fusiones específicas de NPU, mientras que los hooks out-of-tree de ModelRegistry permiten que las arquitecturas de frontera lancen definiciones de modelo adaptadas en el Day 0 sin hacer fork del núcleo de vLLM. El autor asevera que este modelo de plugin ha demostrado ser viable más allá de Ascend, y ahora sustenta los backends de TPU, Gaudi, Spyre y Tenstorrent en toda la comunidad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<h3>Arquitectura del plugin y experiencia de usuario</h3>
+<p>El autor explica que vLLM upstream posee el servidor de API, el planificador de peticiones, el coordinador central de KV cache y la biblioteca de modelos compartida, mientras que la gestión del runtime específica de Ascend, las implementaciones de modelos de frontera, los diseños de KV cache personalizados, los kernels fusionados, la reproducción de grafo estático y la comunicación colectiva residen en vllm-ascend y se cargan dinámicamente al inicio. Una vez instalado, vLLM descubre el backend Ascend automáticamente mediante Python entry_points, de modo que las flags de CLI, los endpoints compatibles con OpenAI, el paralelismo de tensor, el paralelismo de expertos, el prefix caching, el chunked prefill y las <button type="button" class="glosario-termino" data-termino="structured-outputs" aria-expanded="false">salidas estructuradas</button> funcionan igual que en GPUs.</p>
+<h3>Soporte de modelos Day-0</h3>
+<p>El autor describe dos vías complementarias para el arranque de modelos. Para arquitecturas consolidadas, vllm-ascend acelera la ejecución enchufando kernels fusionados de CANN/aclnn, diseños de pesos FRACTAL_NZ para <button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">cuantización</button> W8A8, W4A8 y W4A4, especificaciones de KV cache personalizadas y reproducción de grafo estático ACLGraph. Para modelos de frontera recientes y drafters especulativos — el autor lista DeepSeek-V4, DeepSeek-V4.1-Flash, GLM-5.3-Flash, Qwen4, Kimi K3.1 y MiniMax-M3, junto con MTP, DSpark y DFlash — vllm-ascend registra definiciones de modelo dedicadas out-of-tree a través de ModelRegistry.register_model.</p>
+<h3>Capa de runtime multiproceso</h3>
+<p>El autor detalla que vllm-ascend coordina dos grupos distintos de entry_points: <code>vllm.platform_plugins</code> para el descubrimiento perezoso de plataformas y <code>vllm.general_plugins</code> para extensiones a nivel de subproceso. El autor señala que NPUPlatform se conecta al análisis de configuración y cablea los subsistemas de runtime de Ascend dentro de vLLM. Una capa semántica HardwareProfile sustituye las comprobaciones dispersas de nombre de chip por consultas de capacidades, permitiendo que una única base de código abarque tarjetas Triton-free 310P, clústeres A2 y A3, y hardware A5. El autor afirma que el comunicador de dispositivos respaldado por HCCL soporta TP, DP, PP y EP, incluyendo despliegues Wide-EP de 64 NPUs como DeepSeek-V4.1-Flash en Atlas 950 SuperPoD.</p>
+<h3>Hooks de operador y capa</h3>
+<p>El autor describe tres hooks más granulares más allá de la selección del backend:</p>
+<ul class="lista">
+<li><strong>CustomOp.register_oot</strong>: Sustituye por subclases Ascend registradas en el momento de la construcción. El autor indica que una tabla central REGISTERED_ASCEND_OPS mapea más de 30 bloques constructivos básicos y enruta a implementaciones de compatibilidad 310P cuando HardwareProfile lo requiere.</li>
+<li><strong>PluggableLayer</strong>: Reemplaza bloques compuestos externos como MultiHeadLatentAttentionWrapper, MoERunner y GatedDeltaNetAttention, alimentando tensores intactos directamente en kernels fusionados de NPU. El autor da el ejemplo de un kernel fusionado <code>npu_kv_rmsnorm_rope_cache</code> para el MLA de DeepSeek.</li>
+<li><strong>Triton Dispatcher</strong>: Empareja objetos kernel por identidad entre módulos cargados, reasignando todas las referencias desde una única tabla declarativa. El autor señala que esto elimina la necesidad de parchear cinco módulos upstream diferentes para funciones como <code>gumbel_sample</code>.</li>
+</ul>
+<h3>Personalización de KV cache</h3>
+<p>El autor explica que vllm-ascend personaliza la gestión de KV cache a través de tres costuras de plugin upstream: handlers de dtype plugables (registrando handlers Ascend para fp8, int8, mxfp8, mxfp4 y hif8), descriptores heterogéneos KVCacheSpec y agrupación específica de plataforma mediante AscendKVCacheConfigBuilder. El autor afirma que las integraciones KVConnector con Mooncake y HIXL impulsan la disagregación Prefill-Decode entre nodos.</p>
+<h3>Reproducción de grafo estático</h3>
+<p>El autor describe BreakableACLGraphWrapper, un mecanismo de reproducción de grafo estático sin compilación, que divide y captura dinámicamente en tiempo de ejecución segmentos de ejecución estáticos de NPU alrededor de callbacks eager, evitando la latencia de inicio por compilación del modelo. El autor señala que modelos de frontera recientes como DeepSeek-V4, DeepSeek-V4.1-Flash y GLM-5.3-Flash se ejecutan directamente sobre BreakableACLGraphWrapper de forma predeterminada.</p>
+<h3>Alineación con upstream</h3>
+<p>El autor describe un enfoque de doble vía: incubación rápida out-of-tree para la entrega en Day-0, seguida de la graduación de hooks compartidos hacia vLLM upstream. El autor afirma que el análisis automatizado de interfaces upstream y el CI de NPU con doble línea base (main2main) mantienen vllm-ascend alineado con el ciclo de releases de vLLM. El autor señala que dos de los tres committers listados para la Plugin Interface de vLLM también son committers de vLLM Ascend.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>
+<p><strong>La presentación del autor del modelo de plugin como claramente superior al fork</strong> se basa en la premisa de que los hooks upstream continuarán extendiéndose lo suficiente como para cubrir todas las necesidades específicas de hardware. El autor reconoce que "vLLM upstream no siempre tiene un hook de extensión en cada nueva frontera todavía", lo que significa que el plugin aún depende de parches transicionales en <code>vllm_ascend/patch/</code>. La carga de mantenimiento a largo plazo de estos parches no está cuantificada.</p>
+</li>
+<li>
+<p><strong>La afirmación de que el modelo de plugin "ahora sustenta los backends de TPU, Gaudi, Spyre y Tenstorrent"</strong> se enuncia sin evidencia de su madurez o preparación para producción. El autor no discute si esos backends enfrentan los mismos desafíos de Day-0 ni si han convergido upstream.</p>
+</li>
+<li>
+<p><strong>El autor presenta el CI de doble línea base (main2main) como una solución a la deriva upstream</strong>, pero la publicación solo da un ejemplo (block IDs int32) de una rotura que detectó. Si este CI detecta de forma fiable todas las regresiones de interfaz a lo largo de releases upstream de ritmo rápido no se demuestra con datos más amplios.</p>
+</li>
+<li>
+<p><strong>Los próximos contratos de disponibilidad de datos para Model Runner V2</strong> se describen como una dirección, no como una solución completada. El autor reconoce que "todavía están trabajando en cómo expresar cuándo cada dato está listo", dejando el enfoque como especulativo.</p>
+</li>
+<li>
+<p><strong>La aseveración del autor de que el plugin logra "rendimiento nativo de hardware"</strong> no está respaldada por cifras de benchmark en la publicación. Las afirmaciones de rendimiento son cualitativas, no cuantitativas.</p>
+</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li>El plugin de vLLM Ascend demuestra una arquitectura concreta y por capas para backends de hardware: descubrimiento de plataforma, sustitución de operadores, fusión de capas compuestas, dispatch de kernels Triton, personalización de KV cache y reproducción de grafo estático — todo cargado out-of-tree.</li>
+<li>La estrategia de doble vía del autor (incubación rápida out-of-tree seguida de la graduación de hooks hacia upstream) ofrece un patrón repetible para que proveedores de hardware se unan a vLLM sin hacer fork del núcleo.</li>
+<li>La publicación revela que la colocación de los hooks importa profundamente: interceptar en la frontera más estrecha donde todas las entradas para la fusión de hardware están disponibles juntas es la regla de diseño que el autor enuncia.</li>
+<li>El ciclo de vida de los parches transicionales en <code>vllm_ascend/patch/</code> — con justificación documentada, issues de retirada rastreados y PRs upstream enlazados — sugiere un modelo de gobernanza para gestionar la deuda técnica en ecosistemas de plugins.</li>
+<li>El autor señala que los contratos de disponibilidad de datos de Model Runner V2 son el siguiente problema abierto, invitando a otros backends de hardware que enfrentan decisiones de sincronización similares a participar en la comunidad a través de #sig-ascend y #sig-extensible-hardware.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-18-no-dejes-que-una-npu-frene-tu-cluster-moe-asincrono.html">No dejes que una NPU frene tu clúster MoE: asíncrono EPLB en vLLM Ascend</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-sirviendo-deepseek-v4-1-flash-en-atlas-950-superpod.html">Sirviendo DeepSeek-V4.1-Flash en Atlas 950 SuperPoD con vLLM Ascend: benchmarks de decodificación</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-30-backend-cloud-tpu-para-vllm-omni-generacion-de-image.html">Backend Cloud TPU para vLLM-Omni: generación de imagen y vídeo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-29-vime-v0-4-0-entrenamiento-rl-de-alto-rendimiento-y-f.html">vime v0.4.0: entrenamiento RL de alto rendimiento y fiable entre plataformas de hardware</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-29-evolucion-de-prompts-en-google-cloud-una-sola-reflex.html"><span>Anterior, edición del 29 de diciembre</span><b>Evolución de prompts en Google Cloud: una sola reflexión funciona igual de bien que algoritmos evolutivos</b></a>
+      <a class="siguiente" href="2026-12-29-antes-de-dejar-cocinar-a-tu-agente-expandale-la-ment.html"><span>Siguiente, edición del 29 de diciembre</span><b>Antes de dejar cocinar a tu agente, expándale la mente: TLA+ detecta bugs que los tests no ven</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

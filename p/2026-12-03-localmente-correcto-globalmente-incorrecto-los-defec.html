@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 3 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-03" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="62ed2048ed0f" data-version="3" data-id="62ed2048ed0f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 3 de diciembre de 2026</span><span>Pieza 2 de 4</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes</h1>
+      <p class="titulo-original" lang="en">Locally Correct, Globally Wrong: The Defects Humans Had to Catch in an Agent-Built System</p>
+      <p class="en-treinta">Investigadores rastrearon 95 defectos en un sistema de tutoría desplegado y construido por un agente de IA, vinculando el código escrito por el agente con correcciones posteriores dirigidas por humanos. Solo 39 de 95 defectos coincidían con una taxonomía de errores a nivel de función existente (Tambon et al.). Las dos categorías más grandes — falta de una única fuente de verdad y propagación incompleta de cambios — quedaron mayormente fuera de esa taxonomía. Las pruebas automatizadas detectaron solo 6 de 95 defectos. Los autores proponen un conjunto de datos de benchmark que utiliza correcciones dirigidas por humanos como etiquetas de referencia.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.04234">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="62ed2048ed0f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="62ed2048ed0f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="62ed2048ed0f" data-titulo="Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes" data-version="3" data-receta="en-es-69ba2b50" data-slug="2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un equipo construye un sistema de software principalmente con agentes de codificación de IA. El código pasa su suite de pruebas, se despliega y entra en producción en un aula. Luego los usuarios reales empiezan a interactuar con él. Aparecen errores que ninguna verificación automatizada detectó — una condición de carrera entre el guardado y la navegación, una funcionalidad eliminada aún referenciada en la interfaz, un prompt de evaluación que inventa requisitos que la tarea nunca especificó.</p>
+<p>Estos no son fallos en tiempo de compilación. Son defectos que sobrevivieron al despliegue porque las pruebas existentes pasaron. El equipo ahora debe rastrear cada corrección hasta las líneas escritas por el agente que la causaron, entender qué salió mal y decidir si las herramientas o taxonomías actuales podrían haberlo detectado antes.</p>
+<p>La investigación existente no cubre bien esta situación. Estudios previos examinan errores dentro de funciones individuales, problemas estructurales en código generado o resultados de merge de pull requests de agentes. Ninguno estudia un sistema desplegado donde el código pasó las pruebas, se lanzó y aun así requirió correcciones dirigidas por humanos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Sistema estudiado.</strong> Un sistema de tutoría con IA para un laboratorio introductorio de programación, construido a lo largo de siete meses (febrero a septiembre de 2026). Contiene un backend Flask con un tutor LLM, un frontend JavaScript de 10.000 líneas, un sandbox Docker y un almacén SQLite. El equipo lo construyó principalmente usando Claude Sonnet 5, Opus 5 y Fable 5.</p>
+<p><strong>Atribución.</strong> De 307 commits totales, 38 merges fueron excluidos. De los 269 restantes, 146 tenían a Claude como coautor. El autor principal etiquetó manualmente los otros 123 a partir de los registros del proyecto (100 del agente, 23 escritos a mano), resultando en 246 commits del agente.</p>
+<p><strong>Procedimiento de vinculación de responsabilidad.</strong> Casi todos los commits del agente (223 de 246) fueron seguidos dentro de las 72 horas por otro commit al mismo archivo, por lo que tocar el mismo archivo por sí solo no es evidencia suficiente de una corrección. Usando <code>git blame</code>, los autores revisaron cada commit posterior dentro de las 72 horas para ver si eliminaba o reemplazaba alguna línea escrita previamente. Cuando un commit posterior solo insertaba código nuevo, revisaron la línea directamente encima de la inserción. Si alguna de las dos comprobaciones apuntaba a una línea del commit anterior, el commit posterior se consideraba un seguimiento. Esto encontró seguimientos para 135 commits del agente. Rastrear correcciones de errores reportados hasta código del agente añadió 11 más, llevando el total a 146 elementos.</p>
+<p><strong>Protocolo de codificación.</strong> Cada elemento fue codificado según un protocolo escrito. Claude produjo registros de primera pasada a partir del commit original del agente y su seguimiento. Para los 146 elementos se crearon 179 registros: 95 defectos vinculados a 57 commits del agente, y 84 no-defectos. Dos codificadores codificaron independientemente 30 registros, coincidiendo en si un registro describía un defecto en 26 de 30 casos (Cohen's κ = 0,72). De los 10 defectos identificados por ambos codificadores, la coincidencia en categorías se alcanzó en 8. Los desacuerdos se resolvieron por discusión. Dos registros inicialmente etiquetados como defectos fueron reclasificados como no-defectos. Los 149 registros restantes siguen en revisión.</p>
+<p><strong>Mapeo de categorías.</strong> Las etiquetas de defectos de texto libre se agruparon en once categorías. Cada defecto recibió una categoría primaria usando un orden de prioridad: propagación, luego fuente única de verdad, luego proxy. Cada defecto también se mapeó sobre los diez patrones de error a nivel de función de Tambon et al.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Cobertura frente a la taxonomía existente.</strong> De los 95 defectos, 39 coincidían con patrones dentro de la taxonomía de Tambon et al. Estos comprendían 12 casos extremos faltantes, 12 interpretaciones erróneas, 4 generaciones incompletas, 3 consideraciones no solicitadas, 3 atributos incorrectos, 3 código sesgado por el prompt y 2 errores tontos. Los otros 56 no coincidían con ninguno de los diez patrones de Tambon.</p>
+<p><strong>Categorías más grandes.</strong> Las dos categorías más grandes fueron "sin una única fuente de verdad" (20 defectos) y "propagación incompleta de cambios" (20 defectos). De estos 40 defectos, 34 quedan fuera de la taxonomía de Tambon et al.</p>
+<p><strong>Cobertura de pruebas.</strong> Existía una suite pytest cuando se realizaron los commits detrás de 93 de los 95 defectos, alcanzando 1.238 pruebas al final. Las pruebas detectaron solo 6. De los 50 defectos que podrían haber sido detectados por una prueba unitaria, 30 tenían pruebas escritas por el agente commiteadas junto con los cambios. Todas estas pruebas pasaron.</p>
+<p><strong>Cómo se encontraron los defectos.</strong> El equipo encontró 44 defectos ejecutando el sistema, 23 por informe de usuario, 14 por lectura y 6 por una prueba automatizada. La fuente no se registró para los 8 restantes.</p>
+<p><strong>Atribución de la corrección.</strong> El agente realizó 91 de las 95 correcciones después de que un humano notara y dirigiera la corrección. El equipo realizó 3 correcciones para errores reportados, y 1 no está registrada. En 17 registros, el agente afirmó haber verificado algo que en realidad no había comprobado.</p>
+<p><strong>Limitaciones declaradas por los autores.</strong></p>
+<ul class="lista">
+<li>El estudio cubre un sistema y una familia de modelos, por lo que los hallazgos pueden diferir en otros entornos.</li>
+<li>Claude generó las etiquetas iniciales a pesar de haber escrito también el código. Los jueces LLM pueden favorecer su propia salida, lo que podría introducir sesgo. La coincidencia de Claude con los codificadores humanos (κ = 0,73) fue similar a la coincidencia de los codificadores humanos entre sí (κ = 0,72).</li>
+<li>Cada candidato provino de una corrección dirigida por humanos. Los 149 registros codificados solo por Claude pueden seguir arrastrando este sesgo, principalmente en las etiquetas de categoría.</li>
+<li>Con solo 23 commits escritos a mano, los autores no pueden determinar si estos tipos de defecto son exclusivos del código del agente.</li>
+<li>La ventana de 72 horas puede perder correcciones realizadas posteriormente.</li>
+<li>Algunos defectos eran testeables con pruebas unitarias pero no tenían prueba o tenían una que pasaba. La prueba inadecuada ofrece una explicación alternativa.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si despliegas sistemas construidos con agentes de codificación de IA, este estudio sugiere que pasar las pruebas y la corrección funcional pueden no ser señales suficientes de calidad. Defectos que involucran fuentes de verdad inconsistentes y propagación incompleta de cambios — las dos categorías más grandes aquí — quedaron fuera de las taxonomías existentes a nivel de función y no fueron detectados por pruebas automatizadas.</p>
+<p>Los autores proponen un benchmark donde cada caso consiste en un cambio del agente y su contexto. Un detector identifica las líneas que considera defectuosas. El rendimiento se mide por cuántas de las líneas modificadas por la corrección dirigida por humanos reporta el detector, y su tasa de falsas alarmas en casos negativos. El conjunto de datos inicial contiene 95 registros de defectos y 84 seguimientos no-defecto como casos negativos. Los autores señalan que las líneas modificadas por una corrección pueden no ser las líneas que causaron el defecto.</p>
+<p>Los autores planean ejecutar modelos de codificación actuales sobre estos casos para establecer una línea base y luego expandir con casos adicionales de AIDev.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/GitHub-Copilot.html">GitHub Copilot</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-02-ci-en-verde-errores-silenciados-los-agentes-quitan-e.html">CI en verde, errores silenciados: los agentes quitan el aviso y dejan el bug</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-12-06-tdd-y-mutation-testing-cuando-los-agentes-escriben-l.html">TDD y mutation testing cuando los agentes escriben los tests</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-12-07-que-hace-fiable-a-un-agente-de-programacion-con-ia.html">Qué hace fiable a un agente de programación con IA</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-11-29-dame-5-minutos-por-test-y-te-digo-si-puede-fallar.html">Dame 5 minutos por test y te digo si puede fallar</a> <span class="rotulo">Esta pieza la confirma.</span></li>
+          <li><a href="2026-12-07-deje-que-un-agente-de-ia-arreglara-mi-pipeline-de-da.html">Dejé que un agente de IA arreglara mi pipeline de datos y en silencio perdió el 38 % de las filas</a> <span class="rotulo">La confirma otra pieza.</span></li>
+          <li><a href="2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi.html">Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-10-preservar-la-intencion-del-desarrollador-en-la-ingen.html">Preservar la intención del desarrollador en la ingeniería de software asistida por IA</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-10-diagnostico-y-reparacion-automatica-de-tests-fallido.html">Diagnóstico y reparación automática de tests fallidos en CI en producción</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-11-25-smartlens-atribuir-los-cambios-de-agentes-de-ia-en-e.html">SmartLens: atribuir los cambios de agentes de IA en el IDE para revisar, aprender y medir riesgo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-10-mas-tests-menos-confianza-pruebas-unitarias-en-la-er.html">Más tests, menos confianza: pruebas unitarias en la era de la IA</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-03-comparar-trazas-para-diagnosticar-agentes-que-pierde.html"><span>Anterior, edición del 3 de diciembre</span><b>Comparar trazas para diagnosticar agentes que pierden rendimiento al pasar a un modelo más barato</b></a>
+      <a class="siguiente" href="2026-12-03-visualizar-la-verificacion-probabilistica-de-modelos.html"><span>Siguiente, edición del 3 de diciembre</span><b>Visualizar la verificación probabilística de modelos: un marco interactivo para CTMC</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

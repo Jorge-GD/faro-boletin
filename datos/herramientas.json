@@ -1,0 +1,1091 @@
+{
+  "esquema": 1,
+  "verificado_en": "2026-12-25",
+  "comprobado_en": "2027-01-02",
+  "elegir": {
+    "claude": {
+      "que_es": "El agente de Anthropic para el terminal.",
+      "cuando": "Para encargos largos con una meta que se pueda comprobar. Con /goal, otro modelo mira tras cada turno si ya se ha cumplido.",
+      "fuentes": [
+        {
+          "de": "el objetivo largo",
+          "url": "https://code.claude.com/docs/en/goal.md",
+          "cita": "adds a separate evaluator that checks your condition after every turn",
+          "comprobado": "2027-01-02"
+        }
+      ]
+    },
+    "codex": {
+      "que_es": "El agente de OpenAI para el terminal.",
+      "cuando": "Para repartir trabajo. Los subagentes en paralelo vienen activados, y codex review revisa una rama o un commit.",
+      "fuentes": [
+        {
+          "de": "los subagentes",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+          "cita": "Current Codex releases enable subagent workflows by default.",
+          "comprobado": "2027-01-02"
+        },
+        {
+          "de": "la revisión",
+          "url": "https://learn.chatgpt.com/docs/developer-commands.md?surface=cli",
+          "cita": "Run a code review non-interactively.",
+          "comprobado": "2027-01-02"
+        }
+      ]
+    },
+    "copilot": {
+      "que_es": "El agente de GitHub para el terminal.",
+      "cuando": "Para un repositorio donde ya se usan varias herramientas. Lee sus instrucciones y además AGENTS.md, CLAUDE.md y GEMINI.md. El uso gasta los créditos del plan.",
+      "fuentes": [
+        {
+          "de": "las instrucciones",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
+          "cita": "When multiple applicable user-level and repository instruction files exist, Copilot CLI combines their instructions.",
+          "comprobado": "2027-01-02"
+        },
+        {
+          "de": "los créditos",
+          "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+          "cita": "All Copilot plans include a monthly allowance of AI credits.",
+          "comprobado": "2027-01-02"
+        }
+      ]
+    },
+    "antigravity": {
+      "que_es": "El agente de Google para el terminal.",
+      "cuando": "Para llevar varios trabajos a la vez. La vista de agentes (agy agentview) reúne las conversaciones, y las que van por ella siguen en marcha al cerrar el terminal.",
+      "fuentes": [
+        {
+          "de": "la vista de agentes",
+          "url": "https://antigravity.google/docs/cli/agent-view",
+          "cita": "active work keeps running after you detach or lose an SSH connection",
+          "comprobado": "2027-01-02"
+        }
+      ]
+    }
+  },
+  "patrones": [
+    {
+      "id": "memoria_proyecto",
+      "nombre": "Memoria del proyecto",
+      "glosa": "Qué fichero lee cada una",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "stem": "CLAUDE.md",
+          "ordenes": [
+            {
+              "rotulo": "CLAUDE.md, en la raíz del proyecto",
+              "texto": "@AGENTS.md\n\n## Claude Code\n\nUse plan mode for changes under `src/billing/`."
+            }
+          ],
+          "que_hace": "Lee CLAUDE.md y .claude/rules, de lo general a lo concreto, y lo suma todo. Solo lee AGENTS.md si no hay ningún CLAUDE.md en la carpeta de trabajo ni por encima. Con @AGENTS.md dentro de CLAUDE.md se leen los dos.",
+          "cita": "By default, Claude reads `AGENTS.md` only when you have no `CLAUDE.md` in your working directory or above it.",
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "sello": "Doc. oficial",
+          "frase": "Es un fichero de texto del repositorio. La guía recomienda menos de 200 líneas: cuanto más largo, peor se sigue.",
+          "comprobado": "2027-01-02"
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "stem": "AGENTS.md",
+          "ordenes": [
+            {
+              "rotulo": "AGENTS.md, en la raíz del repo",
+              "texto": "# AGENTS.md\n\n## Repository expectations\n\n- Run `npm run lint` before opening a pull request.\n- Document public utilities in `docs/` when you change behavior."
+            }
+          ],
+          "que_hace": "Lee un AGENTS.md global en ~/.codex y otro por carpeta, desde la raíz del repositorio hasta la carpeta actual. Si chocan, manda el más cercano. Deja de añadir ficheros al llegar a 32 KiB en total.",
+          "cita": "Codex concatenates files from the root down, joining them with blank lines. Files closer to your current directory override earlier guidance because they appear later in the combined prompt.",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md",
+          "sello": "Doc. oficial",
+          "frase": "Es un fichero de texto del repositorio. El mismo AGENTS.md sirve también para Copilot y Antigravity, y para Claude Code si no hay un CLAUDE.md.",
+          "comprobado": "2027-01-02"
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "stem": "copilot-instructions.md",
+          "ordenes": [
+            {
+              "rotulo": ".github/copilot-instructions.md",
+              "texto": "# Project rules\n- Build: `npm run build`. Test: `npm test`.\n- Use TypeScript strict mode."
+            }
+          ],
+          "que_hace": "Lee .github/copilot-instructions.md, .github/instructions/, AGENTS.md, CLAUDE.md y GEMINI.md, y los combina. Ninguno manda sobre los demás, así que conviene que no se contradigan.",
+          "cita": "When multiple applicable user-level and repository instruction files exist, Copilot CLI combines their instructions.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
+          "sello": "Doc. oficial",
+          "frase": "Es un fichero de texto del repositorio. Se carga solo en cada sesión, sin pedirlo.",
+          "comprobado": "2027-01-02"
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "stem": "AGENTS.md",
+          "ordenes": [
+            {
+              "rotulo": "AGENTS.md (o GEMINI.md), en la raíz del repo, sin frontmatter",
+              "texto": "# Reglas del proyecto\n- Usar zod para validar toda entrada.\n- Tests: `npm test`."
+            }
+          ],
+          "que_hace": "Lee AGENTS.md, GEMINI.md y .agents/rules/ desde la carpeta de trabajo hasta la raíz del repositorio, y los globales de ~/.gemini/. Todas las reglas se suman: ninguna sustituye a otra.",
+          "cita": "Antigravity discovers rules in two scopes: your workspace, including parent folders up to the repository root, and your global configuration.",
+          "url": "https://antigravity.google/docs/rules",
+          "sello": "Doc. oficial",
+          "frase": "Es un fichero de texto del repositorio. Se carga solo en cada sesión, sin pedirlo.",
+          "comprobado": "2026-12-27",
+          "sin_revisar": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "plan_antes",
+      "nombre": "Planificar antes",
+      "glosa": "Leer y proponer, sin tocar",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "--permission-mode plan",
+          "ordenes": [
+            {
+              "texto": "claude --permission-mode plan"
+            }
+          ],
+          "que_hace": "Lee el código y propone un plan antes de cambiar nada. Las ediciones suelen quedar bloqueadas hasta aprobarlo, pero una orden de terminal sí puede cambiar ficheros. Si /plan abre un panel lateral, no cambia de modo y puede editar.",
+          "cita": "Plan mode tells Claude to research and propose changes before starting the work.",
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "sello": "Doc. oficial",
+          "frase": "La orden abre el agente ya en modo plan, antes del primer cambio.",
+          "comprobado": "2027-01-02"
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "stem": "/plan",
+          "ordenes": [
+            {
+              "texto": "/plan Proponer un plan de migración para este servicio"
+            }
+          ],
+          "que_hace": "/plan pasa la conversación a modo plan: Codex propone cómo hacer el trabajo antes de empezarlo. Al aceptar, puede abrir una conversación limpia con el plan completo. No se puede activar mientras Codex está trabajando.",
+          "cita": "Type `/plan` and press Enter to switch the active chat into plan mode.",
+          "url": "https://learn.chatgpt.com/docs/developer-commands.md?surface=cli",
+          "sello": "Doc. oficial",
+          "frase": "Se escribe con la sesión abierta. Sirve para revisar el enfoque antes de que haya cambios.",
+          "comprobado": "2027-01-02"
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "stem": "/plan",
+          "ordenes": [
+            {
+              "texto": "/plan Add OAuth2 authentication with Google and GitHub providers"
+            }
+          ],
+          "que_hace": "Explora el código y redacta un plan sin poder editar los ficheros del proyecto, y espera la aprobación. También se entra con copilot --plan o Shift+Tab. El bloqueo no es total: alguna orden de terminal puede pasar.",
+          "cita": "`/plan` starts a planning session where Copilot CLI can explore and analyze your codebase but is blocked from editing your project files.",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#plan-mode",
+          "sello": "Doc. oficial",
+          "frase": "Se escribe con la sesión abierta. Sirve para revisar el enfoque antes de que haya cambios.",
+          "comprobado": "2027-01-02"
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "--mode=plan",
+          "ordenes": [
+            {
+              "texto": "agy --mode=plan"
+            }
+          ],
+          "que_hace": "Explora el código con herramientas de solo lectura y presenta un plan para aprobar antes de escribir. Dentro de la sesión, Shift+Tab cambia de modo. Sin indicar nada, agy arranca en modo auto donde está disponible.",
+          "cita": "The agent investigates relevant files using read-only search and file-viewing tools and presents a structured execution outline for your approval before writing code.",
+          "url": "https://antigravity.google/docs/cli/modes",
+          "sello": "Doc. oficial",
+          "frase": "La orden abre el agente ya en modo plan, antes del primer cambio.",
+          "comprobado": "2027-01-02"
+        }
+      }
+    },
+    {
+      "id": "objetivo_largo",
+      "nombre": "Objetivo largo",
+      "glosa": "Sigue hasta cumplir una condición",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "stem": "/goal",
+          "ordenes": [
+            {
+              "texto": "/goal all tests in test/auth pass and the lint step is clean"
+            }
+          ],
+          "que_hace": "Fija una condición de fin. Tras cada turno, un modelo comprueba si se cumple y, si no, Claude sigue. No cambia los permisos: fuera del modo auto puede quedarse esperando aprobaciones.",
+          "cita": "After each turn, a model checks whether the condition holds. If the model judges it not yet met, Claude starts another turn instead of returning control to you.",
+          "url": "https://code.claude.com/docs/en/goal.md",
+          "sello": "Doc. oficial",
+          "frase": "Sirve cuando hay una forma clara de saber si está hecho, como tests en verde.",
+          "comprobado": "2027-01-02"
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "stem": "/goal",
+          "ordenes": [
+            {
+              "texto": "/goal Migrar el módulo a TypeScript estricto y dejar la suite de tests en verde"
+            }
+          ],
+          "que_hace": "El texto de /goal es a la vez el primer encargo y la condición de fin. Con /goal pause, resume, edit y clear se controla. Admite hasta 4.000 caracteres; lo que no quepa va en un fichero.",
+          "cita": "Type `/goal` in the ChatGPT desktop app, Codex CLI, or the IDE extension. The goal text becomes both the first prompt and the completion criteria for the task.",
+          "url": "https://learn.chatgpt.com/docs/long-running-work.md",
+          "sello": "Doc. oficial",
+          "frase": "Sirve cuando hay una forma clara de saber si está hecho, como tests en verde.",
+          "comprobado": "2027-01-02"
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "--autopilot",
+          "ordenes": [
+            {
+              "texto": "copilot --autopilot --yolo --max-autopilot-continues 10 -p \"YOUR PROMPT HERE\""
+            }
+          ],
+          "que_hace": "Autopilot encadena pasos sin esperar respuesta hasta dar la tarea por hecha. En sesión se activa con /autopilot o /goal. Con -p, lo que no esté permitido de antemano se deniega.",
+          "cita": "Give Copilot CLI a well-defined task and let it work through the implementation, testing, and iteration without waiting for input after each step.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode",
+          "sello": "Doc. oficial",
+          "frase": "La opción --max-autopilot-continues pone tope a las vueltas. --yolo aprueba todo sin preguntar.",
+          "comprobado": "2027-01-02"
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "stem": "/goal",
+          "ordenes": [
+            {
+              "texto": "/goal Migrar el paquete auth a OAuth2 y dejar en verde todos los tests unitarios y de integración"
+            }
+          ],
+          "que_hace": "El agente trabaja, comprueba y corrige hasta estar seguro de haber cumplido el objetivo. No hay tope de vueltas: acaba al cumplirlo o al cancelarlo. No cambia los permisos.",
+          "cita": "The agent keeps working, verifying, and fixing until it's confident the goal is completely fulfilled, instead of yielding back to you after each intermediate step.",
+          "url": "https://antigravity.google/docs/commands/goal",
+          "sello": "Doc. oficial",
+          "frase": "Como no hay tope de vueltas, conviene una condición que se pueda comprobar.",
+          "comprobado": "2027-01-02"
+        }
+      }
+    },
+    {
+      "id": "varios_agentes",
+      "nombre": "Varios agentes a la vez",
+      "glosa": "Trabajo en paralelo sin chocar",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "--worktree",
+          "ordenes": [
+            {
+              "texto": "claude --worktree feature-auth"
+            }
+          ],
+          "que_hace": "--worktree abre la sesión en una copia aparte del repositorio (un worktree de Git) con su rama. Así varias sesiones no se pisan los ficheros. Dentro de una sesión, cada subagente también puede tener su copia.",
+          "cita": "Pass `--worktree` or `-w` with a name to create a worktree and start Claude in it. By default, the worktree is created under `.claude/worktrees/<name>/` at your repository root, on a new branch named `worktree-<name>`",
+          "url": "https://code.claude.com/docs/en/worktrees.md",
+          "sello": "Doc. oficial",
+          "frase": "Cada sesión tiene su copia del código y su rama. Al final hay que juntar los resultados.",
+          "comprobado": "2027-01-02"
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "stem": "subagentes",
+          "ordenes": [
+            {
+              "rotulo": "Como encargo, dentro de la sesión",
+              "texto": "Review this branch with parallel subagents. Spawn one subagent for security risks, one for test gaps, and one for maintainability. Wait for all three, then summarize the findings by category with file references."
+            },
+            {
+              "rotulo": "Un worktree propio por ejecución",
+              "texto": "codex exec --worktree \"implement the next step\""
+            }
+          ],
+          "que_hace": "Al pedirlo en el encargo, reparte el trabajo entre subagentes que van a la vez y gastan más tokens. Si varios editan a la vez pueden chocar. codex exec --worktree trabaja en una copia aparte del repositorio.",
+          "cita": "Current Codex releases enable subagent workflows by default.",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+          "sello": "Doc. oficial",
+          "frase": "Se pide con palabras dentro de la sesión. El resultado llega en un solo resumen.",
+          "comprobado": "2027-01-02"
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "--fleet",
+          "ordenes": [
+            {
+              "texto": "copilot --fleet -p \"Implement the plan in plan.md. Use parallel subagents for independent parts.\"",
+              "nota": "Con -p, lo que no tenga permiso previo se deniega: hacen falta --allow-tool o --yolo."
+            }
+          ],
+          "que_hace": "Reparte partes del plan entre subagentes, en paralelo cuando se puede. En sesión es /fleet. La opción --worktree mete la sesión entera en una copia aparte del repositorio.",
+          "cita": "Copilot will start working on the plan, using subagents to run parts of the work in parallel where possible.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion",
+          "sello": "Doc. oficial",
+          "frase": "Rinde cuando el plan tiene partes que no dependen unas de otras.",
+          "comprobado": "2027-01-02"
+        },
+        "antigravity": {
+          "disponible": "vista_previa",
+          "lugar": "sesion",
+          "stem": "/swarm",
+          "ordenes": [
+            {
+              "texto": "/swarm Añadir tests a src/utils/date.ts y src/utils/currency.ts y ejecutar npm test"
+            }
+          ],
+          "que_hace": "Un coordinador reparte la tarea entre agentes con nombre que trabajan a la vez y se escriben en un tablero común (/swarm board). Gasta la cuota mucho más rápido que una sola conversación.",
+          "aviso": "En vista previa: la documentación marca /swarm como preview.",
+          "cita": "The /swarm command runs a team of named agents that split your task, work on the pieces at the same time, and coordinate on one shared message board.",
+          "url": "https://antigravity.google/docs/swarm",
+          "sello": "Doc. oficial",
+          "frase": "Rinde cuando la tarea se parte bien en ficheros o preguntas separadas.",
+          "comprobado": "2027-01-02"
+        }
+      }
+    },
+    {
+      "id": "ganchos",
+      "nombre": "Ganchos",
+      "glosa": "Una orden propia en cada evento",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "stem": "settings.json",
+          "ordenes": [
+            {
+              "rotulo": ".claude/settings.json",
+              "texto": "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Edit|Write\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \\\"$f\\\"\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "que_hace": "Ejecuta una orden de terminal en momentos fijos, como antes o después de usar una herramienta. Con claude -p, los ganchos del proyecto se ejecutan aunque la carpeta no sea de confianza; --bare lo evita.",
+          "cita": "Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle, which gives you deterministic control",
+          "url": "https://code.claude.com/docs/en/hooks-guide.md",
+          "sello": "Doc. oficial",
+          "frase": "La orden se ejecuta cada vez que ocurre el evento, sin depender de que el modelo se acuerde.",
+          "comprobado": "2027-01-02"
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "stem": ".codex/hooks.json",
+          "ordenes": [
+            {
+              "rotulo": ".codex/hooks.json",
+              "texto": "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Bash\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 \\\"$(git rev-parse --show-toplevel)/.codex/hooks/post_tool_use_review.py\\\"\",\n            \"statusMessage\": \"Reviewing Bash output\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+              "nota": "El script .py hay que escribirlo aparte; la documentación lo lanza con /usr/bin/python3."
+            }
+          ],
+          "que_hace": "Ejecuta un script o una herramienta MCP en momentos fijos. Un gancho nuevo o cambiado no corre hasta revisarlo y darle confianza con /hooks. Un gancho Stop que responde block obliga a Codex a seguir.",
+          "cita": "Before a non-managed hook can run, Codex requires you to review and trust the exact hook definition.",
+          "url": "https://learn.chatgpt.com/docs/hooks.md",
+          "sello": "Doc. oficial",
+          "frase": "La orden se ejecuta cada vez que ocurre el evento, sin depender de que el modelo se acuerde.",
+          "comprobado": "2027-01-02"
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "stem": ".github/hooks",
+          "ordenes": [
+            {
+              "rotulo": ".github/hooks/lint.json",
+              "texto": "{\n  \"version\": 1,\n  \"hooks\": {\n    \"postToolUse\": [\n      {\n        \"type\": \"command\",\n        \"matcher\": \"edit|create\",\n        \"bash\": \"npm run lint --silent\",\n        \"timeoutSec\": 30\n      }\n    ]\n  }\n}",
+              "nota": "Ejemplo adaptado de los campos documentados."
+            }
+          ],
+          "que_hace": "Ejecuta una orden en momentos fijos: al abrir sesión, antes o después de usar una herramienta, al parar. El gancho previo (preToolUse) puede denegar la herramienta. Los del repositorio van en .github/hooks/.",
+          "cita": "Hooks are a way of executing custom shell commands at strategic points in an agent's workflow, such as when an agent session starts or ends, when you enter a prompt, or when a tool is called.",
+          "url": "https://docs.github.com/en/copilot/concepts/customizations/hooks",
+          "sello": "Doc. oficial",
+          "frase": "La orden se ejecuta cada vez que ocurre el evento, sin depender de que el modelo se acuerde.",
+          "comprobado": "2027-01-02"
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "fichero",
+          "stem": ".agents/hooks.json",
+          "ordenes": [
+            {
+              "rotulo": ".agents/hooks.json",
+              "texto": "{\n  \"lint-tras-editar\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"write_file|edit_file\",\n        \"hooks\": [ { \"type\": \"command\", \"command\": \"./scripts/lint.sh\", \"timeout\": 10 } ]\n      }\n    ]\n  }\n}",
+              "nota": "Ejemplo adaptado del oficial: el matcher es write_file|edit_file."
+            }
+          ],
+          "que_hace": "Ejecuta un script en momentos fijos, como antes o después de una herramienta y al parar. Un gancho Stop puede impedir que el agente pare. En modo restringido no corren hasta dar confianza a la carpeta.",
+          "cita": "Hooks allow you to run custom scripts or shell commands at specific points during Antigravity's execution loop to enforce rules, execute linters, or capture diagnostics.",
+          "url": "https://antigravity.google/docs/hooks",
+          "sello": "Doc. oficial",
+          "frase": "La orden se ejecuta cada vez que ocurre el evento, sin depender de que el modelo se acuerde.",
+          "comprobado": "2026-12-27",
+          "sin_revisar": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "revision_codigo",
+      "nombre": "Revisión de código",
+      "glosa": "Buscar fallos en los cambios",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "stem": "/code-review",
+          "ordenes": [
+            {
+              "rotulo": "Dentro de la sesión (/review es alias)",
+              "texto": "/code-review"
+            },
+            {
+              "rotulo": "Sin interfaz",
+              "texto": "claude -p \"/code-review\"",
+              "nota": "La documentación describe /code-review también con claude -p."
+            }
+          ],
+          "que_hace": "Busca errores en los cambios de la rama, o en un PR o fichero. --fix los corrige y --comment los publica en el PR. En Opus 5.5 o posterior oculta los avisos menores y los fallos que ya estaban, salvo con esfuerzo max.",
+          "cita": "Claude reviews the changes on your branch, looks for correctness bugs, and reports what it found in your conversation.",
+          "url": "https://code.claude.com/docs/en/code-review-local.md",
+          "sello": "Doc. oficial",
+          "frase": "Conviene pasarlo antes de enviar los cambios y comprobar cada aviso antes de aplicarlo.",
+          "comprobado": "2027-01-02"
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "codex review",
+          "ordenes": [
+            {
+              "texto": "codex review --base main"
+            }
+          ],
+          "que_hace": "Un revisor lee el diff y lista fallos por prioridad sin tocar los ficheros. Hay que elegir qué mirar: una rama base, lo que está sin confirmar o un commit. En GitHub se pide con @codex review en el PR.",
+          "cita": "Run a code review non-interactively. Choose exactly one review target, or pass custom review instructions as a prompt.",
+          "url": "https://learn.chatgpt.com/docs/developer-commands.md?surface=cli",
+          "sello": "Doc. oficial",
+          "frase": "Conviene pasarlo antes de enviar los cambios y comprobar cada aviso antes de aplicarlo.",
+          "comprobado": "2027-01-02"
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "sesion",
+          "stem": "/review",
+          "ordenes": [
+            {
+              "rotulo": "Dentro de la sesión",
+              "texto": "/review"
+            },
+            {
+              "rotulo": "Sin interfaz",
+              "texto": "copilot -p '/review the changes on this branch compared to main. Focus on bugs and security issues.' -s --allow-tool='shell(git:*)'"
+            },
+            {
+              "rotulo": "En un PR de GitHub",
+              "texto": "gh pr edit PR-NUMBER --add-reviewer @copilot"
+            }
+          ],
+          "que_hace": "/review lanza un agente que busca errores y fallos de seguridad en los cambios, sin modificar código. En GitHub se puede pedir a Copilot como revisor de un PR; por defecto su revisión no cuenta como aprobación.",
+          "cita": "You can use the /review slash command to have Copilot analyze code changes without leaving the CLI.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/agentic-code-review",
+          "sello": "Doc. oficial",
+          "frase": "Conviene pasarlo antes de enviar los cambios y comprobar cada aviso antes de aplicarlo.",
+          "comprobado": "2027-01-02"
+        },
+        "antigravity": {
+          "disponible": "parcial",
+          "lugar": "sesion",
+          "stem": "/diff",
+          "ordenes": [
+            {
+              "rotulo": "Visor para revisar y comentar lo que hizo el agente",
+              "texto": "/diff",
+              "nota": "Es lo que documenta la CLI."
+            },
+            {
+              "rotulo": "Sin interfaz",
+              "texto": "agy -p \"Revisa los cambios sin confirmar de este repositorio. Lista fallos por fichero y línea.\" --mode=plan",
+              "nota": "Encargo escrito a mano: no es una función oficial."
+            }
+          ],
+          "que_hace": "No hay /review documentado. /diff abre un visor para ver los cambios y anotar líneas, y esas notas guían el siguiente paso del agente. Para que revise el propio agente hay que pedírselo con un texto libre.",
+          "aviso": "Parcial: no hay /review. /diff es un visor para la persona; la revisión por el agente es un encargo escrito a mano.",
+          "cita": "The /diff command opens the Interactive Diff Viewer, a full-screen panel that allows you to inspect changes in your workspace and conversation history.",
+          "url": "https://antigravity.google/docs/cli/commands/diff",
+          "sello": "Doc. oficial",
+          "frase": "Sirve para que la persona revise los cambios; no es un revisor automático.",
+          "comprobado": "2027-01-02"
+        }
+      }
+    },
+    {
+      "id": "sin_interfaz",
+      "nombre": "Sin interfaz",
+      "glosa": "Scripts y CI, sin pantalla",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "claude -p",
+          "ordenes": [
+            {
+              "texto": "claude -p \"Summarize this project\" --output-format json"
+            }
+          ],
+          "que_hace": "Hace el encargo y termina, con código 0 si acaba bien. --output-format json añade datos de la sesión. Carga ganchos y servidores MCP de la carpeta aunque no sea de confianza; --bare lo evita.",
+          "cita": "Add the `-p` (or `--print`) flag to any `claude` command to run it non-interactively.",
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "sello": "Doc. oficial",
+          "frase": "Para scripts y CI (las comprobaciones automáticas del repositorio): arranca, trabaja y termina.",
+          "comprobado": "2027-01-02"
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "codex exec",
+          "ordenes": [
+            {
+              "texto": "codex exec --json \"resume la estructura del repo\" > salida.jsonl"
+            }
+          ],
+          "que_hace": "Hace la tarea y termina. Por defecto trabaja en solo lectura: para editar hay que dar más permisos. --json emite un evento por línea y --output-schema fija la forma de la respuesta.",
+          "cita": "By default, `codex exec` runs in a read-only sandbox.",
+          "url": "https://learn.chatgpt.com/docs/non-interactive-mode.md",
+          "sello": "Doc. oficial",
+          "frase": "Para scripts y CI (las comprobaciones automáticas del repositorio): arranca, trabaja y termina.",
+          "comprobado": "2027-01-02"
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "copilot -p",
+          "ordenes": [
+            {
+              "texto": "copilot -p \"Run the test suite and summarize failures\" -s --allow-tool='shell(npm:*)' --no-ask-user --output-format json"
+            }
+          ],
+          "que_hace": "Hace el encargo y termina. Como no puede preguntar, lo que no esté permitido (por ejemplo con --allow-tool) se deniega. -s deja solo la respuesta y --output-format json emite un objeto JSON por línea.",
+          "cita": "You can pass a prompt directly to Copilot CLI in a single command, without entering an interactive session.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically",
+          "sello": "Doc. oficial",
+          "frase": "Para scripts y CI (las comprobaciones automáticas del repositorio): arranca, trabaja y termina.",
+          "comprobado": "2027-01-02"
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "agy -p",
+          "ordenes": [
+            {
+              "texto": "agy -p \"Resume los cambios pendientes\" --output-format json | jq -r '.response'"
+            }
+          ],
+          "que_hace": "Hace el encargo y termina. Lo que necesite aprobación no se ejecuta, pero la salida sigue siendo 0: hay que mirar los avisos de error (stderr). --output-format json da una salida para otros programas.",
+          "cita": "Any tool action that requires approval it can’t obtain in headless mode is soft-denied: the run continues, exits 0, and prints a notice to stderr naming the tool and how to allow it.",
+          "url": "https://antigravity.google/docs/cli/headless",
+          "sello": "Doc. oficial",
+          "frase": "Para scripts y CI (las comprobaciones automáticas del repositorio): arranca, trabaja y termina.",
+          "comprobado": "2027-01-02"
+        }
+      }
+    },
+    {
+      "id": "conectar_mcp",
+      "nombre": "Conectar herramientas",
+      "glosa": "Servidores MCP",
+      "herramientas": {
+        "claude": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "claude mcp add",
+          "ordenes": [
+            {
+              "texto": "claude mcp add --transport http claude-code-docs https://code.claude.com/docs/mcp"
+            }
+          ],
+          "que_hace": "Da de alta un servidor MCP. Por defecto es privado y solo para el proyecto actual; --scope user lo deja en todos y --scope project lo comparte en .mcp.json. claude mcp list comprueba la conexión.",
+          "cita": "The `claude mcp add` command writes the server's details to a configuration file. By default it registers the server at `local` scope: private to you, active only in the current project.",
+          "url": "https://code.claude.com/docs/en/mcp-quickstart.md",
+          "sello": "Doc. oficial",
+          "frase": "Se hace una sola vez. MCP es el protocolo que permite al agente usar herramientas de fuera.",
+          "comprobado": "2027-01-02"
+        },
+        "codex": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "codex mcp add",
+          "ordenes": [
+            {
+              "texto": "codex mcp add context7 -- npx -y @upstash/context7-mcp"
+            }
+          ],
+          "que_hace": "Da de alta un servidor MCP en ~/.codex/config.toml. También puede ir por proyecto en .codex/config.toml, solo si el proyecto es de confianza. Dentro de la sesión, /mcp muestra los servidores.",
+          "cita": "By default this is `~/.codex/config.toml`, but you can also scope MCP servers to a project with `.codex/config.toml` (trusted projects only).",
+          "url": "https://learn.chatgpt.com/docs/extend/mcp.md",
+          "sello": "Doc. oficial",
+          "frase": "Se hace una sola vez. MCP es el protocolo que permite al agente usar herramientas de fuera.",
+          "comprobado": "2027-01-02"
+        },
+        "copilot": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "copilot mcp add",
+          "ordenes": [
+            {
+              "texto": "copilot mcp add context7 -- npx -y @upstash/context7-mcp"
+            }
+          ],
+          "que_hace": "Da de alta un servidor MCP en ~/.copilot/mcp-config.json. También lee .mcp.json y .github/mcp.json del repositorio si la carpeta es de confianza. El servidor de GitHub ya viene incluido.",
+          "cita": "You can add MCP servers from the terminal using the `copilot mcp add` subcommand, without entering interactive mode. The server is added to the user configuration at `~/.copilot/mcp-config.json`.",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers",
+          "sello": "Doc. oficial",
+          "frase": "Se hace una sola vez. MCP es el protocolo que permite al agente usar herramientas de fuera.",
+          "comprobado": "2027-01-02"
+        },
+        "antigravity": {
+          "disponible": "si",
+          "lugar": "terminal",
+          "stem": "agy mcp add",
+          "ordenes": [
+            {
+              "texto": "agy mcp add --type http -H \"Authorization: Bearer TU_TOKEN\" mi-servidor https://api.ejemplo.com/mcp/"
+            }
+          ],
+          "que_hace": "Da de alta un servidor MCP en ~/.gemini/config/mcp_config.json; por proyecto, en .agents/mcp_config.json. Los remotos deben usar Streamable HTTP: el transporte antiguo HTTP+SSE no sirve.",
+          "cita": "You can also add, inspect, enable, disable, or remove MCP servers in ~/.gemini/config/mcp_config.json directly from your shell using agy mcp:",
+          "url": "https://antigravity.google/docs/mcp",
+          "sello": "Doc. oficial",
+          "frase": "Se hace una sola vez. MCP es el protocolo que permite al agente usar herramientas de fuera.",
+          "comprobado": "2026-12-27",
+          "sin_revisar": "2026-12-28"
+        }
+      }
+    }
+  ],
+  "fichas": [
+    {
+      "id": "claude",
+      "nombre": "Claude Code",
+      "alias": [
+        "Claude Code",
+        "Claude-Code",
+        "claude code"
+      ],
+      "version": "2.1.358",
+      "version_fecha": "2026-12-24",
+      "verificado_en": "2026-12-25",
+      "fuentes": [
+        {
+          "titulo": "Claude Code, instalación",
+          "url": "https://code.claude.com/docs/en/setup.md"
+        },
+        {
+          "titulo": "Claude Code, objetivo largo (/goal)",
+          "url": "https://code.claude.com/docs/en/goal.md"
+        },
+        {
+          "titulo": "Claude Code, memoria del proyecto (CLAUDE.md)",
+          "url": "https://code.claude.com/docs/en/memory.md"
+        },
+        {
+          "titulo": "Claude Code, guía de ganchos",
+          "url": "https://code.claude.com/docs/en/hooks-guide.md"
+        },
+        {
+          "titulo": "Claude Code, registro de cambios",
+          "url": "https://code.claude.com/docs/en/changelog.md"
+        }
+      ],
+      "apartados": [
+        {
+          "titulo": "Instalar",
+          "texto": "```\ncurl -fsSL https://claude.ai/install.sh | bash\n```\n\nPara macOS, Linux y WSL; la instalación nativa se actualiza sola. Con Homebrew, claude-code sigue el canal estable, alrededor de una semana por detrás de claude-code@latest.",
+          "fuentes": [
+            "https://code.claude.com/docs/en/setup.md"
+          ]
+        },
+        {
+          "titulo": "Lo que la hace distinta",
+          "texto": "Con /goal, un modelo evaluador comprueba la condición tras cada turno. Lee CLAUDE.md, y por defecto AGENTS.md solo si no hay ninguno en el proyecto. Los ganchos admiten un tipo agent, todavía experimental.",
+          "fuentes": [
+            "https://code.claude.com/docs/en/goal.md",
+            "https://code.claude.com/docs/en/memory.md",
+            "https://code.claude.com/docs/en/hooks-guide.md"
+          ]
+        },
+        {
+          "titulo": "Novedades",
+          "texto": "- Opus 5.6 y Sonnet 5.6 pasan a ser los modelos por defecto en la mayoría de planes, con esfuerzo medio (2.1.354, 21-12).\n- MEMORY.md, la memoria automática, ya no cuenta como órdenes estrictas: las reglas firmes van en CLAUDE.md (2.1.348, 15-12).\n- /code-review en Fable y en Opus 5.5 o posterior calla lo menor y los fallos que ya estaban, salvo con esfuerzo max; --include-nits y --include-pre-existing los muestran (2.1.348, 15-12).",
+          "fuentes": [
+            "https://code.claude.com/docs/en/changelog.md"
+          ]
+        },
+        {
+          "titulo": "Cambió",
+          "texto": "- Cambió el 21-12-2026: antes el modelo Opus por defecto era Opus 5.5. Ahora es Opus 5.6 en la mayoría de planes y proveedores. (https://code.claude.com/docs/en/changelog.md)\n- Cambió el 15-12-2026 [memoria_proyecto]: antes Claude recibía MEMORY.md como instrucciones que cumplir al pie de la letra. Ahora no; las reglas estrictas van en CLAUDE.md. (https://code.claude.com/docs/en/changelog.md)\n- Cambió el 14-12-2026 [memoria_proyecto]: antes las instrucciones de ~/.claude se cargaban también con CLAUDE_CONFIG_DIR apuntando a otra carpeta. Ahora dejan de cargarse en cuanto esa variable está definida. (https://code.claude.com/docs/en/changelog.md)\n- Cambió el 14-12-2026: antes una regla de permiso como Bash(rm *) cubría también el rm que lanza xargs. Ahora ese caso pide permiso o se rechaza. (https://code.claude.com/docs/en/changelog.md)\n- Cambió el 11-12-2026 [sin_interfaz]: antes claude -p salía con código 0 aunque una skill o una orden propia no pudiera montar su prompt. Ahora sale con 1. (https://code.claude.com/docs/en/changelog.md)\n- Cambió el 10-12-2026: antes la orden se llamaba /release-notes. Ahora se llama /changelog, muestra lo nuevo desde la última actualización y admite búsqueda. El nombre viejo sigue valiendo. (https://code.claude.com/docs/en/changelog.md)\n- Cambió con la v2.1.277 [memoria_proyecto]: antes Claude Code solo leía CLAUDE.md y había que importar AGENTS.md con @AGENTS.md. Ahora lee AGENTS.md directamente si no hay ningún CLAUDE.md. Si hay los dos, manda CLAUDE.md. (https://code.claude.com/docs/en/memory.md)",
+          "fuentes": [
+            "https://code.claude.com/docs/en/changelog.md",
+            "https://code.claude.com/docs/en/memory.md"
+          ]
+        }
+      ],
+      "cambios": [
+        {
+          "cuando": "el 21-12-2026",
+          "patrones": [],
+          "antes": "el modelo Opus por defecto era Opus 5.5",
+          "ahora": "es Opus 5.6 en la mayoría de planes y proveedores.",
+          "url": "https://code.claude.com/docs/en/changelog.md"
+        },
+        {
+          "cuando": "el 15-12-2026",
+          "patrones": [
+            "memoria_proyecto"
+          ],
+          "antes": "Claude recibía MEMORY.md como instrucciones que cumplir al pie de la letra",
+          "ahora": "no; las reglas estrictas van en CLAUDE.md.",
+          "url": "https://code.claude.com/docs/en/changelog.md"
+        },
+        {
+          "cuando": "el 14-12-2026",
+          "patrones": [
+            "memoria_proyecto"
+          ],
+          "antes": "las instrucciones de ~/.claude se cargaban también con CLAUDE_CONFIG_DIR apuntando a otra carpeta",
+          "ahora": "dejan de cargarse en cuanto esa variable está definida.",
+          "url": "https://code.claude.com/docs/en/changelog.md"
+        },
+        {
+          "cuando": "el 14-12-2026",
+          "patrones": [],
+          "antes": "una regla de permiso como Bash(rm *) cubría también el rm que lanza xargs",
+          "ahora": "ese caso pide permiso o se rechaza.",
+          "url": "https://code.claude.com/docs/en/changelog.md"
+        },
+        {
+          "cuando": "el 11-12-2026",
+          "patrones": [
+            "sin_interfaz"
+          ],
+          "antes": "claude -p salía con código 0 aunque una skill o una orden propia no pudiera montar su prompt",
+          "ahora": "sale con 1.",
+          "url": "https://code.claude.com/docs/en/changelog.md"
+        },
+        {
+          "cuando": "el 10-12-2026",
+          "patrones": [],
+          "antes": "la orden se llamaba /release-notes",
+          "ahora": "se llama /changelog, muestra lo nuevo desde la última actualización y admite búsqueda. El nombre viejo sigue valiendo.",
+          "url": "https://code.claude.com/docs/en/changelog.md"
+        },
+        {
+          "cuando": "con la v2.1.277",
+          "patrones": [
+            "memoria_proyecto"
+          ],
+          "antes": "Claude Code solo leía CLAUDE.md y había que importar AGENTS.md con @AGENTS.md",
+          "ahora": "lee AGENTS.md directamente si no hay ningún CLAUDE.md. Si hay los dos, manda CLAUDE.md.",
+          "url": "https://code.claude.com/docs/en/memory.md"
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "nombre": "Codex",
+      "alias": [
+        "Codex",
+        "Codex CLI",
+        "OpenAI Codex"
+      ],
+      "version": "0.180.0",
+      "version_fecha": "2026-12-23",
+      "verificado_en": "2026-12-25",
+      "fuentes": [
+        {
+          "titulo": "Codex, instalar la CLI",
+          "url": "https://developers.openai.com/codex/cli.md"
+        },
+        {
+          "titulo": "Codex, agentes en paralelo",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md"
+        },
+        {
+          "titulo": "Codex, órdenes de la terminal",
+          "url": "https://learn.chatgpt.com/docs/developer-commands.md?surface=cli"
+        },
+        {
+          "titulo": "Codex, ficheros AGENTS.md",
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md"
+        },
+        {
+          "titulo": "Codex, registro de cambios",
+          "url": "https://developers.openai.com/codex/changelog"
+        },
+        {
+          "titulo": "Codex, modelos disponibles",
+          "url": "https://developers.openai.com/codex/models.md"
+        }
+      ],
+      "apartados": [
+        {
+          "titulo": "Instalar",
+          "texto": "```\ncurl -fsSL https://chatgpt.com/codex/install.sh | sh\n```\n\nEs el instalador para macOS y Linux. También con npm install -g @openai/codex o con brew install --cask codex.",
+          "fuentes": [
+            "https://developers.openai.com/codex/cli.md"
+          ]
+        },
+        {
+          "titulo": "Lo que la hace distinta",
+          "texto": "Subagentes en paralelo activos por defecto. codex review revisa los cambios sin confirmar, los de una rama o los de un commit. Las instrucciones van en AGENTS.md, encadenadas desde la raíz hasta la carpeta de trabajo.",
+          "fuentes": [
+            "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+            "https://learn.chatgpt.com/docs/developer-commands.md?surface=cli",
+            "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md"
+          ]
+        },
+        {
+          "titulo": "Novedades",
+          "texto": "- En las sesiones elegibles que escriben en el proyecto, un revisor automático decide por defecto las peticiones de permiso (0.180.0, 23-12).\n- Los chats nuevos sin modelo configurado usan GPT-6.3 Astra en las cuentas elegibles (0.178.0, 15-12).\n- Repetir una orden fuera del entorno aislado (sandbox) pide ahora una aprobación aparte (0.179.0, 17-12).",
+          "fuentes": [
+            "https://developers.openai.com/codex/changelog"
+          ]
+        },
+        {
+          "titulo": "Cambió",
+          "texto": "- Cambió el 23-12-2026: antes las sesiones que escriben en el proyecto no usaban por defecto la revisión automática de permisos. Ahora las elegibles sí, salvo que se haya elegido revisor o lo fije una política. (https://developers.openai.com/codex/changelog)\n- Cambió el 2-12-2026: antes el selector ofrecía GPT-5.6 Sol y GPT-5.6 Terra. Ahora Codex los ha quitado para la mayoría de usuarios y, desde el 23-12, pasa los hilos afectados a GPT-6.2 Sol y GPT-6.1 Terra. (https://developers.openai.com/codex/models.md)",
+          "fuentes": [
+            "https://developers.openai.com/codex/changelog",
+            "https://developers.openai.com/codex/models.md"
+          ]
+        }
+      ],
+      "cambios": [
+        {
+          "cuando": "el 23-12-2026",
+          "patrones": [],
+          "antes": "las sesiones que escriben en el proyecto no usaban por defecto la revisión automática de permisos",
+          "ahora": "las elegibles sí, salvo que se haya elegido revisor o lo fije una política.",
+          "url": "https://developers.openai.com/codex/changelog"
+        },
+        {
+          "cuando": "el 2-12-2026",
+          "patrones": [],
+          "antes": "el selector ofrecía GPT-5.6 Sol y GPT-5.6 Terra",
+          "ahora": "Codex los ha quitado para la mayoría de usuarios y, desde el 23-12, pasa los hilos afectados a GPT-6.2 Sol y GPT-6.1 Terra.",
+          "url": "https://developers.openai.com/codex/models.md"
+        }
+      ]
+    },
+    {
+      "id": "copilot",
+      "nombre": "GitHub Copilot",
+      "alias": [
+        "GitHub Copilot",
+        "Copilot CLI",
+        "GitHub Copilot CLI",
+        "Copilot"
+      ],
+      "version": "1.0.129",
+      "version_fecha": "2026-12-18",
+      "verificado_en": "2026-12-25",
+      "fuentes": [
+        {
+          "titulo": "Copilot, instalar la CLI",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+        },
+        {
+          "titulo": "Copilot, instrucciones propias",
+          "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions"
+        },
+        {
+          "titulo": "Copilot, facturación por uso",
+          "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        },
+        {
+          "titulo": "Copilot, planes anuales con facturación por peticiones",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy"
+        },
+        {
+          "titulo": "Copilot, repartir trabajo entre agentes (/fleet)",
+          "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents"
+        },
+        {
+          "titulo": "Copilot CLI, versión 1.0.129",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.129"
+        },
+        {
+          "titulo": "Copilot CLI, versión 1.0.128",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128"
+        }
+      ],
+      "apartados": [
+        {
+          "titulo": "Instalar",
+          "texto": "```\ncurl -fsSL https://gh.io/copilot-install | bash\n```\n\nTambién con brew install --cask copilot-cli o npm install -g @github/copilot. Pide una suscripción activa de Copilot, salvo con un proveedor de modelos propio o una cuenta Microsoft Entra admitida.",
+          "fuentes": [
+            "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli"
+          ]
+        },
+        {
+          "titulo": "Lo que la hace distinta",
+          "texto": "Lee sus propios ficheros de instrucciones y además AGENTS.md, CLAUDE.md y GEMINI.md. El uso se mide en créditos de IA, y repartir una tarea con /fleet puede gastar más.",
+          "fuentes": [
+            "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
+            "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+            "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents"
+          ]
+        },
+        {
+          "titulo": "Novedades",
+          "texto": "- En carpetas de confianza carga skills de .copilot/skills/ y servidores MCP de .copilot/mcp-config.json (1.0.129, 18-12).\n- Sin interfaz, un settings.json con el JSON mal formado acaba en error en vez de ignorarse (1.0.129, 18-12).\n- Si el modelo en uso se retira o se desactiva para la cuenta, pasa a otro disponible (1.0.128, 16-12).",
+          "fuentes": [
+            "https://github.com/github/copilot-cli/releases/tag/v1.0.129",
+            "https://github.com/github/copilot-cli/releases/tag/v1.0.128"
+          ]
+        },
+        {
+          "titulo": "Cambió",
+          "texto": "- Cambió el 18-12-2026 [sin_interfaz]: antes una ejecución sin interfaz ignoraba en silencio un JSON mal formado en settings.json. Ahora termina con error. (https://github.com/github/copilot-cli/releases/tag/v1.0.129)\n- Cambió el 1-6-2026 [objetivo_largo, varios_agentes]: antes se cobraba por peticiones premium. Ahora se cobra por tokens, en créditos de IA (1 crédito = 0,01 $). Solo siguen con peticiones algunos planes Pro y Pro+ anuales antiguos. (https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy)",
+          "fuentes": [
+            "https://github.com/github/copilot-cli/releases/tag/v1.0.129",
+            "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+            "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy"
+          ]
+        }
+      ],
+      "cambios": [
+        {
+          "cuando": "el 18-12-2026",
+          "patrones": [
+            "sin_interfaz"
+          ],
+          "antes": "una ejecución sin interfaz ignoraba en silencio un JSON mal formado en settings.json",
+          "ahora": "termina con error.",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.129"
+        },
+        {
+          "cuando": "el 1-6-2026",
+          "patrones": [
+            "objetivo_largo",
+            "varios_agentes"
+          ],
+          "antes": "se cobraba por peticiones premium",
+          "ahora": "se cobra por tokens, en créditos de IA (1 crédito = 0,01 $). Solo siguen con peticiones algunos planes Pro y Pro+ anuales antiguos.",
+          "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy"
+        }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "nombre": "Antigravity CLI",
+      "alias": [
+        "Antigravity CLI",
+        "Antigravity",
+        "agy"
+      ],
+      "version": "1.6.7",
+      "version_fecha": "2026-12-31",
+      "verificado_en": "2026-12-25",
+      "fuentes": [
+        {
+          "titulo": "Antigravity CLI, primeros pasos e instalación",
+          "url": "https://antigravity.google/docs/getting-started"
+        },
+        {
+          "titulo": "Antigravity CLI, solución de problemas",
+          "url": "https://antigravity.google/docs/cli/troubleshooting"
+        },
+        {
+          "titulo": "Antigravity CLI, enjambre de agentes",
+          "url": "https://antigravity.google/docs/swarm"
+        },
+        {
+          "titulo": "Antigravity CLI, revisión de cambios (diff)",
+          "url": "https://antigravity.google/docs/cli/commands/diff"
+        },
+        {
+          "titulo": "Antigravity CLI, la vista de agentes",
+          "url": "https://antigravity.google/docs/cli/agent-view"
+        },
+        {
+          "titulo": "Antigravity CLI, permisos",
+          "url": "https://antigravity.google/docs/permissions"
+        },
+        {
+          "titulo": "Antigravity CLI, registro de cambios",
+          "url": "https://antigravity.google/docs/changelog/"
+        },
+        {
+          "titulo": "Google, de Gemini CLI a Antigravity CLI",
+          "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli"
+        }
+      ],
+      "novedades_sin_revisar": true,
+      "apartados": [
+        {
+          "titulo": "Instalar",
+          "texto": "```\ncurl -fsSL https://antigravity.google/cli/install.sh | bash\n```\n\nEl binario se llama agy y se actualiza solo en segundo plano. En Windows (PowerShell), irm https://antigravity.google/cli/install.ps1 | iex.",
+          "fuentes": [
+            "https://antigravity.google/docs/getting-started",
+            "https://antigravity.google/docs/cli/troubleshooting"
+          ]
+        },
+        {
+          "titulo": "Lo que la hace distinta",
+          "texto": "Con /swarm (en vista previa), un equipo de agentes se reparte la tarea y se coordina en un tablero común, normalmente con verificadores. Para revisar los cambios, /diff los muestra y admite comentarios.",
+          "fuentes": [
+            "https://antigravity.google/docs/swarm",
+            "https://antigravity.google/docs/cli/commands/diff"
+          ]
+        },
+        {
+          "titulo": "Novedades",
+          "texto": "- agy conversations clean acepta los filtros --hidden y --agent para borrar conversaciones ocultas o de agentes específicos. (1.6.7, 31-12)\n- agy conversations clean omite por defecto conversaciones modificadas en los últimos 10 minutos; se puede ajustar con --older-than. (1.6.7, 31-12)\n- En modo Vim Insert, Enter ya no envía de inmediato comandos con texto; ahora inserta un salto de línea. (1.6.7, 31-12)",
+          "fuentes": [
+            "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7"
+          ]
+        },
+        {
+          "titulo": "Cambió",
+          "texto": "- Cambió el 22-12-2026: antes una regla allow guardada podía imponerse a una regla ask para lo mismo. Ahora manda ask, salvo aprobación para la conversación en curso. (https://antigravity.google/docs/permissions)\n- Cambió el 18-6-2026: antes Gemini CLI servía a cuentas gratis y a Google AI Pro y Ultra. Ahora esas cuentas pasaron a Antigravity CLI. Gemini CLI sigue con Code Assist Standard y Enterprise y con clave de API de pago. (https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli)",
+          "fuentes": [
+            "https://antigravity.google/docs/permissions",
+            "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli"
+          ]
+        }
+      ],
+      "cambios": [
+        {
+          "cuando": "el 22-12-2026",
+          "patrones": [],
+          "antes": "una regla allow guardada podía imponerse a una regla ask para lo mismo",
+          "ahora": "manda ask, salvo aprobación para la conversación en curso.",
+          "url": "https://antigravity.google/docs/permissions"
+        },
+        {
+          "cuando": "el 18-6-2026",
+          "patrones": [],
+          "antes": "Gemini CLI servía a cuentas gratis y a Google AI Pro y Ultra",
+          "ahora": "esas cuentas pasaron a Antigravity CLI. Gemini CLI sigue con Code Assist Standard y Enterprise y con clave de API de pago.",
+          "url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli"
+        }
+      ]
+    }
+  ]
+}

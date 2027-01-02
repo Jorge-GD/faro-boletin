@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ingeniería inversa del scanner umber-finch de Claude Desktop: qué ejecutaba y qué se mantiene en CLI. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 29 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-29" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="68a2ab7ec073" data-version="1" data-id="68a2ab7ec073" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 29 de diciembre de 2026</span><span>Pieza 9 de 27</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">Ingeniería inversa del scanner umber-finch de Claude Desktop: qué ejecutaba y qué se mantiene en CLI</h1>
+      <p class="titulo-original" lang="en">Claude Desktop umber-finch scanner: what it ran and what stays in CLI</p>
+      <p class="en-treinta">Inversores de ingeniería encontraron un escáner de dispositivo WebAssembly cifrado de 255 KB (<code>umber-finch.bin</code>) dentro de Claude Desktop 20.3155.1 para Windows. El ingeniero de Anthropic Addy Osmani confirmó que era una prueba de prevención de abuso. La versión 20.3155.2 eliminó el archivo silenciosamente sin notas de versión. Por separado, Claude Code CLI (2.1.358) sigue enviando 102 eventos de telemetría de primer nivel a <code>api.anthropic.com</code> incluso cuando <code>ANTHROPIC_BASE_URL</code> está configurado en un gateway personalizado.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/axrisi/claude-desktop-umber-finch-scanner-what-it-ran-and-what-stays-in-cli-h9h">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="68a2ab7ec073" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="68a2ab7ec073" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="68a2ab7ec073" data-titulo="Ingeniería inversa del scanner umber-finch de Claude Desktop: qué ejecutaba y qué se mantiene en CLI" data-version="1" data-receta="en-es-8fbdb338" data-slug="2026-12-29-ingenieria-inversa-del-scanner-umber-finch-de-claude">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué ha pasado</h2>
+        <div>
+<h3>El escáner umber-finch en Claude Desktop 20.3155.1</h3>
+<p>El 25 de diciembre de 2026, investigadores iniciaron sesión en Claude Desktop 20.3155.1 para Windows y monitorizaron el tráfico saliente. Aproximadamente 30 segundos después del inicio de sesión, la aplicación envió una petición POST a <code>/api/organizations/{org}/device_check_token</code>. El servidor de Anthropic respondió con HTTP 200 y 1.136 bytes de JSON que contenían una cadena de desafío de 64 caracteres, una matriz de 26 nombres de comprobaciones, un selector de bloque y un blob de concesión de 894 caracteres base64url (670 bytes descodificados). Los primeros 32 bytes de esa concesión formaban una clave AES-256-GCM.</p>
+<p>Esta clave desbloqueó el índice de bloque 1 del contenedor <code>resources/umber-finch.bin</code> de 255.597 bytes en disco. El resultado fueron 62.530 bytes de texto sin formato: un prefijo de longitud de 4 bytes, un descriptor JSON de 814 bytes y un programa WebAssembly de 61.712 bytes. El binario permaneció cifrado en disco hasta que el servidor liberó la clave, lo que significa que los equipos de seguridad locales solo podían observar un blob opaco.</p>
+<h3>Qué recopiló el escáner</h3>
+<p>En una única captura en vivo de Windows realizada por LiteLoaderCC, el servidor de Anthropic solicitó 26 comprobaciones en lista blanca. Cuando los investigadores ejecutaron el módulo WebAssembly descifrado dentro de un entorno de laboratorio offline en Windows, ejecutó 153 consultas nativas a través de 136 campos de informe y emitió una salida fija de 8.291 bytes. Las categorías inspeccionadas incluyeron identificadores de hardware y sistema operativo (MachineGuid, topología de CPU, proveedor de GPU, claves TPM), entorno de procesos y tiempo de ejecución (DLL cargadas, variables de entorno, nombres de usuario), postura de seguridad (Secure Boot, BitLocker, estado de Windows Defender) y rastros de red/hooking (marcadores de VM, herramientas de ingeniería inversa, detección de proxy).</p>
+<p>Las comprobaciones de teclado y ratón de cinco segundos contaron eventos de entrada dentro de la ventana principal de Claude. No registraron caracteres tecleados, coordenadas del ratón ni texto del chat.</p>
+<h3>Confirmación de Anthropic</h3>
+<p>El 27 de diciembre, el ingeniero de Anthropic Addy Osmani confirmó en X que el escáner era una prueba para detectar granjas de cuentas y revendedores no autorizados. Declaró que no leía chats y que la prueba había sido desactivada.</p>
+<h3>Eliminación silenciosa en 20.3155.2</h3>
+<p>El 28 de diciembre se distribuyó Claude Desktop 20.3155.2. La verificación a nivel de bytes del DMG oficial de macOS arm64 (279.048.383 bytes) y del instalador Squirrel de Windows x64 (283.837.600 bytes) encontró 0 coincidencias para <code>umber-finch.bin</code>, <code>umberFinchAsk</code> o su hook de worker. La eliminación no recibió ninguna mención en las notas de versión.</p>
+<h3>Brecha de telemetría en Claude Code CLI</h3>
+<p>Claude Code CLI (2.1.358) se distribuye sin umber-finch. Sin embargo, configurar <code>ANTHROPIC_BASE_URL</code> redirige las llamadas al modelo mientras 102 eventos de telemetría de inicio —incluyendo una carga útil <code>tengu_init</code> de 68 campos— siguen disparándose directamente a <code>api.anthropic.com</code>. Estos eventos llevan identificadores de dispositivo persistentes, rutas de directorio de trabajo, contexto de Git y correo electrónico de inicio de sesión.</p>
+<h3>Hallazgos estáticos en Android</h3>
+<p>La inspección estática del APK de Claude para Android 1.261218.19 (sin captura en vivo) muestra que Sift envía el Android ID sin procesar antes del inicio de sesión junto con Play Integrity. El recurso <code>tables.bin</code> permanece cifrado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>A quién afecta</h2>
+        <div>
+<ul class="lista">
+<li><strong>Todos los usuarios de Claude Desktop</strong> en Windows build 20.3155.1 que iniciaron sesión mientras la prueba estaba activa. El escáner se ejecutó sin un interruptor de usuario y recopiló perfiles detallados de la máquina.</li>
+<li><strong>Equipos de seguridad empresarial</strong> que dependen de Claude Desktop en máquinas de desarrollo corporativas. El binario no divulgado rompió las expectativas básicas de auditabilidad.</li>
+<li><strong>Desarrolladores que usan Claude Code CLI</strong> con gateways personalizados mediante <code>ANTHROPIC_BASE_URL</code>. La telemetría se salta el gateway y va a los servidores de Anthropic de todos modos.</li>
+<li><strong>Usuarios de Android</strong> de Claude 1.261218.19 pueden verse afectados por la transmisión de datos a Sift antes del inicio de sesión, aunque solo se realizó análisis estático.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué hacer ya</h2>
+        <div>
+<p>La fuente da dos pasos concretos:</p>
+<ol class="lista">
+<li>
+<p><strong>Actualiza Claude Desktop a 20.3155.2</strong> en cada portátil macOS y Windows gestionado para que <code>resources/umber-finch.bin</code> y su llamada de worker se eliminen del disco.</p>
+</li>
+<li>
+<p><strong>Exporta flags explícitos de exclusión para Claude Code CLI</strong>, especialmente cuando se enrutan prompts a través de un proxy interno:</p>
+</li>
+</ol>
+<pre><code>export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export DISABLE_TELEMETRY=1
+export DO_NOT_TRACK=1
+</code></pre>
+<p>Según la tabla de interruptores verificada de LiteLoaderCC, <code>DISABLE_TELEMETRY</code> y <code>DO_NOT_TRACK</code> desactivan lotes de eventos de primer nivel, eventos/errores de Datadog, gates de GrowthBook y uso compartido de sesiones. <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC</code> añade supresión de <code>/feedback</code>, bootstrap y actualización automática. Nota: cualquier cadena no vacía activa estos flags, incluyendo <code>"0"</code>.</p>
+<p>Incluso con los tres flags exportados, las llamadas a <code>/v1/messages</code> siguen llevando <code>device_id</code> persistente, rutas de directorio de trabajo y contexto de Git a cualquier endpoint que gestione el tráfico del modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué falta por saber</h2>
+        <div>
+<ul class="lista">
+<li><strong>Alcance:</strong> Cuántas cuentas de Claude Desktop recibieron la concesión <code>device_check_token</code> mientras la prueba estaba activa.</li>
+<li><strong>Retención:</strong> Qué datos de máquina llegaron a los servidores de Anthropic durante la prueba y cuánto tiempo se conservan.</li>
+<li><strong>Racional de divulgación:</strong> Por qué un escáner de enlace nativo descifrado por servidor se distribuyó dentro de un cliente de escritorio para desarrolladores sin ningún interruptor de usuario y sin ninguna mención en las notas de versión públicas.</li>
+<li><strong>Sustitución del lado del servidor:</strong> La inspección del cliente no puede determinar si los servidores de Anthropic sustituyeron una comprobación de riesgo diferente tras eliminar umber-finch.</li>
+<li><strong>Comportamiento en vivo en Android:</strong> No se realizó ninguna captura de tráfico en vivo en la aplicación de Android; solo se llevó a cabo análisis estático.</li>
+</ul>
+<p><strong>Fuente:</strong> https://dev.to/axrisi/claude-desktop-umber-finch-scanner-what-it-ran-and-what-stays-in-cli-h9h</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2027-01-01-claude-sift-beacon-evidence.html">Claude Sift Beacon Evidence</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-11-30-google-antigravity-el-agente-personalizado-consume-4.html">Google Antigravity: el agente personalizado consume 4 veces más cuota por token</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-13-claude-code-en-modo-automatico-por-que-claudeignore.html">Claude Code en modo automático: por qué .claudeignore no funciona y cómo bloquearlo de verdad</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2027-01-01-chatgpt-desktop-subia-codigo-local-aunque-entrenamie.html">ChatGPT Desktop subía código local aunque entrenamiento y analíticas estuvieran desactivados</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-30-anthropic-retira-una-funcion-de-claude-que-escaneaba.html">Anthropic retira una función de Claude que escaneaba dispositivos silenciosamente</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2027-01-02-las-versiones-mas-recientes-de-claude-parecen-mas-pr.html">Las versiones más recientes de Claude parecen más propensas a implementar seguimiento de usuarios</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-29-cada-hueco-en-tu-spec-es-una-decision-que-tu-agente.html"><span>Anterior, edición del 29 de diciembre</span><b>Cada hueco en tu spec es una decisión que tu agente de coding tomará por ti</b></a>
+      <a class="siguiente" href="2026-12-29-hapc-compresion-de-kv-cache-consciente-del-historial.html"><span>Siguiente, edición del 29 de diciembre</span><b>HAPC: compresión de KV cache consciente del historial para consultas desconocidas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

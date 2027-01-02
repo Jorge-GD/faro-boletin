@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Todo lo que necesitas para llevar un agente a producción según LangChain. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0123a61d962f" data-version="1" data-id="0123a61d962f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de diciembre de 2026</span><span>Pieza 2 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Todo lo que necesitas para llevar un agente a producción según LangChain</h1>
+      <p class="titulo-original" lang="en">Everything You Need to Take an Agent to Production</p>
+      <p class="en-treinta">LangChain publicó una lista de verificación de siete preguntas para desarrolladores que quieren servir agentes persistentes en producción. La publicación cubre acceso multi-superficie, tareas de larga duración, concurrencia, memoria, credenciales, <button type="button" class="glosario-termino" data-termino="guardrails" aria-expanded="false">guardrails</button> y observabilidad. Sostiene que estas decisiones de diseño deben tomarse antes de construir, no después del lanzamiento. LangSmith Managed Agents se presenta como un runtime que gestiona la infraestructura de servicio descrita.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="0123a61d962f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0123a61d962f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0123a61d962f" data-titulo="Todo lo que necesitas para llevar un agente a producción según LangChain" data-version="1" data-receta="en-es-f5e503b7" data-slug="2026-12-25-todo-lo-que-necesitas-para-llevar-un-agente-a-produc">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-capas">
+  <div class="esquema-cabeza"><span class="esquema-sello">Arquitectura</span><strong class="esquema-titulo">7 decisiones de diseño para agentes en producción</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 444" role="img" aria-labelledby="esq-a-0123a61d962f-t esq-a-0123a61d962f-d">
+    <title id="esq-a-0123a61d962f-t">7 decisiones de diseño para agentes en producción</title>
+    <desc id="esq-a-0123a61d962f-d">LangChain propone responder estas preguntas antes de construir, no después del lanzamiento.</desc>
+    <rect x="12" y="12" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="36" class="esq-etiq"><tspan x="28" dy="0">Acceso y ejecución</tspan></text>
+    <text x="28" y="67" class="esq-det"><tspan x="28" dy="0">Multi-superficie (Slack, API, webhooks), cola de</tspan><tspan x="28" dy="19">tareas asíncrona, checkpoints y reanudación</tspan></text>
+    <line x1="230" y1="106" x2="230" y2="120" class="esq-linea"/>
+    <rect x="12" y="120" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="144" class="esq-etiq"><tspan x="28" dy="0">Concurrencia y memoria</tspan></text>
+    <text x="28" y="175" class="esq-det"><tspan x="28" dy="0">Paralelo entre conversaciones, capas de memoria</tspan><tspan x="28" dy="19">separadas (agente y usuario), limpieza programada</tspan></text>
+    <line x1="230" y1="214" x2="230" y2="228" class="esq-linea"/>
+    <rect x="12" y="228" width="436" height="94" class="esq-caja"/>
+    <text x="28" y="252" class="esq-etiq"><tspan x="28" dy="0">Credenciales y guardrails</tspan></text>
+    <text x="28" y="283" class="esq-det"><tspan x="28" dy="0">Tool gateway con gestor de secretos, sandboxes,</tspan><tspan x="28" dy="19">aprobación humana para herramientas sensibles</tspan></text>
+    <line x1="230" y1="322" x2="230" y2="336" class="esq-linea"/>
+    <rect x="12" y="336" width="436" height="94" class="esq-caja esq-destacada"/>
+    <rect x="12" y="336" width="6" height="94" class="esq-barra-acento"/>
+    <text x="28" y="360" class="esq-etiq"><tspan x="28" dy="0">Observabilidad</tspan></text>
+    <text x="28" y="391" class="esq-det"><tspan x="28" dy="0">Trazado de cada ejecución, evals online en vivo,</tspan><tspan x="28" dy="19">evals offline como casos de test</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">LangChain propone responder estas preguntas antes de construir, no después del lanzamiento.</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>Construir agentes capaces es más fácil que nunca, pero servirlos de forma fiable en producción sigue siendo difícil. Un agente en producción debe manejar reinicios del servidor a mitad de tarea, usuarios concurrentes, pausas largas para aprobación humana y gestión de credenciales sin exponer secretos.</p>
+<p>El artículo plantea siete preguntas que los equipos deberían responder antes de diseñar y desplegar un agente:</p>
+<ol class="lista">
+<li>¿Cómo accederán personas y sistemas al agente?</li>
+<li>¿Qué ocurre cuando una ejecución tarda mucho o falla a mitad de camino?</li>
+<li>¿Qué ocurre cuando muchas personas usan el agente a la vez?</li>
+<li>¿Qué debería recordar el agente, y para quién?</li>
+<li>¿Qué permisos usa el agente y dónde viven sus credenciales?</li>
+<li>¿Qué puede ejecutar el agente y qué debe aprobar un humano?</li>
+<li>¿Cómo verás lo que hizo y cómo lo mejorarás de forma segura?</li>
+</ol>
+<p>Los agentes persistentes en producción comparten rasgos que hacen que servirlos sea exigente: son de larga duración, con estado, multiusuario y actúan sobre sistemas en vivo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<p><strong>Acceso multi-superficie (Pregunta 1).</strong> Los agentes deben ser agnósticos del origen del mensaje. Un pequeño servidor API con adaptadores por fuente gestiona Slack, webhooks, programaciones y llamadas API directas. El servidor mantiene un registro de dónde comenzó cada conversación para que las respuestas se enruten correctamente.</p>
+<p><strong>Ejecución en segundo plano (Pregunta 2).</strong> Separa recibir un mensaje de realizar el trabajo. Usa una cola de tareas (p. ej., Redis o SQS) para que los workers recojan las tareas de forma asíncrona. Guarda el progreso en una base de datos como checkpoints para que un worker que haya fallado pueda reanudar. Asigna un ID a cada ejecución y emite eventos de progreso para que los clientes desconectados puedan reconectarse. Diseña los pasos para que sean seguros de repetir.</p>
+<p><strong>Reglas de concurrencia (Pregunta 3).</strong> Las conversaciones separadas se ejecutan en paralelo; dentro de una conversación, solo una ejecución trabaja a la vez. Define una política para los seguimientos: encolar, reiniciar o rechazar. Prioriza a los usuarios en vivo sobre las tareas en segundo plano cuando la demanda supera la capacidad.</p>
+<p><strong>Capas de memoria (Pregunta 4).</strong> El historial a corto plazo vive en una base de datos junto a los checkpoints. La memoria a largo plazo almacena conocimiento entre conversaciones. Mantén capas separadas: memoria del agente para conocimiento compartido (p. ej., "la API de facturación caduca en solicitudes con más de 100 registros") y memoria de usuario para preferencias personales almacenadas bajo el ID de cada usuario. Programa tareas de limpieza ("soñando") para fusionar y podar notas desactualizadas.</p>
+<p><strong>Aislamiento de credenciales (Pregunta 5).</strong> Usa un tool gateway, un proxy entre el agente y los servicios externos. El gateway verifica la identidad, determina a quién adjuntar las credenciales y reenvía la llamada. Las claves viven en un gestor de secretos y nunca llegan al agente en sí.</p>
+<p><strong>Guardrails (Pregunta 6).</strong> Ejecuta código en sandboxes o contenedores con recursos limitados. Requiere aprobación humana para herramientas sensibles. Aplica políticas de middleware (redacción, límites de tasa) alrededor del agente en el código.</p>
+<p><strong>Bucle de observabilidad (Pregunta 7).</strong> Traza cada ejecución con pasos, llamadas a herramientas, tiempos y coste. Aplica <button type="button" class="glosario-termino" data-termino="evals" aria-expanded="false">evals</button> online para puntuar conversaciones en vivo. Convierte conversaciones fallidas en casos de test de evals offline que se ejecutan contra cada cambio antes de desplegar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<p>Un agente en producción requiere una infraestructura significativa: un servidor API con adaptadores, una cola de tareas y workers, bases de datos para checkpoints y memoria, un programador, flujos de inicio de sesión, un tool gateway, sandboxes y trazado con evals.</p>
+<p>El artículo sugiere que la mayoría de los equipos prefieren centrarse en la calidad del agente antes que mantener esta infraestructura. LangSmith Managed Agents se ofrece como un runtime que gestiona las preocupaciones de servicio—colas de tareas durables, checkpointing, políticas de mensajes en ejecución, memoria, credenciales, sandboxes y trazado—declarado en unas pocas líneas de código. Los agentes se ejecutan sobre el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> open-source Deep Agents, por lo que el código no queda atado al hosting de LangSmith. Las opciones de despliegue incluyen LangSmith Cloud, tu propia cuenta cloud o una instancia autoalojada.</p>
+<p>El argumento central es que estas siete preguntas son mucho más fáciles de responder antes de construir. Tu runtime decide cómo se activa el agente, cómo guarda el progreso y cómo gestiona la identidad. LangSmith Plus es gratuito hasta el 31 de diciembre de 2026.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-seis-patrones-para-construir-agentes-persistentes.html">Seis patrones para construir agentes persistentes</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-construir-agentes-persistentes-white-paper-de-langch.html">Construir agentes persistentes (white paper de LangChain)</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-langsmith-managed-agents-agentes-persistentes-con-cu.html">LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-25-mas-alla-de-prefill-decode-disagregacion-tepd-para-s.html"><span>Anterior, edición del 25 de diciembre</span><b>Más allá de prefill-decode: disagregación TEPD para servir LLMs multimodales a escala</b></a>
+      <a class="siguiente" href="2026-12-25-resink-por-que-retener-el-estado-recurrente-rompe-lo.html"><span>Siguiente, edición del 25 de diciembre</span><b>ReSink: por qué retener el estado recurrente rompe los attention sinks en LLMs híbridos</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

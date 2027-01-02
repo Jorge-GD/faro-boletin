@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi agente aceleró una consulta 141× pero describió un plan de ejecución que nunca existió. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 28 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-28" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2a65a04bc7cf" data-version="1" data-id="2a65a04bc7cf" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 28 de diciembre de 2026</span><span>Pieza 2 de 12</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Mi agente aceleró una consulta 141× pero describió un plan de ejecución que nunca existió</h1>
+      <p class="titulo-original" lang="en">My agent made a query 141x faster. Then it described a query plan that never existed.</p>
+      <p class="en-treinta">Un desarrollador creó un agente de optimización de SQLite (IndexWitness) y lo trazó con Sentry Agent Tracing en 69 ejecuciones. El agente podía hacer las consultas más rápidas, pero con frecuencia fabricaba sus explicaciones —afirmando full table scans que no existían en el plan de consulta real. La causa raíz: recortar los resultados de las herramientas para ahorrar <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> eliminaba el plan de consulta original del prompt final del modelo. El autor probó seis configuraciones de bucle y descubrió que enviar cada resultado de herramienta al modelo eliminaba las explicaciones alucinadas, mientras que recortar ahorraba tokens por llamada pero provocaba que más ejecuciones se estancaran, haciendo que cada respuesta finalizada costara más en total.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/chintanonweb/my-agent-made-a-query-141x-faster-then-it-described-a-query-plan-that-never-existed-1c79">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="2a65a04bc7cf" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2a65a04bc7cf" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2a65a04bc7cf" data-titulo="Mi agente aceleró una consulta 141× pero describió un plan de ejecución que nunca existió" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-28-mi-agente-acelero-una-consulta-141-pero-describio-un">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cinco cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor sostiene que un agente de IA puede producir una mejora de rendimiento correcta mientras fabrica simultáneamente su explicación de <em>por qué</em> esa mejora funcionó. El autor afirma que esto ocurre porque el agente nunca ve el plan de consulta original en su prompt final —los resultados de las herramientas o bien nunca se enviaron de vuelta, o bien se recortaron para ahorrar tokens. El autor sostiene que el trazado con Sentry Agent Tracing, inspeccionando específicamente el atributo <code>gen_ai.input.messages</code> en los chat spans, es el diagnóstico clave que revela esta brecha entre lo que las herramientas devolvieron y lo que el modelo realmente recibió.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<p><strong>El patrón de fabricación.</strong> En 69 ejecuciones trazadas, el agente completó 38 respuestas. El autor presenta una tabla que muestra que cada respuesta carente del plan de consulta original en su prompt final inventó un table scan:</p>
+<ul class="lista">
+<li>11 ejecuciones sin ningún resultado de herramienta (baseline v1): 11 scans inventados.</li>
+<li>5 ejecuciones donde el plan original fue recortado o bloqueado: 5 scans inventados.</li>
+<li>22 ejecuciones donde el plan original estaba presente: 0 scans inventados.</li>
+</ul>
+<p><strong>Seis versiones de bucle probadas.</strong> El modelo (claude-sonnet-5), las herramientas y las consultas se mantuvieron constantes entre versiones. La base de datos contenía 420.000 órdenes y 1.048.741 ítems de orden (~84 MB). Las versiones diferían únicamente en cuánto output de herramienta llegaba al modelo:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Versión</th>
+<th>Qué llega al modelo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>Sin resultados de herramienta (solo registrados)</td>
+</tr>
+<tr>
+<td>v1 + feedback</td>
+<td>Cada resultado de herramienta</td>
+</tr>
+<tr>
+<td>Recortado</td>
+<td>Solo los 3 resultados de herramienta más recientes</td>
+</tr>
+<tr>
+<td>Recortado + fijado</td>
+<td>Los 3 más recientes, más el primer plan de consulta y el primer benchmark</td>
+</tr>
+<tr>
+<td>Recortado + gate</td>
+<td>Los 3 más recientes, pero la respuesta se rechaza hasta que cada resultado ha estado en su input</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>Cada resultado de herramienta, más un prompt más estricto y guardas adicionales</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Paradoja del coste en tokens.</strong> El autor informa que una única ejecución recortada usó un 16 % menos de tokens que una con feedback completo. Sin embargo, 14 de 18 ejecuciones recortadas alcanzaron el límite de diez llamadas sin responder. Cada respuesta recortada finalizada costó aproximadamente $0,43 frente a $0,13 con feedback completo — 3,2 veces más cara.</p>
+<p><strong>La velocidad no predijo la honestidad.</strong> En la consulta de producto, v1 tuvo una aceleración mediana de 139x mientras que feedback completo tuvo 87x. El autor señala que elegir solo por velocidad habría lanzado el agente que inventó un scan en cada respuesta.</p>
+<p><strong>Correcciones y sus límites.</strong> Enviar cada resultado (v1 + feedback) eliminó los scans inventados sin cambios en el prompt. Fijar el primer plan y el primer benchmark corrigió las explicaciones, pero 8 de 12 ejecuciones siguieron estancándose. El gate rechazó respuestas incorrectas, pero 7 de 12 ejecuciones nunca lograron pasar una respuesta.</p>
+<p><strong>El verificador en sí.</strong> El verificador automático de detección de scans del autor detectó 5 de 24 scans inventados no vistos en su primera versión, y luego 14 de 24 tras aprender más formulaciones. Ambas versiones generaron 3 falsas alarmas en 24 respuestas correctas. El autor lo llama "un tripwire, no una prueba."</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>
+<p><strong>Tamaño de muestra reducido.</strong> El autor reconoce que se trata de una base de datos, dos consultas, un modelo. Solo 9 respuestas provienen de resultados parciales, 5 sin el plan original y 4 con él. La cifra de "0 de 22" para respuestas correctas se apoya en un verificador que el autor admite que solo detecta afirmaciones de un full scan de una tabla nombrada en secciones específicas. Al menos tres respuestas que tenían el plan original contenían algún error en su comentario final, lo cual no se verifica.</p>
+</li>
+<li>
+<p><strong>El verificador acusó al buen agente.</strong> El propio patrón de coincidencia del autor marcó falsamente una respuesta correcta de v2 dos veces antes de ser ajustado. Tres trazos antiguos de v2 en Sentry aún arrastran la falsa alarma.</p>
+</li>
+<li>
+<p><strong>Guardas sin demostrar.</strong> El autor afirma que algunas guardas de v2 (loop guard y checklist) nunca se activaron, por lo que su valor no está probado.</p>
+</li>
+<li>
+<p><strong>Generalización.</strong> El hallazgo de que recortar causa <button type="button" class="glosario-termino" data-termino="hallucination" aria-expanded="false">alucinación</button> se demuestra en una tarea específica (optimización de índices SQLite) con un modelo. El autor no reclama aplicabilidad más amplia, pero la conclusión de que "enviar todo" es el valor correcto por defecto puede no mantenerse para agentes con outputs de herramienta mucho mayores o estructuras de tarea diferentes.</p>
+</li>
+<li>
+<p><strong>El coste del gate.</strong> El autor señala que el gate y v2 tenían límites de llamadas ligeramente superiores, por lo que sus tasas de finalización no constituyen una comparación estricta. El valor práctico del gate depende de si las llamadas adicionales justifican detectar una respuesta incorrecta.</p>
+</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<p>La idea central es una técnica de diagnóstico: cuenta las llamadas a herramientas que se completaron, luego cuenta los resultados de herramienta en el input del último chat span. Si los números difieren, la evidencia de la que depende tu respuesta puede estar entre las faltantes. El consejo del autor a esta escala es enviar todo al modelo. Si debes recortar, fija lo que la respuesta tiene que explicar, y dale al agente margen para un segundo intento. El autor también sugiere que generar el informe final a partir de líneas de plan verificadas y cifras de benchmark —en lugar de dejar que el modelo las reformule— prevendría estructuralmente contradicciones entre explicación y evidencia.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-dos-modelos-de-3b-como-becarios-del-foro-sentry-eval.html">Dos modelos de 3B como becarios del foro: Sentry evaluó su rendimiento</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-18-depurando-un-agente-on-call-sentry-agent-tracing-det.html">Depurando un agente on-call: Sentry Agent Tracing detectó una explosión de tokens del 99 % y un bucle de reintentos silencioso</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-100-http-200-ok-0-exito-de-tarea-detectando-bucles-s.html">100 % HTTP 200 OK, 0 % éxito de tarea: detectando bucles silenciosos de retry MCP con Sentry Agent Tracing</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-28-deepmind-publica-salvaguardas-especificas-de-criptoa.html"><span>Anterior, edición del 28 de diciembre</span><b>DeepMind publica salvaguardas específicas de criptoanálisis para Gemini</b></a>
+      <a class="siguiente" href="2026-12-28-muon-con-schedule-angular-reemplazo-del-decaimiento.html"><span>Siguiente, edición del 28 de diciembre</span><b>Muon con schedule angular: reemplazo del decaimiento implícito de paso por un schedule explícito</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Codificar no es controlar: qué reglas del prompt de sistema leen los modelos híbridos de su estado recurrente. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 1 de enero de 2027.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2027-01-01" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="69e0064a291f" data-version="1" data-id="69e0064a291f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="rollo" aria-hidden="true"></span><a href="../biblioteca.html?tema=prompting-y-contexto">Cómo pedir las cosas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 1 de enero de 2027</span><span>Pieza 10 de 30</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">Codificar no es controlar: qué reglas del prompt de sistema leen los modelos híbridos de su estado recurrente</h1>
+      <p class="titulo-original" lang="en">Encoding Is Not Control: Which System-Prompt Rules Do Hybrid LLMs Read from Their Recurrent State?</p>
+      <p class="en-treinta">Los modelos híbridos (que combinan atención con capas recurrentes como GDN o Mamba-2) dividen la forma en que almacenan y recuperan las reglas del <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button>. Los autores emplean una cirugía factorial del caché — intercambiando los estados recurrentes y los KV-caches de atención de forma independiente — para demostrar que el idioma de respuesta se lee del estado recurrente en algunos checkpoints (Qwen3.5-4B), del <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV-cache</button> en otros (Granite-4.0-H), o de ambos (Qwen3.5-2B, Nemotron). Todas las demás familias de reglas y toda instrucción real de System-IFEval requieren el KV-cache. Los probes lineales decodifican el idioma solicitado en todos los modelos, incluido Granite, que nunca lo lee del estado — lo que demuestra que la decodabilidad no equivale a control. Para diseñadores de caché: fijad las líneas de reglas del system prompt en el KV-cache de los modelos híbridos, porque la expulsión las borra igual que en los transformers puros.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.50760v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="69e0064a291f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="69e0064a291f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="69e0064a291f" data-titulo="Codificar no es controlar: qué reglas del prompt de sistema leen los modelos híbridos de su estado recurrente" data-version="1" data-receta="en-es-69ba2b50" data-slug="2027-01-01-codificar-no-es-controlar-que-reglas-del-prompt-de-s">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Veinte cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Desplegáis un modelo híbrido — por ejemplo Qwen3.5-4B o Granite-4.0-H — como asistente de operaciones. El system prompt dice «Responde siempre en francés». A continuación llegan 4 000 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de logs de herramientas, seguidos de una pregunta en inglés. Vuestra política de compresión del KV-cache expulsa tokens antiguos para mantenerse dentro del presupuesto. En un transformer puro, la instrucción desaparece y el modelo puede cambiar de idioma o invertir la autoridad del system prompt.</p>
+<p>En un modelo híbrido, las capas recurrentes ya han leído todo el prefijo en su estado de tamaño fijo. Un compresor solo puede tocar las capas de atención. La pregunta es: ¿sigue el modelo la regla después de que los tokens del system prompt sean expulsados del KV-cache? Y en ese caso, ¿de dónde lee la regla — del estado recurrente, del KV de atención, o de ambos?</p>
+<p>Los trabajos previos sobre intervenciones a nivel de caché se centraron en el idioma de respuesta y en los hechos, con instrucciones colocadas en turnos de usuario o mensajes de sistema. Sin embargo, las reglas de formato, los prefijos literales, las restricciones de persona y las instrucciones reales no se habían evaluado. Además, los probes que decodifican propiedades del estado recurrente pueden encontrar información que el modelo nunca utiliza realmente. Un diseñador de caché necesita saber por qué canal fluye una regla para el checkpoint concreto que sirve, no solo la familia de arquitectura.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Cirugía factorial del caché.</strong> Los autores construyen un episodio de tres turnos: un system prompt con una regla y un hecho, un turno de usuario con logs de herramientas sintéticos (de 300 a 32k tokens) y un turno final de usuario pidiendo el hecho. A partir de una única semilla, generan tres contextos que solo difieren en la línea de regla: una regla objetivo T, una regla neutra N y una regla contraria D de la misma familia (p. ej., francés → alemán). Tras prefills separados, componen cachés donde los estados recurrente y de convolución proceden de un contexto y el KV de atención de otro. Esto produce un factorial 2×2 completo sobre el origen del estado y el origen del KV.</p>
+<p><strong>Expulsión solo en capas de atención.</strong> Las máscaras aditivas eliminan tokens de las capas de atención completa. Los estados recurrente y de convolución nunca se modifican. La expulsión <code>sys</code> elimina el tramo del sistema (conservando cuatro sinks). Una política estilo SnapKV (<code>S0</code>) conserva sinks, una ventana de 32 tokens y puntuaciones hasta un presupuesto del 20 % excluyendo el tramo del sistema.</p>
+<p><strong>Familias de reglas con verificadores automáticos.</strong> Idioma (francés, alemán, español, italiano, portugués — verificado con un clasificador de stopwords que coincide con langid.py en el 97,9 % de 72 949 respuestas), mayúsculas (todo en mayúsculas), persona (hablar como un pirata), formato (JSON, emojis) y literal (un prefijo ACK:, una firma).</p>
+<p><strong>Localización a nivel de cabeza.</strong> Los injertos de cabeza única clasifican cabezas recurrentes individuales. Los experimentos de ablación y restauración sobre las top-k cabezas evalúan si cabezas específicas son necesarias y suficientes para una regla.</p>
+<p><strong>Probes.</strong> Probes lineales entrenados sobre tres plantillas de instrucción clasifican plantillas no vistas y negaciones a partir del estado recurrente, poniendo a prueba si el estado codifica la regla con independencia de si el modelo actúa en consecuencia.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Idioma: tres regímenes distintos entre checkpoints.</strong></p>
+<ul class="lista">
+<li><strong>Qwen3.5-4B</strong> es recurrente-dominante: el estado objetivo solo produce francés o alemán en el 100 % de las filas; el KV objetivo solo produce un 0 %. Interacción ℐ = 0,00.</li>
+<li><strong>Qwen3.5-2B</strong> es cooperativo: el estado solo produce el idioma en el 26 % de las filas, el KV solo en ninguna, y ambos juntos en todas (ℐ = 0,74 [0,66, 0,82]).</li>
+<li><strong>OLMo-Hybrid</strong> se sitúa entre ambos (estado solo 61 %, ℐ = 0,38 [0,29, 0,48]).</li>
+<li><strong>Granite-4.0-H</strong> es KV-dominante (KV solo 86 %, estado solo 0 %).</li>
+<li><strong>Nemotron</strong> es cooperativo: su estado gana el 83 % de los conflictos, pero el estado solo no produce el idioma en ninguna fila y el KV solo en el 22 % (ℐ = 0,69 [0,61, 0,78]).</li>
+</ul>
+<p>El régimen es una propiedad del checkpoint entrenado, no solo del tipo de mixer. El mismo mixer GDN produce regímenes recurrente-dominante, cooperativo y dividido entre los tamaños de Qwen3.5.</p>
+<p><strong>Resolución de conflictos.</strong> Con un idioma contrario en el otro canal, la respuesta sigue al estado en todas las filas para los tres modelos GDN y al KV en todas las filas para Granite. En el conjunto de conflictos más amplio, el estado gana el 99,7–100 % de los conflictos en todos los modelos GDN desde 2B, mientras que Granite sigue el KV en el 99,8 % de 540 conflictos.</p>
+<p><strong>Localización en el tercer cuarto.</strong> Injertar el estado de un solo cuarto de las capas recurrentes invierte el idioma únicamente cuando ese cuarto es el tercero: 330/330 conflictos para Qwen3.5-4B, 60/60 para OLMo, 90/90 para Nemotron. Los dos primeros cuartos nunca lo invierten. En Qwen3.5-9B, los cambios francés/alemán se producen con el tercer cuarto (60/60), pero español/portugués solo con el cuarto (19/40).</p>
+<p><strong>Cabezas necesarias y suficientes.</strong> Ablar las 8 primeras cabezas de Qwen3.5-4B deja el francés en el 44 % de las respuestas; las 16 primeras lo dejan en ninguna. 32 cabezas aleatorias o emparejadas por capa lo mantienen en el 100 % (McNemar p &lt; 10⁻¹⁴ con k = 16).</p>
+<p><strong>Codificación no es control.</strong> Los probes lineales sobre el estado recurrente clasifican plantillas no vistas y negaciones al 100 % [98,1, 100] en Qwen3.5-4B, OLMo, Granite y Nemotron. Granite codifica la solicitud con la misma limpieza que Qwen3.5-4B, aunque sigue su estado en solo el 0,2 % de los conflictos de idioma. Una regla linealmente decodifiable no es evidencia suficiente ni necesaria de que el modelo actúe en consecuencia.</p>
+<p><strong>Instrucciones reales (System-IFEval).</strong> Con 150 prompts que contienen instrucciones en el turno de sistema y 1k tokens de logs, expulsar el tramo del sistema reduce todos los modelos al nivel de un prompt neutro. El estado objetivo solo no hace mejor que un prompt neutro (diferencia emparejada respecto a N|N de 0 a 2 puntos). El KV objetivo solo mantiene intacto el 44–84 % de los prompts resueltos. Las instrucciones reales son KV-dominantes con una parte cooperativa.</p>
+<p><strong>Letra pequeña y limitaciones.</strong> Los experimentos principales emplean episodios sintéticos controlados. El alcance de las conclusiones está limitado por los checkpoints evaluados, las familias de instrucciones, los idiomas y los ajustes de decodificación. Las intervenciones causales manipulan conjuntamente los estados recurrente y convolucional. La localización a nivel de cabeza está restringida a condiciones experimentales seleccionadas. Las diferencias entre checkpoints no pueden atribuirse exclusivamente a la arquitectura o al tamaño del modelo. Los idiomas de bajos recursos de System-IFEval (kannada, marathi, suajili, bengalí) tienen solo uno o dos prompts por idioma, de modo que los resultados allí son únicamente sugestivos. La hipótesis de que el texto de preentrenamiento recompensa una característica de idioma persistente no puede ponerse a prueba con los datos disponibles.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si servís modelos híbridos y aplicáis compresión del KV-cache, las implicaciones prácticas son directas:</p>
+<ul class="lista">
+<li><strong>Fijad las líneas de reglas, no todo el prompt.</strong> Toda regla que no sea de idioma, y toda instrucción real, se lee del KV-cache o de ambos canales. Expulsar el tramo del sistema las borra igual que en los transformers.</li>
+<li><strong>No confiéis tampoco en el estado recurrente para el idioma.</strong> Solo los checkpoints recurrente-dominantes lo conservan, solo para idiomas de altos recursos, solo a distancias moderadas, y no con prompts reales.</li>
+<li><strong>Fijad los hechos que el usuario va a pedir.</strong> Un detector de directivas conserva las reglas, pero no los hechos.</li>
+<li><strong>Comprimid después de la pregunta cuando sea posible,</strong> ya que las reglas se comprometen en ambos canales mientras se leen.</li>
+<li><strong>Evaluad con un factorial, no con probes ni con intercambios.</strong> Dos prefills adicionales y cuatro filas de decodificación por regla revelan el régimen de un checkpoint. Un probe informaría del idioma como almacenado incluso en Granite, y un intercambio clasificaría Qwen3.5-2B y Nemotron como recurrente-dominantes.</li>
+<li><strong>El régimen debe medirse en el checkpoint que vais a servir.</strong> No puede inferirse solo a partir de la ficha de arquitectura.</li>
+</ul>
+<p>El código de los episodios, las máscaras de expulsión, el injerto de cachés, los experimentos factoriales y de cabezas, los probes y todas las figuras está disponible en https://anonymous.4open.science/r/hybrid-rules1/.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-25-resink-por-que-retener-el-estado-recurrente-rompe-lo.html">ReSink: por qué retener el estado recurrente rompe los attention sinks en LLMs híbridos</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-20-transformers-con-bucles-qwen4-en-dgx-spark-y-la-brec.html">Transformers con bucles, Qwen4 en DGX Spark y la brecha open-weight</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2027-01-01-verifier2-auditoria-calibrada-de-15-benchmarks-de-ag.html"><span>Anterior, edición del 1 de enero</span><b>Verifier²: auditoría calibrada de 15 benchmarks de agentes</b></a>
+      <a class="siguiente" href="2027-01-01-tres-modelos-de-bajo-coste-superan-a-claude-opus-5-5.html"><span>Siguiente, edición del 1 de enero</span><b>Tres modelos de bajo coste superan a Claude Opus 5.5 en 28 tareas de programación</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Desarrollo con IA: las especificaciones no funcionan. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="f4eb6897a980" data-version="1" data-id="f4eb6897a980" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de diciembre de 2026</span><span>Pieza 34 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Desarrollo con IA: las especificaciones no funcionan</h1>
+      <p class="titulo-original" lang="en">AI Dev: Specs Don&#x27;t Work</p>
+      <p class="en-treinta">El autor sostiene que el desarrollo guiado por specs para agentes de IA es «waterfallish» y poco fiable. En su lugar, aboga por un enfoque iterativo y de morphing: interactuar con software en ejecución, chatear con agentes y dejar que los requisitos emerjan mediante el uso. Mantiene specs y backlogs no para su propia lectura, sino como infraestructura de continuidad para los agentes entre sesiones. Reconoce que esto genera deuda cognitiva: ahorra tiempo ahora, pero puede no entender lo que construye.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="f4eb6897a980" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="f4eb6897a980" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="f4eb6897a980" data-titulo="Desarrollo con IA: las especificaciones no funcionan" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-25-desarrollo-con-ia-las-especificaciones-no-funcionan">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Dos cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor sostiene que la expectativa —popular en flujos de trabajo tipo spec-kit y BMAD— de que una secuencia prescrita de pasos (requisitos → diseño → implementación) producirá de forma fiable el software que quieres es fundamentalmente errónea. Afirma que los requisitos a menudo se descubren <em>mientras se usa el software</em>, no antes. Presenta su propia práctica como iterativa y de morphing: picotea versiones intermedias burdas, pide cambios y a menudo se da cuenta de que sus peticiones originales eran equivocadas. Sugiere que el atractivo de los enfoques guiados por specs se basa en la esperanza de hacer determinista y «profesional» el desarrollo con IA, lo que considera una lectura errónea de cómo se construye realmente el software.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<ul class="lista">
+<li>
+<p><strong>Descubrimiento iterativo frente a especificación previa.</strong> El autor afirma que descubre muchos requisitos mientras usa software que se suponía que había especificado de antemano. Compara el proceso con un modelo de difusión generando una imagen: en el paso 5 falta casi toda la cabeza, en el paso 30 tienes un retrato bastante decente, y en el paso 50 ves a la señora casi a cuerpo entero — resultados que no habrías predicho en pasos anteriores.</p>
+</li>
+<li>
+<p><strong>Ejemplo real de morphing: iluminación doméstica.</strong> La casa del autor funciona con un componente personalizado de Home Assistant que implica 52 luces DALI, unos 70 metros de tiras LED, 20 sensores de radar y ~16K líneas de Python. Describe un problema de rendimiento: en un minuto de tiempo inactivo, el motor de iluminación ejecutó 530 pasadas por su lógica e hizo 130 lecturas desde la pasarela DALI. Cada lectura de sensor disparaba la reevaluación de las 11 zonas de iluminación. Tras discutir con agentes sobre qué eventos deberían disparar el recálculo, se repitió la prueba de inactividad al día siguiente: 0 pasadas, 0 lecturas de pasarela.</p>
+</li>
+<li>
+<p><strong>Las specs como infraestructura para agentes, no documentación para humanos.</strong> El autor mantiene specs, documentos de diseño y cientos de issues en sus repositorios, pero apenas los lee. Los usa como continuidad para los agentes entre sesiones. Rara vez abre él mismo BACKLOG.md; en su lugar, señala el archivo al agente y pregunta qué queda por hacer. Describe un flujo de trabajo donde los agentes investigan cambios, redactan diseños en issues, y un agente diferente recoge el issue una semana después con contexto completo.</p>
+</li>
+<li>
+<p><strong>Plan Mode perdiendo relevancia.</strong> El autor señala que usó Plan Mode extensivamente a finales de 2025 y principios de 2026 porque obligaba al modelo a pensar antes de codificar. Con los modelos más nuevos, apenas lo toca. Construyó un benchmark (Word Search Bench) desde cero con Astra 6.3 en un par de días, produciendo un benchmark en 3 idiomas con una leaderboard interactiva, y se pregunta cuánto de su propio trabajo guiado por specs irá al mismo destino que Plan Mode.</p>
+</li>
+<li>
+<p><strong>Deuda cognitiva reconocida.</strong> El autor referencia el ejemplo de Antonio Sarosi de heredar un PR de un colega consistente en 15 archivos Markdown, 3.000 líneas cada uno, donde el colega no tiene idea de por qué existe un servicio determinado y necesita preguntarle a su agente. El autor admite que muy bien podría convertirse en ese colega. Distingue entre deuda cognitiva (ahorrar tiempo ahora, nunca entender cómo funciona algo) y deuda intelectual (se convierte en problema de otra persona cuando construyen sobre un trabajo asumiendo comprensión).</p>
+</li>
+<li>
+<p><strong>Anthropic informa que los usuarios de Claude Code aprueban el 97 % de los prompts de permiso.</strong> El autor señala esta estadística y dice que le encantaría conocer la suya propia.</p>
+</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>
+<p><strong>La experiencia del autor puede no generalizarse.</strong> Describe a un desarrollador solitario muy hábil con profundo conocimiento del dominio que puede evaluar software burdo rápidamente. El enfoque de morphing funciona para él en parte porque <em>puede</em> agotarse simplemente probando lo que los agentes le lanzan. Desarrolladores con menos experiencia pueden no tener esta capacidad.</p>
+</li>
+<li>
+<p><strong>La preocupación por la deuda cognitiva se plantea pero no se resuelve.</strong> El autor reconoce que las horas dedicadas a entender código «solían ser parte de mi trabajo» y «sumaban bastante de lo que me cualifica para revisar el trabajo de otros». Pregunta cuánto de eso recupera jugando con la app, pero no lo responde. El argumento de que el morphing reemplaza el tiempo de reflexión queda como pregunta abierta.</p>
+</li>
+<li>
+<p><strong>La analogía con el modelo de difusión es sugerente pero imprecisa.</strong> Comparar el desarrollo de software con la generación de imágenes captura la idea de refinamiento progresivo, pero no tiene en cuenta el hecho de que el software debe ser correcto, mantenible y eficiente — cualidades que no tiene un retrato.</p>
+</li>
+<li>
+<p><strong>El autor admite que apenas lee sus propias specs.</strong> Reconoce que esto resulta incómodo («ese mío 'LGTM' me molesta un poco») pero lo trata como aceptable. El argumento de que los agentes mantienen la continuidad lo suficientemente bien se afirma desde la experiencia personal, no se demuestra con casos de fallo ni métricas.</p>
+</li>
+<li>
+<p><strong>El ejemplo de optimización de iluminación muestra éxito pero no los límites de la metodología.</strong> El autor presenta una victoria clara (530 pasadas → 0 pasadas), pero se trataba de un problema de rendimiento bien acotado con resultados medibles. No está claro si el enfoque de morphing maneja igual de bien problemas que requieren razonamiento arquitectónico previo.</p>
+</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<p>El autor presenta una alternativa creíble al desarrollo guiado por specs para codificación asistida con IA: tratar las specs y los backlogs como memoria del agente, no como documentación para humanos. Interactuar con software en ejecución para descubrir requisitos. Aceptar versiones intermedias descuidadas como fuente de tiempo de reflexión. Pero el propio autor señala el riesgo no resuelto: puedes ahorrar horas ahora y perder la comprensión que cualificaba tu juicio. El enfoque de morphing puede funcionar para desarrolladores experimentados que pueden evaluar rápidamente resultados burdos, pero el autor no afirma que se generalice. Su honesta admisión de que podría convertirse en el colega que «no tiene idea» de por qué algo existe es la advertencia más importante del texto.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-23-por-que-el-plugin-ralph-de-anthropic-degrada-el-rend.html">Por qué el plugin Ralph de Anthropic degrada el rendimiento (y por qué un bucle bash funciona mejor)</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-un-desarrollador-un-lenguaje-nuevo-tres-meses-la-his.html">Un desarrollador, un lenguaje nuevo, tres meses: la historia de Exact</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-20-deja-de-escribir-reglas-para-agentes-de-codigo-cuand.html">Deja de escribir reglas para agentes de código cuando el código puede imponerlas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-25-revision-externa-de-las-notas-criptograficas-de-clau.html"><span>Anterior, edición del 25 de diciembre</span><b>Revisión externa de las notas criptográficas de Claude: afirmaciones sin respaldo probatorio</b></a>
+      <a class="siguiente" href="2026-12-25-paquete-pypi-adalflow-1-1-5-comprometido-para-robar.html"><span>Siguiente, edición del 25 de diciembre</span><b>Paquete PyPI AdalFlow 1.1.5 comprometido para robar claves de API de IA y credenciales cloud</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

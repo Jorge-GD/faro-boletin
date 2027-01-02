@@ -1,0 +1,1263 @@
+{
+  "esquema": 1,
+  "fecha_datos": "2026-12-25",
+  "fecha_precios": "2027-01-02",
+  "fuentes": {
+    "precios": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+    "medidas": "https://www.tbench.ai/leaderboard"
+  },
+  "herramientas": [
+    {
+      "id": "claude",
+      "nombre": "Claude Code",
+      "corta": "Claude Code",
+      "de": "Anthropic"
+    },
+    {
+      "id": "codex",
+      "nombre": "Codex",
+      "corta": "Codex",
+      "de": "OpenAI"
+    },
+    {
+      "id": "copilot",
+      "nombre": "GitHub Copilot",
+      "corta": "Copilot",
+      "de": "GitHub"
+    },
+    {
+      "id": "antigravity",
+      "nombre": "Antigravity CLI",
+      "corta": "Antigravity",
+      "de": "Google"
+    }
+  ],
+  "que_pedir": {
+    "claude": {
+      "rapido": {
+        "modelo": "Claude Haiku 5.5",
+        "precio": {
+          "entra": 0.1,
+          "sale": 0.5,
+          "umbral": "100K",
+          "encima": {
+            "entra": 0.5,
+            "sale": 2.5,
+            "umbral": "",
+            "encima": null
+          }
+        },
+        "coste": "muy barato",
+        "esfuerzo": "low",
+        "citas": [
+          {
+            "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+            "cita": "The lowest latency and price",
+            "llano": "Es el que antes contesta y el más barato de Anthropic.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+            "cita": "Quick exchanges where you review each result, such as brainstorming, a first sketch, or a small change like a rename",
+            "llano": "Para preguntas rápidas en las que se mira cada respuesta: ideas, un primer boceto o un cambio pequeño, como un nombre.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "Haiku 5.5",
+          "agente": "Claude Code",
+          "esfuerzo": "max",
+          "pct": 40.0,
+          "ic": 3.61,
+          "usd": 2.886
+        },
+        "descartes": []
+      },
+      "diario": {
+        "modelo": "Claude Sonnet 5.6",
+        "precio": {
+          "entra": 2.0,
+          "sale": 10.0,
+          "umbral": "",
+          "encima": null
+        },
+        "coste": "de coste medio",
+        "esfuerzo": "medium",
+        "citas": [
+          {
+            "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+            "cita": "Speed and capability for well-scoped coding, agent, and enterprise workloads",
+            "llano": "Junta velocidad y capacidad para programar cuando el encargo está bien acotado.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+            "cita": "Day-to-day engineering work with a clear scope, such as implementing a new feature, on Opus and Sonnet models that default to this level.",
+            "llano": "Para el trabajo de cada día con un encargo claro, como añadir una función.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "Sonnet 5.6",
+          "agente": "Claude Code",
+          "esfuerzo": "max",
+          "pct": 69.39,
+          "ic": 2.66,
+          "usd": 5.064
+        },
+        "descartes": []
+      },
+      "dificil": {
+        "modelo": "Claude Opus 5.6",
+        "precio": {
+          "entra": 4.0,
+          "sale": 20.0,
+          "umbral": "",
+          "encima": null
+        },
+        "coste": "caro",
+        "esfuerzo": "high",
+        "citas": [
+          {
+            "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+            "cita": "Complex agentic coding and enterprise work",
+            "llano": "Es para programar tareas complejas de muchos pasos.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+            "cita": "Work where verification matters or edge cases are likely, such as fixing a bug in an existing codebase",
+            "llano": "Para lo que hay que comprobar bien o tiene casos raros, como arreglar un fallo en un código que ya existe.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "Opus 5.6",
+          "agente": "Claude Code",
+          "esfuerzo": "max",
+          "pct": 70.3,
+          "ic": 2.34,
+          "usd": 11.271
+        },
+        "descartes": [
+          {
+            "modelo": "Claude Fable 5.2",
+            "motivo": "Acierta casi lo mismo en Terminal-Bench y cuesta el doble por token."
+          }
+        ],
+        "mejor": {
+          "modelo": "Claude Sonnet 5.6",
+          "sale": 10.0,
+          "medida": {
+            "modelo": "Sonnet 5.6",
+            "agente": "Claude Code",
+            "esfuerzo": "max",
+            "pct": 69.39,
+            "ic": 2.66,
+            "usd": 5.064
+          }
+        },
+        "nota": {
+          "titulo": "Uno para el plan y otro para el código",
+          "orden": "/model opusplan",
+          "cita": {
+            "url": "https://code.claude.com/docs/en/model-config#model-aliases",
+            "cita": "Special mode that uses `opus` during plan mode, then switches to `sonnet` for execution",
+            "llano": "Planifica con Opus y escribe el código con Sonnet, que cuesta la mitad.",
+            "comprobado": "2027-01-02"
+          },
+          "medida": null
+        }
+      }
+    },
+    "codex": {
+      "rapido": {
+        "modelo": "GPT-6.1 Terra",
+        "precio": {
+          "entra": 1.0,
+          "sale": 5.0,
+          "umbral": "272K",
+          "encima": {
+            "entra": 2.0,
+            "sale": 7.5,
+            "umbral": "",
+            "encima": null
+          }
+        },
+        "coste": "barato",
+        "esfuerzo": "low",
+        "citas": [
+          {
+            "url": "https://learn.chatgpt.com/docs/models",
+            "cita": "GPT-6.1 Terra is a fast, efficient choice for writing, visual understanding, and computer use.",
+            "llano": "Es rápido y eficiente para escribir, entender imágenes y manejar el ordenador.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://learn.chatgpt.com/docs/models",
+            "cita": "Low in the CLI, suits quick, well-scoped tasks.",
+            "llano": "Para tareas rápidas y bien acotadas.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "GPT-6.1 Terra",
+          "agente": "Codex",
+          "esfuerzo": "max",
+          "pct": 53.33,
+          "ic": 3.09,
+          "usd": 2.65
+        },
+        "descartes": [
+          {
+            "modelo": "GPT-6 Luna",
+            "motivo": "Acierta menos en Terminal-Bench: 15,2 % frente a 53,3 %."
+          }
+        ],
+        "mejor": {
+          "modelo": "GPT-6.2 Sol",
+          "sale": 10.0,
+          "medida": {
+            "modelo": "GPT-6.2 Sol",
+            "agente": "Codex",
+            "esfuerzo": "max",
+            "pct": 61.52,
+            "ic": 2.75,
+            "usd": 1.058
+          }
+        }
+      },
+      "diario": {
+        "modelo": "GPT-6.2 Sol",
+        "precio": {
+          "entra": 2.0,
+          "sale": 10.0,
+          "umbral": "272K",
+          "encima": {
+            "entra": 4.0,
+            "sale": 15.0,
+            "umbral": "",
+            "encima": null
+          }
+        },
+        "coste": "de coste medio",
+        "esfuerzo": "medium",
+        "citas": [
+          {
+            "url": "https://learn.chatgpt.com/docs/models",
+            "cita": "Choose GPT-6.2 Sol for everyday coding, writing, and work across several sources.",
+            "llano": "Es el de programar y escribir a diario, también con varias fuentes a la vez.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://learn.chatgpt.com/docs/model-selection",
+            "cita": "Fixing bugs and adding features in an existing codebase, or drafting documents for review.",
+            "llano": "Para arreglar fallos y añadir funciones en un código que ya existe.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "GPT-6.2 Sol",
+          "agente": "Codex",
+          "esfuerzo": "max",
+          "pct": 61.52,
+          "ic": 2.75,
+          "usd": 1.058
+        },
+        "descartes": []
+      },
+      "dificil": {
+        "modelo": "GPT-6.3 Astra",
+        "precio": {
+          "entra": 8.0,
+          "sale": 40.0,
+          "umbral": "272K",
+          "encima": {
+            "entra": 16.0,
+            "sale": 60.0,
+            "umbral": "",
+            "encima": null
+          }
+        },
+        "coste": "muy caro",
+        "esfuerzo": "high",
+        "citas": [
+          {
+            "url": "https://learn.chatgpt.com/docs/models",
+            "cita": "Astra to trace a bug across services, fix it, and test the change.",
+            "llano": "Es para seguir un fallo por varios servicios, arreglarlo y probar el cambio.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://learn.chatgpt.com/docs/models",
+            "cita": "High and Extra High suit difficult work with multiple steps, sources, or tradeoffs.",
+            "llano": "Para el trabajo difícil, con varios pasos, varias fuentes o decisiones que sopesar.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "GPT-6.3 Astra",
+          "agente": "Codex",
+          "esfuerzo": "max",
+          "pct": 68.18,
+          "ic": 2.1,
+          "usd": 5.009
+        },
+        "descartes": []
+      }
+    },
+    "copilot": {
+      "rapido": {
+        "modelo": "Claude Haiku 5.5",
+        "precio": {
+          "entra": 0.1,
+          "sale": 0.5,
+          "umbral": "100K",
+          "encima": {
+            "entra": 0.5,
+            "sale": 2.5,
+            "umbral": "",
+            "encima": null
+          }
+        },
+        "coste": "muy barato",
+        "esfuerzo": "normal",
+        "citas": [
+          {
+            "url": "https://docs.github.com/en/copilot/reference/ai-models/model-comparison",
+            "cita": "Fast help with simple or repetitive tasks",
+            "llano": "GitHub lo pone entre los modelos de ayuda rápida, para tareas simples o repetidas.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+            "cita": "we recommend that you use the regular context window and regular reasoning by default, selecting the larger context window and higher reasoning for more complex tasks only.",
+            "llano": "GitHub aconseja el esfuerzo normal, y subirlo solo en tareas más complejas.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "Haiku 5.5",
+          "agente": "Claude Code",
+          "esfuerzo": "max",
+          "pct": 40.0,
+          "ic": 3.61,
+          "usd": 2.886
+        },
+        "descartes": [
+          {
+            "modelo": "GPT-6 Luna",
+            "motivo": "Acierta menos en Terminal-Bench: 15,2 % frente a 40,0 %."
+          }
+        ]
+      },
+      "diario": {
+        "modelo": "GPT-6.1 Terra",
+        "precio": {
+          "entra": 1.0,
+          "sale": 5.0,
+          "umbral": "272K",
+          "encima": {
+            "entra": 2.0,
+            "sale": 7.5,
+            "umbral": "",
+            "encima": null
+          }
+        },
+        "coste": "barato",
+        "esfuerzo": "normal",
+        "citas": [
+          {
+            "url": "https://docs.github.com/en/copilot/reference/ai-models/model-comparison",
+            "cita": "Balanced all-round choice for everyday agentic coding and terminal work.",
+            "llano": "Es equilibrado para programar cada día y trabajar en la terminal.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/reference/ai-models/model-comparison",
+            "cita": "If you're not sure which model to use, start with a general-purpose option",
+            "llano": "GitHub aconseja empezar por aquí si no se sabe cuál elegir.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+            "cita": "we recommend that you use the regular context window and regular reasoning by default, selecting the larger context window and higher reasoning for more complex tasks only.",
+            "llano": "GitHub aconseja el esfuerzo normal, y subirlo solo en tareas más complejas.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "GPT-6.1 Terra",
+          "agente": "Codex",
+          "esfuerzo": "max",
+          "pct": 53.33,
+          "ic": 3.09,
+          "usd": 2.65
+        },
+        "descartes": [
+          {
+            "modelo": "Claude Sonnet 5.6",
+            "motivo": "GitHub propone empezar por GPT-6.1 Terra."
+          }
+        ]
+      },
+      "dificil": {
+        "modelo": "Claude Opus 5.6",
+        "precio": {
+          "entra": 4.0,
+          "sale": 20.0,
+          "umbral": "",
+          "encima": null
+        },
+        "coste": "caro",
+        "esfuerzo": "high",
+        "citas": [
+          {
+            "url": "https://docs.github.com/en/copilot/reference/ai-models/model-comparison",
+            "cita": "Agentic coding, long-running tasks, and complex knowledge work",
+            "llano": "Es para programar en tareas largas y complejas.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+            "cita": "we recommend that you use the regular context window and regular reasoning by default, selecting the larger context window and higher reasoning for more complex tasks only.",
+            "llano": "GitHub aconseja el esfuerzo normal, y subirlo solo en tareas más complejas.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "Opus 5.6",
+          "agente": "Claude Code",
+          "esfuerzo": "max",
+          "pct": 70.3,
+          "ic": 2.34,
+          "usd": 11.271
+        },
+        "descartes": [
+          {
+            "modelo": "Claude Fable 5.2",
+            "motivo": "Acierta casi lo mismo en Terminal-Bench y cuesta el doble por token."
+          },
+          {
+            "modelo": "GPT-6.3 Astra",
+            "motivo": "Acierta casi lo mismo en Terminal-Bench y cuesta el doble por token."
+          }
+        ],
+        "mejor": {
+          "modelo": "Claude Sonnet 5.6",
+          "sale": 10.0,
+          "medida": {
+            "modelo": "Sonnet 5.6",
+            "agente": "Claude Code",
+            "esfuerzo": "max",
+            "pct": 69.39,
+            "ic": 2.66,
+            "usd": 5.064
+          }
+        },
+        "nota": {
+          "titulo": "Copilot Fusion elige por su cuenta",
+          "orden": null,
+          "cita": {
+            "url": "https://docs.github.com/en/copilot/concepts/models/copilot-fusion",
+            "cita": "An efficient model drafts a response, and a read-only judge reviews the draft. The judge either accepts the draft or escalates the work to a stronger model",
+            "llano": "Un modelo barato escribe un borrador y otro lo juzga. Si no vale, el trabajo pasa a uno más potente.",
+            "comprobado": "2027-01-02"
+          },
+          "medida": {
+            "modelo": "Copilot Fusion",
+            "agente": "GitHub Copilot",
+            "esfuerzo": "max",
+            "pct": 71.21,
+            "ic": 2.88,
+            "usd": 6.022
+          }
+        }
+      }
+    },
+    "antigravity": {
+      "rapido": {
+        "modelo": "Gemini Helium",
+        "precio": {
+          "entra": 1.5,
+          "sale": 7.5,
+          "umbral": "",
+          "encima": null
+        },
+        "coste": "barato",
+        "esfuerzo": "low",
+        "citas": [
+          {
+            "url": "https://antigravity.google/docs/models",
+            "cita": "Fast, everyday coding and maintenance tasks where you don’t need a separate planning phase",
+            "llano": "Es rápido, para programar y mantener código a diario sin una fase aparte de planificación.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://antigravity.google/docs/cli/commands/effort",
+            "cita": "faster responses and lighter reasoning, well suited for quick lookups, syntax checks, and straightforward edits.",
+            "llano": "Para consultas rápidas y cambios sencillos: contesta antes y piensa menos.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "Gemini Helium",
+          "agente": "Antigravity CLI",
+          "esfuerzo": "xhigh",
+          "pct": 60.61,
+          "ic": 3.39,
+          "usd": 2.249
+        },
+        "descartes": [
+          {
+            "modelo": "Gemini 4 Hydrogen",
+            "motivo": "Cuesta lo mismo y no acierta más en Terminal-Bench: 56,4 % frente a 60,6 %."
+          }
+        ]
+      },
+      "diario": {
+        "modelo": "Gemini Helium",
+        "precio": {
+          "entra": 1.5,
+          "sale": 7.5,
+          "umbral": "",
+          "encima": null
+        },
+        "coste": "barato",
+        "esfuerzo": "medium",
+        "citas": [
+          {
+            "url": "https://antigravity.google/docs/models",
+            "cita": "Fast, everyday coding and maintenance tasks where you don’t need a separate planning phase",
+            "llano": "Es rápido, para programar y mantener código a diario sin una fase aparte de planificación.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://antigravity.google/docs/cli/commands/effort",
+            "cita": "balanced speed and reasoning quality for everyday software engineering tasks.",
+            "llano": "Para el trabajo de programación de cada día.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "Gemini Helium",
+          "agente": "Antigravity CLI",
+          "esfuerzo": "xhigh",
+          "pct": 60.61,
+          "ic": 3.39,
+          "usd": 2.249
+        },
+        "descartes": [
+          {
+            "modelo": "Gemini 4 Hydrogen",
+            "motivo": "Cuesta lo mismo y no acierta más en Terminal-Bench: 56,4 % frente a 60,6 %."
+          }
+        ],
+        "nota": {
+          "titulo": "Orchestrator, uno planifica y otro ejecuta",
+          "orden": null,
+          "cita": {
+            "url": "https://antigravity.google/docs/models",
+            "cita": "Most day-to-day development, such as feature work, bug fixes, refactoring, and multi-file debugging",
+            "llano": "Google lo aconseja para casi todo el trabajo diario.",
+            "comprobado": "2027-01-02"
+          },
+          "medida": null
+        }
+      },
+      "dificil": {
+        "modelo": "Gemini 4 Neon",
+        "precio": {
+          "entra": 3.0,
+          "sale": 15.0,
+          "umbral": "",
+          "encima": null
+        },
+        "coste": "de coste medio",
+        "esfuerzo": "high",
+        "citas": [
+          {
+            "url": "https://antigravity.google/docs/models",
+            "cita": "Work where every intermediate step needs maximum reasoning depth on a single model",
+            "llano": "Es para el trabajo en el que cada paso pide razonar a fondo.",
+            "comprobado": "2027-01-02"
+          },
+          {
+            "url": "https://antigravity.google/docs/cli/commands/effort",
+            "cita": "deeper reasoning for complex architecture, subtle bug investigations, and multi-file refactoring.",
+            "llano": "Para arquitecturas complejas, fallos difíciles de ver y cambios en muchos ficheros.",
+            "comprobado": "2027-01-02"
+          }
+        ],
+        "medida": {
+          "modelo": "Gemini 4 Neon",
+          "agente": "Antigravity CLI",
+          "esfuerzo": "xhigh",
+          "pct": 61.21,
+          "ic": 2.85,
+          "usd": 5.825
+        },
+        "descartes": [
+          {
+            "modelo": "Gemini 4 Carbon",
+            "motivo": "Acierta casi lo mismo en Terminal-Bench y cuesta algo más por token."
+          }
+        ],
+        "mejor": {
+          "modelo": "Gemini Helium",
+          "sale": 7.5,
+          "medida": {
+            "modelo": "Gemini Helium",
+            "agente": "Antigravity CLI",
+            "esfuerzo": "xhigh",
+            "pct": 60.61,
+            "ic": 3.39,
+            "usd": 2.249
+          }
+        }
+      }
+    }
+  },
+  "pasarse": [
+    {
+      "modelo": "Claude Sonnet 5.6",
+      "sale": 10.0,
+      "medida": {
+        "modelo": "Sonnet 5.6",
+        "agente": "Claude Code",
+        "esfuerzo": "max",
+        "pct": 69.39,
+        "ic": 2.66,
+        "usd": 5.064
+      }
+    },
+    {
+      "modelo": "Claude Fable 5.2",
+      "sale": 40.0,
+      "medida": {
+        "modelo": "Fable 5.2",
+        "agente": "Claude Code",
+        "esfuerzo": "max",
+        "pct": 65.76,
+        "ic": 2.85,
+        "usd": 49.978
+      }
+    }
+  ],
+  "quedarse": [
+    {
+      "modelo": "GPT-6.2 Sol",
+      "sale": 10.0,
+      "medida": {
+        "modelo": "GPT-6.2 Sol",
+        "agente": "Codex",
+        "esfuerzo": "max",
+        "pct": 61.52,
+        "ic": 2.75,
+        "usd": 1.058
+      }
+    },
+    {
+      "modelo": "GPT-6.1 Terra",
+      "sale": 5.0,
+      "medida": {
+        "modelo": "GPT-6.1 Terra",
+        "agente": "Codex",
+        "esfuerzo": "max",
+        "pct": 53.33,
+        "ic": 3.09,
+        "usd": 2.65
+      }
+    }
+  ],
+  "esfuerzos": [
+    {
+      "nivel": "Bajo",
+      "pedir": "low",
+      "cuando": "Preguntas rápidas, cambios de nombre, un primer boceto.",
+      "citas": []
+    },
+    {
+      "nivel": "Medio",
+      "pedir": "medium",
+      "cuando": "El trabajo normal: añadir algo a un código que ya existe.",
+      "citas": []
+    },
+    {
+      "nivel": "Alto",
+      "pedir": "high",
+      "cuando": "Cuando un fallo sale caro o hay casos raros: arreglar, refactorizar, revisar.",
+      "citas": []
+    },
+    {
+      "nivel": "Máximo",
+      "pedir": "max",
+      "cuando": "Casi nunca.",
+      "citas": [
+        {
+          "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+          "cita": "`max` may show diminishing returns and is prone to overthinking, so test before adopting it broadly",
+          "llano": "El máximo puede rendir cada vez menos y pensar de más. Conviene probarlo antes de usarlo en todo.",
+          "comprobado": "2027-01-02"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/models",
+          "cita": "Most tasks do not need Max or Ultra.",
+          "llano": "La mayoría de las tareas no necesitan el máximo.",
+          "comprobado": "2027-01-02"
+        }
+      ]
+    }
+  ],
+  "subir_esfuerzo": [
+    {
+      "modelo": "GPT-6 Astra",
+      "agente": "Codex",
+      "esfuerzo": "high",
+      "pct": 60.0,
+      "ic": 2.79,
+      "usd": 6.877
+    },
+    {
+      "modelo": "GPT-6 Astra",
+      "agente": "Codex",
+      "esfuerzo": "max",
+      "pct": 60.3,
+      "ic": 2.82,
+      "usd": 9.901
+    }
+  ],
+  "pedir_esfuerzo": {
+    "claude": {
+      "orden": "/effort medium",
+      "si_no": "Medio, en los modelos actuales",
+      "citas": [
+        {
+          "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+          "cita": "When you set low, medium, high, or xhigh with `/effort` or `/model` in an interactive session on your machine, you choose how long it lasts by how you confirm it",
+          "llano": "El nivel se pone con `/effort` o con `/model`.",
+          "comprobado": "2027-01-02"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+          "cita": "`medium`: Fable 5.2, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5",
+          "llano": "Los modelos actuales de Anthropic vienen en medio.",
+          "comprobado": "2027-01-02"
+        }
+      ]
+    },
+    "codex": {
+      "orden": "/model",
+      "como": "y ahí se elige el nivel",
+      "si_no": "El que traiga el programa",
+      "citas": [
+        {
+          "url": "https://learn.chatgpt.com/docs/models",
+          "cita": "In an interactive CLI session, use `/model` to switch models or adjust reasoning effort.",
+          "llano": "Con `/model` se cambia el modelo y también el esfuerzo.",
+          "comprobado": "2027-01-02"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/models",
+          "cita": "For GPT-6.2 Sol, start with the effort your client selects and adjust it based on the task.",
+          "llano": "Conviene empezar con el que trae el programa y ajustarlo según la tarea.",
+          "comprobado": "2027-01-02"
+        }
+      ]
+    },
+    "copilot": {
+      "como": "Al elegir el modelo",
+      "si_no": "El normal",
+      "citas": [
+        {
+          "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+          "cita": "When you select a supported model, you can choose which reasoning level you want to use.",
+          "llano": "El nivel se elige al escoger el modelo.",
+          "comprobado": "2027-01-02"
+        },
+        {
+          "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+          "cita": "we recommend that you use the regular context window and regular reasoning by default, selecting the larger context window and higher reasoning for more complex tasks only.",
+          "llano": "GitHub aconseja el esfuerzo normal, y subirlo solo en tareas más complejas.",
+          "comprobado": "2027-01-02"
+        }
+      ]
+    },
+    "antigravity": {
+      "orden": "/effort medium",
+      "si_no": "Medio; en Gemini Neon y Helium, alto",
+      "citas": [
+        {
+          "url": "https://antigravity.google/docs/cli/commands/effort",
+          "cita": "controls how much thinking and reasoning effort your currently selected model applies to each turn in the Antigravity CLI.",
+          "llano": "La orden `/effort` cambia el nivel del modelo activo.",
+          "comprobado": "2027-01-02"
+        },
+        {
+          "url": "https://antigravity.google/docs/models",
+          "cita": "Most adjustable Gemini models offer `Low`, `Medium` (default), and `High` thinking levels.",
+          "llano": "Casi todos los modelos Gemini vienen en medio.",
+          "comprobado": "2027-01-02"
+        },
+        {
+          "url": "https://antigravity.google/docs/models",
+          "cita": "Gemini Neon and Gemini Helium (both defaulting to `High`), along with Gemini Hydrogen, add a fourth level labeled `Extra`",
+          "llano": "Gemini Neon y Gemini Helium vienen en alto.",
+          "comprobado": "2027-01-02"
+        }
+      ]
+    }
+  },
+  "todos": [
+    {
+      "modelo": "Claude Opus 5.6",
+      "donde": [
+        "claude",
+        "copilot"
+      ],
+      "entra": 4.0,
+      "sale": 20.0,
+      "resuelve": 70.3,
+      "margen": 2.34,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "Claude Sonnet 5.6",
+      "donde": [
+        "claude",
+        "copilot"
+      ],
+      "entra": 2.0,
+      "sale": 10.0,
+      "resuelve": 69.39,
+      "margen": 2.66,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "GPT-6.3 Astra",
+      "donde": [
+        "codex",
+        "copilot"
+      ],
+      "entra": 8.0,
+      "sale": 40.0,
+      "resuelve": 68.18,
+      "margen": 2.1,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "Claude Fable 5.2",
+      "donde": [
+        "claude",
+        "copilot"
+      ],
+      "entra": 8.0,
+      "sale": 40.0,
+      "resuelve": 65.76,
+      "margen": 2.85,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "Claude Opus 5.5",
+      "donde": [
+        "claude",
+        "copilot",
+        "antigravity"
+      ],
+      "entra": 4.0,
+      "sale": 20.0,
+      "resuelve": 65.76,
+      "margen": 3.11,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "Gemini 4 Carbon",
+      "donde": [
+        "copilot",
+        "antigravity"
+      ],
+      "entra": 4.0,
+      "sale": 20.0,
+      "resuelve": 64.55,
+      "margen": 3.23,
+      "agente": "Antigravity CLI"
+    },
+    {
+      "modelo": "Claude Sonnet 5.5",
+      "donde": [
+        "claude",
+        "copilot",
+        "antigravity"
+      ],
+      "entra": 2.0,
+      "sale": 10.0,
+      "resuelve": 63.94,
+      "margen": 3.0,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "GPT-6.2 Astra",
+      "donde": [
+        "codex",
+        "copilot"
+      ],
+      "entra": 8.0,
+      "sale": 40.0,
+      "resuelve": 62.12,
+      "margen": 2.3,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "GPT-6.2 Sol",
+      "donde": [
+        "codex",
+        "copilot"
+      ],
+      "entra": 2.0,
+      "sale": 10.0,
+      "resuelve": 61.52,
+      "margen": 2.75,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "Gemini 4 Neon",
+      "donde": [
+        "copilot",
+        "antigravity"
+      ],
+      "entra": 3.0,
+      "sale": 15.0,
+      "resuelve": 61.21,
+      "margen": 2.85,
+      "agente": "Antigravity CLI"
+    },
+    {
+      "modelo": "GPT-6.1 Sol",
+      "donde": [
+        "codex",
+        "copilot"
+      ],
+      "entra": 2.0,
+      "sale": 10.0,
+      "resuelve": 60.91,
+      "margen": 2.97,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "Gemini Helium",
+      "donde": [
+        "copilot",
+        "antigravity"
+      ],
+      "entra": 1.5,
+      "sale": 7.5,
+      "resuelve": 60.61,
+      "margen": 3.39,
+      "agente": "Antigravity CLI"
+    },
+    {
+      "modelo": "GPT-6 Astra",
+      "donde": [
+        "codex",
+        "copilot"
+      ],
+      "entra": 10.0,
+      "sale": 50.0,
+      "resuelve": 60.3,
+      "margen": 2.82,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "Claude Fable 5.1",
+      "donde": [
+        "claude",
+        "copilot"
+      ],
+      "entra": 10.0,
+      "sale": 50.0,
+      "resuelve": 57.27,
+      "margen": 3.83,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "Gemini 4 Hydrogen",
+      "donde": [
+        "copilot",
+        "antigravity"
+      ],
+      "entra": 1.5,
+      "sale": 7.5,
+      "resuelve": 56.36,
+      "margen": 2.97,
+      "agente": "Antigravity CLI"
+    },
+    {
+      "modelo": "Gemini 4 Argon",
+      "donde": [
+        "antigravity"
+      ],
+      "entra": null,
+      "sale": null,
+      "resuelve": 55.45,
+      "margen": 2.85,
+      "agente": "Antigravity CLI"
+    },
+    {
+      "modelo": "GPT-6.1 Terra",
+      "donde": [
+        "codex",
+        "copilot"
+      ],
+      "entra": 1.0,
+      "sale": 5.0,
+      "resuelve": 53.33,
+      "margen": 3.09,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "Claude Opus 5",
+      "donde": [
+        "claude"
+      ],
+      "entra": null,
+      "sale": null,
+      "resuelve": 52.12,
+      "margen": 3.39,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "GPT-6 Sol",
+      "donde": [
+        "copilot"
+      ],
+      "entra": 2.0,
+      "sale": 10.0,
+      "resuelve": 50.3,
+      "margen": 3.23,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "Claude Fable 5",
+      "donde": [
+        "claude"
+      ],
+      "entra": null,
+      "sale": null,
+      "resuelve": 44.85,
+      "margen": 3.83,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "Claude Haiku 5.5",
+      "donde": [
+        "claude",
+        "copilot"
+      ],
+      "entra": 0.1,
+      "sale": 0.5,
+      "resuelve": 40.0,
+      "margen": 3.61,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "GPT-5.6 Sol",
+      "donde": [
+        "copilot"
+      ],
+      "entra": 4.0,
+      "sale": 20.0,
+      "resuelve": 38.48,
+      "margen": 3.83,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "Claude Opus 4.8",
+      "donde": [
+        "claude"
+      ],
+      "entra": 5.0,
+      "sale": 25.0,
+      "resuelve": 23.64,
+      "margen": 3.59,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "Gemini 3.8 Flash",
+      "donde": [
+        "antigravity"
+      ],
+      "entra": null,
+      "sale": null,
+      "resuelve": 18.18,
+      "margen": 3.36,
+      "agente": "mini-SWE-agent"
+    },
+    {
+      "modelo": "GPT-5.6 Luna",
+      "donde": [
+        "copilot"
+      ],
+      "entra": 0.2,
+      "sale": 1.2,
+      "resuelve": 17.58,
+      "margen": 2.91,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "GPT-6 Luna",
+      "donde": [
+        "codex",
+        "copilot"
+      ],
+      "entra": 0.1,
+      "sale": 0.5,
+      "resuelve": 15.15,
+      "margen": 2.66,
+      "agente": "Codex"
+    },
+    {
+      "modelo": "Gemini 3.7 Flash",
+      "donde": [
+        "antigravity"
+      ],
+      "entra": null,
+      "sale": null,
+      "resuelve": 12.42,
+      "margen": 2.52,
+      "agente": "mini-SWE-agent"
+    },
+    {
+      "modelo": "Claude Sonnet 5",
+      "donde": [
+        "claude",
+        "copilot"
+      ],
+      "entra": 2.0,
+      "sale": 10.0,
+      "resuelve": 12.12,
+      "margen": 3.0,
+      "agente": "Claude Code"
+    },
+    {
+      "modelo": "Gemini 3.1 Pro",
+      "donde": [
+        "antigravity"
+      ],
+      "entra": null,
+      "sale": null,
+      "resuelve": 2.73,
+      "margen": 1.68,
+      "agente": "Antigravity CLI"
+    },
+    {
+      "modelo": "Claude Opus 4.6",
+      "donde": [
+        "claude"
+      ],
+      "entra": null,
+      "sale": null,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    },
+    {
+      "modelo": "Claude Opus 4.7",
+      "donde": [
+        "claude"
+      ],
+      "entra": null,
+      "sale": null,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    },
+    {
+      "modelo": "Claude Sonnet 4.6",
+      "donde": [
+        "claude"
+      ],
+      "entra": 3.0,
+      "sale": 15.0,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    },
+    {
+      "modelo": "GPT-5.3-Codex",
+      "donde": [
+        "copilot"
+      ],
+      "entra": 1.75,
+      "sale": 14.0,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    },
+    {
+      "modelo": "Gemini 3.6 Flash",
+      "donde": [
+        "antigravity"
+      ],
+      "entra": null,
+      "sale": null,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    },
+    {
+      "modelo": "Grok 4.5",
+      "donde": [
+        "copilot"
+      ],
+      "entra": 2.0,
+      "sale": 6.0,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    },
+    {
+      "modelo": "Grok 4.7",
+      "donde": [
+        "copilot"
+      ],
+      "entra": 2.0,
+      "sale": 6.0,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    },
+    {
+      "modelo": "Kimi K3.1 Pro",
+      "donde": [
+        "copilot"
+      ],
+      "entra": 2.0,
+      "sale": 10.0,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    },
+    {
+      "modelo": "MAI Code 2",
+      "donde": [
+        "copilot"
+      ],
+      "entra": 0.5,
+      "sale": 2.5,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    },
+    {
+      "modelo": "MAI Code 2 Flash",
+      "donde": [
+        "copilot"
+      ],
+      "entra": 0.05,
+      "sale": 0.25,
+      "resuelve": null,
+      "margen": null,
+      "agente": null
+    }
+  ]
+}

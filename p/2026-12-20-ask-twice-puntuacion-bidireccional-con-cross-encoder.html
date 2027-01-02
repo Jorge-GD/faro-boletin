@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ask Twice: puntuación bidireccional con cross-encoder para evaluar fidelidad de respuestas citadas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a1a5b4e53081" data-version="3" data-id="a1a5b4e53081" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 36 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Ask Twice: puntuación bidireccional con cross-encoder para evaluar fidelidad de respuestas citadas</h1>
+      <p class="titulo-original" lang="en">Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation</p>
+      <p class="en-treinta">Evaluar si una afirmación generada por un LLM está fielmente respaldada por su fuente citada sigue siendo un problema abierto. Los enfoques existentes — solapamiento de texto, similitud de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> o entailment basado en NLI — cada uno captura solo una parte de lo que requiere una atribución fiel. Este artículo propone que la fidelidad tiene dos componentes necesarios: <strong>relevancia</strong> (¿trata la fuente el tema de la afirmación?) y <strong>cobertura</strong> (¿se limita la afirmación a lo que la fuente respalda?). Los autores introducen un método de puntuación bidireccional con cross-encoder que puntúa un par (afirmación, referencia) en ambas direcciones y combina las dos puntuaciones con un único peso aprendido. Evaluado sobre datasets out-of-distribution de AttributionBench, el enfoque mejora sustancialmente los modelos basados en NLI (hasta +17.6 puntos F1) y obtiene resultados competitivos frente a métodos basados en LLM, utilizando tan solo 22.7M de parámetros.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.29410v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="a1a5b4e53081" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a1a5b4e53081" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a1a5b4e53081" data-titulo="Ask Twice: puntuación bidireccional con cross-encoder para evaluar fidelidad de respuestas citadas" data-version="3" data-receta="en-es-69ba2b50" data-slug="2026-12-20-ask-twice-puntuacion-bidireccional-con-cross-encoder">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cuando un sistema de QA basado en LLM genera una respuesta con evidencia citada, alguien debe verificar que cada afirmación esté realmente respaldada por la fuente que referencia. Este no es un problema resuelto. Las herramientas de evaluación actuales presentan deficiencias diferenciadas:</p>
+<ul class="lista">
+<li><strong>Métricas de solapamiento de texto</strong> (ROUGE, BLEU) miden el comparticion superficial de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. Una afirmación puede estar plenamente respaldada sin compartir palabras específicas, y estas métricas no pueden detectar hechos alucinados.</li>
+<li><strong>Métricas de similitud de embeddings</strong> (BERTScore, BLEURT) capturan la relación semántica pero confunden "una idea similar" con "una afirmación respaldada": no miden el respaldo direccional.</li>
+<li><strong>Modelos de entailment basados en NLI</strong> (SummaC, AlignScore, AutoAIS) tratan la fidelidad como una función de entailment unidireccional. Los autores muestran que estos modelos capturan la cobertura pero omiten sistemáticamente la relevancia cuando se usan en una sola dirección.</li>
+<li><strong>LLMs grandes ajustados con <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button></strong> (Flan-T5, GPT-3.5) obtienen los mejores resultados en benchmarks in-domain como AttributionBench, pero tienen dificultades con datos out-of-distribution, lo que los hace inflexibles ante nuevos dominios.</li>
+</ul>
+<p>Ningún enfoque existente captura simultáneamente ambas dimensiones de la atribución fiel de manera ligera y agnóstica al dominio.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La idea central es que los modelos cross-encoder — que atienden conjuntamente sobre las entradas de afirmación y referencia con un codificamiento posicional sensible al orden — producen puntuaciones diferentes cuando las entradas se intercambian. Los autores muestran que estas dos puntuaciones capturan dimensiones complementarias de la fidelidad:</p>
+<ul class="lista">
+<li><strong>Dirección directa</strong> (afirmación → referencia): mide si la referencia aborda el tema de la afirmación (<strong>relevancia</strong>).</li>
+<li><strong>Dirección inversa</strong> (referencia → afirmación): mide si la afirmación se limita a lo que la referencia respalda (<strong>cobertura</strong>).</li>
+</ul>
+<p>La <strong>puntuación bidireccional</strong> combina ambas puntuaciones direccionales utilizando un único peso aprendido α. Se trata de una técnica con cero parámetros adicionales sobre cualquier cross-encoder existente: simplemente se puntúa el par en ambas direcciones y se combinan los resultados.</p>
+<p>El modelo base utilizado es <strong>ms-marco-MiniLM-L6-v2</strong> (22.7M de parámetros), un cross-encoder entrenado para re-ranking de pasajes en MS-MARCO. En el momento de la inferencia, cada referencia se divide en oraciones, cada par (afirmación, oración) se puntúa en ambas direcciones, y se toma la puntuación máxima entre las oraciones — una estrategia de máximo sobre oraciones que localiza la evidencia más relevante.</p>
+<p>El fine-tuning utiliza tasas de aprendizaje discriminativas (backbone: 2e-6, head: 5e-4) y preserva la cabeza de clasificación de MS-MARCO para la generalización OOD.</p>
+<p>Los autores también probaron si las salidas softmax adicionales de los modelos NLI (contradicción, neutral) aportan señal útil más allá del entailment. No encontraron que ninguna combinación multiseñal mejorara respecto a la puntuación bidireccional basada solo en entailment, porque la normalización softmax restringe las tres probabilidades de clase a sumar uno, haciendo que contradicción y neutral queden linealmente determinadas por el entailment.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Qué se midió:</strong> Macro-F1 sobre los conjuntos de test out-of-distribution de AttributionBench, combinando BEGIN (grounding en diálogo), AttrScore-GenSearch (búsqueda web) y HAGRID (QA con grounding en conocimiento). Los umbrales se ajustaron sobre el conjunto de desarrollo combinado a partir de datos in-domain.</p>
+<p><strong>Resultados clave:</strong></p>
+<ul class="lista">
+<li>El cross-encoder ajustado solo en dirección directa (22.7M de parámetros) alcanzó <strong>81.9 F1</strong>, superando a todas las baselines tradicionales: TF-IDF Cosine (76), ROUGE-2 (73.9), BERTScore F1 (68.2), ROUGE-L (66.5), ROUGE-1 (64.9), BLEU (55) y variantes <button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button> de NLI DeBERTa (59.6–61.1).</li>
+<li>De los 19 modelos cross-encoder probados en modo zero-shot (de 4.4M a 355M de parámetros, 7 familias de arquitectura, 6 objetivos de entrenamiento), todos los modelos que mostraron cambios significativos mejoraron en modo bidireccional.</li>
+<li>Los 8 modelos NLI/MNLI mejoraron sustancialmente, con deltas que oscilaron entre <strong>+13.3 y +17.6 puntos F1</strong> (p. ej., MNLI RoBERTa-Large: 60.8 directo → 78.4 bidireccional, delta +17.6, p &lt; 0.001).</li>
+<li>El modelo FactCheck (MiniCheck, 304M) mejoró en <strong>+9.2 F1</strong> (65.5 → 74.7, p &lt; 0.001).</li>
+<li>Los modelos ya fuertes en relevancia (p. ej., MS-MARCO MiniLM-L12, STS-B RoBERTa) mostraron ganancias modestas o no significativas de la puntuación bidireccional.</li>
+</ul>
+<p><strong>Lo que los autores no probaron ni reconocieron:</strong></p>
+<ul class="lista">
+<li>El estudio se limita a la tarea de fidelidad y puede no ser aplicable a tareas conceptualmente similares como la detección de <button type="button" class="glosario-termino" data-termino="hallucination" aria-expanded="false">alucinaciones</button>.</li>
+<li>El enfoque no está diseñado para detectar errores generales o sesgos en grandes modelos de lenguaje.</li>
+<li>Los autores sugieren que el rendimiento OOD de los LLMs podría mejorar añadiendo relevancia y cobertura como instrucciones explícitas, pero dejan esto para trabajo futuro.</li>
+<li>Señalan que el enfoque podría mejorar modelos similares en otras tareas como el grounding de hechos, pero se centraron solo en fidelidad para este estudio.</li>
+<li>Los autores afirman que por qué los juicios humanos de fidelidad se alinean mejor con evaluadores LLM que con modelos de entailment léxico "nunca se ha explicado completamente."</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si estás construyendo o evaluando un sistema de QA basado en LLM que proporciona evidencia citada, este trabajo ofrece un método ligero y agnóstico al dominio para evaluar si las afirmaciones generadas están fielmente respaldadas por sus fuentes. La técnica de puntuación bidireccional puede aplicarse sobre modelos cross-encoder existentes sin añadir parámetros — simplemente se puntúa cada par (afirmación, referencia) en ambas direcciones y se combina con un peso aprendido.</p>
+<p>El enfoque es especialmente relevante si tu sistema opera a través de dominios, ya que los autores demuestran que los evaluadores LLM ajustados con fine-tuning se degradan con datos out-of-distribution mientras que este método generaliza. El hallazgo de que los modelos basados en NLI omiten sistemáticamente la relevancia en la puntuación unidireccional también puede orientar el diseño o selección de pipelines de evaluación para la calidad de la atribución.</p>
+<p>Los autores sugieren que este insight podría mejorar eventualmente cómo los propios LLMs manejan la evaluación de fidelidad, aunque esto sigue sin probarse.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-04-rlvr-mejora-que-los-agentes-ganen-mas-pero-no-necesa.html">RLVR mejora que los agentes ganen más, pero no necesariamente que razonen de forma más fiable</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-30-filemem-memoria-de-archivos-personales-con-nivel-de.html">FileMem: memoria de archivos personales con nivel de detalle adaptativo</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-14-r3trace-razonamiento-de-contexto-largo-inspeccionabl.html">R3Trace: Razonamiento de contexto largo inspeccionable con atribución de evidencia</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-fabrica-de-conocimiento-como-mantener-actualizada-la.html"><span>Anterior, edición del 20 de diciembre</span><b>Fábrica de conocimiento: cómo mantener actualizada la base de saber de los agentes</b></a>
+      <a class="siguiente" href="2026-12-20-evolucion-de-habilidades-con-conciencia-de-historial.html"><span>Siguiente, edición del 20 de diciembre</span><b>Evolución de habilidades con conciencia de historial y alcance restringido para agentes de código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

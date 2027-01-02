@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>vLLM explota la dispersión de activaciones en Amazon Ergo para acelerar decodificación un 16 %. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 23 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-23" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="eebe4b20d4ca" data-version="1" data-id="eebe4b20d4ca" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="puerta" aria-hidden="true"></span><a href="../biblioteca.html?tema=open-source-y-local">Modelos abiertos</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 23 de diciembre de 2026</span><span>Pieza 47 de 50</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">vLLM explota la dispersión de activaciones en Amazon Ergo para acelerar decodificación un 16 %</h1>
+      <p class="titulo-original" lang="en">Exploiting Activation Sparsity in Amazon Ergo</p>
+      <p class="en-treinta">El uso de ReLU² (ReLU al cuadrado) en Amazon Ergo produce ceros exactos en la mayoría de las entradas de la matriz de proyección descendente de cada experto enrutado. Con un tamaño de batch de 16, entre el 84 y el 97 % de esas entradas son cero, lo que permite que kernels personalizados de vLLM en Blackwell y Hopper omitan la carga de las filas de pesos correspondientes sin necesidad de pruning ni <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button>. En el benchmark AgentX con 4–32 sesiones concurrentes de coding-agent sobre B200, la velocidad de decode mejoró un 7–10 % por usuario. Con prompts aleatorios se midió hasta un 16 % más de velocidad en decode. El beneficio se reduce a medida que más <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> llegan al mismo experto; para pasos de decode grandes, la ruta densa sigue siendo más rápida.</p>
+      <div class="acciones">
+  <a class="boton" href="https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity">Original en vllm.ai</a>
+  <button type="button" class="boton" data-fav="eebe4b20d4ca" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="eebe4b20d4ca" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="eebe4b20d4ca" data-titulo="vLLM explota la dispersión de activaciones en Amazon Ergo para acelerar decodificación un 16%" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-23-vllm-explota-la-dispersion-de-activaciones-en-amazon">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Diez cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un ingeniero que sirve Amazon Ergo — un modelo mixture-of-experts de 1,1 billones de parámetros que enruta cada token a 8 de 256 expertos enrutados más 1 experto compartido — sabe que durante el decode la GPU dedica gran parte de su tiempo a traer pesos desde la memoria. La función de activación de Ergo, ReLU², convierte todo valor negativo en cero. Esto significa que la mayoría de las entradas de la matriz de proyección descendente de cada experto (GEMM2) son exactamente cero. Un kernel denso carga igualmente todas las filas de la matriz de pesos, incluso cuando cada token enrutado a ese experto las multiplicará por cero. El ingeniero quiere omitir esas cargas de memoria inútiles sin reentrenar ni aplicar pruning al modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Medición de esparsidad.</strong> Los autores ejecutaron vLLM (TP8/EP8) sobre prompts de GSM8K y capturaron cada ruta a lo largo de 32 pasos de decode con tamaños de batch de 1 a 128. Con un tamaño de batch de 16, entre el 84 y el 97 % de las entradas de GEMM2 hacia los expertos enrutados son exactamente cero, siendo las capas más tempranas las más dispersas. Estas cifras varían como máximo seis puntos porcentuales entre distintos prompts o pasos de decode posteriores.</p>
+<p><strong>Lógica de salto de filas.</strong> Para un único token, cada entrada cero permite al kernel omitir la fila correspondiente de la matriz de pesos. Cuando varios tokens llegan al mismo experto, una fila solo puede omitirse si su canal es cero para todos los tokens. Con un tamaño de batch de 16, los expertos enrutados pueden omitir entre el 76 y el 97 % de sus filas de pesos según la capa. Incluso con un tamaño de batch de 128, cada experto enrutado recibe en promedio solo cuatro tokens, de modo que sigue siendo posible un salto sustancial. El experto compartido, que recibe todos los tokens, se deja denso.</p>
+<p><strong>Diseño del kernel.</strong> Tanto los kernels de Hopper como de Blackwell utilizan un enfoque de GEMM con gathering: empaquetan los canales activos de la matriz de activación y reúnen las filas coincidentes de la matriz de pesos, acortando la dimensión de reducción sin alterar el producto.</p>
+<ul class="lista">
+<li><strong>Hopper:</strong> Un kernel de preparación aparte construye una lista de canales activos por experto. El kernel de GEMM reúne las filas listadas en memoria compartida, convierte cada peso de 4 bits a BF16 en registros, aplica su escala de grupo original y emite la instrucción MMA de tensor-core. Las filas del mismo grupo MXFP4 se empaquetan por pares; una fila sobrante se duplica con su activación puesta a cero.</li>
+<li><strong>Blackwell:</strong> En el momento de la carga del modelo, los pesos se convierten de MXFP4 a FP8 (E4M3) y se reescalan de modo que cada canal de salida tenga una única escala compartida entre todos los canales de entrada. Esto permite al kernel reunir cualquier 32 filas y empaquetarlas en un solo bloque. La conversión es sin pérdidas en 61 de 63 capas; en las otras dos, solo una pequeña fracción de los pesos requirió redondeo. No se observó ninguna diferencia de precisión estadísticamente significativa entre las rutas dispersa y densa.</li>
+</ul>
+<p>En Blackwell, el kernel disperso de 8 bits supera al kernel disperso de 4 bits en todos los tamaños de batch. Con un tamaño de batch de 16, el kernel de 8 bits lee 82 MB por paso frente a 45 MB del kernel de 4 bits, pero finaliza en 18,7 µs en lugar de 25 µs. Las filas del kernel de 4 bits abarcan casi todos los grupos de escala MXFP4, lo que le obliga a procesar casi tantas filas como el kernel denso, con los tensor cores ocupados solo alrededor del 2 % del tiempo.</p>
+<p><strong>Punto de cruce.</strong> Por defecto, el sistema vuelve a la ruta densa por encima de 64 tokens por paso. Con 1 024 tokens de entrada aleatorios y 1 024 tokens de salida por solicitud, la ruta densa tomó la delantera entre 96 y 128 solicitudes concurrentes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Qué se midió y sobre qué.</strong></p>
+<ul class="lista">
+<li>La esparsidad se midió sobre prompts de GSM8K con vLLM (TP8/EP8) a lo largo de 32 pasos de decode con tamaños de batch de 1 a 128.</li>
+<li>Los resultados de extremo a extremo utilizaron el benchmark AgentX de SemiAnalysis sobre dos nodos de 8×B200 (uno para prefill, otro para decode). Con 4–32 sesiones concurrentes de coding-agent, el decode se aceleró un 7–10 % por usuario con un rendimiento total similar. Con 16 sesiones, la velocidad de decode subió de 295 a 325 tokens por segundo por usuario.</li>
+<li>Con prompts aleatorios se midió hasta un 16 % más de velocidad en decode.</li>
+<li>Los microbenchmarks reprodujeron 32 pasos de decode capturados en la capa 8 con caché L2 fría. En H200, la etapa GEMM2 dispersa es entre 1,7 y 2,1× más rápida que la ruta Humming W4A8 por defecto de vLLM y entre 2,1 y 2,9× más rápida que Marlin W4A16. En B300, todo el pipeline <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> fusionado mostró una aceleración de 1,24 a 1,30× frente a TRT-LLM.</li>
+</ul>
+<p><strong>Lo que los autores dicen que no probaron o lo que sigue siendo incierto.</strong></p>
+<ul class="lista">
+<li>El beneficio depende de la carga de trabajo. A medida que más tokens llegan al mismo experto, menos pesos se pueden omitir. Para pasos de decode grandes, la ruta densa sigue siendo más rápida.</li>
+<li>La ruta dispersa está desactivada por defecto en la implementación de vLLM propuesta.</li>
+<li>En GB200, ejecutar GEMM2 disperso fuera del runner MoE fusionado de TRT-LLM en FlashInfer hizo que el decode fuera un 10–13 % más lento de extremo a extremo que la ruta densa por defecto de vLLM, porque los lanzamientos adicionales de kernels costaron más tiempo del que ahorró GEMM2.</li>
+<li>Los autores esperan poco beneficio de velocidad de FP8 en Hopper, dado que GEMM2 está limitado por memoria y cambiar el formato de activación seguiría requiriendo cargar los mismos pesos de 4 bits.</li>
+<li>En H200, el kernel disperso alcanza como máximo alrededor de un tercio de su límite de ancho de banda de memoria, mientras que el denso alcanza casi dos tercios.</li>
+<li>Las primeras señales sugieren que un enfoque similar podría acelerar Mistral 5, pero esto no se ha confirmado.</li>
+<li>Trabajos relacionados están llevando la esparsidad de activación a ROCm a través de vLLM y amd-kernels.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si sirves Amazon Ergo o un modelo MoE similar que use ReLU², los ceros exactos que produce pueden ofrecer una vía hacia un decode más rápido sin reentrenamiento. El enfoque funciona mejor con tamaños de batch de decode moderados donde la carga de pesos domina. Para pasos de decode grandes, la ruta densa podría seguir siendo la mejor opción. Se necesitan kernels personalizados que omitan filas individuales de pesos gestionando las escalas de MXFP4 para materializar las ganancias. La ruta dispersa experimental está desactivada por defecto, y el punto de cruce donde la ejecución densa resulta ventajosa depende de la distribución de tokens entre expertos de tu carga de trabajo.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-el-modelo-ergo-de-amazon-es-abierto-pero-nadie-lo-ej.html">El modelo Ergo de Amazon es abierto, pero nadie lo ejecuta de forma económica</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-27-amazon-ergo-gana-a-opus-en-deepswe-pero-queda-penult.html">Amazon Ergo gana a Opus en DeepSWE pero queda penúltimo en el benchmark propio de Surge</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-sirviendo-deepseek-v4-1-flash-en-atlas-950-superpod.html">Sirviendo DeepSeek-V4.1-Flash en Atlas 950 SuperPoD con vLLM Ascend: benchmarks de decodificación</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-29-magi-2-en-vllm-omni-soporte-inmediato-para-el-mayor.html">MAGI-2 en vLLM-Omni: soporte inmediato para el mayor modelo MoE de difusión abierto</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-23-summary-of-metr-s-review-of-evidence-regarding-amazo.html"><span>Anterior, edición del 23 de diciembre</span><b>Summary of METR&#x27;s review of evidence regarding Amazon Ergo</b></a>
+      <a class="siguiente" href="2026-12-23-tu-aplicacion-es-tan-buena-como-sus-evals.html"><span>Siguiente, edición del 23 de diciembre</span><b>Tu aplicación es tan buena como sus evals</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

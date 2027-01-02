@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnóstico y reparación automática de tests fallidos en CI en producción. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 10 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-10" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="583e9bd24e7e" data-version="1" data-id="583e9bd24e7e" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 10 de diciembre de 2026</span><span>Pieza 9 de 30</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Diagnóstico y reparación automática de tests fallidos en CI en producción</h1>
+      <p class="titulo-original" lang="en">Automated Diagnosis and Repair of Failing Tests in Continuous Integration: A Production System</p>
+      <p class="en-treinta">Un sistema en Eon utiliza un agente de diagnóstico basado en LLM y un agente de codificación comercial para reparar automáticamente pruebas end-to-end fallidas en CI de producción. Una regla estadística comprueba si cada corrección fusionada funcionó realmente, exigiendo suficientes pruebas posteriores superadas. Los ingenieros fusionaron 186 de 280 pull requests, abordando 220 fallos distintos. La regla confirmó 154 correcciones, y el error original reapareció solo en el 3,0 % de las correcciones cuya prueba se ejecutó al menos 100 veces más.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.14604v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="583e9bd24e7e" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="583e9bd24e7e" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="583e9bd24e7e" data-titulo="Diagnóstico y reparación automática de tests fallidos en CI en producción" data-version="1" data-receta="en-es-3923a684" data-slug="2026-12-10-diagnostico-y-reparacion-automatica-de-tests-fallido">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Nueve cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Las pruebas end-to-end ejecutan un producto desplegado contra servicios reales. Un fallo puede provenir del producto, de la prueba, de la infraestructura de pruebas o de un servicio externo. Eon ejecuta unas 860 pruebas por ejecución de CI, aproximadamente 10 000 ejecuciones de prueba al día. Menos del 1 % de las ejecuciones de prueba fallan. Sin embargo, una ejecución se considera fallida cuando cualquiera de sus pruebas falla. Alrededor de la mitad de las ejecuciones fallaron, por lo que los ingenieros examinaban pruebas fallidas cada día.</p>
+<p>Los agentes de codificación basados en LLM pueden proponer correcciones para pruebas fallidas. Informes industriales cuentan las correcciones que los ingenieros fusionaron. En Meta, los ingenieros fusionaron el 25,5 % de las correcciones que un agente de codificación propuso. Estos informes no indican si una corrección fusionada detuvo el fallo. En Microsoft, algunos cambios que los desarrolladores llamaron correcciones de pruebas inestables no redujeron la frecuencia con la que las pruebas fallaban. Para una prueba que falla solo en algunas de sus ejecuciones, una superación tras la corrección es una evidencia débil.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El sistema tiene cinco pasos.</p>
+<p><strong>Paso 1 — Captura.</strong> Un módulo de reportes escucha los eventos del ejecutor de pruebas. Cuando una prueba falla, envía inmediatamente al sistema el nombre de la prueba, el mensaje de error, el rastro de pila y los identificadores de flujo de trabajo.</p>
+<p><strong>Paso 2 — Agrupación.</strong> El sistema elimina los detalles específicos de la ejecución del mensaje de error, como marcas de tiempo e identificadores de recursos. Genera un hash del texto restante para crear una huella digital. Esto agrupa los fallos que comparten la misma causa raíz.</p>
+<p><strong>Paso 3 — Diagnóstico.</strong> Un agente LLM asigna cada prueba fallida a una de seis clases de causa: regresión del producto, error en la prueba, prueba inestable, problema de datos, infraestructura o servicio externo. Indica su confianza como un número entre 0 y 1. Cuando la evidencia es demasiado débil, responde desconocido.</p>
+<p><strong>Paso 4 — Reparación.</strong> Los diagnósticos con una confianza de al menos 0,70 se envían a un agente de codificación comercial. El agente de codificación comprueba el diagnóstico contra el código. A continuación, abre un pull request o informa de que no se necesita ningún cambio. Los ingenieros revisan cada pull request.</p>
+<p><strong>Paso 5 — Comprobación del resultado.</strong> Una regla estadística decide si una corrección fusionada queda confirmada. Estima la tasa de fallos a partir de las ejecuciones anteriores a la fusión. A continuación, exige que la prueba se supere un número suficiente de ejecuciones posteriores sin el error original. Un número pequeño y fijo de superaciones no es suficiente para pruebas que fallan con poca frecuencia. La regla deriva el número requerido de superaciones a partir de la tasa de fallos observada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El sistema operó del 20 de julio al 11 de octubre de 2026. Intentó reparar 441 fallos distintos. Los ingenieros fusionaron 186 de sus 280 pull requests, que abordaron 220 fallos distintos. De los pull requests fusionados, 76 modificaron código del producto.</p>
+<p>La regla confirmó 154 correcciones, 18 volvieron a fallar y 48 aún necesitan más ejecuciones. La tasa de confirmación entre las correcciones decididas fue del 89,5 % (154 de 172). Con un 95 % de confianza, la tasa real se sitúa entre el 84,1 % y el 93,3 %.</p>
+<p>Para las correcciones cuya prueba se ejecutó al menos 100 veces más, el error original reapareció dentro de esas ejecuciones en el 3,0 %. La mediana de la proporción de ejecuciones en las que la prueba no se superó descendió del 5,8 % antes de la fusión al 1,6 % después.</p>
+<p>El diagnóstico costó 3,30 USD por ejecución. La reparación costó 20,96 USD por pull request fusionado.</p>
+<p><strong>Letra pequeña.</strong> El estudio no mide el tiempo de ingeniería ahorrado. El modelo de diagnóstico cambió a mitad del estudio, por lo que los totales combinan dos modelos. La regla de confirmación asume ejecuciones independientes. Estimaciones más cautelosas de la tasa de fallos cambiaron la tasa de confirmación en un máximo de 2,2 puntos. Los autores construyeron y operan el sistema.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El sistema está dirigido a equipos que ejecutan pruebas end-to-end en CI de producción y quieren diagnosticar y reparar fallos automáticamente. La regla de confirmación se aplica a cualquier suite de pruebas que registre el resultado de cada prueba en cada ejecución. Es especialmente útil para fallos intermitentes donde una sola superación tras una corrección es una evidencia débil.</p>
+<h3>Pruébalo</h3>
+<ol class="lista">
+<li>Recopila las últimas 50 ejecuciones de CI de una prueba que falla de forma intermitente.</li>
+<li>Cuenta el número de ejecuciones en las que la prueba falló con un error específico (llama <em>f</em> a este número) y el total de ejecuciones (llama <em>r</em> a este número).</li>
+<li>Calcula la tasa de fallos: <em>p = f / r</em>.</li>
+<li>Después de fusionar una corrección, cuenta las ejecuciones posteriores en las que la prueba se superó sin ese error.</li>
+<li>Compara el número de superaciones con lo que exige la tasa de fallos. Una prueba que falla en 1 de cada 100 ejecuciones necesita muchas más superaciones que una que falla en 1 de cada 6 para confirmar la corrección.</li>
+<li>Rastrea la proporción de ejecuciones que no se superaron antes y después de la fusión. Una corrección real debería reducir esta proporción.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi.html">Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-03-localmente-correcto-globalmente-incorrecto-los-defec.html">Localmente correcto, globalmente incorrecto: los defectos que los humanos tuvieron que cazar en un sistema construido por agentes</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-10-compactacion-de-contexto-y-continuidad-de-tareas-en.html"><span>Anterior, edición del 10 de diciembre</span><b>Compactación de contexto y continuidad de tareas en agentes de código</b></a>
+      <a class="siguiente" href="2026-12-10-modelgraphagent-un-agente-como-grafo.html"><span>Siguiente, edición del 10 de diciembre</span><b>ModelGraphAgent: un agente como grafo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

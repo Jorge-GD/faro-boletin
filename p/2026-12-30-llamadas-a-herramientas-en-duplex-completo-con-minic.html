@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Llamadas a herramientas en dúplex completo con MiniCPM-o 5.5 sobre vLLM-Omni. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a4143433b9b1" data-version="1" data-id="a4143433b9b1" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="puerta" aria-hidden="true"></span><a href="../biblioteca.html?tema=open-source-y-local">Modelos abiertos</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de diciembre de 2026</span><span>Pieza 12 de 19</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Llamadas a herramientas en dúplex completo con MiniCPM-o 5.5 sobre vLLM-Omni</h1>
+      <p class="titulo-original" lang="en">Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni</p>
+      <p class="en-treinta">MiniCPM-o 5.5 puede llamar a una herramienta mientras escucha, habilitando interacción full-duplex en vLLM-Omni. Una nueva arquitectura llamada OmniAgent-Flow divide la salida de cada unidad de entrada en un slot hablado y un slot no hablado, dejando que el modelo decida por segundo si hablar, llamar a una herramienta, ambas cosas o ninguna. Las llamadas a herramientas pueden extenderse a través de múltiples unidades de entrada mientras el modelo sigue escuchando. El modelo utiliza un backbone <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> Qwen3.5-35B-A3B (~3B parámetros activos por <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button>) y requiere dos GPUs H100 de 80 GB para serving local. OpenBMB reporta 42.8 % Action Pass@1 en el benchmark OmniLiveAct.</p>
+      <div class="acciones">
+  <a class="boton" href="https://vllm.ai/blog/2026-12-29-minicpm-o-5-5">Original en vllm.ai</a>
+  <button type="button" class="boton" data-fav="a4143433b9b1" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a4143433b9b1" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a4143433b9b1" data-titulo="Llamadas a herramientas en dúplex completo con MiniCPM-o 5.5 sobre vLLM-Omni" data-version="1" data-receta="en-es-51b3b725" data-slug="2026-12-30-llamadas-a-herramientas-en-duplex-completo-con-minic">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué sale y para quién</h2>
+        <div>
+<p>MiniCPM-o 5.5 es un modelo multimodal que soporta voz full-duplex y llamada a herramientas a través de la API Realtime de vLLM-Omni. Está dirigido a desarrolladores que crean aplicaciones de voz en tiempo real que necesitan invocar herramientas externas —como APIs, bases de datos o funciones— mientras el usuario todavía está hablando.</p>
+<p>El modelo conecta un encoder de visión MiniCPM-V 4.7 y un encoder de audio Whisper en streaming a un backbone mixture-of-experts (MoE) Qwen3.5. El backbone es un Qwen3.5-35B-A3B con 40 capas, un tamaño oculto de 2.048 y 256 expertos por capa con routing top-8. El componente Talker trabaja con anchura 768 a lo largo de 20 capas.</p>
+<p>El lanzamiento está dirigido a desarrolladores que ya tienen acceso a un checkpoint de MiniCPM-o 5.5 y están ejecutando vLLM-Omni con soporte duplex.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Qué cambia frente a lo anterior</h2>
+        <div>
+<p>MiniCPM-o 4.5 introdujo Omni-Flow, que intercala entrada y salida en el tiempo. Un modelo de lenguaje causal lee una ventana corta de audio y vídeo, genera parte de una respuesta, y luego lee la siguiente ventana. Esto permite que una nueva entrada cambie una respuesta en curso.</p>
+<p>En 5.5, OmniAgent-Flow divide la salida de cada unidad en dos partes llamadas slots. El Thinker primero llena el slot hablado con texto a sintetizar o una decisión de Listen. Luego usa un slot no hablado para razonamiento y llamadas a herramientas. Solo el texto hablado y sus estados ocultos van al sintetizador de voz.</p>
+<p>Esta separación permite al modelo emitir una llamada a herramienta mientras continúa escuchando. Una llamada a herramienta puede extenderse a varias unidades de entrada. El modelo puede seguir escuchando mientras la aplicación ejecuta la herramienta.</p>
+<p>El presupuesto por defecto para el slot no hablado es de 45 tokens mientras se escucha y 25 mientras se habla. Si una llamada a herramienta no cabe en una unidad, ToolStream conserva el fragmento para la siguiente unidad.</p>
+<p>La decisión Speak usa un softmax bidireccional sobre los logits de Listen y Speak. El modelo selecciona Speak si su probabilidad supera 0.3.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Límites, precio y disponibilidad</h2>
+        <div>
+<p><strong>Hardware.</strong> El serving local requiere dos GPUs H100 de 80 GB con el perfil de voz TP2. La colocación por defecto necesita más de 80 GB en la GPU 0 para el Thinker BF16, cachés y CUDA graphs. TP2 divide el Thinker entre ambas GPUs y coloca el Talker en la GPU 0 y el vocoder en la GPU 1.</p>
+<p><strong>Memoria.</strong> Los pesos de expertos enrutados ocupan por sí solos 60 GiB a lo largo de 40 capas con 256 expertos cada una. Los expertos compartidos, los pesos de atención y las cachés de sesión se suman a esto. La <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button> crece a 20 KiB por posición a lo largo del backbone. Con un frame 720p por segundo, un minuto de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> de medios añade 4.560 posiciones, o unos 89 MiB de datos KV.</p>
+<p><strong>Arranque en frío.</strong> La inicialización en frío puede tardar hasta 30 minutos.</p>
+<p><strong>Pesos.</strong> Al momento de escribir, las notas de lanzamiento de OpenBMB listan los pesos como próximos. ModelBest también proporciona una API alojada.</p>
+<p><strong>Ascend NPU.</strong> El PR #13228 de vLLM-Omni añade soporte para voz full-duplex en NPUs Ascend.</p>
+<p><strong>Benchmarks.</strong> En las 100 tareas y tres ejecuciones, OpenBMB reporta 42.8 % Action Pass@1 y 37.0 % Task Pass@1 para MiniCPM-o 5.5 en OmniLiveAct. Para interacción full-duplex, OpenBMB reporta 75.1 en Omni-StreamingEval y 88.3 en el promedio de cuatro tareas de FDB v1.5.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Cómo probarlo</h2>
+        <div>
+<p>La fuente no proporciona pasos.</p>
+<p>Enlace oficial: https://vllm.ai/blog/2026-12-29-minicpm-o-5-5</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-18-deepmind-presenta-gemini-live-1-y-gemini-live-duplex.html">DeepMind presenta Gemini Live 1 y Gemini Live Duplex 1 para conversaciones naturales</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-23-miniskydive-agente-full-duplex-open-source-para-inte.html">MiniSkydive: agente full-dúplex open-source para interacción en tiempo real con el escritorio</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-30-llada3-0-live-modelo-open-source-de-voz-a-voz-full-d.html">LLaDA3.0-Live: modelo open-source de voz a voz full-dúplex en tiempo real</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-30-backend-cloud-tpu-para-vllm-omni-generacion-de-image.html"><span>Anterior, edición del 30 de diciembre</span><b>Backend Cloud TPU para vLLM-Omni: generación de imagen y vídeo</b></a>
+      <a class="siguiente" href="2026-12-30-marlin-4b-modelo-de-2-6-gb-que-supera-a-mistral-24b.html"><span>Siguiente, edición del 30 de diciembre</span><b>Marlin-4B: modelo de 2,6 GB que supera a Mistral 24B y Gemma 12B a 115 tokens/s</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

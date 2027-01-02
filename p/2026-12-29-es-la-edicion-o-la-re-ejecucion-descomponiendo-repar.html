@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Es la edición o la re-ejecución? Descomponiendo reparaciones grabadas en optimización reflexiva de prompts. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 29 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-29" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="de9fdb273b16" data-version="1" data-id="de9fdb273b16" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="rollo" aria-hidden="true"></span><a href="../biblioteca.html?tema=prompting-y-contexto">Cómo pedir las cosas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 29 de diciembre de 2026</span><span>Pieza 25 de 27</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">¿Es la edición o la re-ejecución? Descomponiendo reparaciones grabadas en optimización reflexiva de prompts</h1>
+      <p class="titulo-original" lang="en">Pair, Freeze, Correct: Auditing Model Updates with Few Reference Labels</p>
+      <p class="en-treinta">Cuando se libera una actualización de un modelo, los ingenieros necesitan estimar cuánto cambió el rendimiento, pero las etiquetas de expertos son costosas. Auditar las versiones antigua y nueva por separado divide el presupuesto de etiquetas e ignora que ambas versiones responden los mismos prompts. La auditoría pair–freeze–correct trata cada par BASE–FINAL emparejado como la unidad de muestreo, estratifica los pares según cómo cambia un veredicto proxy barato entre versiones, asigna las etiquetas usando la confianza de un juez LLM y, opcionalmente, combina una auditoría histórica bajo un límite de riesgo. Con presupuestos iguales en matemáticas y QA juzgado por humanos, el emparejamiento reduce la RMSE mediana un 43.8 % y un 19.3 % frente a auditorías muestreadas por separado. La asignación por confianza y la auditoría histórica reducen la RMSE aún más.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.42867v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="de9fdb273b16" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="de9fdb273b16" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="de9fdb273b16" data-titulo="¿Es la edición o la re-ejecución? Descomponiendo reparaciones grabadas en optimización reflexiva de prompts" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-29-es-la-edicion-o-la-re-ejecucion-descomponiendo-repar">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Dieciséis cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Acabas de entrenar un nuevo checkpoint. La pregunta que tu equipo necesita responder es sencilla: ¿mejoró el rendimiento, y en qué medida? El enfoque obvio —auditar el modelo antiguo y el nuevo de forma independiente y luego restar— divide tu limitado presupuesto de etiquetas de referencia entre dos muestras separadas. Además ignora un hecho clave: ambas versiones respondieron los mismos prompts, por lo que sus respuestas son dependientes.</p>
+<p>Las etiquetas de referencia procedentes de revisión experta o verificación basada en ejecución son costosas. Los jueces automáticos pueden puntuar cada respuesta, pero pueden ser inestables o sensibles a la posición, al rango de puntuación y a la presentación del razonamiento. En la práctica, dispones de puntuaciones proxy baratas para el banco completo de respuestas, pero solo de un pequeño presupuesto de etiquetas de referencia. Necesitas decidir qué respuestas etiquetar y cómo combinar los dos tipos de puntuaciones.</p>
+<p>Los estimadores emparejados existentes explotan la dependencia entre respuestas al mismo prompt, pero dejan abierto qué pares deberían recibir etiquetas de referencia. Las auditorías históricas de iteraciones anteriores pueden ayudar, pero sus patrones de error pueden no transferirse a la evaluación actual. Quedan dos preguntas: qué pares etiquetar y cómo usar el historial de forma segura.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La auditoría pair–freeze–correct tiene tres etapas.</p>
+<p><strong>Emparejamiento y estratificación.</strong> El par BASE–FINAL emparejado es la unidad tanto de muestreo como de estimación. Cada par cae en uno de cuatro estratos de transición definidos por sus dos puntuaciones proxy: fail→fail, fail→pass, pass→fail o pass→pass. Estos estratos dependen únicamente de las puntuaciones proxy, por lo que se conocen antes de recolectar cualquier etiqueta de referencia. El cambio proxy en todos los pares se calcula sobre la población completa.</p>
+<p><strong>Asignación de etiquetas por confianza del juez.</strong> Para decidir cuántas etiquetas gastar en cada estrato, el método extiende StratPPI a pares. Un juez LLM lee la solución de referencia o las respuestas gold junto con ambas respuestas de un par. Las probabilidades que el juez asigna al veredicto conjunto BASE–FINAL estiman cuánto varían los errores proxy en cada estrato. Las etiquetas se asignan entre los estratos proporcionalmente a esta variabilidad estimada. Las predicciones del propio juez no se usan como etiquetas: solo su incertidumbre guía la asignación.</p>
+<p><strong>Congelación y corrección.</strong> Los pares se extraen aleatoriamente dentro de cada estrato, y la muestra se congela antes de observar cualquier etiqueta de referencia objetivo. El cambio proxy del banco completo se corrige entonces con los residuos de referencia de los pares muestreados. Dado que los pares se muestrean aleatoriamente dentro de los estratos y la selección se congela antes del etiquetado, la corrección por residuos produce una estimación insesgada según el diseño.</p>
+<p><strong>Auditoría histórica bajo un límite de riesgo.</strong> Cuando hay una auditoría histórica disponible, sus etiquetas de referencia proporcionan una segunda estimación de la variabilidad por estrato. La asignación histórica se mezcla con la asignación base mediante un peso que el auditor fija antes del etiquetado objetivo. Un peso con límite de riesgo acota el incremento del objetivo de asignación continua respecto a la base, incluso cuando los patrones de varianza cambian.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Qué se midió.</strong> La métrica principal es la raíz del error cuadrático medio (RMSE) del cambio de rendimiento estimado, en puntos porcentuales. Se ejecutaron dos estudios principales con puntuaciones binarias pass/fail:</p>
+<ul class="lista">
+<li><strong>Matemáticas:</strong> Qwen2.5-Math-1.5B-Instruct entrenado por aprendizaje por refuerzo con recompensas verificables bajo tres semillas de entrenamiento independientes. BASE es el modelo antes del entrenamiento (paso 0), FINAL es después de 800 pasos. Cada versión responde 250 preguntas de Prealgebra de MATH, cuatro veces por pregunta, lo que da 1.000 pares BASE–FINAL por semilla.</li>
+<li><strong>QA juzgado por humanos:</strong> datos EVOUNA de Natural Questions y TriviaQA. BASE es GPT-3.5, FINAL es uno de tres sistemas posteriores. El proxy es la coincidencia léxica con las respuestas gold.</li>
+</ul>
+<p>Los presupuestos de pares oscilaron entre 50 y 400 pares por configuración. Un diseño emparejado etiqueta ambas respuestas de B pares (costando 2B etiquetas), y un diseño no emparejado divide las mismas 2B etiquetas entre las dos versiones.</p>
+<p><strong>Resultados clave.</strong></p>
+<ul class="lista">
+<li>Respecto a la línea base estratificada no emparejada, el muestreo aleatorio simple emparejado reduce la RMSE en las 24 celdas de matemáticas, con una reducción mediana del 43.8 %. En QA, la reducción mediana es del 19.3 %, de nuevo en todas las celdas.</li>
+<li>Añadir estratos de transición con asignación proporcional reduce la RMSE aún más: reducción mediana del 12.7 % en matemáticas y del 10.1 % en QA respecto al SRS emparejado.</li>
+<li>La asignación por confianza reduce la RMSE exacta una mediana del 18.9 % en matemáticas (mejorando 23 de 24 celdas) y un 4.4 % en QA (mejorando las 24 celdas) respecto al muestreo proporcional emparejado.</li>
+<li>Source-Neyman (seguir completamente la auditoría histórica) reduce la RMSE una mediana del 33.7 % en matemáticas y del 16.6 % en QA respecto al muestreo proporcional emparejado.</li>
+<li>Con el peso limitado a α = 0.2, confianza + historial reduce la RMSE un 5.5 % mediana adicional sobre la asignación por confianza en matemáticas, mejorando 22 de 24 celdas.</li>
+<li>En cuatro pruebas de estrés sintéticas de cambio de patrón de varianza fuente–objetivo, la RMSE de la mezcla con límite es como máximo 1.03× la del muestreo proporcional, mientras que source-Neyman alcanza 1.19×.</li>
+</ul>
+<p><strong>Lo que los autores señalan que no probaron.</strong></p>
+<ul class="lista">
+<li>El estudio se centra en bancos de respuestas finitos fijos; se necesita mayor evaluación en una gama más amplia de modelos, dominios y configuraciones.</li>
+<li>La inferencia sobre prompts no vistos y la variación entre semillas de entrenamiento requiere mayor estudio.</li>
+<li>La redacción de cada prompt es fija, aunque una reformulación por sí sola puede cambiar la corrección.</li>
+<li>Los resultados de evaluación dependen de los criterios de puntuación de referencia; los evaluadores automáticos y las valoraciones humanas pueden capturar dimensiones diferentes de calidad.</li>
+<li>Las ganancias adicionales de la asignación guiada por la fuente dependen de qué tan bien la información histórica coincide con los datos actuales y no mejoran la precisión en todas las tareas.</li>
+<li>El protocolo congelado para el holdout prospectivo especificó source-Neyman; las auditorías con asignación por confianza siguen el mismo procedimiento pero no formaron parte de ese protocolo congelado.</li>
+<li>Los presupuestos se miden por el número de etiquetas de referencia; los costes y la latencia de diferentes enfoques de puntuación no se han evaluado completamente.</li>
+<li>El juez a menudo se equivoca: ambas predicciones son correctas solo para el 72 % de los pares en matemáticas y el 40.2 %–63.1 % en QA. La asignación usa solo la incertidumbre del juez, no sus predicciones como etiquetas.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si estás evaluando actualizaciones de modelos de forma iterativa —nuevos checkpoints, procedimientos de entrenamiento o conjuntos de datos— y tienes un pequeño presupuesto de etiquetas de referencia, esta auditoría te ofrece una manera estructurada de gastarlo. El método se aplica siempre que dos versiones respondan los mismos prompts y un proxy barato puntúe cada respuesta.</p>
+<p>La receta práctica que sugieren los autores: empieza con muestreo proporcional emparejado, deja que la confianza del juez guíe la asignación entre los estratos de transición y añade una auditoría histórica bajo el límite de riesgo cuando esté disponible. El límite de riesgo garantiza que, incluso si los patrones de error históricos cambian, la precisión se degrade poco. La selección de qué pares etiquetar importa más que la elección del estimador aplicado a las mismas muestras.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-01-el-estado-de-la-evaluacion-de-ia-modelos-agentes-pro.html">El estado de la evaluación de IA: modelos, agentes, productos e IA física</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-cars-certificacion-de-juicios-de-llm-mediante-busque.html">CARS: certificación de juicios de LLM mediante búsqueda adaptativa en representaciones internas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-29-optimizacion-de-inferencia-de-deepseek-v4-1-flash-en.html"><span>Anterior, edición del 29 de diciembre</span><b>Optimización de inferencia de DeepSeek-v4.1-Flash en un único GB10</b></a>
+      <a class="siguiente" href="2026-12-29-ensenando-juicio-de-ingenieria-a-agentes-de-codigo.html"><span>Siguiente, edición del 29 de diciembre</span><b>Enseñando juicio de ingeniería a agentes de código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

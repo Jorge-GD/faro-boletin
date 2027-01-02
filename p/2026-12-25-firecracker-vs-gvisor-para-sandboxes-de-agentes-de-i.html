@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Firecracker vs. gVisor para sandboxes de agentes de IA. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="3ac06279d1ef" data-version="1" data-id="3ac06279d1ef" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de diciembre de 2026</span><span>Pieza 15 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Firecracker vs. gVisor para sandboxes de agentes de IA</h1>
+      <p class="titulo-original" lang="en">Firecracker vs. GVisor for AI Agent Sandboxes</p>
+      <p class="en-treinta">Los agentes de IA que instalan paquetes, ejecutan stacks de Docker Compose y arrancan bases de datos necesitan aislamiento tipo sandbox. Dos proyectos open-source resuelven esto: Firecracker da a cada sandbox un kernel Linux completo mediante virtualización por hardware vía KVM. gVisor da a cada contenedor un kernel en user-space escrito en Go que intercepta las llamadas al sistema. Firecracker requiere KVM y ofrece compatibilidad completa con Linux. gVisor se ejecuta en cualquier host Linux sin KVM y soporta GPUs NVIDIA mediante nvproxy. gVisor implementa 295 de 385 llamadas al sistema amd64. Ambos tuvieron vulnerabilidades de escape al host divulgadas en 2026. La elección depende de si la toolchain del agente es fija y probada o cambia por tarea.</p>
+      <div class="acciones">
+  <a class="boton" href="https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes">Original en e2b.dev</a>
+  <button type="button" class="boton" data-fav="3ac06279d1ef" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="3ac06279d1ef" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="3ac06279d1ef" data-titulo="Firecracker vs. gVisor para sandboxes de agentes de IA" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-25-firecracker-vs-gvisor-para-sandboxes-de-agentes-de-i">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Tres cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un agente de IA que arranca bases de datos, ejecuta suites de test y construye imágenes Docker necesita su propio kernel Linux. El agente instala paquetes que cada tarea requiere, lanza stacks de Docker Compose y depende de distintas features del kernel por tarea. Un contenedor plano se ejecuta directamente sobre el kernel del host, aislado solo por namespaces, cgroups y seccomp. La documentación de gVisor dice que esto deja una carga de trabajo "a una llamada al sistema de comprometer el host."</p>
+<p>El ingeniero debe elegir un runtime de sandbox que aísle código no confiable del host. Firecracker y gVisor toman enfoques diferentes. Firecracker usa virtualización por hardware mediante KVM para ejecutar microVMs, cada una con su propio kernel Linux invitado. gVisor usa un kernel en user-space llamado Sentry, escrito en Go, que responde las llamadas al sistema en lugar del kernel del host.</p>
+<p>La decisión importa porque las superficies de ataque difieren. Un invitado de Firecracker puede alcanzar KVM y un pequeño conjunto de dispositivos virtio detrás de una frontera impuesta por CPU. Un sandbox de gVisor puede alcanzar toda la API de llamadas al sistema de Linux, reimplementada en Go memory-safe. Ambos aíslan código no confiable más fuertemente que un contenedor plano, pero exponen superficies diferentes a los atacantes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Firecracker</h3>
+<p>Firecracker es un monitor de máquinas virtuales escrito en Rust. Usa Linux KVM para ejecutar microVMs, y cada microVM arranca su propio kernel Linux invitado. El código dentro del sandbox hace llamadas al sistema a ese kernel invitado, nunca al del host.</p>
+<p>El documento de diseño de Firecracker trata cada vCPU invitada como si ejecutara código hostil desde su primera instrucción. Contiene el código en dos capas. KVM y la frontera de virtualización de Firecracker forman la primera. La segunda capa confina el proceso de Firecracker con filtros seccomp, cgroups, namespaces y el jailer. El jailer configura un chroot y reduce privilegios antes de iniciar Firecracker como un proceso sin privilegios.</p>
+<p>Firecracker mantiene su modelo de dispositivos pequeño. El invitado ve dispositivos virtio para red, almacenamiento en bloque, vsock, entropía, pmem y memory ballooning o hotplug, más una consola serie y un controlador de teclado parcial. La versión 1.13.0 añadió un transporte PCI opcional detrás de la flag <code>--enable-pci</code>. La versión 1.16.0 añadió PCI hotplug de dispositivos virtio como developer preview. La versión 1.19.0 añade passthrough VFIO de dispositivos PCI físicos, GPUs entre ellos, también como developer preview.</p>
+<p>Firecracker no hace filtrado de red propio. Los operadores deben aplicar reglas de egreso en el host.</p>
+<h3>gVisor</h3>
+<p>gVisor se llama a sí mismo un kernel de aplicación. Su núcleo, el Sentry, es una reimplementación desde cero en Go de la interfaz de llamadas al sistema de Linux, la gestión de memoria y los sistemas de archivos. Se ejecuta en user space. Cada llamada al sistema que hace el programa sandboxado va al Sentry en lugar del kernel del host.</p>
+<p>El Sentry solo puede hacer un pequeño conjunto de llamadas al host. Ese conjunto excluye crear sockets y abrir archivos a menos que la red del host o directfs estén activados. El Gofer, un proceso separado, gestiona archivos y entrega file descriptors al sandbox bajo demanda. El Sentry también ejecuta su propio stack de red. Las reglas de contribución de gVisor mantienen el Go unsafe en archivos que terminan en <code>_unsafe.go</code> y prohíben CGo. El Sentry se somete a fuzzing continuo.</p>
+<p>Una plataforma de gVisor determina cómo el Sentry intercepta las llamadas al sistema. Systrap, el predeterminado desde mediados de 2023, usa <code>SECCOMP_RET_TRAP</code> de seccomp para que el kernel del host entregue cada llamada al sistema a gVisor como una señal. Systrap funciona dentro de una VM y en máquinas sin soporte de virtualización. La plataforma KVM permite que el Sentry actúe como kernel invitado y VMM a la vez y funciona mejor en bare metal. La plataforma ptrace más antigua ya no está soportada.</p>
+<p>gVisor se distribuye como <code>runsc</code>, un runtime OCI que Docker, containerd y Kubernetes pueden usar en lugar de <code>runc</code>.</p>
+<h3>Diferencias clave de un vistazo</h3>
+<p>Firecracker da al agente un kernel Linux completo y requiere KVM. gVisor se ejecuta sin KVM y soporta GPUs NVIDIA, pero solo implementa parte de la interfaz de llamadas al sistema de Linux.</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th></th>
+<th>Firecracker</th>
+<th>gVisor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontera de aislamiento</td>
+<td>Virtualización por hardware mediante KVM, kernel invitado separado por sandbox</td>
+<td>Kernel en user-space (Sentry) que implementa llamadas al sistema de Linux; sin kernel invitado</td>
+</tr>
+<tr>
+<td>Requisitos del host</td>
+<td>Linux con KVM; bare metal recomendado</td>
+<td>Cualquier host Linux; systrap funciona dentro de VMs sin virtualización anidada</td>
+</tr>
+<tr>
+<td>Compatibilidad con Linux</td>
+<td>Kernel Linux completo</td>
+<td>295 de 385 llamadas al sistema amd64 implementadas completa o parcialmente</td>
+</tr>
+<tr>
+<td>Docker dentro</td>
+<td>Se ejecuta sin modificaciones</td>
+<td>Requiere configuración específica de gVisor</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Passthrough VFIO como developer preview desde v1.19.0</td>
+<td>NVIDIA T4, A100, A10G, L4, H100 mediante nvproxy</td>
+</tr>
+<tr>
+<td>Pausa con memoria</td>
+<td>Snapshots completos desde v1.13.0</td>
+<td><code>runsc checkpoint</code> guarda procesos, memoria, archivos abiertos, sockets y memoria GPU</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Compatibilidad</h3>
+<p>Un agente no ejecuta un solo programa conocido. Instala paquetes, ejecuta suites de test, arranca bases de datos y lanza stacks de Docker Compose. Un invitado de Firecracker ejecuta un kernel Linux completo y soporta software Linux estándar sin cambios. gVisor solo ejecuta lo que el Sentry implementa, y su guía de compatibilidad establece que probar una aplicación es la única forma fiable de confirmar soporte.</p>
+<p>La cobertura de Linux de gVisor ha expandido. En septiembre de 2026, el proyecto demostró systemd, PostgreSQL, Docker y aplicaciones de escritorio GNOME ejecutándose en contenedores de sistema completo. Las brechas restantes afectan tareas que los agentes realizan rutinariamente. Los sistemas de archivos en bloque como ext4 no pueden montarse dentro del sandbox. El soporte de iptables es parcial. Docker requiere configuración específica de gVisor incluyendo <code>--net-raw</code>, <code>--allow-packet-socket-write</code> para Docker 28 y posteriores, iptables desactivado, y un tmpfs en <code>/var/lib/docker</code> para Docker 29. gVisor advierte que <code>--allow-packet-socket-write</code> permite que el código sandboxado cree paquetes de red arbitrarios.</p>
+<p>Google, que creó gVisor, llegó a la misma conclusión para Cloud Run. El primer entorno de ejecución de Cloud Run está construido sobre gVisor, y el segundo, una microVM, existe para dar compatibilidad completa con Linux en lugar de emulación de llamadas al sistema.</p>
+<h3>Cifras de arranque y memoria</h3>
+<p>El tiempo de arranque de 125 ms de Firecracker se mide desde la llamada API InstanceStart hasta el momento en que el invitado arranca <code>/sbin/init</code>. La especificación lo mide con 1 vCPU y 128 MiB de memoria, un kernel mínimo y sistema de archivos raíz, y la consola serie desactivada, en hosts m5d.metal o m6g.metal. El intervalo excluye el inicio del proceso de Firecracker (6 a 60 ms de wall-clock time, unos 12 ms típico), las llamadas API que configuran la VM, la configuración de red, el sistema de init y la aplicación.</p>
+<p>El overhead de memoria de 5 MiB cubre los hilos propios del VMM en esa configuración de 128 MiB. La memoria del invitado y el almacén de datos MMDS quedan fuera de ella.</p>
+<p>gVisor no publica ninguna cifra propia de arranque o memoria.</p>
+<p>La mayoría de plataformas de sandbox crean sandboxes desde snapshots. E2B mantiene cada plantilla como una VM pre-arrancada y crea un sandbox restaurando esa VM en lugar de arrancar un kernel. El tiempo de restauración depende del tamaño de memoria, la velocidad de almacenamiento y cuánta memoria lee la carga de trabajo a la vez. La cifra de arranque no mide ninguno de estos factores.</p>
+<h3>Seguridad y vulnerabilidades</h3>
+<p>Ambos runtimes tuvieron vulnerabilidades divulgadas en 2026 que expusieron el host, y ambos proyectos lanzaron correcciones.</p>
+<p><strong>Firecracker:</strong></p>
+<ul class="lista">
+<li><strong>PwnEscape</strong> (octubre de 2026): Un investigador convirtió un bug del kernel del host en la ruta de paquetes virtio-net y TAP en un escape a root del host. La prueba de concepto se ejecutó sin el jailer. AWS declaró que Lambda y Fargate no estaban afectados.</li>
+<li><strong>CVE-2026-122192</strong> (noviembre de 2026): Root invitado en Firecracker v0.23.0 hasta v1.16.1 podía leer o modificar la memoria del proceso Firecracker en VMs restauradas desde snapshots usando el backend de memoria por archivo con un dispositivo balloon o virtio-mem. Corregido en v1.16.2 y v1.17.0.</li>
+</ul>
+<p><strong>gVisor:</strong></p>
+<ul class="lista">
+<li><strong>CVE-2026-96812</strong> (septiembre de 2026): Cualquiera capaz de desplegar una imagen de contenedor podía alcanzar root del host mediante un nodo de dispositivo <code>/dev/cuse</code> en hosts con CUSE activado. Corregido en el commit 573a9e73cf844f de gVisor.</li>
+<li><strong>Cadena Systrap y directfs</strong> (diciembre de 2026): Investigadores encadenaron tres bugs de systrap y un bug de directfs para alcanzar root del host desde una imagen maliciosa bajo la configuración predeterminada. Release-20261130.0 bloquea la cadena. Los investigadores declaran que la corrección de directfs es incompleta.</li>
+</ul>
+<p><strong>Copy Fail (CVE-2026-31431)</strong> (29 de abril de 2026): Un proceso sin privilegios puede usar sockets de criptografía AF_ALG de Linux para escribir cuatro bytes en el page cache de cualquier archivo legible, suficiente para convertirse en root en la mayoría de distribuciones Linux lanzadas desde 2017. Los contenedores planos son vulnerables. Firecracker contiene el exploit porque cada invitado tiene su propio kernel y page cache. gVisor contiene el exploit porque el Sentry maneja las llamadas a socket en user space.</p>
+<h3>Límites explícitos</h3>
+<p>Firecracker no puede mitigar vulnerabilidades de hardware del host, no filtra tráfico de red y trata los archivos de snapshot como entrada privilegiada. La guía de producción instruye a los operadores a desactivar SMT entre inquilinos, desactivar KSM, desactivar swap o usar swap seguro, usar memoria protegida contra Rowhammer como ECC con TRR, y mantener los kernels del host, kernels invitados y microcódigo parcheados.</p>
+<p>gVisor no protege contra canales laterales de hardware y depende del host y la plataforma para esa defensa. La guía de GPU establece que nvproxy no protege contra bugs en el driver de NVIDIA para las llamadas ioctl que reenvía.</p>
+<h3>Lo que los autores no prueban</h3>
+<p>El artículo describe los proyectos open-source tal como su propia documentación indicaba el 16 de diciembre de 2026, no la configuración de ningún proveedor. El artículo no proporciona benchmarks independientes comparando los dos runtimes sobre la misma carga de trabajo. Señala que el intervalo que define la latencia del agente es el tiempo desde la llamada API hasta la primera salida de comando, en un sandbox de tu tamaño, desde tu región, tanto en frío como desde un snapshot, en p50 y p99, y recomienda ejecutar esa prueba en cada proveedor que se considere.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Firecracker es la mejor opción cuando el agente ejecuta Docker, Docker Compose o servicios del sistema dentro del sandbox; cuando la toolchain cambia de tarea a tarea de modo que nadie puede probarla contra un runtime de antemano; o cuando el agente necesita features del kernel que gVisor no implementa, como ext4 y otros sistemas de archivos en dispositivos de bloque, o KVM mismo.</p>
+<p>gVisor es la mejor opción cuando la plataforma es Kubernetes y el aislamiento debería ser un RuntimeClass en lugar de un nuevo orquestador; cuando los hosts son VMs en la nube sin acceso a KVM; o cuando el sandbox necesita una GPU NVIDIA en producción hoy.</p>
+<p>Si la toolchain de un agente es fija y pasa sus tests bajo gVisor, gVisor es compatible con esa carga de trabajo. Si la toolchain cambia con cada tarea, un kernel invitado completo elimina el riesgo de una llamada al sistema no implementada.</p>
+<p>E2B ejecuta una microVM de Firecracker por sandbox, dando a cada agente su propia máquina Linux. Un agente dentro de ella puede instalar paquetes y arrancar un stack de Docker Compose sin la configuración de Docker que gVisor requiere. E2B pausa un sandbox durante una tarea y lo reanuda con su memoria intacta. Niteshift ejecuta agentes de coding contra stacks de aplicación completos sobre E2B. Sajid Mehmood, su cofundador y CEO, atribuye a E2B haber elegido las VMs como "la tecnología de virtualización correcta para agentes." Lark prueba los entornos de desarrollo de sus clientes, que se ejecutan en Docker. Jack Brown, CEO de Lark, citó que E2B "te permite ejecutar contenedores Docker dentro del sandbox."</p>
+<p>La política de parches determina cuánto tiempo una vulnerabilidad fija sigue siendo explotable. Firecracker hace backport de correcciones de seguridad a sus líneas de release soportadas, como muestra v1.16.2. gVisor, según describen los investigadores de diciembre su política, hace backport de correcciones de escape de sandbox a una fecha de release fijada, pero una instalación fijada a un build exacto nunca las recibe.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-05-novedades-de-github-copilot-en-vs-code-versiones-de.html">Novedades de GitHub Copilot en VS Code: versiones de noviembre de 2026</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-el-runtime-detras-de-agentes-de-produccion-ejecucion.html">El runtime detrás de agentes de producción: ejecución duradera, memoria y observabilidad</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-25-websitebench-pueden-los-agentes-reconstruir-sitios-w.html"><span>Anterior, edición del 25 de diciembre</span><b>WebsiteBench: ¿pueden los agentes reconstruir sitios web solo explorando el navegador?</b></a>
+      <a class="siguiente" href="2026-12-25-glm-5-4-de-z-ai-disponible-en-vercel-token-pass-mode.html"><span>Siguiente, edición del 25 de diciembre</span><b>GLM 5.4 de Z.ai disponible en Vercel Token Pass: modelo de código y agentes con 1M de contexto</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

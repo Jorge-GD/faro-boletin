@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo las LLM representan la posición de los tokens: embeddings posicionales modernos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de noviembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-11-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="950ac38f23f2" data-version="2" data-id="950ac38f23f2" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de noviembre de 2026</span><span>Pieza 1 de 1</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo las LLM representan la posición de los tokens: embeddings posicionales modernos</h1>
+      <p class="titulo-original" lang="en">Understanding Positional Embeddings in Modern LLMs</p>
+      <p class="en-treinta">Los LLMs necesitan información posicional explícita porque los <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> por sí solos no transmiten ningún sentido del orden de las palabras. GPT-2 utiliza vectores de posición absoluta aprendidos que se suman a los embeddings de tokens antes del primer bloque transformer. El transformer original utiliza en su lugar vectores sinusoidales fijos. RoPE (Rotary Position Embedding) adopta un enfoque diferente: rota los vectores query y key dentro de la atención para codificar las posiciones relativas directamente. Los modelos open-weight modernos de 2026 siguen utilizando predominantemente RoPE, aunque las arquitecturas partial RoPE y mixtas RoPE/NoPE son tendencias crecientes.</p>
+      <div class="acciones">
+  <a class="boton" href="https://magazine.sebastianraschka.com/p/understanding-positional-embeddings">Original en magazine.sebastianraschka.com</a>
+  <button type="button" class="boton" data-fav="950ac38f23f2" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="950ac38f23f2" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="950ac38f23f2" data-titulo="Cómo las LLM representan la posición de los tokens: embeddings posicionales modernos" data-version="2" data-receta="en-es-3923a684" data-slug="2026-11-15-como-las-llm-representan-la-posicion-de-los-tokens-e">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Tres cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Considera dos frases: "The red fox jumps over the gray fox." y "The gray fox jumps over the red fox." Cambiar el orden de las palabras altera cuál zorro realiza el salto. Sin embargo, la capa de embedding de tokens asigna a cada token ID el mismo vector independientemente de su posición. La palabra "fox" recibe el mismo embedding tanto si aparece en la posición 2 como en la posición 7.</p>
+<p>Sin información posicional, un mecanismo de self-attention produciría puntuaciones de atención idénticas para ambas frases. El modelo no podría distinguir qué zorro salta.</p>
+<p>Los modelos estilo GPT utilizan una máscara causal (autorregresiva) que restringe cada token a sí mismo y a los tokens anteriores. Esta máscara proporciona cierta información implícita de orden. No obstante, no puede distinguir una separación de una posición de una separación de diez posiciones. Los métodos posicionales explícitos siguen siendo necesarios para suministrar esa señal de distancia.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Embeddings de posición absoluta aprendidos (GPT-2)</h3>
+<p>GPT-2 aprende una tabla de vectores de posición durante el entrenamiento. Cada índice de posición m selecciona un vector Pm de esta tabla. El vector de posición se suma elemento a elemento al embedding del token antes del primer bloque transformer. La implementación original de GPT-2 contiene 1.024 vectores de posición aprendidos, lo que limita las entradas a 1.024 tokens o menos.</p>
+<h3>Codificaciones posicionales sinusoidales fijas (transformer original)</h3>
+<p>El transformer original de "Attention Is All You Need" calcula los vectores de posición mediante funciones seno y coseno fijas a diferentes frecuencias. Los embeddings de tokens se escalan por √(dmodel) antes de sumar los vectores de posición. La estructura sinusoidal posee una propiedad útil: para cualquier desplazamiento fijo k, el vector de posición en pos+k puede representarse como una función lineal del vector de posición en pos. Esto facilita que la atención aprenda relaciones relativas.</p>
+<h3>RoPE (Rotary Position Embedding)</h3>
+<p>RoPE, introducido por Su et al. en el paper RoFormer de 2021, traslada la codificación posicional al interior del mecanismo de atención. En lugar de sumar un vector de posición al embedding del token, RoPE rota los vectores query y key utilizando la posición del token antes de calcular su producto escalar. Los vectores value omiten esta rotación por completo. De este modo, la posición relativa se codifica directamente en el cálculo de la puntuación de atención. Arquitecturas modernas como MiniMax-M3 aplican RoPE dentro de cada bloque transformer en lugar de sumar vectores de posición en la capa de entrada.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<ul class="lista">
+<li>Los embeddings absolutos aprendidos de GPT-2 son costosos de extender. Con 1.024 posiciones, los pesos del embedding posicional representan el 0,30 % del total de pesos de GPT-2 Medium. Con 100k posiciones, superarían el 22 % del total de pesos del modelo.</li>
+<li>Las codificaciones sinusoidales pueden teóricamente extenderse más allá de las posiciones de entrenamiento, pero el rendimiento más allá de la longitud de contexto de entrenamiento no está garantizado.</li>
+<li>RoPE sigue siendo el método posicional más común en los modelos open-weight de 2026, aunque su uso disminuyó entre 2025 y 2026.</li>
+<li>Partial RoPE (rotar solo parte de cada cabeza query y key) se convirtió en la opción mayoritaria entre los modelos con RoPE en 2026, frente a una minoría en 2025.</li>
+<li>Las arquitecturas mixtas que aplican RoPE en algunas capas y lo omiten en otras (NoPE) están en crecimiento. SmolLM3 aplica RoPE en tres capas y lo omite en la cuarta, repitiendo el patrón a lo largo de 36 capas. Los autores de SmolLM3 informaron de que este patrón mejoró el rendimiento en contextos largos.</li>
+<li>Inkling utiliza un sesgo de posición relativa aprendido que se suma a las puntuaciones de atención antes del softmax, inspirado en el enfoque de T5.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>Comprender las elecciones de codificación posicional ayuda a los profesionales a evaluar y comparar arquitecturas de LLMs. El método elegido afecta a la escalabilidad de la longitud de contexto, al coste de entrenamiento y al rendimiento en contextos largos. Al construir o seleccionar modelos, saber si un modelo utiliza embeddings absolutos aprendidos, codificaciones sinusoidales, RoPE completo, partial RoPE o arquitecturas mixtas RoPE/NoPE informa las decisiones sobre la longitud de contexto máxima, los requisitos de memoria y el comportamiento esperado en secuencias largas.</p>
+<h3>Pruébalo</h3>
+<ol class="lista">
+<li>Carga un modelo GPT-2 pequeño e inspecciona su tabla de embedding <code>pos_emb</code>. Observa su forma: debería tener 1.024 filas coincidentes con la longitud de contexto.</li>
+<li>Imprime los vectores de embedding de posición para las posiciones 0, 1 y 2. Observa que cada fila es un vector aprendido distinto.</li>
+<li>Suma elemento a elemento un embedding de token y un embedding de posición. Verifica que el vector resultante tiene la misma dimensionalidad que cualquiera de las entradas.</li>
+<li>Implementa una codificación posicional sinusoidal simple para un vector de 8 dimensiones. Calcula el seno y el coseno en cuatro pares de frecuencias para la posición m=2. Confirma que el primer par produce aproximadamente (0,909, −0,416) y el segundo par produce aproximadamente (0,199, 0,980).</li>
+<li>Implementa una rotación RoPE mínima sobre un vector query de 4 dimensiones en la posición 3. Verifica que rotar tanto query como key por sus respectivas posiciones produce un producto escalar que depende únicamente de la distancia relativa entre ambas posiciones.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-31-como-funcionan-los-llms-guia-visual-e-intuitiva.html">Cómo funcionan los LLMs: guía visual e intuitiva</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-13-como-los-llms-de-ee-uu-y-china-se-influyen-mutuament.html">Cómo los LLMs de EE. UU. y China se influyen mutuamente: el origen de los componentes en las arquitecturas modernas</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2027-01-01-lofar-extender-modelos-mucho-mas-alla-de-su-longitud.html">LoFaR: extender modelos mucho más allá de su longitud de entrenamiento de forma eficiente</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-31-precisegen-generacion-y-edicion-de-imagenes-precisas.html">PreciseGen: generación y edición de imágenes precisas en modelos multimodales unificados</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-11-13-so-arena-benchmark-del-espectro-de-capacidades-y-la.html"><span>Anterior, edición del 13 de noviembre</span><b>SO-Arena: benchmark del espectro de capacidades y la fiabilidad de los modelos «System One»</b></a>
+      <a class="siguiente" href="2026-11-17-pruebas-de-simulacion-determinista.html"><span>Siguiente, edición del 17 de noviembre</span><b>Pruebas de simulación determinista</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

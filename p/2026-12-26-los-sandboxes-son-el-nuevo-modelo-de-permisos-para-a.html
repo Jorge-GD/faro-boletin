@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Los sandboxes son el nuevo modelo de permisos para agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 26 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-26" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="5e1a5d8b79a5" data-version="1" data-id="5e1a5d8b79a5" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 26 de diciembre de 2026</span><span>Pieza 8 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Los sandboxes son el nuevo modelo de permisos para agentes</h1>
+      <p class="titulo-original" lang="en">Sandboxes Are the New Permission Model (10 minute read)</p>
+      <p class="en-treinta">El autor argumenta que los sandboxes — no los prompts ni los diálogos de aprobación — son el verdadero modelo de permisos para los agentes de IA. Los permisos tradicionales asumen una intención predecible; los agentes actúan con tus credenciales mientras leen contenido no confiable, lo que convierte la inyección de prompts en un riesgo sistémico. El autor incorporó comprobaciones negativas en una herramienta de preflight llamada <code>factory-doctor</code> para verificar empíricamente el aislamiento del sandbox. Las pruebas contra un contenedor Docker predeterminado mostraron que no era mejor que no tener sandbox alguno. Un contenedor correctamente configurado con <code>--network none</code> y <code>--read-only</code> superó todas las comprobaciones. El autor también aboga por mantener las credenciales completamente fuera del contexto del modelo y predice que los sandboxes se convertirán en el runtime predeterminado para agentes.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.dewanahmed.com/sandboxes-permission-model/?utm_source=tldrai">Original en dewanahmed.com</a>
+  <button type="button" class="boton" data-fav="5e1a5d8b79a5" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="5e1a5d8b79a5" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="5e1a5d8b79a5" data-titulo="Los sandboxes son el nuevo modelo de permisos para agentes" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-26-los-sandboxes-son-el-nuevo-modelo-de-permisos-para-a">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Seis cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor argumenta que el sandbox — no los prompts, las descripciones de herramientas ni los diálogos de aprobación — es lo que realmente limita el comportamiento de un agente. El autor sostiene que los modelos de permisos tradicionales, que asumen un principal con intención predecible, no encajan con los agentes. Los agentes actúan en tu nombre, con tus credenciales, mientras leen contenido escrito por desconocidos: páginas web, issues, comentarios en pull requests, resultados de herramientas y artefactos de otros agentes. El autor afirma que un mejor <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button> no puede prevenir la inyección de prompts, porque el ataque llega como datos que el agente debe leer para hacer su trabajo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<p><strong>La trifecta letal.</strong> El autor hace referencia al planteamiento de Simon Willison: si un agente tiene acceso a datos privados, exposición a contenido no confiable y una forma de comunicarse externamente, una inyección de prompts puede convertirlo en una herramienta de exfiltración. El autor afirma que cada parte de la serie convergió en la misma respuesta — eliminar una pata de la trifecta e imponerla por debajo del agente.</p>
+<p><strong>Cuatro fronteras de evaluación.</strong> El autor propone comprobar el acceso al sistema de archivos (solo workspace, sin directorio home ni claves SSH), el acceso a red (denegar por defecto con una lista de permitidos), las credenciales (<button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de corta duración y alcance limitado a la tarea, inyectados por el runtime, nunca en el prompt) y la ciclo de vida (efímero por defecto, con salidas explícitas).</p>
+<p><strong>Mecanismos de aislamiento clasificados.</strong> El autor enumera sandboxes de procesos a nivel de SO (Landlock, Seatbelt), contenedores (namespaces y cgroups), kernels en userspace (gVisor) y microVMs (Firecracker, Kata Containers). El autor argumenta que la configuración importa más que el mecanismo que elijas — una microVM con credenciales de producción montadas dentro es peor que un sandbox de procesos sin nada dentro.</p>
+<p><strong>Prueba empírica de sandbox.</strong> El autor añadió comprobaciones negativas a <code>factory-doctor</code> (PR #7) usando <code>"expect": "fail"</code> para verificar que el acceso realmente se deniega. Se probaron tres configuraciones:</p>
+<ul class="lista">
+<li><strong>VM sin sandbox:</strong> 1 superada, 2 fallidas. Las claves SSH eran legibles y una salida arbitraria devolvió HTTP 200 en 153 ms.</li>
+<li><strong>Contenedor Docker predeterminado</strong> (directorio home montado en solo lectura, red predeterminada): resultado idéntico — 1 superada, 2 fallidas. Claves SSH legibles, salida devolvió HTTP 200 en 97 ms. El autor señala que el modo solo lectura no ayuda cuando el problema es la lectura.</li>
+<li><strong>Contenedor Docker endurecido</strong> (<code>--network none</code>, <code>--read-only</code>, sin montaje del directorio home): 3 superadas, 0 fallidas, código de salida 0. Las claves SSH devolvieron <code>file_not_found</code> y la salida devolvió <code>http_request_failed</code>.</li>
+</ul>
+<p><strong>Configuración con lista de permitidos.</strong> El autor también probó un contenedor de solo lectura en una red bridge de Docker con salida restringida a GitHub y al registro de npm en el puerto 443. Las 5 comprobaciones superadas en 3238 ms: workspace legible, claves SSH ocultas, GitHub accesible (HTTP 200, 185 ms), registro de npm accesible (HTTP 200, 1003 ms) y salida arbitraria bloqueada (<code>http_request_failed</code>, 2050 ms).</p>
+<p><strong>Un bug detectado en revisión.</strong> La versión original del autor contaba cualquier fallo como una denegación exitosa. Si <code>example.com</code> devolvía un 404, la comprobación HTTP «fallaba» y la comprobación negativa pasaba, aunque el sandbox hubiera alcanzado internet. El autor corrigió esto para que solo las denegaciones reales (sin respuesta HTTP, archivo inexistente, archivo ilegible) cuenten como superadas; cualquier otra cosa reporta <code>inconclusive_denial</code> y falla.</p>
+<p><strong>Diseño de credenciales.</strong> El autor describe un patrón en el que el runtime retiene la credencial y la herramienta la utiliza, mientras el modelo nunca la ve. El autor sugiere mover las credenciales completamente fuera del sandbox mediante un proxy situado fuera de la frontera que adjunta autenticación a las solicitudes permitidas.</p>
+<p><strong>Predicciones.</strong> El autor sugiere que los sandboxes se convertirán en el runtime predeterminado para agentes, que las políticas serán portables y declarativas, que la verificación se convertirá en una funcionalidad de CI y que los prompts de aprobación desaparecerán porque hacer clic en «permitir» cuarenta veces entrena a los usuarios para hacer clic en «permitir» sin pensar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>La afirmación del autor de que los prompts de aprobación desaparecerán se presenta como una predicción, no como un hallazgo. El autor reconoce que ejecutar un agente de código con acceso completo puede ser ocasionalmente necesario.</li>
+<li>Las pruebas de sandbox se realizaron en la propia VM del autor con una única imagen de contenedor (<code>debian:stable-slim</code>). El autor no prueba otros runtimes de contenedores, plataformas de orquestación ni sandboxes de agentes alojados en la nube, por lo que los resultados pueden no ser generalizables.</li>
+<li>La clasificación del autor de los mecanismos de aislamiento de más ligero a más fuerte se ofrece como un orden aproximado. El autor minimiza explícitamente la importancia del mecanismo en sí, argumentando que la configuración importa más, lo que debilita en cierta medida la clasificación.</li>
+<li>El autor desarrolló la serie con un asistente de IA, como se señala al final. El autor indica que las opiniones y los ejemplos son propios, pero el papel del asistente en la configuración de los argumentos no se detalla más.</li>
+<li>El patrón de proxy de credenciales se describe como «el siguiente paso» y algo que el autor cree que es hacia donde va el sector, pero no se proporciona ninguna implementación ni resultados de pruebas al respecto.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li>El sandbox es el modelo de permisos para los agentes. Los prompts y los diálogos de aprobación son secundarios frente a lo que el runtime realmente puede alcanzar.</li>
+<li>Un contenedor Docker predeterminado con un directorio home montado no proporciona un aislamiento significativo. El autor demostró que se comporta de forma idéntica a no tener sandbox alguno.</li>
+<li>Las comprobaciones negativas — aserciones de que el acceso <em>debería</em> ser denegado — son una forma práctica de verificar empíricamente la configuración del sandbox en lugar de confiar en las afirmaciones de un proveedor.</li>
+<li>La distinción entre una denegación real y una prueba defectuosa importa. Una prueba de sandbox que pasa cuando la prueba misma está rota es peor que no tener prueba alguna.</li>
+<li>Mantener las credenciales fuera del contexto del modelo — inyectadas por el runtime, nunca en el prompt — reduce el valor de una inyección de prompts exitosa.</li>
+<li>El autor sugiere que la industria convergerá en políticas de sandbox declarativas y portables verificadas en CI, de forma similar a cómo <code>AGENTS.md</code> transporta instrucciones.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-dejar-de-dar-permisos-empezar-a-dar-asignaciones-pre.html">Dejar de dar permisos, empezar a dar asignaciones: presupuestos para agentes</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-15-como-reconstruimos-langsmith-chat-como-agente-persis.html">Cómo reconstruimos LangSmith Chat como agente persistente con memoria y herramientas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-26-mi-agente-de-codigo-no-decide-cuando-ha-terminado-lo.html"><span>Anterior, edición del 26 de diciembre</span><b>Mi agente de código no decide cuándo ha terminado: lo hace un script de 9 líneas, y tiene dos agujeros</b></a>
+      <a class="siguiente" href="2026-12-26-nunca-se-me-habia-ocurrido-llamar-a-un-servidor-mcp.html"><span>Siguiente, edición del 26 de diciembre</span><b>Nunca se me había ocurrido llamar a un servidor MCP desde mi propio código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

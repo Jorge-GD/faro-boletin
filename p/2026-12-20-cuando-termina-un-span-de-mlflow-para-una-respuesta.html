@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Cuándo termina un span de MLflow para una respuesta en streaming?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2b2827947545" data-version="1" data-id="2b2827947545" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="mortero" aria-hidden="true"></span><a href="../biblioteca.html?tema=herramientas-y-dia-a-dia">Día a día</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 9 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">¿Cuándo termina un span de MLflow para una respuesta en streaming?</h1>
+      <p class="titulo-original" lang="en">When Does an MLflow Span End for a Streamed Response?</p>
+      <p class="en-treinta">El autor compara dos implementaciones de wrapper para trazado de respuestas transmitidas con MLflow. El wrapper publicado <code>@mlflow/openai@0.4.0</code> cierra su span antes de que el primer <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> llegue al llamador, registrando un "OK" falso incluso cuando el stream lanza una excepción. Una corrección propuesta (commit <code>bcc99b4</code>) mantiene el span abierto durante la iteración, registrando correctamente el estado de error y el uso de tokens. El problema central: <code>await responses.create({ stream: true })</code> devuelve un handle, pero el trabajo real ocurre durante la iteración, y el wrapper publicado finaliza demasiado pronto.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/gde/when-does-an-mlflow-span-end-for-a-streamed-response-24ee">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="2b2827947545" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2b2827947545" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2b2827947545" data-titulo="¿Cuándo termina un span de MLflow para una respuesta en streaming?" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-20-cuando-termina-un-span-de-mlflow-para-una-respuesta">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cinco cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor sostiene que el wrapper publicado <code>@mlflow/openai@0.4.0</code> confunde dos operaciones distintas ocultas detrás de un único <code>await</code>: obtener un handle de stream y consumir el stream. El autor afirma que, dado que el wrapper publicado cierra su span cuando el handle se resuelve — en lugar de cuando la iteración se completa —, registra duraciones engañosamente cortas y estados de traza incorrectos. El autor sostiene que un wrapper de trazado para streaming debe mantener el span abierto durante todo el ciclo de vida de la iteración para producir datos de observabilidad precisos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<p>El autor probó dos implementaciones de wrapper contra eventos sintéticos y un servidor de seguimiento MLflow 3.18.0 real. No se llamó a ningún modelo de proveedor. El fixture espera deliberadamente unos 150 ms entre la obtención del handle y el inicio de la iteración, lo que hace fácil distinguir spans cerrados prematuramente del jitter del reloj.</p>
+<p><strong>Temporización del span en tres condiciones:</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Wrapper y condición</th>
+<th>Handle (ms)</th>
+<th>Primer evento (ms)</th>
+<th>Fin del bucle (ms)</th>
+<th>Fin del span (ms)</th>
+<th>Estado de traza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>npm 0.4.0, completo</td>
+<td>22</td>
+<td>173</td>
+<td>260</td>
+<td>6</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>npm 0.4.0, corte anticipado</td>
+<td>3</td>
+<td>157</td>
+<td>157</td>
+<td>1</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>npm 0.4.0, error del iterador</td>
+<td>1</td>
+<td>156</td>
+<td>253</td>
+<td>0</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Propuesta, completo</td>
+<td>4</td>
+<td>157</td>
+<td>276</td>
+<td>249</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Propuesta, corte anticipado</td>
+<td>11</td>
+<td>199</td>
+<td>208</td>
+<td>199</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Propuesta, error del iterador</td>
+<td>9</td>
+<td>162</td>
+<td>391</td>
+<td>358</td>
+<td>ERROR</td>
+</tr>
+</tbody>
+</table></div>
+<p>El autor destaca que en el wrapper publicado, el caso de error registró un cierre de span en aproximadamente 0 ms, mientras que el primer evento llegó a los 156 ms. En el wrapper propuesto, el span correspondiente terminó a los 358 ms, después del primer evento a los 162 ms, y la traza persistida indicó ERROR.</p>
+<p><strong>Uso de tokens:</strong> La ejecución completa de la propuesta almacenó los 2 tokens de entrada del fixture, 1 token de salida y un total de 3. Ninguna de las ejecuciones incompletas de la propuesta registró uso. El wrapper publicado no registró uso en ninguna de las tres líneas temporales. El autor señala que un uso desconocido tiene un significado diferente de cero tokens.</p>
+<p><strong>Aserciones upstream:</strong> El autor ejecutó tres pruebas focalizadas contra ambos wrappers: consumo completo, terminación anticipada y una excepción del iterador. El wrapper publicado falló las comparaciones de salida esperadas en las dos primeras y reportó el estado incorrecto en la tercera. La propuesta fijada en el commit <code>bcc99b4</code> pasó las tres. El error se propagó igualmente al llamador en ambas implementaciones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li><strong>Solo eventos sintéticos.</strong> El autor declara explícitamente que esto no es una medición de latencia de OpenAI y que no se llamó a ningún modelo de proveedor. El retraso artificial de 150 ms está diseñado para hacer visible el bug, pero la temporización en el mundo real con respuestas de modelos reales puede diferir.</li>
+<li><strong>Una sola máquina, un solo servidor de seguimiento.</strong> El autor reconoce que se trata de observaciones individuales en una máquina local y que las diferencias exactas no son aptas para benchmarking de overhead.</li>
+<li><strong>Suposición central compartida.</strong> El autor utilizó la misma implementación core de MLflow para ambos brazos y varió únicamente el wrapper. El autor señala que esto reduce la comparación al cambio de integración, pero no recrea cada combinación de dependencias que un usuario podría instalar.</li>
+<li><strong>La propuesta no está fusionada.</strong> El autor aconseja tratar el comportamiento propuesto como perteneciente al commit probado hasta que el lector verifique la versión que su aplicación instala realmente. La corrección puede no estar disponible aún en una versión publicada.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<p>El autor sugiere un diagnóstico práctico: crear un stream que produzca exactamente un evento útil y luego falle. Registrar el primer evento fuera del wrapper de instrumentación y comparar su marca de tiempo con el span que tu backend almacenó realmente. Una traza que terminó antes de ese evento no puedeindicar cuánto tardó la respuesta visible, por muy plausible que parezca su estado o duración. El autor enfatiza que "el llamador vio un error" y "la traza registró un error" son observaciones independientes: ambas deben verificarse por separado.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-18-depurando-un-agente-on-call-sentry-agent-tracing-det.html">Depurando un agente on-call: Sentry Agent Tracing detectó una explosión de tokens del 99 % y un bucle de reintentos silencioso</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-25-cinco-pasarelas-de-api-de-ia-comparadas-con-una-clav.html">Cinco pasarelas de API de IA comparadas con una clave inválida: los errores difieren y cuestan reintentos</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-14-100-http-200-ok-0-exito-de-tarea-detectando-bucles-s.html">100 % HTTP 200 OK, 0 % éxito de tarea: detectando bucles silenciosos de retry MCP con Sentry Agent Tracing</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-cuverflo-arnes-agentico-para-generar-kernels-cuda-en.html"><span>Anterior, edición del 20 de diciembre</span><b>CuVerFlo: arnés agéntico para generar kernels CUDA en Rust formalmente verificados</b></a>
+      <a class="siguiente" href="2026-12-20-transformers-con-bucles-qwen4-en-dgx-spark-y-la-brec.html"><span>Siguiente, edición del 20 de diciembre</span><b>Transformers con bucles, Qwen4 en DGX Spark y la brecha open-weight</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Livelock auto-inducido en arneses de agentes de código: la compactación de contexto puede atrapar al agente en un bucle. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="309c95dcf427" data-version="1" data-id="309c95dcf427" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 11 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Livelock auto-inducido en arneses de agentes de código: la compactación de contexto puede atrapar al agente en un bucle</h1>
+      <p class="titulo-original" lang="en">Self-Induced Livelock in LLM Agent Harnesses</p>
+      <p class="en-treinta">El <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de un agente de código puede entrar en un livelock autoinducido: la compactación automática expulsa repetidamente un archivo que el agente necesita, el agente lo vuelve a leer, y la compactación se activa de nuevo — indefinidamente. Los autores derivan del código fuente y de una calibración una regla que predice cuándo ocurre esto, reproducen bucles en seis harnesses de código abierto, y construyen un monitor externo (governor) que detuvo los 48 bucles guionizados reservados mientras permitió que las 48 ejecuciones de control terminaran. Un análisis con un modelo de lenguaje de los issue trackers de 20 harnesses encontró 2.452 reportes relacionados con bucles, cuya proporción más que se duplicó de 2025Q1 a 2026Q3.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.29384v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="309c95dcf427" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="309c95dcf427" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="309c95dcf427" data-titulo="Livelock auto-inducido en arneses de agentes de código: la compactación de contexto puede atrapar al agente en un bucle" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-20-livelock-auto-inducido-en-arneses-de-agentes-de-codi">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Seis cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Estás ejecutando un agente de código que necesita leer tres archivos juntos para escribir un resultado. Cada archivo cabe dentro de la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> del modelo. La solicitud total es de 25.322 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> — bien dentro de una ventana configurada de 40k tokens. Sin embargo, el agente nunca escribe el resultado.</p>
+<p>El harness (pi, en este ejemplo) resta una reserva de respuesta de la ventana para dejar espacio para la salida del modelo. El disparador se convierte en 40.000 − 16.384 = 23.616 tokens. Tras la tercera lectura de archivo, la estimación propia del harness alcanza 25.303 tokens — por encima del disparador. Llama a un resumidor para reemplazar los mensajes antiguos con un resumen. Con una cola de 20.000 tokens, pi conserva los últimos dos archivos de forma literal. El resumen omite el contenido del primer archivo.</p>
+<p>El agente nota que falta el primer archivo y lo lee de nuevo. Esa lectura incrementa el tamaño de la conversación, activando la compactación otra vez — esta vez expulsando un archivo diferente. Cada operación tiene éxito de forma aislada. En 180 segundos, pi realizó 2.731 compactaciones y 2.730 lecturas repetidas sin una sola escritura. El agente queda atrapado en un livelock: llamadas interminables al modelo, cero progreso.</p>
+<p>Esto no es un fallo del modelo. El modelo está haciendo lo correcto — obteniendo las entradas faltantes. El mecanismo de compactación del propio harness está provocando las lecturas que provocan la compactación. Los autores denominan esto un <strong>livelock autoinducido</strong>, estableciendo una analogía con el thrashing en sistemas operativos: todos los archivos caben en memoria, pero la política de expulsión impide la escritura.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Los autores construyen su análisis en cuatro capas:</p>
+<p><strong>Modelo de vivacidad.</strong> Formalizan cuándo un modelo cooperativo puede terminar. El contexto tiene un piso (<button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">prompt de sistema</button>, descripciones de herramientas) que aparece en cada solicitud. Antes de cada llamada, el harness compacta mientras el contexto excede un disparador (umbral menos cota de crecimiento). La compactación conserva el piso y el sufijo más largo de pasos completos que quepa en un presupuesto de cola. Un resumen reemplaza el resto. La pregunta clave: ¿puede la cola retroceder lo suficiente para incluir todos los archivos del conjunto de trabajo del siguiente subobjetivo? Si el piso más el resumen más la cola no dejan espacio para el siguiente conjunto de trabajo, el modelo no puede ver todas las entradas necesarias a la vez.</p>
+<p><strong>Regla de inicio.</strong> A partir del código fuente del harness y de una ejecución de calibración (midiendo tamaños de solicitud), derivan una fórmula que predice qué configuraciones permiten que un modelo guionizado termine. La regla tiene en cuenta el piso, el disparador, el presupuesto de cola y el tamaño del conjunto de trabajo necesario para el siguiente paso.</p>
+<p><strong>Modelo cooperativo guionizado.</strong> Para aislar el papel del harness, reemplazan el LLM con un guion determinista. El guion obtiene los archivos faltantes, actúa en cuanto todos están presentes, nunca inventa contenido y nunca se retira anticipadamente. Esto les permite reproducir bucles sin confundir con el comportamiento del modelo.</p>
+<p><strong>Governor (monitor externo).</strong> El governor se sitúa entre el harness y el modelo. Cuenta épocas de compactación desde el último evento de progreso externo — un resultado de herramienta con un nuevo identificador de llamada y al menos 64 caracteres de texto no visto, o una escritura con una nueva combinación de herramienta y argumentos. Tras K épocas sin progreso (K = 3), el governor escala: responde las solicitudes localmente con un diagnóstico (modo suave) o un error no reintentable (modo duro). El governor garantiza desperdicio acotado: tras el último evento de progreso, reenvía solicitudes del agente durante un máximo de K épocas y un máximo de 3K − 1 solicitudes consecutivas de resumen entre turnos del agente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Estudio de issues.</strong> A lo largo de 20 harnesses, un modelo de lenguaje clasificó 2.452 de 6.011 reportes de issues como relacionados con bucles. Su proporción sobre todos los issues más que se duplicó de 2025Q1 a 2026Q3. Tras cada una de 46 modificaciones a límites de bucles con al menos tres semanas de seguimiento, los usuarios reportaron el tipo de bucle objetivo. La precisión en una muestra de auditoría estratificada fue del 85,0 % bajo un criterio amplio y del 61,7 % bajo uno estricto. Los autores tratan los recuentos de reintentos, llamadas repetidas y recuperaciones como cotas superiores.</p>
+<p><strong>Precisión de predicción.</strong> Las predicciones registradas antes de probar nuevos recuentos o tamaños de archivo coincidieron en 60 de 62 resultados.</p>
+<p><strong>Reproducción.</strong> Los bucles fueron reproducidos en seis harnesses publicados con configuraciones seleccionadas. Cuatro siguieron en bucle hasta que expiraron los temporizadores (180 segundos en el harness pi). Los otros dos alcanzaron límites de pasos del agente o reintentos tras solicitudes sobredimensionadas. En una ejecución el harness Hermes envió 132 millones de tokens de entrada sin un resultado.</p>
+<p><strong>Governor en configuraciones reservadas.</strong> El governor detuvo los 48 bucles guionizados. Permitió que las 48 ejecuciones de control terminaran. Reenvió entre un 86,8 % y un 99,8 % menos de tokens en bucles que las ejecuciones sin protección.</p>
+<p><strong>Modelo real (GPT-5-mini).</strong> GPT-5-mini entró en bucle hasta ser detenido en 11 de 40 ejecuciones por debajo de un tamaño de compactación de referencia y en ninguna de 40 por encima.</p>
+<p><strong>Letra pequeña que señalan los autores:</strong></p>
+<ul class="lista">
+<li>El modelo guionizado requiere entradas literales y nunca fabrica. Un modelo real puede escapar tomando notas o adivinando. Los fallos guionizados establecen que una configuración <em>puede</em> atrapar a un modelo cooperativo, no que todos los modelos lo harán.</li>
+<li>Los inicios absolutos dependen del recuento de tokens guionizado (por defecto un token por cada cuatro caracteres).</li>
+<li>Las fronteras exactas pueden depender del entorno. Hermes incluye la fecha en su prompt de sistema; reejecutar en otra fecha desplazó un inicio anterior en dos tokens.</li>
+<li>Los límites temporales de 30 a 360 segundos y los topes de pasos censuran ejecuciones largas. Cientos de ciclos repetidos y la inspección del código apoyan la persistencia, pero una prueba finita no puede observar una ejecución infinita.</li>
+<li>Los autores probaron seis harnesses con dos formas de tarea guionizadas. Otras cargas de trabajo pueden alcanzar otros controladores.</li>
+<li>Las ejecuciones con GPT-5-mini no pueden estimar tasas de bucle en tareas de repositorio, donde los agentes descubren qué archivos importan.</li>
+<li>Las búsquedas por palabras clave limitaron el corpus a issues en inglés.</li>
+<li>El governor fue revisado cuatro veces durante el desarrollo. K = 3 se fijó antes de la primera ejecución principal y se probó en configuraciones reservadas.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si construyes o configuras un harness de agente de código, los autores sugieren varias acciones concretas:</p>
+<ul class="lista">
+<li><strong>Antes de una ejecución</strong>, rechaza configuraciones donde el piso por sí solo alcance el disparador, dejando espacio utilizable cero. Elige una cola lo bastante grande para contener el siguiente conjunto de trabajo dejando espacio para el piso y el resumen.</li>
+<li><strong>Durante una ejecución</strong>, usa la misma medida calibrada para activar la compactación y verifica su efecto. Reinicia los contadores solo ante evidencia de progreso — no ante una respuesta exitosa ni una lectura de uso menor. Eliminar el reinicio ante una respuesta exitosa detuvo OpenClaw tras tres compactaciones.</li>
+<li><strong>Almacena el trabajo completado fuera del resumen.</strong> Un archivo de progreso permitió que los veinte subobjetivos terminaran donde el resumen solo se estancó tras ocho.</li>
+<li><strong>Verifica el resultado independientemente del estado de salida.</strong> Hermes y OpenClaw pueden reportar éxito sin un resultado.</li>
+</ul>
+<p>Los datos de issues sugieren que este es un problema creciente: los reportes relacionados con bucles más que duplicaron su proporción durante el período de estudio, y 46 cambios en guardas fueron seguidos cada uno por reportes de usuarios del tipo de bucle objetivo. El enfoque del governor — un monitor externo que cuenta compactaciones entre eventos de progreso verificados — puede ofrecer una salvaguarda práctica sin modificar el harness en sí.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-28-que-los-modelos-gestionen-su-propio-contexto-estado.html">Que los modelos gestionen su propio contexto: estado de la cuestión</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-11-minimax-code-ingenieria-del-arnes-para-la-eficiencia.html">MiniMax Code: ingeniería del arnés para la eficiencia de agentes</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html">git-harness: un arnés de agente de código que usa Git como almacén de sesiones</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-transformers-con-bucles-qwen4-en-dgx-spark-y-la-brec.html"><span>Anterior, edición del 20 de diciembre</span><b>Transformers con bucles, Qwen4 en DGX Spark y la brecha open-weight</b></a>
+      <a class="siguiente" href="2026-12-20-gpt-live-1-2-video-bidireccional-en-tiempo-real-para.html"><span>Siguiente, edición del 20 de diciembre</span><b>GPT-Live-1.2: vídeo bidireccional en tiempo real para ChatGPT y la API de OpenAI</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

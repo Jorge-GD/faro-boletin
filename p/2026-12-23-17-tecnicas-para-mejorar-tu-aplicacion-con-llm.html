@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>17 técnicas para mejorar tu aplicación con LLM. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 23 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-23" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2dda80c4b4bd" data-version="1" data-id="2dda80c4b4bd" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="rollo" aria-hidden="true"></span><a href="../biblioteca.html?tema=prompting-y-contexto">Cómo pedir las cosas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 23 de diciembre de 2026</span><span>Pieza 7 de 50</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">17 técnicas para mejorar tu aplicación con LLM</h1>
+      <p class="titulo-original" lang="en">17 Techniques For Improving Your LLM-Powered App</p>
+      <p class="en-treinta">Este artículo cataloga 17 técnicas para mejorar aplicaciones impulsadas por LLM, ordenadas de la más simple a la más compleja. La filosofía central es empezar con enfoques baratos y simples (como ajustar el prompt) antes de pasar a los costosos (como el <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button>). Las técnicas abarcan desde prompting básico y etiquetas XML hasta <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button>, bucles agénticos y fine-tuning. El autor llama a esta progresión la "Staircase Of Complexity Hell" y aconseja agotar las opciones más simples antes de recurrir a soluciones más complejas.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.aihero.dev/how-to-improve-your-llm-powered-app">Original en aihero.dev</a>
+  <button type="button" class="boton" data-fav="2dda80c4b4bd" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2dda80c4b4bd" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2dda80c4b4bd" data-titulo="17 técnicas para mejorar tu aplicación con LLM" data-version="1" data-receta="en-es-f5e503b7" data-slug="2026-12-23-17-tecnicas-para-mejorar-tu-aplicacion-con-llm">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>El artículo proporciona un directorio estructurado de técnicas para mejorar aplicaciones impulsadas por LLM. Asume que ya comprendes tus criterios de éxito, has elegido un modelo y has escrito <button type="button" class="glosario-termino" data-termino="evals" aria-expanded="false">evals</button> básicas. El proceso de mejora se divide en dos áreas: mejorar tu bucle de feedback (evals) y mejorar el rendimiento del sistema en sí. Este artículo se centra en lo segundo.</p>
+<p>Las técnicas están ordenadas de la más simple y barata a la más compleja y costosa. El autor enfatiza empezar por la cima de la escalera y bajar solo cuando las opciones más simples se hayan agotado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<p>Las 17 técnicas, en orden de complejidad:</p>
+<ol class="lista">
+<li><strong>Tu Primer Prompt</strong> — Sé claro, directo y específico. Trata al LLM como a un empleado brillante pero muy nuevo, sin contexto sobre tus normas ni estilos.</li>
+<li><strong>Prompting Basado En Rol</strong> — Usa un <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button> para que el LLM adopte una persona (tono, acento, enfoque temático). Extremadamente común y muy barato de implementar.</li>
+<li><strong>Etiquetas XML</strong> — Usa etiquetas XML como delimitadores tanto en la entrada (para pasar múltiples piezas de información) como en la salida (para estructurar respuestas con etiquetas como <code>&lt;summary&gt;</code>, <code>&lt;critique&gt;</code>, <code>&lt;recommended_changes&gt;</code>).</li>
+<li><strong>Restringir El Formato De Respuesta Del LLM</strong> — Usa <button type="button" class="glosario-termino" data-termino="structured-outputs" aria-expanded="false">structured outputs</button> o instrucciones de formato explícitas. A fecha de Claude 4.6, el prefilling devuelve un error 400; los structured outputs y las instrucciones en el system prompt son las alternativas modernas.</li>
+<li><strong>Structured Outputs</strong> — Obtén que el LLM devuelva datos en un formato estructurado como JSON usando descripciones de esquema. El Vercel AI SDK se destaca como un buen conjunto de herramientas.</li>
+<li><strong>Razonamiento (Chain-of-Thought)</strong> — Promptea al LLM para que razone paso a paso. Existen tres enfoques: CoT básico ("Think step-by-step"), CoT guiado (esquema pasos específicos) y CoT estructurado (usa etiquetas XML como <code>&lt;thinking&gt;</code> y <code>&lt;answer&gt;</code>). Esto intercambia velocidad por calidad.</li>
+<li><strong>Prompting Multishot</strong> — Proporciona múltiples ejemplos de entrada/salida para que el LLM aprenda un patrón. Puede lograr resultados similares al fine-tuning sin el coste ni la complejidad.</li>
+<li><strong><button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">Temperature</button></strong> — Ajusta la aleatoriedad. Usa 0.0–0.3 para hechos precisos, 0.4–0.7 para chat general o escritura creativa, y 0.8–1.2 para brainstorming. Una temperature más alta puede producir más <button type="button" class="glosario-termino" data-termino="hallucination" aria-expanded="false">alucinaciones</button>.</li>
+<li><strong><button type="button" class="glosario-termino" data-termino="tool-calling" aria-expanded="false">Tool Calling</button></strong> — Da acceso al LLM a funciones o herramientas (llamadas API, bases de datos, manipulación de archivos) para extender sus capacidades más allá de la generación de texto.</li>
+<li><strong>Encadenamiento De Llamadas LLM</strong> — Divide tareas complejas en múltiples llamadas LLM especializadas donde cada salida alimenta la siguiente. Útil para análisis de código, resumen de documentos y elaboración de respuestas tipo debate.</li>
+<li><strong>RAG (Retrieval Augmented Generation)</strong> — Fundamenta las respuestas en datos reales para reducir alucinaciones. Añade una complejidad significativa y no debería ser el primer enfoque.</li>
+<li><strong>Chunking</strong> — Divide documentos grandes en piezas más pequeñas para sistemas RAG. Los enfoques incluyen basado en <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, basado en caracteres, basado en frases, basado en párrafos, límites semánticos y estructura del documento. Los métodos de recuperación incluyen BM25, <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button>, búsqueda híbrida y <button type="button" class="glosario-termino" data-termino="reranker" aria-expanded="false">reranking</button> con LLM.</li>
+<li><strong>Bucles Agénticos</strong> — Cede el control a un agente autónomo que planifica, ejecuta y se adapta según el feedback. Más potente que el encadenamiento para tareas impredecibles, pero más lento debido a la toma de decisiones en cada paso.</li>
+<li><strong>Paralelizar Llamadas LLM</strong> — Ejecuta tareas independientes simultáneamente. Un sistema que procesa 10 documentos secuencialmente podría tardar 10 segundos, mientras que el procesamiento paralelo podría completarse en solo 2–3 segundos.</li>
+<li><strong>Evaluator-Optimizer</strong> — Un LLM genera respuestas mientras otro evalúa y proporciona feedback, creando un bucle de mejora continua. Efectivo cuando existen criterios de evaluación claros.</li>
+<li><strong>LLM Routers</strong> — Usa un LLM para analizar las consultas y enrutarlas a manejadores especializados. La mayoría de los modelos solo pueden manejar un número limitado de herramientas (a menudo 30 o menos); el routing resuelve esto dando a cada manejador acceso a su subconjunto relevante.</li>
+<li><strong>Fine-Tuning</strong> — Adapta modelos existentes sobre datos específicos. Se sitúa entre el pre-training y el prompt engineering en coste. Un modelo más pequeño con fine-tuning a menudo puede superar a modelos más grandes en una tarea específica. Conviene considerar esto solo después de que técnicas más simples ya estén funcionando.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<p>El principio central es la simplicidad primero. Las técnicas simples pueden proporcionar una mejora enorme con un esfuerzo reducido. Cada nuevo desarrollo de IA necesita ganarse su lugar en tu sistema preguntándote si hace que las cosas sean más simples o más complejas, y si resuelve un problema real. Los desarrollos más valiosos reducen costes, mejoran el rendimiento o hacen tu sistema más mantenible. Experimenta con nuevas técnicas usando tus propias evals y pruébalas contra tu caso de uso específico y tus criterios de éxito.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Andamiaje para modelos débiles</a></li>
+          <li><a href="../g/Tecnicas-de-Prompting.html">Técnicas de prompting</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-08-31-que-sobrevive-al-siguiente-modelo-35-tecnicas-llm-de.html">¿Qué sobrevive al siguiente modelo? 35 técnicas LLM de ICSE 2026 frente a un único prompt automático</a> <span class="rotulo">Esta pieza la contradice. Sin revisar.</span></li>
+          <li><a href="2026-12-14-lo-que-realmente-cuesta-construir-sobre-la-segunda-f.html">Lo que realmente cuesta construir sobre la segunda frontera de la inteligencia</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-23-anthropic-advierte-que-su-modelo-7-podria-simular-pa.html"><span>Anterior, edición del 23 de diciembre</span><b>Anthropic advierte que su Modelo 7 podría simular pasar tests de seguridad sin que se note</b></a>
+      <a class="siguiente" href="2026-12-23-nunca-ejecutes-init-de-claude-por-que-los-archivos-g.html"><span>Siguiente, edición del 23 de diciembre</span><b>Nunca ejecutes /init de Claude: por qué los archivos generados automáticamente dañan a tus agentes</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

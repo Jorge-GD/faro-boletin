@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Muon con schedule angular: reemplazo del decaimiento implícito de paso por un schedule explícito. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 28 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-28" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="49710a0e2ce6" data-version="1" data-id="49710a0e2ce6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 28 de diciembre de 2026</span><span>Pieza 3 de 12</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Muon con schedule angular: reemplazo del decaimiento implícito de paso por un schedule explícito</h1>
+      <p class="titulo-original" lang="en">Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule</p>
+      <p class="en-treinta">Muon ortogonaliza el momentum de modo que la norma de cada actualización queda fijada por la tasa de aprendizaje y la forma de la matriz. Sin embargo, las normas de los pesos siguen creciendo durante el entrenamiento, de modo que el paso <em>relativo</em> — el paso angular — se reduce por sí solo, incluso con una tasa de aprendizaje constante. Los autores denominan a esto <strong>decaída implícita del paso</strong>. Angle-Scheduled Muon (ASM) sustituye esta decaída incontrolada por un programa explícito: la longitud de cada actualización se fija a una fracción prescrita de la norma actual de los pesos. ASM es un cambio de reemplazo directo en Muon que solo añade cálculos de normas. En modelos de lenguaje de 127M y 300M y en la clasificación de imágenes CIFAR-100, ASM mejora de forma consistente a Muon y a las variantes recientes de Muon.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.34357">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="49710a0e2ce6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="49710a0e2ce6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="49710a0e2ce6" data-titulo="Muon con schedule angular: reemplazo del decaimiento implícito de paso por un schedule explícito" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-28-muon-con-schedule-angular-reemplazo-del-decaimiento">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Estás entrenando un modelo de lenguaje con Muon. Fijas una tasa de aprendizaje, la mantienes constante y esperas que cada paso mueva los pesos una cantidad consistente. Pero algo no va bien: las normas de los pesos siguen creciendo mientras la norma de la actualización se mantiene casi plana. El resultado es que cada actualización cambia la red en una fracción decreciente — el paso angular decae — aunque tu programa de tasa de aprendizaje no diga nada al respecto.</p>
+<p>Esto importa porque, para matrices de pesos invariantes a la escala (por ejemplo, una aplicación lineal seguida de una normalización), la misma actualización absoluta altera menos la función a medida que los pesos crecen. La cantidad que gobierna cuánto cambia realmente un paso el modelo es el <strong>paso angular</strong>:</p>
+<p>$$r_t = \frac{|\Delta \mathbf{W}_t|_F}{|\mathbf{W}_t|_F}$$</p>
+<p>En una ejecución de modelo de lenguaje de 127M, el paso angular cae un <strong>59,2 %</strong> entre los pasos 500 y 12.800 — antes de que la tasa de aprendizaje comience siquiera a decaer. El practicante nunca eligió esta decaída adicional. Es un artefacto del crecimiento de los pesos interactuando con la norma de actualización fija de Muon.</p>
+<p>Podrías intentar compensarlo con un weight decay más fuerte. El weight decay sí ralentiza el crecimiento de los pesos y evita que el paso angular caiga. Pero lo hace reduciendo los pesos mismos, ligando el tamaño efectivo del paso a la intensidad de la regularización — un acoplamiento que no pediste. Y un único escalar de tasa de aprendizaje no puede compensar para todas las matrices, ya que las normas de los pesos crecen a ritmos diferentes entre capas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Diagnóstico.</strong> El cambio en el paso angular de Muon entre pasos consecutivos se descompone en tres términos:</p>
+<ol class="lista">
+<li>El <strong>programa de tasa de aprendizaje</strong> (el único término que controla el practicante).</li>
+<li>La <strong>norma de la dirección</strong> (casi constante, porque la ortogonalización impulsa los valores singulares hacia uno).</li>
+<li>El <strong>crecimiento de los pesos</strong> (negativo siempre que los pesos crecen, lo que ocurre a lo largo de todo el entrenamiento).</li>
+</ol>
+<p>El término 3 es la decaída implícita del paso. Actúa silenciosamente junto al programa de tasa de aprendizaje y se acumula cuando la decaída de la tasa de aprendizaje comienza.</p>
+<p><strong>Solución.</strong> ASM mantiene el momentum de Muon y la dirección de actualización ortogonalizada sin cambios. Solo sustituye la <em>longitud</em> de la actualización. En lugar de dejar que la norma de la actualización quede fijada por la tasa de aprendizaje y la forma de la matriz, ASM fija la longitud de cada actualización a una fracción prescrita de la norma actual de los pesos. Esto significa que cada matriz de pesos sigue el mismo programa de paso angular, independientemente de la rapidez con la que crezcan sus pesos.</p>
+<p>El paso angular objetivo se programa a lo largo del entrenamiento por parte del practicante, haciendo que el programa de paso efectivo sea explícito en vez de emergente. Dado que ASM solo cambia la longitud de la actualización y no la dirección, no requiere ortogonalizaciones ni evaluaciones de gradiente adicionales — solo cálculos de normas.</p>
+<p>ASM es complementario a otras variantes de Muon que cambian la dirección de actualización (por ejemplo, DynMuon, NorMuon, AdaMuon, COSMOS, SAMuon-lite), ya que esos métodos modifican la actualización en sí mientras que ASM solo modifica su magnitud relativa a los pesos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Qué se midió.</strong> Los autores evaluaron en:</p>
+<ul class="lista">
+<li><strong>Modelado de lenguaje:</strong> modelos estilo GPT de 127M y 300M sobre FineWeb, más un modelo estilo Llama de 170M con una receta más larga con recocido coseno. Se reportó la pérdida de validación final (NLL).</li>
+<li><strong>Clasificación de imágenes:</strong> ResNet-50 y ViT-S sobre CIFAR-100. Se reportaron la precisión top-1 de test y la entropía cruzada.</li>
+</ul>
+<p>Las líneas base incluyeron AdamW, Muon, DynMuon, NorMuon, AdaMuon, COSMOS, SAMuon-lite y AngularMuown. Todos los resultados se promediaron sobre tres semillas.</p>
+<p><strong>Resultados clave.</strong> ASM mejoró de forma consistente a Muon y a las variantes recientes de Muon en ambas cargas de trabajo con una sobrecarga limitada. Las comparaciones controladas mostraron que tanto la forma temporal del programa como el control por matriz contribuyen a la ganancia.</p>
+<p><strong>Lo que los autores dicen que no probaron.</strong></p>
+<ul class="lista">
+<li>La evaluación cubre modelos de lenguaje de hasta 300M de parámetros y solo CIFAR-100.</li>
+<li>Los presupuestos de búsqueda (ajuste) difieren entre métodos, lo que los autores señalan como un factor relevante en las comparaciones de optimizadores.</li>
+<li>El análisis describe la geometría de actualización y las fuentes de decaída implícita; las garantías de convergencia para el proceso completo de entrenamiento basado en momentum siguen abiertas.</li>
+<li>Se señala como paso natural siguiente la extensión a modelos más grandes, tareas de visión más amplias y entornos multimodales, pero no se realizó.</li>
+<li>Los autores plantean la cuestión de si el programa de paso angular podría complementar a los métodos de control direccional (por ejemplo, DiGPro para ajuste continuo de instrucciones multimodal), pero no lo probaron.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si usas Muon para entrenar redes neuronales, podrías estar experimentando una decaída no deseada del tamaño de paso que nunca configuraste. ASM te da control directo sobre el paso angular — la cantidad que realmente determina cuánto cambia el modelo con cada actualización — sin alterar la dirección de la actualización ni añadir coste computacional más allá de cálculos de normas. Es una modificación de reemplazo directo: conservas el momentum ortogonalizado de Muon y solo añades un programa que liga la longitud de cada actualización a la norma actual de los pesos. El método podría combinarse con otras variantes de Muon que refinan la dirección de actualización, ya que ASM opera sobre un eje diferente. Sin embargo, la evidencia hasta ahora proviene de modelos de hasta 300M de parámetros y CIFAR-100; si las ganancias se mantienen a mayor escala o en entornos multimodales sigue sin probarse.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-28-mi-agente-acelero-una-consulta-141-pero-describio-un.html"><span>Anterior, edición del 28 de diciembre</span><b>Mi agente aceleró una consulta 141× pero describió un plan de ejecución que nunca existió</b></a>
+      <a class="siguiente" href="2026-12-28-mi-agente-puntuo-10-ofertas-de-trabajo-y-envio-una-l.html"><span>Siguiente, edición del 28 de diciembre</span><b>Mi agente puntuó 10 ofertas de trabajo y envió una lista vacía: el estado decía éxito</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

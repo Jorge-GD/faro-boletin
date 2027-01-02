@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Enrutar consultas RAG con códigos de error exactos vía SQL y FTS5. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 28 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-28" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7cbff0d0d140" data-version="1" data-id="7cbff0d0d140" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="mortero" aria-hidden="true"></span><a href="../biblioteca.html?tema=herramientas-y-dia-a-dia">Día a día</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 28 de diciembre de 2026</span><span>Pieza 5 de 12</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Enrutar consultas RAG con códigos de error exactos vía SQL y FTS5</h1>
+      <p class="titulo-original" lang="en">Use Exact Error Codes to Route RAG Queries</p>
+      <p class="en-treinta">Un pipeline de generación aumentada por recuperación (<button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button>) puede entregar al modelo el remedio equivocado cuando dos códigos de error comparten una documentación casi idéntica. Este artículo construye un enrutador de recuperación sencillo que detecta códigos de error independientes (p. ej., APP-104, APP-140) en una consulta y los enruta mediante una búsqueda de igualdad SQL en lugar de una búsqueda léxica. Cuando no se encuentra ningún código válido, la consulta recurre al ranking BM25 de SQLite FTS5. El artículo incluye un script completo de Python (<code>error_rag.py</code>) con comprobaciones deterministas y una integración opcional con Ollama para respuestas generadas.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/pavelespitia/use-exact-error-codes-to-route-rag-queries-p6d">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="7cbff0d0d140" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7cbff0d0d140" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7cbff0d0d140" data-titulo="Enrutar consultas RAG con códigos de error exactos vía SQL y FTS5" data-version="1" data-receta="en-es-f5e503b7" data-slug="2026-12-28-enrutar-consultas-rag-con-codigos-de-error-exactos-v">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>La documentación de inicio de sesión para APP-104 y APP-140 se lee casi igual hasta que se llega a la solución. Una requiere un <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> de sesión nuevo. La otra necesita a un administrador. Un pipeline RAG que dependa únicamente de la búsqueda léxica podría sustituir un pasaje similar y entregar el remedio equivocado antes de generar una sola palabra.</p>
+<p>El artículo presenta un enrutador de recuperación que asigna su propia ruta a los códigos de error explícitos. Cuando una consulta contiene un código reconocido, el sistema busca ese identificador con igualdad SQL contra metadatos explícitos. Si una consulta contiene un código que no está en la base de datos, devuelve ninguna coincidencia en lugar de recurrir silenciosamente a la búsqueda léxica.</p>
+<p>El enrutador reconoce códigos independientes de la forma <code>APP-</code> seguida de dígitos ASCII, sin importar las mayúsculas. Un código puede estar adyacente a signos de puntuación como paréntesis o una coma, pero letras adheridas, guiones bajos o un sufijo con guion invalidan el token. Por ejemplo, <code>APP-104-extra</code> pasa por la búsqueda léxica si la consulta no contiene ningún código válido.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<h3>Lógica de enrutamiento</h3>
+<p>La función <code>retrieve</code> implementa tres rutas:</p>
+<ul class="lista">
+<li><strong>Ruta de código exacto</strong>: Un único código válido activa una búsqueda de igualdad SQL. Una mención repetida del mismo código sigue dando una sola búsqueda.</li>
+<li><strong>Ruta de códigos ambiguos</strong>: Más de un código distinto devuelve un resultado de ambigüedad sin pasajes.</li>
+<li><strong>Ruta de respaldo léxico</strong>: Las consultas sin código utilizan el ranking BM25 de SQLite FTS5. La ruta léxica entrecomilla cada token y une los términos con OR. Construir la expresión a partir de los tokens seleccionados mantiene los operadores crudos de FTS5 fuera de la consulta.</li>
+</ul>
+<h3>Validación de códigos</h3>
+<p>La expresión regular <code>(?&lt;![\w-])APP-[0-9]+(?![\w-])</code> con coincidencia sin distinción de mayúsculas garantiza que tokens como <code>APP-104A</code>, <code>APP-104_2</code> o <code>X-APP-104</code> sean rechazados. Solo los códigos independientes pasan la validación.</p>
+<h3>Datos de prueba</h3>
+<p>El ejemplo utiliza tres pasajes estáticos:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Código</th>
+<th>Título</th>
+<th>Remedio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APP-104</td>
+<td>Error de inicio de sesión</td>
+<td>Refresca el token de sesión e inicia sesión de nuevo.</td>
+</tr>
+<tr>
+<td>APP-140</td>
+<td>Error de inicio de sesión</td>
+<td>Pide a un administrador que restaure el permiso de la cuenta.</td>
+</tr>
+<tr>
+<td>APP-220</td>
+<td>Error de subida</td>
+<td>Comprueba que el archivo esté por debajo del límite de tamaño.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Estos pasajes comparten una redacción similar pero prescriben remedios diferentes, lo que hace visible el comportamiento del enrutamiento.</p>
+<h3>Comprobaciones deterministas</h3>
+<p>En Ubuntu-22.04 con Python 3.10, ejecutar <code>python3 error_rag.py --check</code> valida la ruta de código exacto, el manejo de código desconocido, el contrato de múltiples códigos y el respaldo léxico. La salida esperada es:</p>
+<pre><code>PASS: exact code, unknown code, multiple-code contract, and lexical fallback
+</code></pre>
+<h3>Integración opcional con Ollama</h3>
+<p>Para una respuesta generada, el script puede llamar a un servidor Ollama local utilizando el modelo <code>qwen3-coder:30b</code>. La bandera <code>--answer</code> envía los pasajes recuperados al modelo con un prompt que le indica que responda únicamente a partir de esos pasajes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li>La búsqueda léxica depende de términos compartidos. Una pregunta como «No puedo entrar en mi cuenta» podría no encontrar un pasaje relevante que utiliza palabras diferentes.</li>
+<li>FTS5 otorga puntuaciones numéricamente más bajas a las coincidencias BM25 mejores, por lo que la consulta ordena de forma ascendente y desempata por código de error.</li>
+<li>Si ya utilizas <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> para preguntas sin códigos, podrías mantener la ruta de código exacto y enviar las preguntas sin códigos a tu recuperador existente.</li>
+<li>El ejemplo utiliza una base de datos en memoria y pasajes estáticos. Inspecciona el pasaje por separado si el modelo da un remedio inesperado.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-02-ha-muerto-rag-contexto-largo-grep-y-el-fin-de-la-bas.html">¿Ha muerto RAG? Contexto largo, grep y el fin de la base de datos vectorial obligatoria</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-02-mas-alla-de-rag-para-la-memoria-de-agentes-recuperac.html">Más allá de RAG para la memoria de agentes: recuperación por desacoplamiento y agregación</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-28-mi-agente-puntuo-10-ofertas-de-trabajo-y-envio-una-l.html"><span>Anterior, edición del 28 de diciembre</span><b>Mi agente puntuó 10 ofertas de trabajo y envió una lista vacía: el estado decía éxito</b></a>
+      <a class="siguiente" href="2026-12-28-mas-de-400-comentarios-corrigieron-el-registro-de-au.html"><span>Siguiente, edición del 28 de diciembre</span><b>Más de 400 comentarios corrigieron el registro de auditoría de mi sistema de IA</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

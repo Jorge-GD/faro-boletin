@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fábrica de conocimiento: cómo mantener actualizada la base de saber de los agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="9cdcaec08381" data-version="1" data-id="9cdcaec08381" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 35 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Fábrica de conocimiento: cómo mantener actualizada la base de saber de los agentes</h1>
+      <p class="titulo-original" lang="en">How to build a knowledge factory for AI agents</p>
+      <p class="en-treinta">LangChain sostiene que el cuello de botella para que los agentes de IA funcionen dentro de una empresa no son modelos mejores ni más contexto, sino una forma sistemática de recopilar, curar y mantener el conocimiento tácito que los empleados más eficientes llevan en la cabeza. El autor propone una "knowledge factory" — un sistema con agentes que señalan vacíos, un agente curador que actualiza el conocimiento con una cadencia definida, y almacenamiento flexible — para convertir la experiencia dispersa en contexto reutilizable para los agentes. El artículo se basa en el uso interno de este patrón en LangChain para agentes de GTM, contenido y análisis de trazas.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/knowledge-factory">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="9cdcaec08381" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="9cdcaec08381" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="9cdcaec08381" data-titulo="Fábrica de conocimiento: cómo mantener actualizada la base de saber de los agentes" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-20-fabrica-de-conocimiento-como-mantener-actualizada-la">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor sostiene que la pieza que falta para que la IA funcione en una empresa no son modelos mejores ni simplemente más contexto, sino <strong>mejor conocimiento</strong> — concretamente, conocimiento sobre cómo opera la empresa, dónde viven los datos y cómo acceder a ellos. El autor afirma que los empleados más eficientes de una empresa poseen este conocimiento de forma tácita, disperso entre documentos y conversaciones, y que las organizaciones deben construir un sistema dedicado — una "knowledge factory" — para recopilar, curar y mantener ese conocimiento para que los agentes puedan utilizarlo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<p>El autor distingue entre <strong>contexto</strong> (lo que un agente tiene disponible al realizar una tarea) y <strong>conocimiento</strong> (comprensión reutilizable que se mantiene para que el agente pueda realizar esa tarea correctamente). El conocimiento es una forma de contexto, pero el autor señala que no debería ser el único contexto que recibe un agente.</p>
+<p>El autor identifica tres tipos de conocimiento que mantener:</p>
+<ul class="lista">
+<li><strong>Habilidades</strong> — procedimientos, instrucciones y scripts para realizar tareas de la manera que la empresa espera. El autor señala que a menudo nunca se escribieron y se transmitieron de compañero a compañero.</li>
+<li><strong>Conocimiento de dominio</strong> — definiciones, políticas y datos sobre productos, clientes, competidores y la organización. El autor afirma que este conocimiento no caduca con frecuencia, pero suele estar incompleto o ser incorrecto debido a su enorme volumen.</li>
+<li><strong>Guía de acceso a datos</strong> — instrucciones claras sobre qué datos hay dónde y cómo consultarlos. El autor indica que si ya existe una estrategia de datos sólida (p. ej., Snowflake, Databricks), no hay necesidad de mantener una copia separada de los datos.</li>
+</ul>
+<p>El autor propone tres componentes para la factory:</p>
+<ol class="lista">
+<li><strong>Una forma para que los agentes señalen conocimiento faltante</strong> — los agentes deberían reportar cuando no encuentran información o descubren que es incorrecta, y opcionalmente sugerir correcciones.</li>
+<li><strong>Un agente curador</strong> — un agente en segundo plano que se ejecuta con cierta cadencia para actualizar el conocimiento. El autor argumenta que esto no debería hacerse manualmente (demasiado trabajo) ni exclusivamente por los agentes que usan el conocimiento (están centrados en sus propios objetivos e introducirían contradicciones). El curador debería tener acceso a fuentes sin procesar (Notion, Slack, etc.), trazas de agentes e incidencias marcadas.</li>
+<li><strong>Almacenamiento del conocimiento</strong> — el autor considera esta la pieza menos importante. El almacenamiento podría tomar muchas formas: archivos de habilidades en GitHub, un único archivo en Notion, formato OKF en LangSmith Context Hub, o un grafo de conocimiento en Neo4j. El autor señala que aún no ha emergido ningún estándar para representar memoria semántica, y desaconseja ser excesivamente prescriptivo.</li>
+</ol>
+<p>El autor proporciona un ejemplo de extremo a extremo: un agente que prepara un informe de ingresos recurre a datos sin procesar en BigQuery y Salesforce, habilidades almacenadas en GitHub, reglas de cálculo de ARR en un wiki corporativo, e instrucciones de acceso a datos en Context Hub. Durante la ejecución, el agente señala una columna renombrada, un responsable de finanzas corrige el formato, y un agente curador inspecciona posteriormente las trazas y actualiza las habilidades relevantes.</p>
+<p>El autor afirma que LangChain ha construido esto internamente para agentes de GTM, agentes de content studio y LangSmith Engine (un agente que opera sobre trazas y sugiere correcciones).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>El autor afirma que el almacenamiento es "lo menos importante" de la knowledge factory, pero al mismo tiempo reconoce que representar memoria semántica es "el área menos explorada" sin ningún estándar emergente. Estas dos afirmaciones están en tensión: si no existe un estándar y el espacio está sin explorar, la elección de la representación puede importar más de lo que el autor sugiere.</li>
+<li>El autor afirma que dejar que los agentes consumidores actualicen el conocimiento ellos mismos lo convertiría en algo "desordenado y lleno de contradicciones", pero no ofrece ninguna evidencia ni ejemplo de este modo de fallo. El argumento se basa en la premisa de que los agentes que optimizan sus propios objetivos no pueden mantener bien un conocimiento compartido.</li>
+<li>El ejemplo de extremo a extremo es ilustrativo y no empírico. No se proporcionan métricas, tasas de error ni comparaciones antes-después que demuestren que la knowledge factory realmente mejora el rendimiento de los agentes con el tiempo.</li>
+<li>El autor traza una analogía con el concepto de "software factory", sugiriendo que el trabajo de conocimiento general "ahora sigue un camino similar". Esta paralelismo se afirma pero no se respalda con datos sobre adopción o resultados.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<p>La idea central es pragmática: antes de esperar que los agentes gestionen trabajo de conocimiento con fiabilidad, una empresa necesita un sistema que capture el conocimiento tácito que poseen sus mejores empleados. El punto de partida recomendado por el autor es estrecho — elegir un flujo de trabajo recurrente, inspeccionar dónde tienen dificultades los agentes, y cerrar ese ciclo señalando vacíos y actualizando el conocimiento mediante un agente curador. La distinción entre contexto y conocimiento es útil: el contexto es efímero y específico de la tarea, mientras que el conocimiento es curado y reutilizable. El autor mantiene abierta la cuestión del almacenamiento, sugiriendo flexibilidad en lugar de comprometerse con un único formato. El artículo se lee mejor como una propuesta de patrón arquitectónico basada en la experiencia interna de LangChain, no como un marco validado con resultados medidos.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-construir-agentes-persistentes-white-paper-de-langch.html">Construir agentes persistentes (white paper de LangChain)</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-10-preservar-la-intencion-del-desarrollador-en-la-ingen.html">Preservar la intención del desarrollador en la ingeniería de software asistida por IA</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-20-databricks-abre-unity-ontology-la-capa-de-contexto-p.html">Databricks abre Unity Ontology: la capa de contexto para agentes empresariales de Genie</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-espa-asistente-personal-eficiente-y-seguro-con-model.html"><span>Anterior, edición del 20 de diciembre</span><b>ESPA: asistente personal eficiente y seguro con modelos de billones de parámetros en dispositivos de consumo</b></a>
+      <a class="siguiente" href="2026-12-20-ask-twice-puntuacion-bidireccional-con-cross-encoder.html"><span>Siguiente, edición del 20 de diciembre</span><b>Ask Twice: puntuación bidireccional con cross-encoder para evaluar fidelidad de respuestas citadas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

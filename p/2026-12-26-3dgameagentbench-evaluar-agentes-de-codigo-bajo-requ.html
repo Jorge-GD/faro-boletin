@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>3DGameAgentBench: evaluar agentes de código bajo requisitos cambiantes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 26 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-26" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d77e0a42b1be" data-version="1" data-id="d77e0a42b1be" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 26 de diciembre de 2026</span><span>Pieza 18 de 21</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">3DGameAgentBench: evaluar agentes de código bajo requisitos cambiantes</h1>
+      <p class="titulo-original" lang="en">3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements</p>
+      <p class="en-treinta">3DGameAgentBench es un benchmark de 65 juegos 3D web basados en navegador, construidos a lo largo de 5–11 turnos de diálogo, con un total de 529 solicitudes de usuario. Evalúa si los agentes de código conservan requisitos anteriores mientras implementan nuevos. En 25 configuraciones de agentes y 1.525 builds probados con tests tanto de turnos anteriores como del turno final, 25 de las 53 entregas que superaron todos los tests del turno final fallaron al menos un requisito anterior aún vigente. Las dos primeras posiciones del ranking de agentes cambiaron al añadir los tests de requisitos anteriores.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.41291">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="d77e0a42b1be" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d77e0a42b1be" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d77e0a42b1be" data-titulo="3DGameAgentBench: evaluar agentes de código bajo requisitos cambiantes" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-26-3dgameagentbench-evaluar-agentes-de-codigo-bajo-requ">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Dos cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un agente de código construye un juego 3D jugable a partir de lenguaje natural. A lo largo de muchos turnos, el usuario añade nuevas funcionalidades, revisa las existentes o las retira por completo. El agente debe implementar la última solicitud conservando todo lo que el usuario aún desea.</p>
+<p>Probar solo el build final pasa por alto un modo de fallo crítico. Una funcionalidad que funcionaba en el turno 3 puede romperse silenciosamente en el turno 7 cuando el agente edita código no relacionado. Por el contrario, reutilizar cada test anterior de forma literal puede penalizar un cambio que el usuario solicitó explícitamente — por ejemplo, eliminar una funcionalidad que en su momento fue requerida.</p>
+<p>Los benchmarks existentes se quedan cortos. GameDevBench y GameCraft-Bench usan requisitos fijos. GameXpert-Bench puntúa solo el build final. AAAWorld rastrea las valoraciones de jugadores a lo largo de cuatro rondas, pero no aísla cuándo se rompió un requisito específico. Ninguno de estos enfoques separa un requisito que fue satisfecho inicialmente y luego roto de uno que nunca se cumplió.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Estructura de la tarea.</strong> Cada uno de los 65 juegos se construye a lo largo de 5–11 solicitudes (mediana de nueve). El espacio de trabajo comienza con Three.js y sin juego. Se guarda un build tras cada turno. El historial de solicitudes determina cuál de los 1.071 tests aplica en cada turno y qué debe verificar cada test.</p>
+<p><strong>Ciclos de vida de los requisitos.</strong> Una versión de un requisito se aplica primero a un build específico. Si el usuario lo revisa o lo retira en un turno posterior, su último build aplicable es el anterior a ese turno. Una solicitud de eliminación puede exigir que una funcionalidad permanezca ausente — por ejemplo, comprobar que una pantalla de distancia ha desaparecido en la entrega cuando el usuario solicitó su eliminación en el turno 5.</p>
+<p><strong>Diseño de los tests.</strong> Cada test especifica un estado inicial, una entrada, un efecto esperado, una tolerancia y una evidencia admisible. Las solicitudes posteriores pueden cambiar el efecto esperado o los pasos necesarios para observarlo. Por ejemplo, en Vertical Limit (T089), pulsar C mientras se está colgado reducía a la mitad el consumo de resistencia en los turnos 3–10, pero el turno 11 eliminó el bonus por completo. La proporción esperada cambió de 0,5 a 1.</p>
+<p><strong>Protocolo de evaluación.</strong> El benchmark puntúa 25 configuraciones de agentes en la entrega y reproduce tests seleccionados en builds anteriores. Para cada regla anterior aún vigente, compara el veredicto en el momento de su introducción con el veredicto en la entrega. Un aprobado seguido de un fallo bajo la misma regla señala una posible regresión para su verificación.</p>
+<p><strong>Puntuación.</strong> Se ajusta un modelo de respuesta al ítem logístico regularizado de un parámetro (1PL-IRT) a los veredictos decididos. La métrica principal, Module Score, multiplica las probabilidades de aprobado ajustadas dentro de cada módulo y promedia entre módulos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Escala.</strong> El benchmark cubre 65 juegos, 529 solicitudes de usuario, 1.071 tests en 443 módulos funcionales, y 25 configuraciones modelo–<button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de doce proveedores. Cada configuración produjo un build por juego, lo que da un total de 1.625 entregas. De estas, 1.525 builds tenían tests tanto de turnos anteriores como del turno final.</p>
+<p><strong>Inestabilidad del ranking.</strong> Entre las 25 configuraciones de agentes, las dos primeras posiciones intercambiaron sus lugares al añadir tests de requisitos anteriores aún vigentes. GPT-6.3-Astra (Codex) lideró con un Overall Module Score del 68,27 %, seguido por GPT-6.2-Astra (Codex) con un 67,75 %. Los tres jueces coincidieron en 267 de 300 ordenaciones por pares, pero discreparon en las dos primeras posiciones.</p>
+<p><strong>Regresiones ocultas.</strong> De las 53 entregas que superaron todos los tests del turno final, 25 fallaron al menos un test anterior. Estas 53 entregas procedían de diez de los 61 juegos con ambas suites y enfrentaron una mediana de dos tests del turno final, frente a nueve en las 1.525 entregas totales.</p>
+<p><strong>Retención de requisitos tras una revisión.</strong> En un estudio separado de 19 cambios de reglas, 72 de 76 ejecuciones cumplieron la nueva regla cuando esta entró en vigor. Las 72 la cumplieron en cada verificación posterior hasta la entrega. Sin embargo, los autores señalan que estos casos son demasiado estrechos para estimar una tasa de regresión general del benchmark o clasificar agentes por retención.</p>
+<p><strong>Fallos intermedios.</strong> En una evaluación separada con nueve configuraciones, 196 de 2.417 trazas con dos extremos aprobados tenían un fallo intermedio. En el punto medio, 84 fallaron, 91 aprobaron y 21 quedaron sin resolver.</p>
+<p><strong>Lo que los autores no probaron.</strong> Los tests aíslan mecánicas en estados preparados y no miden con qué frecuencia los jugadores alcanzan esos estados en juego libre. El archivo lista un pool de jueces mixto o carece de firma en 1.412 de 12.275 veredictos de tests anteriores. Los agentes podían consultar código anterior y en ocasiones recibían recordatorios, por lo que el papel de la memoria conversacional sigue abierto. Los autores afirman que una regresión requiere evidencia de que el comportamiento funcionaba y luego falló bajo esa misma regla.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si construyes o evalúas agentes de código que operan a lo largo de múltiples turnos, 3DGameAgentBench sugiere que aprobar una suite de tests del turno final puede no significar que los requisitos anteriores se conserven. El benchmark proporciona un método — reproducir tests seleccionados a lo largo de builds guardados bajo la misma regla — para rastrear cuándo un comportamiento se rompió por primera vez.</p>
+<p>El benchmark distingue entre requisitos que fueron satisfechos inicialmente y luego rotos (pérdida aparente) y aquellos no cumplidos en ambos extremos. Esta distinción importa cuando dos métodos de evaluación producen rankings similares pero ocultan modos de fallo diferentes.</p>
+<p>Los autores informan de que los rankings general y del turno final favorecieron la misma configuración en 2.009 de 2.056 comparaciones de playtest decisivas, sin embargo, 25 de las 53 builds que superaron todos los tests del turno final fallaron al menos un test anterior. La brecha entre la puntuación del build final y el seguimiento longitudinal de requisitos podría sugerir que la evaluación de agentes multi-turno necesita ambos enfoques.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de contexto</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2027-01-01-swe-unship-cuando-pasar-los-tests-deberia-ser-un-fal.html">SWE-Unship: cuando pasar los tests debería ser un fallo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-25-websitebench-pueden-los-agentes-reconstruir-sitios-w.html">WebsiteBench: ¿pueden los agentes reconstruir sitios web solo explorando el navegador?</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html">StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-keep-the-receipts-un-libro-de-justificaciones-ayuda.html">Keep the Receipts: Un libro de justificaciones ayuda a LLMs abiertos a acercarse al rendimiento frontier en revisión de diálogos</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-26-deeprsi-v1-1-evaluar-agentes-en-problemas-reales-de.html"><span>Anterior, edición del 26 de diciembre</span><b>DeepRSI v1.1: evaluar agentes en problemas reales de investigación en ML</b></a>
+      <a class="siguiente" href="2026-12-26-omni-agent-un-arnes-abierto-para-que-cualquier-llm-r.html"><span>Siguiente, edición del 26 de diciembre</span><b>Omni-Agent: un arnés abierto para que cualquier LLM razone sobre cualquier modalidad</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

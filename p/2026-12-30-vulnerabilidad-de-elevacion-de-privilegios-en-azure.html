@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vulnerabilidad de elevación de privilegios en Azure Arc SQL Server (CVE-2026-62895) descubierta con Claude. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="641ec1620bc5" data-version="1" data-id="641ec1620bc5" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de diciembre de 2026</span><span>Pieza 7 de 19</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Vulnerabilidad de elevación de privilegios en Azure Arc SQL Server (CVE-2026-62895) descubierta con Claude</h1>
+      <p class="titulo-original" lang="en">Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)</p>
+      <p class="en-treinta">Una cadena de tres vulnerabilidades en la extensión Azure Arc SQL Server permitía que un sitio web visitado ejecutara T-SQL arbitrario como la cuenta de servicio (NT AUTHORITY\SYSTEM). Las deficiencias combinaban un omitimiento de autenticación (la firma del <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> nunca se verificaba), una política CORS permisiva y una inyección SQL almacenada. Microsoft clasificó el problema como Importante con una puntuación CVSS 3.1 de 8.8 (Alta) y publicó el aviso CVE-2026-62895 el 8 de septiembre de 2026. Los usuarios deben ejecutar la versión de extensión 1.1.3518.465 o posterior.</p>
+      <div class="acciones">
+  <a class="boton" href="https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/">Original en embracethered.com</a>
+  <button type="button" class="boton" data-fav="641ec1620bc5" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="641ec1620bc5" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="641ec1620bc5" data-titulo="Vulnerabilidad de elevación de privilegios en Azure Arc SQL Server (CVE-2026-62895) descubierta con Claude" data-version="1" data-receta="en-es-8fbdb338" data-slug="2026-12-30-vulnerabilidad-de-elevacion-de-privilegios-en-azure">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué ha pasado</h2>
+        <div>
+<p>La extensión Azure Arc SQL Server expone una API de gestión OData local en <code>https://127.0.0.1:17426/odata</code>. El servicio (<code>SqlServerExtension.Service.exe</code>) se ejecuta como LocalSystem.</p>
+<p>Tres vulnerabilidades fueron encadenadas entre sí:</p>
+<p><strong>Deficiencia n.º 1 — Omitimiento de autenticación.</strong> El código de autenticación analizaba y validaba los metadatos del token (emisor, audiencia, vigencia), pero nunca verificaba la firma del token. Esto permitía a un atacante forjar tokens de acceso válidos.</p>
+<p><strong>Deficiencia n.º 2 — Configuración incorrecta de CORS.</strong> El servicio configuraba CORS con <code>policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader()</code>. Combinado con el omitimiento de autenticación, un sitio web malicioso podía usar el navegador de un visitante para llamar a la API de gestión local y leer las respuestas. Un certificado autofirmado tenía que haber sido aceptado previamente por el navegador.</p>
+<p><strong>Deficiencia n.º 3 — Inyección SQL almacenada.</strong> El campo <code>ServerInstance</code> en una entrada de réplica de una solicitud <code>CreateAG</code> aceptaba nombres manipulados. SMO gestionaba correctamente el escapado en el almacenamiento inicial, pero en una posterior llamada <code>CreateAG</code>, el manejador leía el nombre de la réplica desde los metadatos de SQL Server e lo insertaba en una nueva sentencia SQL sin escapado. Una comilla simple literal en el valor almacenado cerraba la cadena SQL circundante, permitiendo la ejecución de T-SQL arbitrario.</p>
+<p>El servicio de la extensión se ejecutaba como <code>NT AUTHORITY\SYSTEM</code>, que poseía el rol personalizado <code>SQLArcExtensionServerRole</code> pero no era sysadmin de SQL de forma predeterminada. El atacante podía leer datos accesibles para la cuenta de servicio y llamar a <code>xp_dirtree</code>, lo que podía exponer material de autenticación para ataques de retransmisión.</p>
+<p>Los problemas fueron notificados a MSRC en mayo de 2026, y Microsoft publicó un parche en septiembre de 2026.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>A quién afecta</h2>
+        <div>
+<ul class="lista">
+<li>Usuarios de la extensión Azure Arc SQL Server en Windows.</li>
+<li>El entorno de pruebas utilizó la versión de extensión 1.1.3394.392 (compilación de abril de 2026) sobre Windows Server 2025 Datacenter Evaluation con SQL Server 2025 (17.0.1115.1, RTM-GDR con KB5091223).</li>
+<li>La ruta de inyección SQL requería que la compatibilidad de alta disponibilidad y recuperación ante desastres (HADR) de SQL Server estuviera habilitada y que existiera un grupo de disponibilidad.</li>
+<li>La ruta de ataque basada en navegador requería que el usuario hubiera aceptado el certificado autofirmado del servicio.</li>
+<li>El atacante necesitaba el ID del inquilino (descubrible por nombre) y el nombre del servidor.</li>
+<li>El impacto puede variar según la configuración de la instancia; algunos clientes podrían otorgar privilegios SQL elevados a la cuenta de servicio.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué hacer ya</h2>
+        <div>
+<p>Si utiliza la extensión Azure Arc SQL Server, asegúrese de ejecutar la versión <strong>1.1.3518.465</strong> o posterior. Las notas de la versión están disponibles en Microsoft.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué falta por saber</h2>
+        <div>
+<ul class="lista">
+<li>La fuente no especifica si se observó alguna explotación activa antes del parche.</li>
+<li>No se detalla el alcance exacto de los datos accesibles a través de <code>SQLArcExtensionServerRole</code> más allá de lo demostrado por el autor.</li>
+<li>No se aborda si otras extensiones de Azure Arc comparten patrones de autenticación o CORS similares.</li>
+</ul>
+<p><strong>Fuente:</strong> https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-30-speedcua-agentes-de-uso-de-ordenador-en-tiempo-real.html"><span>Anterior, edición del 30 de diciembre</span><b>SpeedCUA: agentes de uso de ordenador en tiempo real con auto-juego asimétrico</b></a>
+      <a class="siguiente" href="2026-12-30-anthropic-retira-una-funcion-de-claude-que-escaneaba.html"><span>Siguiente, edición del 30 de diciembre</span><b>Anthropic retira una función de Claude que escaneaba dispositivos silenciosamente</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HAPC: compresión de KV cache consciente del historial para consultas desconocidas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 29 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-29" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="6f942ed87e46" data-version="1" data-id="6f942ed87e46" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="clepsidra" aria-hidden="true"></span><a href="../biblioteca.html?tema=eficiencia-y-costes">Coste y velocidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 29 de diciembre de 2026</span><span>Pieza 10 de 27</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">HAPC: compresión de KV cache consciente del historial para consultas desconocidas</h1>
+      <p class="titulo-original" lang="en">HAPC: History-Aware Probe Correction for Query-Agnostic KV Cache Compression</p>
+      <p class="en-treinta">Cuando un único documento largo debe servir a muchas preguntas, la compresión de <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button> debe decidir qué conservar antes de que se conozca ninguna pregunta. Métodos existentes como KVzip optimizan para la reconstrucción del documento, no para responder preguntas, y concentran la memoria en unas pocas cabezas de atención mientras dejan muchas otras casi vacías. HAPC (History-Aware Probe Correction) es una corrección sin entrenamiento que ejecuta cinco preguntas de sondeo genéricas sobre la caché sin comprimir antes de comprimir. Utiliza la señal de atención resultante para corregir tanto las puntuaciones de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> como los presupuestos por cabeza con el mismo coste de memoria. En cinco modelos abiertos (3B–12B parámetros) y cuatro benchmarks, HAPC eleva la precisión media de KVzip al 20 % de la memoria original del 80.4 % al 89.2 %, con un coste adicional de aproximadamente un 10 % de cómputo único por documento.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.42997v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="6f942ed87e46" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="6f942ed87e46" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="6f942ed87e46" data-titulo="HAPC: compresión de KV cache consciente del historial para consultas desconocidas" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-29-hapc-compresion-de-kv-cache-consciente-del-historial">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Catorce cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Despliegas un modelo que debe responder muchas preguntas sobre el mismo documento largo — un informe, un repositorio de código o un historial de conversación. La caché key–value (KV) crece linealmente con la longitud del contexto. Para Llama-3.1-8B con 32 capas y 8 cabezas KV de dimensión 128, la caché almacena 128 KiB por token en precisión de 16 bits, alcanzando 16 GiB para un contexto completo de 128K tokens — más que los propios pesos del modelo.</p>
+<p>Los sistemas de servicio procesan el contexto compartido una sola vez y reutilizan su caché comprimida entre solicitudes. Pero la compresión debe ser <strong>agnóstica a la consulta</strong>: la decisión de qué conservar se produce antes de que llegue ninguna pregunta. Los métodos actuales sustituyen la pregunta ausente por un objetivo proxy. KVzip puntúa las entradas según qué tan bien el modelo puede reconstruir el documento. Expected Attention estima la atención futura a partir de estadísticas de activación. Compactor utiliza puntuaciones de apalancamiento aproximadas.</p>
+<p>Estos objetivos están mal calibrados para responder preguntas. La distribución de presupuesto de KVzip sigue su objetivo de copiado: concentra la memoria en un pequeño conjunto de cabezas de recuperación y deja muchas otras cabezas con casi nada de memoria. Esto puede fallar gravemente en entradas largas. Lo que falta es una señal barata de cómo se ve responder preguntas sobre un documento, disponible antes de que llegue ninguna pregunta real.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>HAPC añade un paso entre el prefilling y la compresión. No requiere entrenamiento y corrige un método de compresión existente con la misma memoria total.</p>
+<p><strong>Atención de sondeo.</strong> Cinco preguntas fijas y genéricas (p. ej., «¿De qué trata principalmente este documento?» y «¿Cuándo ocurrió el evento principal?») se ejecutan como segmentos cortos sobre la caché sin comprimir. No se generan respuestas. Para cada capa, cabeza KV y token de contexto, HAPC registra la atención que los tokens de sondeo prestan a cada token de contexto, promediada sobre los tokens de sondeo y las cabezas query que comparten una cabeza KV. Los cinco mapas de atención de sondeo se combinan en una media móvil exponencial corregida por sesgo con decaimiento λ = 0.95.</p>
+<p><strong>Corrección de puntuación de tokens.</strong> Las puntuaciones de tokens por cabeza del método base se convierten en rangos y se normalizan. La puntuación corregida es una combinación convexa de los rangos base y la atención de sondeo, con peso α_N = 0.5 para N = 5 sondeos. El peso sobre las puntuaciones base se reduce a medida que se usan más sondeos.</p>
+<p><strong>Corrección de presupuesto por cabeza.</strong> La atención de sondeo implica una nueva distribución de presupuesto. Siguiendo la idea de competencia global de AdaKV, HAPC cuenta cuántas de las entradas de cada cabeza caen entre las entradas globales top de la atención de sondeo. Los presupuestos finales interpolan entre la distribución del método base y la distribución basada en sondeos. La corrección de presupuesto desplaza un 12.5 % del presupuesto de cada cabeza hacia las cabezas que utilizan los sondeos.</p>
+<p>El método funciona con cualquier método de compresión base. Los autores estudian dos: KVzip (que puntúa por reconstrucción de contexto y fija presupuestos clasificando todas las entradas juntas) y AdaKV con Expected Attention (que puntúa por atención esperada y permite que las cabezas compitan dentro de cada capa).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Modelos y benchmarks.</strong> Se probaron cinco modelos abiertos: Llama-3.2-3B-Instruct, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, Mistral-NeMo-Instruct-2407 (12B) y Gemma-3-12B-it. Se utilizaron cuatro benchmarks: NQ (Natural Questions agrupados por página de Wikipedia), SQuAD v1.1 y RULER con 4K y 16K tokens. Todas las preguntas llegan después de la compresión, por lo que todos los métodos se evalúan de forma agnóstica a la consulta.</p>
+<p><strong>Resultado principal.</strong> HAPC eleva la precisión media de KVzip al 20 % de la memoria original del 80.4 % al 89.2 %, con un coste adicional de aproximadamente un 10 % de cómputo único por documento. Eleva la precisión media para todos los modelos probados, con las mayores ganancias en documentos largos donde la compresión es más difícil.</p>
+<p><strong>Lo que los sondeos corrigen realmente.</strong> Un control sin sondeo revela que un suelo simple (dar a cada cabeza una pequeña cuota mínima) recupera la mayor parte de la ganancia de la corrección de presupuesto. Al 20 % de presupuesto, el suelo solo gana +3.8 puntos sobre KVzip, mientras que los presupuestos de sondeo ganan +4.9 puntos — superando al suelo significativamente en solo 2 de 20 configuraciones. La contribución principal de los sondeos es la <strong>corrección de tokens</strong>: sobre el suelo, los tokens de sondeo añaden +4.1 puntos al 20 % de presupuesto. El HAPC completo (presupuestos de sondeo + tokens de sondeo) gana +8.8 puntos al 20 % de presupuesto.</p>
+<p><strong>Para AdaKV-EA</strong>, solo la corrección de tokens resulta útil; la corrección de presupuesto aporta poco.</p>
+<p><strong>Sin probar y sin explicar.</strong> Los autores señalan varias limitaciones:</p>
+<ul class="lista">
+<li>Se probaron modelos de hasta 12B parámetros; el comportamiento a mayor escala no está probado.</li>
+<li>Los hiperparámetros se ajustaron una sola vez en Llama-3.2-3B y se mantuvieron fijos. La mezcla de tokens α_N = 0.5 es la misma para todos los modelos y puede causar la pérdida en Gemma-3-12B en SQuAD.</li>
+<li>La mitad de presupuesto de HAPC aporta poco más que un suelo simple, excepto en Mistral-NeMo.</li>
+<li>Por qué KVzip falla en páginas largas de Mistral-NeMo sigue sin explicarse.</li>
+<li>NQ usa 28–42 páginas por modelo, por lo que los intervalos por configuración son amplios.</li>
+<li>HAPC no ayuda cuando el método base ya está cerca de la precisión con caché completa (RULER-4K para dos modelos) o, por razones aún no comprendidas, en Llama-3.1-8B en NQ.</li>
+<li>La temporización proviene de una única GPU B200; los ahorros de memoria se estiman a partir de las entradas conservadas y requieren kernels adecuados para presupuestos de cabeza no uniformes.</li>
+<li>HeadKV, TaskPress y Beyond <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button> son reimplementaciones; las implementaciones originales podrían diferir.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si sirves muchas preguntas sobre un documento largo compartido, HAPC ofrece una mejora directa para la compresión de KV cache agnóstica a la consulta. El coste es de aproximadamente un 10 % adicional de cómputo único por documento para la pasada de sondeo. El método no requiere entrenamiento y funciona con el mismo presupuesto de memoria que el método base.</p>
+<p>Una conclusión más sencilla: dar a cada cabeza de atención una pequeña cuota mínima del presupuesto resuelve gran parte del problema de distribución de presupuesto de KVzip. Las preguntas de sondeo aportan la mayor parte de su valor al elegir qué partes del documento conserva cada cabeza, no al reasignar presupuestos.</p>
+<p>Para equipos que ya usan KVzip o métodos similares, la corrección por sondeo podría adoptarse sin cambiar el pipeline de compresión. Para equipos que usan AdaKV-EA, solo la corrección de puntuación de tokens resulta útil.</p>
+<h3>Pruébalo</h3>
+<p>El código, los archivos de resultados y los scripts para regenerar cada tabla están disponibles en https://github.com/lili1501/hapc-reserach.git.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-28-token-de-2-kb-compresion-del-kv-cache-compartido-ent.html">Token de 2 KB: compresión del KV cache compartido entre capas para inferencia de contexto largo</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-spillkv-cache-hibrida-con-memoria-gpu-constante-para.html">SpillKV: caché híbrida con memoria GPU constante, probada hasta 4 millones de tokens</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-29-ingenieria-inversa-del-scanner-umber-finch-de-claude.html"><span>Anterior, edición del 29 de diciembre</span><b>Ingeniería inversa del scanner umber-finch de Claude Desktop: qué ejecutaba y qué se mantiene en CLI</b></a>
+      <a class="siguiente" href="2026-12-29-ordercover-busqueda-presupuestada-con-estructura-sob.html"><span>Siguiente, edición del 29 de diciembre</span><b>OrderCover: búsqueda presupuestada con estructura sobre órdenes de componentes de prompt</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

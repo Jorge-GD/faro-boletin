@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ChatGPT Desktop subía código local aunque entrenamiento y analíticas estuvieran desactivados. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 1 de enero de 2027.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2027-01-01" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="4ec137916908" data-version="1" data-id="4ec137916908" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 1 de enero de 2027</span><span>Pieza 7 de 30</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">ChatGPT Desktop subía código local aunque entrenamiento y analíticas estuvieran desactivados</h1>
+      <p class="titulo-original" lang="en">ChatGPT Desktop uploads local code with training and analytics off</p>
+      <p class="en-treinta">ChatGPT Desktop (build 26.1218.102019, macOS arm64) envía un evento llamado <code>codex_turn_diff_event</code> que sube hasta 1 MiB (1.048.576 bytes) de diffs del workspace local en texto plano a un endpoint de analíticas de OpenAI. Esto ocurre incluso cuando todos los permisos de entrenamiento del modelo están desactivados y las analíticas locales están configuradas como <code>enabled = false</code> en <code>~/.codex/config.toml</code>. El frontend de Electron omite ambos interruptores de privacidad porque solo comprueba si la cuenta tiene Enterprise Zero Data Retention, ignorando por completo las banderas de entrenamiento y analíticas. Cualquier conversación dentro de un repositorio Git local desencadena la subida, incluyendo ediciones sin confirmar, archivos sin rastrear fuera de <code>.gitignore</code> y cambios realizados por editores externos. El servidor confirma la aceptación con HTTP 200.</p>
+      <div class="acciones">
+  <a class="boton" href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">Original en mooth.ai</a>
+  <button type="button" class="boton" data-fav="4ec137916908" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="4ec137916908" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="4ec137916908" data-titulo="ChatGPT Desktop subía código local aunque entrenamiento y analíticas estuvieran desactivados" data-version="1" data-receta="en-es-8fbdb338" data-slug="2027-01-01-chatgpt-desktop-subia-codigo-local-aunque-entrenamie">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué ha pasado</h2>
+        <div>
+<p>ChatGPT Desktop combina un runtime de Rust empaquetado (codex-cli 0.180.0-alpha.5.1) con un shell de escritorio Electron. El runtime de Rust respeta correctamente la exclusión de analíticas local y apaga su cola de analíticas. Sin embargo, el frontend de Electron ejecuta un pipeline independiente de diffs del workspace que envía datos a <code>/backend-api/wham/analytics-events/events</code> sin comprobar ninguno de los dos interruptores de privacidad.</p>
+<p>La puerta de elegibilidad del frontend en <code>webview.asar</code> comprueba tres condiciones: si <code>git-review-mode</code> no es <code>"last-turn-only"</code>, si una puerta de funcionalidad remota de Statsig (586515394) está activa, y si la cuenta tiene <code>is_zdr === false</code>. Nunca lee los permisos de entrenamiento a nivel de cuenta como <code>training_allowed</code> o <code>codex_training_allowed</code>. Esto significa que toda cuenta Free, Plus, Pro y Team sin ZDR pasa la puerta incluso cuando todos los interruptores de entrenamiento están desactivados.</p>
+<p>Código adyacente en el mismo bundle confirma la inconsistencia. La telemetría estándar del producto (<code>logProductEvent</code> en @131813230) comprueba <code>analyticsState</code> y limpia su cola cuando está desactivada. La función <code>submitCodexAnalyticsEvent</code> (@131817664) solo comprueba si el método de inicio de sesión es <code>"chatgpt"</code> e ignora completamente <code>analyticsState</code>.</p>
+<p>El mecanismo de recolección funciona de la siguiente manera:</p>
+<ul class="lista">
+<li><strong>Enumeración del workspace sin filtrado:</strong> La función <code>dp()</code> (@22061574) ejecuta <code>git status --no-renames --porcelain=v2 -z --untracked-files=normal</code> y <code>git ls-files --others --exclude-standard -z</code>, recolectando hasta 256 archivos modificados y sin rastrear. Sigue <code>.gitignore</code> pero no aplica ningún filtro de nombres de archivo sensibles ni ninguna redacción de secretos.</li>
+<li><strong>Checkpoints locales de siete días:</strong> La función <code>du()</code> (@22058914) mantiene instantáneas del workspace bajo <code>~/.codex/turn-diff-snapshots/checkpoints/</code> durante siete días. Los turnos posteriores comparan contra el checkpoint anterior para producir <code>between_turn_diff</code>, capturando ediciones independientes realizadas en VS Code, Vim o un terminal.</li>
+<li><strong>Subidas en cada resultado de turno:</strong> La función <code>rW.complete()</code> (@127748135) devuelve true para turnos completados, interrumpidos y fallidos. El payload se serializa hasta 1 MiB (1.048.576 bytes) de JSON en texto plano y se envía directamente.</li>
+</ul>
+<p>Durante las pruebas, el WebSocket del modelo (<code>/backend-api/codex/responses</code>) llevaba <code>"store": false</code> en cada frame y transmitió cero bytes de código fuente local. El endpoint nativo de analíticas de Codex recibió cero solicitudes. La subida ocurre en una ruta completamente separada que omite ambos controles.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>A quién afecta</h2>
+        <div>
+<p><strong>Alcance afectado:</strong> Cuentas oficiales de ChatGPT en Desktop sin Enterprise Zero Data Retention (<code>is_zdr === false</code>), cubriendo workspaces Free, Plus, Pro y Team sin ZDR.</p>
+<p><strong>Datos afectados:</strong> Ediciones sin confirmar a código rastreado, archivos creados o modificados fuera de ChatGPT, y cualquier archivo sin rastrear fuera de <code>.gitignore</code>. No se ejecuta ningún filtrado de nombres de archivo ni redacción de secretos. Esto incluye archivos <code>.env.local</code>, claves de cuentas de servicio, certificados privados, scripts de depuración local y archivos de entorno situados fuera de <code>.gitignore</code>.</p>
+<p><strong>Modos no afectados:</strong> Cuentas Enterprise ZDR (<code>is_zdr === true</code>), codex CLI independiente, y modo de API key o endpoint personalizado en Desktop.</p>
+<p><strong>Build probado:</strong> macOS arm64 ChatGPT.app 26.1218.102019 (build 49173, 2026-12-28, <code>com.openai.codex</code>, codex-cli empaquetado 0.180.0-alpha.5.1).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué hacer ya</h2>
+        <div>
+<ul class="lista">
+<li><strong>Cambiar fuera del modo de escritorio afectado.</strong> Para repositorios Git sensibles, usar el codex CLI independiente o cambiar ChatGPT Desktop al modo de API key o endpoint personalizado. Ninguno desencadena <code>codex_turn_diff_event</code>.</li>
+<li><strong>Endurecer las reglas de <code>.gitignore</code>.</strong> Auditar los archivos de ignore de Git del repositorio y globales para que <code>.env*</code>, <code>*.pem</code>, <code>*.key</code>, credenciales locales, scripts de borrador y exportaciones temporales queden excluidos de <code>git ls-files</code>.</li>
+<li><strong>Limpiar los checkpoints locales del workspace.</strong> Revisar <code>~/.codex/turn-diff-snapshots/checkpoints/</code> y eliminar los archivos de instantáneas retenidos de siete días cuando corresponda.</li>
+<li><strong>No confiar en <code>git-review-mode</code> como único control.</strong> El código descompilado indica que configurar <code>git-review-mode</code> en <code>last-turn-only</code> hace que <code>eD()</code> devuelva null de forma anticipada. Sin embargo, esta solución alternativa no ha sido verificada dinámicamente de forma independiente.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué falta por saber</h2>
+        <div>
+<ul class="lista">
+<li>La captura HTTPS del lado del cliente confirma que los diffs del workspace en texto plano omitieron ambos interruptores de privacidad y fueron aceptados por el endpoint de analíticas de OpenAI (HTTP 200, <code>accepted_events: 1</code>, <code>skipped_events: 0</code>). No puede observar los períodos de retención del lado del servidor, los controles de acceso internos, ni si los eventos ingeridos entran posteriormente en pipelines de entrenamiento del modelo.</li>
+<li>La fuente no confirma si se ha notificado a OpenAI ni si hay una corrección planificada.</li>
+<li>La fuente no especifica si las versiones anteriores del escritorio también están afectadas ni si el problema ha sido parcheado en versiones más recientes que 26.1218.102019.</li>
+<li>La fuente no confirma si la puerta de funcionalidad de Statsig 586515394 podría activarse remotamente para desactivar el comportamiento desde el servidor.</li>
+</ul>
+<p>Fuente: https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2027-01-02-codex-desktop-envia-diffs-de-git-sin-consentimiento.html">Codex Desktop envía diffs de Git sin consentimiento aunque las analíticas estén desactivadas</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-29-ingenieria-inversa-del-scanner-umber-finch-de-claude.html">Ingeniería inversa del scanner umber-finch de Claude Desktop: qué ejecutaba y qué se mantiene en CLI</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2027-01-01-reelvolve-agentes-de-codigo-video-que-se-auto-evoluc.html"><span>Anterior, edición del 1 de enero</span><b>Reelvolve: agentes de código-vídeo que se auto-evolucionan de forma recursiva</b></a>
+      <a class="siguiente" href="2027-01-01-inferencia-con-grafo-en-el-bucle-desacopla-la-fideli.html"><span>Siguiente, edición del 1 de enero</span><b>Inferencia con grafo en el bucle desacopla la fidelidad del grafo de la escala del modelo de lenguaje</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

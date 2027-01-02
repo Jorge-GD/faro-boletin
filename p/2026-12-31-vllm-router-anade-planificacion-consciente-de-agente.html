@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>vLLM-Router añade planificación consciente de agentes para sesiones multi-turno. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 31 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-31" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="148a50ec16e5" data-version="1" data-id="148a50ec16e5" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 31 de diciembre de 2026</span><span>Pieza 3 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">vLLM-Router añade planificación consciente de agentes para sesiones multi-turno</h1>
+      <p class="titulo-original" lang="en">Agent-Aware Scheduling in vLLM-Router (30 minute read)</p>
+      <p class="en-treinta">vLLM-Router ahora planifica programas completos de agentes multi-turno — no solo solicitudes individuales — para reducir los retrasos en cola y mejorar el time-to-first-<button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> en cargas de inferencia multi-turno. El sistema introduce control de admisión con conciencia de agente, balanceo de carga con conciencia de KV, una caché de tokenizer de dos niveles y afinidad de sesión. En una reproducción de la carga de trabajo AgentX Full sobre 16 GPUs NVIDIA H20-3e con 128 sesiones concurrentes, el time-to-first-token medio descendió de 21,23 s a 15,65 s (−5,58 s), y la latencia media de extremo a extremo cayó un 1,71 %. La funcionalidad está disponible en la rama main de vLLM-Router (fusionada mediante PR #797).</p>
+      <div class="acciones">
+  <a class="boton" href="https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling?utm_source=tldrai">Original en vllm.ai</a>
+  <button type="button" class="boton" data-fav="148a50ec16e5" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="148a50ec16e5" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="148a50ec16e5" data-titulo="vLLM-Router añade planificación consciente de agentes para sesiones multi-turno" data-version="1" data-receta="en-es-51b3b725" data-slug="2026-12-31-vllm-router-anade-planificacion-consciente-de-agente">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Once cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué sale y para quién</h2>
+        <div>
+<p>vLLM-Router ha incorporado una nueva capa de planificación que trata las interacciones de agentes multi-turno como <strong>programas</strong> en lugar de solicitudes aisladas. Esto está dirigido a desarrolladores y operadores que ejecutan agentes de programación o cargas de trabajo multi-turno similares donde los turnos consecutivos comparten grandes prefijos de contexto y las llamadas a herramientas generan una demanda intermitente de cómputo.</p>
+<p>La versión introduce cuatro mecanismos coordinados:</p>
+<ul class="lista">
+<li><strong>Control de admisión con conciencia de agente</strong> — utiliza un Program ID para vincular solicitudes entre turnos, estima la huella de KV del turno actual y reserva margen para el crecimiento esperado del contexto. Los programas pueden ser admitidos, continuados, pausados o reanudados en función de las estadísticas de intervalo entre turnos.</li>
+<li><strong>Balanceo de carga con conciencia de KV</strong> — compara el beneficio de reutilización de prefijo en cada réplica candidata frente al trabajo adicional que añadiría la solicitud entrante, teniendo en cuenta la profundidad de cola en vivo y el trabajo en curso.</li>
+<li><strong>Caché de tokenizer de dos niveles (L0/L1)</strong> — L0 devuelve los IDs de tokens para una coincidencia exacta de entrada; L1 reutiliza el prefijo coincidente más largo hasta un límite de tokenizer verificado y codifica solo el texto restante.</li>
+<li><strong>Afinidad de sesión</strong> — mantiene un programa en la misma réplica de decode entre turnos para preservar la reutilización local de KV, permitiendo que la colocación de prefill cambie en cada turno.</li>
+</ul>
+<p>La funcionalidad admite tanto topologías de servicio <strong>colocadas</strong> como <strong>desagregadas</strong> (prefill y decode separados).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Qué cambia frente a lo anterior</h2>
+        <div>
+<p>El enfoque anterior en vLLM-Router 0.1.15 utilizaba <strong>hashing consistente basado en sesión</strong> para fijar tanto las réplicas de prefill como las de decode para cada sesión. La nueva compilación lo reemplaza con planificación a nivel de programa.</p>
+<p><strong>Servicio colocado (16 GPUs NVIDIA H20-3e, 128 sesiones concurrentes, reproducción de AgentX Full):</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>vLLM-Router 0.1.15</th>
+<th>Nueva compilación</th>
+<th>Cambio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiempo medio de cola del motor</td>
+<td>19,58 s</td>
+<td>14,14 s (gateway + motor combinados)</td>
+<td>−5,44 s</td>
+</tr>
+<tr>
+<td><button type="button" class="glosario-termino" data-termino="ttft" aria-expanded="false">TTFT</button> medio (cliente)</td>
+<td>21,23 s</td>
+<td>15,65 s</td>
+<td>−5,58 s</td>
+</tr>
+<tr>
+<td>Latencia media de extremo a extremo</td>
+<td>70,68 s</td>
+<td>69,47 s</td>
+<td>−1,71 %</td>
+</tr>
+<tr>
+<td>Rendimiento de salida</td>
+<td>—</td>
+<td>—</td>
+<td>+0,14 % (efectivamente sin cambios)</td>
+</tr>
+</tbody>
+</table></div>
+<p>La tasa de aciertos de caché de prefijos fue de aproximadamente un 95 % en ambas configuraciones.</p>
+<p><strong>Servicio desagregado (mismo hardware, comparado con Dynamo y SMG):</strong></p>
+<ul class="lista">
+<li>La brecha absoluta media entre longitudes de cola de prefill cayó de 29,22 solicitudes (0.1.15) a 9,33 (nueva compilación), una reducción del 68,1 %.</li>
+<li>El tiempo medio de cola del motor en P cayó de 29,27 s a 14,88 s; en D de 6,98 s a 1,58 s.</li>
+<li>El TTFT medio cayó de 41,30 s a 37,64 s (−3,66 s).</li>
+<li>La latencia media de extremo a extremo en 7 252 solicitudes emparejadas fue 6,88 s menor (56,095 s frente a 62,978 s).</li>
+<li>Comparado con SMG en C128, el TTFT medio fue de 37,64 s frente a 44,17 s, y la latencia media de extremo a extremo fue un 9,24 % menor.</li>
+</ul>
+<p><strong>Impacto de la caché de tokenizer (workers simulados):</strong></p>
+<p>Habilitar L1 redujo el tiempo medio del frontend de 58–70 ms a 3,2–3,5 ms y recortó el TTFT medio del lado del cliente un 46,8 %–49,0 %.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Límites, precio y disponibilidad</h2>
+        <div>
+<ul class="lista">
+<li><strong>Disponibilidad:</strong> la planificación de programas con conciencia de KV está disponible en la rama <strong>main</strong> de vLLM-Router. Fue fusionada mediante PR #797. El informe de progreso de prefill requiere una compilación de vLLM que incluya PR #68044.</li>
+<li><strong>Límite de retención predeterminado:</strong> el planificador Progress-TTL elige un período de retención de hasta 10 segundos de forma predeterminada (<code>max_acting_ttl_seconds</code>). Puede pausar un programa inmediatamente cuando hay demasiado poco historial.</li>
+<li><strong>Restricciones del servicio desagregado:</strong> la admisión con batch-gain debe estar deshabilitada. El bypass de prefill local en D requiere que el worker de D anuncie soporte de prefill local y aplique su propio presupuesto de tokens.</li>
+<li><strong>No se proporciona información de precios</strong> en la fuente.</li>
+<li><strong>Hardware probado:</strong> NVIDIA H20-3e (140 GB por GPU, TP4 × DP2 por nodo) y Ascend 910C (64 GB por die, DP4 × TP4 por nodo, solo colocado).</li>
+<li><strong>Modelo probado:</strong> DeepSeek-V4.1-Flash-1017 sobre vLLM 0.32.0 con <button type="button" class="glosario-termino" data-termino="speculative-decoding" aria-expanded="false">decodificación especulativa</button> DSpark.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Cómo probarlo</h2>
+        <div>
+<p>La fuente indica los siguientes pasos:</p>
+<ol class="lista">
+<li>Sigue la <strong>guía de inicio rápido de vLLM-Router</strong> para configurar el servicio.</li>
+<li>Habilita el <strong>caché de prefijos y los eventos KV</strong> en tus workers gRPC.</li>
+<li>Para <strong>servicio colocado</strong>, configura dos workers gRPC de atención completa con un rango DP cada uno. Reemplaza <code>131072</code> con la capacidad de caché KV en tokens por rango informada por tu motor. Mapea cada worker a su URL base de métricas HTTP para que vLLM-Router pueda comprobar la carga en vivo y el uso de KV.</li>
+<li>Para <strong>servicio desagregado</strong>, usa workers gRPC estáticos con pull NIXL y establece <code>--policy kv_aware</code> tanto para P como para D. Configura la capacidad KV por rango de D, mapea los endpoints de métricas de P y D, y deshabilita la admisión con batch-gain.</li>
+<li>Para habilitar el <strong>informe de progreso de prefill</strong>, usa una compilación de vLLM que incluya #68044 y habilítalo en P con <code>--enable-prefill-progress</code> usando el frontend gRPC de Rust.</li>
+<li>Para habilitar el <strong>bypass de prefill</strong> para sufijos cortos, D debe anunciar soporte de prefill local y aplicar el presupuesto de tokens usando su propia caché KV.</li>
+<li>En cualquier despliegue, envía el <strong>mismo Program ID</strong> en cada turno de un agente dado.</li>
+</ol>
+<p>Enlace oficial: https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling?utm_source=tldrai</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-25-mas-alla-de-prefill-decode-disagregacion-tepd-para-s.html">Más allá de prefill-decode: disagregación TEPD para servir LLMs multimodales a escala</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-cokv-aceleracion-de-serving-multi-agente-mediante-pr.html">CoKV: aceleración de serving multi-agente mediante propiedad de páginas KV</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-31-archivos-de-verificacion-para-pruebas-lean-de-la-rec.html"><span>Anterior, edición del 31 de diciembre</span><b>Archivos de verificación para pruebas Lean de la reciprocidad de Langlands</b></a>
+      <a class="siguiente" href="2026-12-31-memgist-memoria-hibrida-autonoma-para-llms-en-tareas.html"><span>Siguiente, edición del 31 de diciembre</span><b>MemGist: memoria híbrida autónoma para LLMs en tareas de largo horizonte</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

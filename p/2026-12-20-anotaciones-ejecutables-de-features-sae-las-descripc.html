@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anotaciones ejecutables de features SAE: las descripciones de LLM colapsan a prevalencia natural. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="5c17a19d319a" data-version="1" data-id="5c17a19d319a" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 20 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Anotaciones ejecutables de features SAE: las descripciones de LLM colapsan a prevalencia natural</h1>
+      <p class="titulo-original" lang="en">Executable annotations of SAE features</p>
+      <p class="en-treinta">Las features de un sparse autoencoder (SAE) se describen habitualmente con texto generado por un LLM y se evalúan con balanced accuracy. A prevalencia natural (las features se activan a ~10⁻⁴), esas descripciones colapsan a 0.01–0.05 de F₁. Este trabajo reformula la anotación de features como el aprendizaje de una función lineal de umbral monótona (LTF) sobre literales one-hot de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> en el contexto. El enfoque LTF supera a las descripciones de LLM en benchmarks estándar y puntúa ~5–24× más alto a prevalencia natural. Anota 147k features en tres diccionarios de GemmaScope en ~7 horas sobre un nodo quad-GH200 sin ningún LLM en el pipeline, y se transfiere a modelos de lenguaje de proteínas para recuperar motivos estructurales conocidos.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.29416v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="5c17a19d319a" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="5c17a19d319a" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="5c17a19d319a" data-titulo="Anotaciones ejecutables de features SAE: las descripciones de LLM colapsan a prevalencia natural" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-20-anotaciones-ejecutables-de-features-sae-las-descripc">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Diecinueve cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un ingeniero que trabaja con features de SAE necesita saber qué detecta realmente una feature. El flujo de trabajo estándar pide a un LLM que lea extractos donde la feature se activa, que escriba una descripción en lenguaje natural y que después un LLM juez puntúe esa descripción sobre texto reservado. La evaluación usa balanced accuracy: los extractos se toman en proporción 1:1 o 4:10 entre documentos activadores y no activadores.</p>
+<p>Pero las features se activan con una prevalencia de aproximadamente 10⁻⁴. Cuando las mismas descripciones se vuelven a puntuar a prevalencia natural, colapsan a 0.01–0.05 de F₁. Peor aún, los conceptos que nombran las descripciones son 40–200× más prevalentes que la feature misma. La descripción dice "Golden Gate Bridge" pero la feature en realidad se activa sobre un conjunto de contextos de tokens mucho más estrecho. El ingeniero obtiene una descripción que suena correcta pero captura un concepto mucho más amplio que lo que la feature computa.</p>
+<p>El problema de fondo es que la activación de una feature es una función booleana determinista de los tokens en su <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button>. La descripción del LLM es una aproximación de esa función, pero nunca se evalúa a la escala donde la aproximación importa.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Features como funciones booleanas.</strong> Un modelo de lenguaje y su SAE adjunto son deterministas. Si la feature <em>i</em> se activa en la posición <em>j</em> queda completamente determinado por la matriz one-hot de tokens en la ventana de contexto. La representación one-hot contextualizada x⁽ʲ⁾ ∈ {0,1}^(2R+1)×V codifica cada token sobre el que condiciona el modelo. Umbralizar la activación de la feature en el nivel τ da una etiqueta binaria yᵢ⁽ʲ⁾ = 𝟙[aᵢ⁽ʲ⁾ ≥ τ]. Anotar la feature significa aprender esta función booleana.</p>
+<p><strong>Función lineal de umbral monótona.</strong> Toda función booleana tiene una forma normal disyuntiva (DNF), pero encontrar la DNF más corta es NP-hard, y el número de literales d = (2R+1)V está del orden de 10⁸. En cambio, el método ajusta una LTF monótona sobre literales (offset, token). Los pesos son no negativos, de modo que cada token solo puede añadir evidencia hacia el umbral. La LTF es simple, rápida de ajustar, y sus pesos son directamente legibles.</p>
+<p><strong>Evaluación como detector por token.</strong> La LTF ajustada se evalúa directamente sobre texto reservado como detector por token, tanto con las proporciones de evaluación estándar como a prevalencia natural. El umbral de decisión (w, b) se ajusta en un split de tuning para tener en cuenta el desequilibrio de clases.</p>
+<p><strong>Transferencia a proteínas.</strong> La única modificación necesaria para un modelo de lenguaje de proteínas es reemplazar el vocabulario de tokens por letras de residuos y configurar la ventana para que abarque la proteína completa. El mismo procedimiento de ajuste de la LTF se aplica sin más cambios.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Qué se midió y sobre qué.</strong></p>
+<ul class="lista">
+<li>Tres SAEs de GemmaScope, entrenados sobre el residual stream de Gemma 2 2B: tamaños de diccionario de 16k y 65k en la capa 19, y 65k en la capa 12.</li>
+<li>1000 features por SAE, extraídas de las que se activan al menos 200 veces en texto reservado.</li>
+<li>Descripciones y juicios de Claude Haiku 4.5 (con Claude Opus 5 como comparación).</li>
+<li>Censo completo: 146,553 de 147,456 features anotadas en los tres diccionarios.</li>
+</ul>
+<p><strong>Resultados a prevalencia de evaluación (balanced accuracy).</strong></p>
+<ul class="lista">
+<li>El clasificador LTF puntúa más alto que la descripción del LLM tanto en el benchmark de detección como en SAEBench.</li>
+<li>En detección, el clasificador es superior en el 69–83 % de las features a través de los tres SAEs.</li>
+<li>En SAEBench, es superior o igual en el 79–80 %.</li>
+<li>Con Claude Opus 5 escribiendo y juzgando, las puntuaciones suben 0.02–0.04 pero siguen por debajo del clasificador en los tres SAEs.</li>
+</ul>
+<p><strong>Resultados a prevalencia natural.</strong></p>
+<ul class="lista">
+<li>Las descripciones de LLM colapsan a 0.01–0.05 de F₁.</li>
+<li>Las anotaciones LTF puntúan ~5–24× más alto a prevalencia natural.</li>
+<li>La mediana de F₁ en el censo completo es 0.23–0.29, aproximadamente 460–1,600× más alta que la línea base de etiquetar cada token como positivo.</li>
+<li>Más de 39,000 features puntúan por encima de F₁ de 0.5; más de 114,000 por encima de 0.1.</li>
+</ul>
+<p><strong>Estructura de las anotaciones.</strong></p>
+<ul class="lista">
+<li>El 58–77 % de las anotaciones son conjuntivas (requieren más de un literal para activarse), con moda y mediana de k* en 2.</li>
+<li>Ampliar el diccionario de 16k a 65k en la capa 19 reduce la proporción de un solo literal del 42 % al 23 %.</li>
+<li>El clasificador mediano retiene aproximadamente 10⁻⁶ de los literales posibles, lo que sugiere una estructura frasal.</li>
+</ul>
+<p><strong>Resultados en proteínas.</strong></p>
+<ul class="lista">
+<li>Aplicado a InterPLM (SAE sobre ESM2-650M, capa 33), ajustado sobre Swiss-Prot.</li>
+<li>28 features llevan la misma anotación desplazada un residuo y, ensambladas, recuperan la firma conocida de un motivo de dedo de zinc.</li>
+<li>Features individuales recuperan motivos P-loop, repeticiones Kelch y repeticiones serina–aspartato a partir de representaciones solo de secuencia.</li>
+</ul>
+<p><strong>Lo que los autores dicen que no probaron o lo que sigue siendo limitado.</strong></p>
+<ul class="lista">
+<li>Las anotaciones no son exactas y están limitadas por la expresividad de la clase de modelo LTF monótona. Clases ejecutables más ricas (listas de decisión, k-DNF, umbrales sobre conjunciones) podrían cerrar la brecha en principio, pero no se evaluaron aquí.</li>
+<li>El método requiere bien acceso a ejemplos con ~10⁴ negativos por cada positivo, bien un ajuste post-hoc para corregir el desequilibrio.</li>
+<li>El análisis de circuitos (explicar features en términos de otras features) es complementario pero no se combina aquí.</li>
+<li>Las features de proteínas sin una anotación curada pueden reflejar correlaciones basadas en secuencia que aún no se han caracterizado.</li>
+<li>ESM2-650M no está entrenado sobre anotaciones curadas ni estructura, por lo que la presión de optimización que le lleva a codificar estos patrones no se comprende del todo.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si trabajas con features de SAE y dependes de descripciones de LLM para entender qué detectan, este trabajo sugiere que esas descripciones pueden ser sustancialmente más amplias que las features mismas. El enfoque LTF te da una anotación directamente ejecutable y legible que puede evaluarse a prevalencia natural: el régimen en el que la feature opera realmente. Escala a diccionarios completos sin un LLM en el bucle, y los pesos exponen directamente conceptos multilingües, plantillas de relleno y superposición.</p>
+<p>El método también puede aplicarse más allá del texto. El mismo ajuste sobre un modelo de lenguaje de proteínas recupera motivos estructurales establecidos, lo que sugiere que podría hacer aflorar patrones basados en secuencia que carecen de anotaciones curadas.</p>
+<h3>Pruébalo</h3>
+<p>El código y las anotaciones están disponibles en: <code>github.com/ansingh1214/feature-dissection</code>. Todos los corpus, modelos y diccionarios referenciados son públicos.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-entender-y-aprovechar-el-conocimiento-latente-en-gra.html">Entender y aprovechar el conocimiento latente en grandes modelos fundacionales</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-anthropic-publica-rattle-un-lenguaje-con-verificacio.html"><span>Anterior, edición del 20 de diciembre</span><b>Anthropic publica Rattle, un lenguaje con verificación formal, y se descubren tres bugs en su parser verificado</b></a>
+      <a class="siguiente" href="2026-12-20-ai-scan-anade-alertas-de-criptografia-debil-y-migrac.html"><span>Siguiente, edición del 20 de diciembre</span><b>AI Scan añade alertas de criptografía débil y migración a criptografía post-cuántica</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

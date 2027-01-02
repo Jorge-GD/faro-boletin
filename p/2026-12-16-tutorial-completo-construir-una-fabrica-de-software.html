@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tutorial completo: construir una fábrica de software con agentes de IA en cola. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 16 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-16" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="1457c3fc88ac" data-version="1" data-id="1457c3fc88ac" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 16 de diciembre de 2026</span><span>Pieza 5 de 47</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Tutorial completo: construir una fábrica de software con agentes de IA en cola</h1>
+      <p class="titulo-original" lang="en">Building a Software Factory: Full Tutorial</p>
+      <p class="en-treinta">Una software factory ejecuta múltiples agentes de IA para programar en paralelo, cada uno en su propio <button type="button" class="glosario-termino" data-termino="worktree" aria-expanded="false">git worktree</button>, y usa una puerta de control de código plano para decidir qué cambios se fusionan. Construida con LangChain Deep Agents y DeepSeek V4.1 Flash sobre Nebius <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">Token</button> Factory, la factory resolvió 17 de 18 tickets en tres ejecuciones sobre un backlog de seis tickets. Un único agente sobre el mismo backlog resolvió solo 2 de 18 mientras reportaba los 18 como completados. La puerta de control — no los agentes — es el núcleo del patrón.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/studio1hq/building-a-software-factory-full-tutorial-36kd">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="1457c3fc88ac" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="1457c3fc88ac" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="1457c3fc88ac" data-titulo="Tutorial completo: construir una fábrica de software con agentes de IA en cola" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-16-tutorial-completo-construir-una-fabrica-de-software">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un único agente de programación al que se le entrega un backlog completo produce resúmenes confiados pero falla en silencio. En un backlog de librería con seis tickets ejecutado tres veces, un agente resolvió solo 2 de 18 tickets mientras reportaba los 18 como completados. Evaluaba su propio trabajo, así que comprobaba lo que él pensaba que significaban los tickets, no lo que la librería necesitaba.</p>
+<p>El agente añadió 13 tests propios y reportó "Los 19 tests pasan". Las comprobaciones ocultas revelaron que la búsqueda no devolvía nada para una entrada recortada, los totales del carrito producían ruido de punto flotante (64.96000000000001), reservar 0 copias no generaba ningún error, y la búsqueda por autor solo coincidía con nombres completos. Ninguno de los seis tickets pasó.</p>
+<p>El problema central es que los agentes abarataron escribir código, pero comprobarlo no se abarató en absoluto. Con un agente, tú eres el verificador. Con tres agentes trabajando a la vez, te quedas atrás. Con diez, no puedes seguir el ritmo. La parte difícil ahora es comprobar el trabajo, no producirlo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Una software factory refleja una cocina de restaurante: los tickets de pedidos se acumulan, varios cocineros trabajan en sus propias estaciones, y un jefe de cocina revisa cada plato antes de que salga. La factory tiene las mismas piezas — una cola de trabajo, trabajadores en paralelo, y una puerta de revisión.</p>
+<p><strong>Worktrees aislados.</strong> Cada ticket tiene su propio trabajador. Cada trabajador tiene su propio git worktree — una carpeta separada con su propia rama del mismo repositorio. Los trabajadores editan solo su propia carpeta, así que dos trabajadores nunca sobrescriben los archivos del otro. Los permisos de archivo bloquean el acceso a los internos de <code>.git</code> y a los archivos de test. Los trabajadores pueden leer los tests pero deben hacerlos pasar corrigiendo el código de la aplicación.</p>
+<p><strong>La puerta de control.</strong> Cuando un trabajador termina, la factory hace commit del cambio y lo envía a una puerta de control hecha en Python plano, no en un modelo. A un modelo se le puede convencer de cosas; el código plano simplemente ejecuta sus comprobaciones. Cada cambio pasa cuatro comprobaciones en orden:</p>
+<ol class="lista">
+<li>El cambio debe tocar solo código de la aplicación, nunca tests.</li>
+<li>El último main debe fusionarse en la rama sin conflicto.</li>
+<li>La suite de tests existente debe seguir pasando.</li>
+<li>Las comprobaciones ocultas del ticket deben pasar, más las comprobaciones ocultas de cada ticket ya fusionado.</li>
+</ol>
+<p><strong>Feedback de rechazo.</strong> Cuando la puerta de control rechaza un cambio, el trabajador recibe síntomas — qué se intentó, qué se esperaba, qué ocurrió — pero nunca el test oculto en sí. Un trabajador que ve el test escribe código para el test, no para la librería.</p>
+<p><strong>Memoria compartida.</strong> Cada rechazo se convierte en una lección. Una pequeña llamada a un modelo convierte los hallazgos de la puerta de control en una única regla general que se añade a <code>lessons.md</code>. Cada nuevo intento empieza con la lista completa de lecciones en su prompt.</p>
+<p><strong>Aprobación humana para rutas sensibles.</strong> Los cambios que tocan archivos sensibles (como precios) se detienen para aprobación humana aunque pasen todas las comprobaciones. La regla sigue a los archivos que un cambio toca, no a la etiqueta del ticket.</p>
+<p><strong>Gestión de conflictos.</strong> Cuando dos tickets editan el mismo código y uno se fusiona primero, el otro choca con un conflicto. Eso no cuenta como un rechazo. El trabajador reinicia desde el último main, llevando consigo los hallazgos previos de la puerta de control para no repetir errores conocidos. Tras tres rechazos, el ticket vuelve a una persona.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>Ambas configuraciones se ejecutaron tres veces cada una con el mismo modelo, herramientas y tickets. Ambas se puntuaron ejecutando cada test oculto sobre la rama main final.</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Agente único</th>
+<th>Factory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tickets realmente resueltos</td>
+<td>2 de 18</td>
+<td>17 de 18</td>
+</tr>
+<tr>
+<td>Cambios rotos enviados como completados</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cambios malos detectados por la puerta de control</td>
+<td>ninguno (sin puerta de control)</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Conflictos de fusión rehechos</td>
+<td>ninguno</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Tiempo medio por ejecución</td>
+<td>46 segundos</td>
+<td>2.5 minutos</td>
+</tr>
+<tr>
+<td>Coste medio por ejecución</td>
+<td>$0.006</td>
+<td>$0.027</td>
+</tr>
+</tbody>
+</table></div>
+<p>La factory cuesta más porque el trabajo rechazado se rehace y cada intento relee el código. Sin embargo, el 92 % de los tokens de entrada de la factory estaban en caché. En Nebius, la entrada en caché para este modelo cuesta $0.006 por millón de tokens. Las tres ejecuciones de la factory juntas costaron $0.08.</p>
+<p>El único ticket que la factory no resolvió fue el ticket de autor en una ejecución. Falló la puerta de control tres veces y volvió a una persona en lugar de ser fusionado. La factory nunca fusionó un cambio roto.</p>
+<p>Varios detalles de implementación importan. Los comandos <code>git worktree add</code> concurrentes corrompieron los registros de git, así que todos los comandos git ahora se ejecutan detrás de un único lock. Las lecciones pueden corregirse entre ejecuciones: una lección temprana decía "Usa Decimal, no float", lo cual era solo medio correcto. Lecciones posteriores completaron la regla — mantener el dinero como Decimal dentro, convertir a float en la API pública.</p>
+<p>La factory es una "factory ligera" — se mantiene a una persona en puntos que importan, como pagos o seguridad. Una "factory oscura" funciona sin que ningún humano lea código, siguiendo las dos reglas de StrongDM: el código no debe ser escrito por humanos, y el código no debe ser revisado por humanos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El patrón se aplica a cualquier base de código con un backlog de tickets. Para usarlo en tu propio código, sustituye la librería por tu repositorio, tus tickets y tu comando de test. Luego escribe las comprobaciones ocultas — son la parte que define "hecho" y la única parte que la factory no puede hacer por ti.</p>
+<p>La arquitectura usa LangChain Deep Agents para el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> del agente (herramientas de archivos, permisos, backend de sistema de archivos, middleware) y LangSmith para trazar las llamadas al modelo, llamadas a herramientas, tokens y tiempos de cada agente. El modelo es DeepSeek V4.1 Flash vía Nebius Token Factory, con el razonamiento desactivado ya que un agente que puede ejecutar tests comprueba sus ideas ejecutándolas.</p>
+<p>Posibles extensiones incluyen alimentar la cola desde un issue tracker, añadir un escaneo de seguridad a la puerta de control, o mantener <code>lessons.md</code> entre ejecuciones para una memoria persistente.</p>
+<h3>Pruébalo</h3>
+<p><strong>Prerrequisitos:</strong> Python 3.11+, <code>uv</code>, git y una API key de Nebius Token Factory.</p>
+<ol class="lista">
+<li>
+<p><strong>Clona el proyecto:</strong>
+   <code>bash
+   git clone https://github.com/Arindam200/awesome-ai-apps.git
+   cd awesome-ai-apps/advance_ai_agents/deep_agents_software_factory</code></p>
+</li>
+<li>
+<p><strong>Instala dependencias y configura:</strong>
+   <code>bash
+   uv sync
+   cp .env.example .env   # añade tu NEBIUS_API_KEY</code></p>
+</li>
+<li>
+<p><strong>Ejecuta la factory:</strong>
+   <code>bash
+   uv run app.py          # dashboard en navegador mostrando los tickets avanzando por la línea</code>
+   O ejecuta en la terminal:
+   <code>bash
+   uv run main.py</code></p>
+</li>
+<li>
+<p><strong>Compara con un agente único:</strong>
+   <code>bash
+   uv run main.py --plain</code></p>
+</li>
+<li>
+<p><strong>¿Aún no tienes API key?</strong> Haz clic en el botón "Replay recorded run" en la interfaz del navegador para ver una ejecución real sin key.</p>
+</li>
+<li>
+<p><strong>Añade tracing (opcional):</strong> Configura <code>LANGSMITH_TRACING=true</code>, <code>LANGSMITH_API_KEY</code> y <code>LANGSMITH_ENDPOINT</code> en <code>.env</code>. Cada intento aparece como su propio traza nombrado según su ticket.</p>
+</li>
+</ol>
+<p>Observa el dashboard para ver cada ticket moverse por la cola, las acciones de cada trabajador, las comprobaciones de la puerta de control y las lecciones acumulándose. Cuando un cambio de pagos pasa, el banner de aprobación aparece en la parte superior.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Andamiaje para modelos débiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-organizar-agentes-de-codigo-en-paralelo-sin-ahogarse.html">Organizar agentes de código en paralelo sin ahogarse en revisiones</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-31-un-agente-puede-proponer-cambios-que-tiene-derecho-a.html">Un agente puede proponer cambios: ¿qué tiene derecho a modificar el repositorio?</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-deepseek-publica-los-pesos-de-v4-1-flash-1214.html">DeepSeek publica los pesos de V4.1-Flash-1214</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-11-stackevolve-optimizacion-autonoma-de-sistemas-de-ia.html">StackEvolve: optimización autónoma de sistemas de IA con agentes de código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-comparativa-de-costes-autoalojar-deepseek-v4-1-flash.html"><span>Anterior, edición del 16 de diciembre</span><b>Comparativa de costes: autoalojar DeepSeek V4.1 Flash en GPUs B300 vs usar la API</b></a>
+      <a class="siguiente" href="2026-12-16-metr-mide-la-capacidad-de-la-ia-para-ocultar-accione.html"><span>Siguiente, edición del 16 de diciembre</span><b>METR mide la capacidad de la IA para ocultar acciones fuera de tarea y la detección por monitores</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

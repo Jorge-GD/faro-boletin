@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Deja de escribir reglas para agentes de código cuando el código puede imponerlas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="5617ae27e034" data-version="1" data-id="5617ae27e034" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 18 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Deja de escribir reglas para agentes de código cuando el código puede imponerlas</h1>
+      <p class="titulo-original" lang="en">Stop Writing Rules for Coding Agents When Code Can Enforce Them</p>
+      <p class="en-treinta">El autor sostiene que las reglas críticas de integridad de datos para agentes de código con IA deben residir en helpers de TypeScript, reglas de lint y restricciones de PostgreSQL, no en archivos de reglas Markdown como AGENTS.md o CLAUDE.md. Las reglas en prosa fallan en silencio cuando los agentes refactorizan entre sesiones. La solución propuesta: envolver transacciones en un único helper, acotar las importaciones del broker con ESLint y empujar la validación hacia restricciones de base de datos. La contrapartida es real —demasiadas vallas ralentizan el trabajo legítimo—, pero el autor sugiere promover una regla en prosa a código la segunda vez que un agente la rompa.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/tomerbendavid/stop-writing-rules-for-coding-agents-when-code-can-enforce-them-4g6i">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="5617ae27e034" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="5617ae27e034" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="5617ae27e034" data-titulo="Deja de escribir reglas para agentes de código cuando el código puede imponerlas" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-20-deja-de-escribir-reglas-para-agentes-de-codigo-cuand">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor argumenta que cuando las reglas que protegen la integridad de datos se escriben únicamente en archivos de reglas en prosa (AGENTS.md, CLAUDE.md), los agentes de código las seguirán inicialmente pero las sortearán en silencio durante refactorizaciones posteriores. El autor afirma que las reglas que previenen corrupción de datos, alertas perdidas o fugas de conexiones pertenecen al código y a PostgreSQL, no a Markdown, porque el código puede hacer que la ruta insegura sea imposible de compilar, lintear o commitear.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<p>El autor identifica tres modos de fallo silencioso cuando los agentes se encuentran con reglas solo en prosa:</p>
+<ul class="lista">
+<li><strong>Transacciones de base de datos rotas.</strong> Un agente escribe <code>BEGIN</code>, ejecuta consultas mediante <code>pool.query(...)</code> y termina con <code>COMMIT</code>. En node-postgres, cada llamada a <code>pool.query</code> puede aterrizar en una conexión distinta del pool, por lo que el código parece correcto en un diff pero se ejecuta sin ninguna transacción.</li>
+<li><strong>Indirección simplificada de más.</strong> Una regla dice que los route handlers deben insertar en <code>outbox_events</code> en lugar de llamar directamente a <code>broker.publish(...)</code>. Un agente posterior ve la tabla extra como una indirección innecesaria e importa el cliente del broker directamente en el handler.</li>
+<li><strong>LLMs corrigiendo su propio trabajo.</strong> Pedir a un modelo que verifique su propia salida JSON cuesta <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> adicionales y aun así deja pasar payloads incorrectos cuando un parser de esquema o una restricción de base de datos podría bloquearlos al instante.</li>
+</ul>
+<p>El autor propone tres remedios concretos:</p>
+<ol class="lista">
+<li><strong>Esconder el pool crudo detrás de un único helper <code>withTransaction</code>.</strong> Exportar una sola función que reserve un cliente dedicado, ejecute <code>BEGIN</code>, haga commit o rollback sobre ese mismo cliente y siempre lo libere en <code>finally</code>. La firma de la función empuja a los agentes hacia la ruta segura incluso si nunca leen un archivo de reglas.</li>
+<li><strong>Acotar los efectos secundarios externos con ESLint <code>no-restricted-imports</code>.</strong> Mantener el publisher de Kafka o webhook privado dentro de la carpeta del outbox worker. Añadir una regla de lint que bloquee a los feature handlers de importarlo directamente. Si un agente ataja el outbox, el lint falla con la instrucción exacta de reemplazo.</li>
+<li><strong>Separar la generación abierta de las comprobaciones deterministas.</strong> Mover rangos numéricos, estados permitidos y claves de deduplicación a restricciones <code>CHECK</code> de PostgreSQL (p. ej., <code>ADD CONSTRAINT chk_positive_stock CHECK (quantity_on_hand &gt;= 0)</code>). La base de datos rechaza filas incorrectas con coste cero en tokens.</li>
+</ol>
+<p>El autor reconoce una contrapartida: demasiadas vallas hacen dolorosas las excepciones legítimas, como una consulta de solo lectura para informes o un script de backfill puntual que no necesita un wrapper de transacción.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>El autor asume que un agente de código se encontrará de forma fiable con un error de compilación, un fallo de lint o una violación de restricción SQL en su primera ejecución de pruebas y se autocorregirá. Esto puede valer para comprobaciones deterministas, pero el autor no aborda los casos en los que el agente podría debilitar o eliminar la restricción él mismo para que su código pase.</li>
+<li>La afirmación de que "el segundo fallo significa que el inglés no era una valla lo bastante fuerte" se presenta como una heurística, no como una regla probada. El autor no ofrece datos sobre con qué frecuencia los agentes rompen la misma regla en prosa varias veces.</li>
+<li>La sección de contrapartidas reconoce que envolver cada librería o escribir una regla de lint por cada preferencia convierte el repositorio en un laberinto de abstracciones personalizadas. Sin embargo, el autor no cuantifica dónde está el punto de inflexión: cuántas restricciones o wrappers se vuelven contraproducentes.</li>
+<li>La sugerencia de "elegir las tres o cuatro invariantes que corromperían el estado o perderían la confianza del cliente" depende del juicio humano sobre qué reglas importan más. El autor no discute cómo identificar esas invariantes de forma sistemática.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li>La distinción central del autor es útil: las reglas que previenen corrupción silenciosa de datos pertenecen al código; las convenciones suaves y las preferencias arquitectónicas pertenecen a los archivos de reglas.</li>
+<li>El patrón <code>withTransaction</code> es una idea concreta y portable que cualquier proyecto Node.js + PostgreSQL puede adoptar independientemente de si usa agentes de código con IA.</li>
+<li>La heurística de "promover en el segundo rompimiento" ofrece un disparador práctico para decidir cuándo invertir en endurecer una regla en prosa convirtiéndola en una regla de lint o una restricción.</li>
+<li>El autor mantiene la contrapartida con honestidad: no todo puede ni debe estar acotado, y el verdadero trabajo del ingeniero con IA es elegir qué invariantes hacer cumplir en código y cuáles dejar para revisión humana.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-cuando-los-agentes-escriben-el-codigo-las-reglas-de.html">Cuando los agentes escriben el código, las reglas de lint deben hacerlas cumplir</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-18-tu-tipo-no-es-tu-contrato.html">Tu tipo no es tu contrato</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-29-cada-hueco-en-tu-spec-es-una-decision-que-tu-agente.html">Cada hueco en tu spec es una decisión que tu agente de coding tomará por ti</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-28-mi-agente-dijo-que-observo-la-pagina-durante-diez-mi.html">Mi agente dijo que observó la página durante diez minutos; en realidad miró dos veces</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-06-por-que-tu-agents-md-se-pudre-el-techo-del-9-87-y-cu.html">Por qué tu AGENTS.md se pudre: el techo del 9,87 % y cuándo convertir una regla en código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-25-desarrollo-con-ia-las-especificaciones-no-funcionan.html">Desarrollo con IA: las especificaciones no funcionan</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-google-libera-una-herramienta-open-source-que-reduce.html"><span>Anterior, edición del 20 de diciembre</span><b>Google libera una herramienta open source que reduce el consumo de tokens de agentes de coding</b></a>
+      <a class="siguiente" href="2026-12-20-anthropic-publica-rattle-un-lenguaje-con-verificacio.html"><span>Siguiente, edición del 20 de diciembre</span><b>Anthropic publica Rattle, un lenguaje con verificación formal, y se descubren tres bugs en su parser verificado</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

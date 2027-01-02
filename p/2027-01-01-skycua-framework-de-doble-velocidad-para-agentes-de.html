@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SkyCUA: framework de doble velocidad para agentes de uso de ordenador en tiempo real. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 1 de enero de 2027.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2027-01-01" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0ec21f968fb7" data-version="1" data-id="0ec21f968fb7" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 1 de enero de 2027</span><span>Pieza 3 de 30</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">SkyCUA: framework de doble velocidad para agentes de uso de ordenador en tiempo real</h1>
+      <p class="titulo-original" lang="en">SkyCUA: Towards Real-Time Computer-Use Agents</p>
+      <p class="en-treinta">SkyCUA es un framework que combina una política de acción rápida con una política de razonamiento lenta sobre un backbone vision-language congelado compartido. La política rápida predice clics en una sola pasada hacia adelante destilando el estado oculto pre-acción de un teacher, mientras que la política lenta interviene en pasos difíciles y transmite un plan corto para guiar las acciones rápidas posteriores. En Aim Trainer, SkyCUA-9B reduce el tiempo medio de respuesta de 2.091 ms a 208,3 ms por objetivo. En WebArena-282, SkyCUA-27B eleva la finalización de tareas del 54,26 % al 62,77 % mientras recorta el tiempo de modelo por tarea de 134,0 a 32,8 segundos. El enfoque reduce de forma consistente el tiempo de inferencia en benchmarks de escritorio, web y web móvil, aunque WebGames-22 favorece al razonamiento nativo en ambas escalas.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.48821">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="0ec21f968fb7" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0ec21f968fb7" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0ec21f968fb7" data-titulo="SkyCUA: framework de doble velocidad para agentes de uso de ordenador en tiempo real" data-version="1" data-receta="en-es-69ba2b50" data-slug="2027-01-01-skycua-framework-de-doble-velocidad-para-agentes-de">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>31 cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">SkyCUA: pipeline de entrenamiento en 4 etapas</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-0ec21f968fb7-t esq-a-0ec21f968fb7-d">
+    <title id="esq-a-0ec21f968fb7-t">SkyCUA: pipeline de entrenamiento en 4 etapas</title>
+    <desc id="esq-a-0ec21f968fb7-d">Framework de doble velocidad sobre un VLM congelado compartido entre política rápida y política lenta</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="342" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">Etapa 1: Grounding</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">4 ranuras de pensamiento y cabeza</tspan><tspan x="80" dy="19">espacial con ~89 000 ejemplos</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="342" height="94" class="esq-caja"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">Etapa 2: Acciones rápidas</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">Predicción de clics en una sola pasada</tspan><tspan x="80" dy="19">con LoRA sobre VLM</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="342" height="94" class="esq-caja"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">Etapa 3: Destilación</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">Estado oculto pre-acción del teacher</tspan><tspan x="80" dy="19">como objetivo de la ranura rápida</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="342" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">Etapa 4: Rápido–lento</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Política lenta interviene en pasos</tspan><tspan x="80" dy="19">difíciles y transmite plan corto</tspan></text>
+    <path d="M408 391 L434 391 L434 171 L414 171" class="esq-bucle"/>
+    <path d="M420 166 L412 171 L420 176" class="esq-flecha-acento"/>
+    <text x="444" y="281" transform="rotate(-90 444 281)" text-anchor="middle" class="esq-bucle-txt">Plan lento guía acciones rápidas posteriores</text>
+  </svg>
+
+  <figcaption class="esquema-pie">Framework de doble velocidad sobre un VLM congelado compartido entre política rápida y política lenta</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un agente de uso de ordenadores debe observar una captura de pantalla y decidir dónde hacer clic. Si el agente genera una traza de razonamiento completa antes de cada clic, cada acción conlleva un elevado coste de decodificación. En escenarios en tiempo real, esta demora no es solo molesta — es fatal. Un objetivo puede moverse mientras el agente sigue decidiendo dónde hacer clic, provocando que lo pierda por completo.</p>
+<p>La tensión es clara. El razonamiento explícito ayuda a los agentes GUI a descomponer tareas y a reflexionar sobre acciones pasadas. Sin embargo, desactivarlo degrada significativamente el rendimiento. En el backbone de 27B de los autores, desactivar el razonamiento explícito reduce la finalización en WebArena-282 del 54,26 % al 40,78 %. Por tanto, el agente necesita calidad de razonamiento sin la penalización de latencia por paso.</p>
+<p>Surgen tres desafíos progresivos. Primero, eliminar la decodificación autorregresiva requiere predecir tanto el tipo de operación como las coordenadas espaciales en una sola pasada hacia adelante sin perder precisión de localización. Segundo, aprender directamente de acciones demostradas le indica a la política qué objetivo seleccionó un experto, pero rara vez explica por qué superó a alternativas visualmente similares. Tercero, muchas acciones interactivas dependen de decisiones estratégicas tomadas varias pantallas antes, lo que puede requerir guía a través de los pasos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>SkyCUA comparte un único modelo vision-language congelado entre una política de acción rápida y una política de razonamiento lenta. El framework se organiza en cuatro etapas de entrenamiento vinculadas.</p>
+<p><strong>Arquitectura unificada a doble velocidad.</strong> Se adjuntan adaptadores de bajo rango (<button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button>) a proyecciones seleccionadas del VLM congelado. La vía rápida procesa ocho ranuras de pensamiento aprendidas y una ranura de acción final en una sola pasada. Los estados ocultos finales del decodificador de lenguaje se leen en la ranura de acción y en los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> visuales de la captura de pantalla actual. SkyCUA-9B utiliza la salida de dimensión 4.096 de la capa 32; SkyCUA-27B utiliza la salida de dimensión 5.120 de la capa 64. Durante el entrenamiento y la inferencia, las capas de atención completa del modelo 9B utilizan un prefijo bidireccional a través de la ranura de acción, mientras que las capas recurrentes y el escritor de texto opcional permanecen causales. Cuando se necesita razonamiento explícito, los adaptadores rápidos se desactivan, las ranuras aprendidas se omiten y la máscara de atención causal original del backbone se restaura.</p>
+<p><strong>Del grounding a las acciones rápidas (etapas 1–2).</strong> En la etapa 1, cuatro ranuras de pensamiento y una cabeza espacial se entrenan con aproximadamente 89.000 ejemplos de grounding manteniendo el backbone congelado. La cabeza espacial selecciona un parche de imagen grueso y refina un punto de clic dentro de él. Un mecanismo de fusión de atención con signo puntúa los parches combinando una consulta de ubicación (estado de acción más <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embedding</button> de operación) con las consultas y claves normalizadas del backbone de cada capa de atención completa. Los ejemplos negativos enseñan a la cabeza a detectar cuándo un control solicitado está ausente de la pantalla.</p>
+<p><strong>Internalización del razonamiento pre-acción (etapa 3).</strong> Durante el entrenamiento, el estado oculto inmediatamente anterior al comando del teacher lento sirve como objetivo de <button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">destilación</button> para la ranura de acción rápida. Esto proporciona un objetivo de supervisión de tamaño fijo independientemente de la longitud de la justificación, de modo que la política rápida puede utilizar esta supervisión sin decodificar una justificación en tiempo de inferencia.</p>
+<p><strong>Colaboración rápida–lenta (etapa 4).</strong> Cuando una decisión es ambigua o el progreso se estanca, la política lenta congelada interviene durante un paso y transmite un plan corto para guiar las acciones rápidas posteriores. El comando lento reemplaza a la propuesta rápida antes de la ejecución, de modo que solo una acción llega al entorno. Un objetivo de entrenamiento opcional predice el estado condicionado al plan a partir de la tarea y el historial únicamente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Backbones y baselines.</strong> SkyCUA está construido sobre UI-Venus-2-9B y Qwen3.8-27B. En cada escala, se compara con dos modos de decodificación nativos del mismo backbone congelado: Native Reasoning (Think), que genera una traza de razonamiento explícito antes de cada acción, y Native Direct, que omite la justificación y decodifica la acción de forma autorregresiva. Para tareas reactivas, también se compara con Skydive.</p>
+<p><strong>Rendimiento reactivo en tiempo real.</strong> En Click Grid 16×16, SkyCUA-9B alcanza 558 clics por minuto con un 100 % de tasa de acierto, frente a 309 para la predicción nativa directa y 26 para el razonamiento nativo. El rendimiento supera a Skydive por factores de 3,65 y 1,71 en las escalas de 9B y 27B, respectivamente. En Aim Trainer, SkyCUA-9B reduce el tiempo de respuesta de 2.091 ms con razonamiento nativo a 208,3 ms por objetivo. SkyCUA-27B tarda 315,3 ms, frente a 1.110,3 ms para la predicción directa y 3.366,7 ms para el razonamiento nativo.</p>
+<p><strong>Juegos de arcade a 60 FPS.</strong> SkyCUA-9B supera a ambas políticas nativas en los tres episodios probados. Tarda 68–69 ms por decisión, aproximadamente la mitad de los 135–136 ms de la predicción directa.</p>
+<p><strong>Finalización de tareas de largo horizonte.</strong> En OSWorld-50, SkyCUA-9B obtiene un 53,62 % frente al 51,62 % del razonamiento nativo (+2,00 puntos), con el tiempo de modelo cayendo de 138,1 a 35,1 segundos (aceleración de 3,93×). En ScaleWoB-162, SkyCUA-9B obtiene un 77,78 % frente al 74,07 % (+3,71 puntos), con una aceleración de 6,74×. En WebArena-282, SkyCUA-9B obtiene un 58,16 % frente al 55,32 % (+2,84 puntos), con una aceleración de 1,83×. En la escala de 27B, SkyCUA-27B eleva la finalización en WebArena-282 del 54,26 % al 62,77 % mientras recorta el tiempo de modelo por tarea de 134,0 a 32,8 segundos, y alcanza un 65,62 % en OSWorld-50 y un 84,57 % en ScaleWoB-162.</p>
+<p><strong>Dónde queda corto.</strong> WebGames-22 favorece al razonamiento nativo en ambas escalas. SkyCUA-9B obtiene un 40,91 % frente al 45,45 % del razonamiento nativo (−4,54 puntos), aunque con una aceleración de 6,92×. En Skydive-Arena Visual-3, Skydive lidera con 807,3 mientras que SkyCUA-9B y SkyCUA-27B obtienen 76,7 y 45,0, respectivamente. En Bounce Catch, el modelo de 27B obtiene 0,03 mientras que el modelo de 9B y Skydive obtienen ambos 1,00.</p>
+<p><strong>Lo que los autores señalan como no probado o abierto.</strong> Los autores sugieren que avanzar hacia la interacción continua — donde la percepción, el razonamiento y la acción operan simultáneamente — plantea preguntas fundamentales sobre el mantenimiento de un comportamiento coherente. Señalan que la atención bidireccional en el decodificador de 9B complica la reutilización exacta de la caché clave-valor del decodificador entre pasos, y que cuánto cómputo previo puede reutilizar un agente mientras conserva los beneficios de la atención bidireccional sigue siendo una pregunta abierta. También plantean si la optimización conjunta del backbone compartido y ambas políticas podría mejorar aún más las capacidades y la coordinación, sugiriéndolo como dirección futura y no como un resultado probado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si estás construyendo o desplegando agentes de uso de ordenadores que interactúan con interfaces en vivo, SkyCUA ofrece un patrón arquitectónico concreto: mantener un VLM congelado, adjuntar adaptadores ligeros para una vía rápida y destilar el razonamiento de un teacher lento hacia el estado oculto de la vía rápida. El resultado es un agente que puede hacer clic en una sola pasada hacia adelante mientras sigue accediendo al razonamiento explícito cuando un paso es genuinamente difícil.</p>
+<p>Las aceleraciones son sustanciales — hasta 6,92× en benchmarks de múltiples pasos — y el enfoque mejora la finalización de tareas en la mayoría de los benchmarks probados. Sin embargo, los autores reportan que WebGames-22 favorece al razonamiento nativo en ambas escalas, y que en ciertos benchmarks de juegos el modelo de 27B rinde por debajo del modelo de 9B. El compromiso velocidad–precisión en tareas de pantalla única varía entre backbones y benchmarks.</p>
+<p>La dependencia del framework de un backbone congelado significa que las capacidades de razonamiento del modelo subyacente se preservan pero no se mejoran. Los autores sugieren que la optimización conjunta del backbone y ambas políticas podría mejorar la coordinación, pero esto sigue sin probarse. Para equipos que trabajan en automatización GUI en tiempo real, el patrón de doble velocidad y la técnica de destilación pre-acción pueden ofrecer un punto de partida práctico, aunque las preguntas abiertas sobre la interacción continua y la reutilización de la caché KV bajo atención bidireccional sugieren que el despliegue en producción en entornos altamente dinámicos requiere mayor investigación.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2027-01-01-worv-0-control-nativo-de-robots-con-memoria-y-razona.html">WoRV-0: control nativo de robots con memoria y razonamiento desde demostraciones simuladas</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-23-miniskydive-agente-full-duplex-open-source-para-inte.html">MiniSkydive: agente full-dúplex open-source para interacción en tiempo real con el escritorio</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-11-modelos-de-decision-de-acciones-para-uso-de-ordenado.html">Modelos de decisión de acciones para uso de ordenador</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2027-01-01-worv-0-control-nativo-de-robots-con-memoria-y-razona.html"><span>Anterior, edición del 1 de enero</span><b>WoRV-0: control nativo de robots con memoria y razonamiento desde demostraciones simuladas</b></a>
+      <a class="siguiente" href="2027-01-01-swe-unship-cuando-pasar-los-tests-deberia-ser-un-fal.html"><span>Siguiente, edición del 1 de enero</span><b>SWE-Unship: cuando pasar los tests debería ser un fallo</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

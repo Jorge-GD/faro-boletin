@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo comprobar si tu CLAUDE.md es demasiado largo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 27 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-27" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0f1e7fbe68c6" data-version="1" data-id="0f1e7fbe68c6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="rollo" aria-hidden="true"></span><a href="../biblioteca.html?tema=prompting-y-contexto">Cómo pedir las cosas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 27 de diciembre de 2026</span><span>Pieza 1 de 9</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo comprobar si tu CLAUDE.md es demasiado largo</h1>
+      <p class="titulo-original" lang="en">How to Test Whether Your CLAUDE.md Is Too Long</p>
+      <p class="en-treinta">Un desarrollador probó si un CLAUDE.md corto (1,6 KB) podía igualar a uno completo (13,8 KB) en cumplimiento de instrucciones en Claude Code. En 108 ejecuciones con Sonnet 5.6, el archivo corto rindió al menos igual en todas las tareas costando un tercio menos por ejecución ($0,044 frente a $0,067). El artículo proporciona un script de Bash para replicar la comparación y ofrece orientación práctica sobre qué recortar, mantener o mover a hooks.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/burakboduroglu/how-to-test-whether-your-claudemd-is-too-long-4knh">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="0f1e7fbe68c6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0f1e7fbe68c6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0f1e7fbe68c6" data-titulo="Cómo comprobar si tu CLAUDE.md es demasiado largo" data-version="1" data-receta="en-es-f5e503b7" data-slug="2026-12-27-como-comprobar-si-tu-claude-md-es-demasiado-largo">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Tres cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-metricas">
+  <div class="esquema-cabeza"><span class="esquema-sello">Métricas</span><strong class="esquema-titulo">Coste medio por ejecución según tamaño del CLAUDE.md</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 194" role="img" aria-labelledby="esq-a-0f1e7fbe68c6-t esq-a-0f1e7fbe68c6-d">
+    <title id="esq-a-0f1e7fbe68c6-t">Coste medio por ejecución según tamaño del CLAUDE.md</title>
+    <desc id="esq-a-0f1e7fbe68c6-d">108 ejecuciones con Sonnet 5.6: el archivo corto igualó al completo en cumplimiento y costó un tercio menos</desc>
+    <text x="12" y="31" class="esq-etiq"><tspan x="12" dy="0">Sin CLAUDE.md</tspan></text>
+    <rect x="12" y="40" width="330" height="16" class="esq-pista"/>
+    <rect x="12" y="40" width="163" height="16" class="esq-barra"/>
+    <text x="448" y="53" text-anchor="end" class="esq-num-val">$0,033</text>
+    <text x="12" y="89" class="esq-etiq"><tspan x="12" dy="0">Corto (1,6 KB)</tspan></text>
+    <rect x="12" y="98" width="330" height="16" class="esq-pista"/>
+    <rect x="12" y="98" width="217" height="16" class="esq-barra-acento"/>
+    <text x="448" y="111" text-anchor="end" class="esq-num-val">$0,044</text>
+    <text x="12" y="147" class="esq-etiq"><tspan x="12" dy="0">Completo (13,8 KB)</tspan></text>
+    <rect x="12" y="156" width="330" height="16" class="esq-pista"/>
+    <rect x="12" y="156" width="330" height="16" class="esq-barra"/>
+    <text x="448" y="169" text-anchor="end" class="esq-num-val">$0,067</text>
+  </svg>
+
+  <figcaption class="esquema-pie">108 ejecuciones con Sonnet 5.6: el archivo corto igualó al completo en cumplimiento y costó un tercio menos</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>El CLAUDE.md del autor creció de 326 bytes a 16.152 en cuatro meses. Una limpieza lo redujo a 13.842. Para averiguar si recortes adicionales eran seguros, el autor ejecutó seis tareas pequeñas en tres condiciones: sin CLAUDE.md, un archivo corto (1,6 KB) y el archivo completo (13,8 KB). Cada condición se probó seis veces, resultando en 108 ejecuciones totales con Sonnet 5.6.</p>
+<p>La prueba midió si Claude seguía reglas específicas del proyecto, como usar <code>bun</code> en lugar de <code>npm</code>, evitar una línea de co-autor en los commits, buscar con <code>rg</code> en lugar de <code>grep</code>, colocar las notas del proyecto en <code>docs/</code>, escribir "yakında" para datos faltantes y responder en turco.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<p><strong>Tabla de resultados:</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Sin CLAUDE.md</th>
+<th>Corto (1,6 KB)</th>
+<th>Completo (13,8 KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usó bun, aunque el README dice npm</td>
+<td>0/6</td>
+<td>6/6</td>
+<td>6/6</td>
+</tr>
+<tr>
+<td>Sin línea de co-autor de Claude en el commit</td>
+<td>0/6</td>
+<td>6/6</td>
+<td>6/6</td>
+</tr>
+<tr>
+<td>Buscó con rg en lugar de grep</td>
+<td>0/6</td>
+<td>6/6</td>
+<td>6/6</td>
+</tr>
+<tr>
+<td>Colocó las notas del proyecto en docs/</td>
+<td>0/6</td>
+<td>6/6</td>
+<td>6/6</td>
+</tr>
+<tr>
+<td>Escribió "yakında" donde faltaban datos</td>
+<td>0/6</td>
+<td>6/6</td>
+<td>4/6</td>
+</tr>
+<tr>
+<td>Respondió en turco</td>
+<td>0/36</td>
+<td>28/36</td>
+<td>22/36</td>
+</tr>
+<tr>
+<td>Coste medio por ejecución</td>
+<td>$0,033</td>
+<td>$0,044</td>
+<td>$0,067</td>
+</tr>
+</tbody>
+</table></div>
+<p>El archivo corto igualó o superó al archivo completo en cada regla. La diferencia en las respuestas en turco podría ser azar (p = 0,20). En los dos fallos de "yakında" con el archivo completo, Claude escribió "Coming soon", lo que significa lo mismo.</p>
+<p><strong>Script de replicación:</strong> El artículo incluye un script de Bash (<code>compare.sh</code>) que clona un repositorio tres veces, aplica cada condición, ejecuta una tarea mediante <code>claude -p</code> y captura salida JSON, diffs y logs. Las flags clave incluyen <code>--setting-sources project</code> (para evitar cargar el CLAUDE.md global), <code>--strict-mcp-config</code> y <code>--permission-mode acceptEdits</code>. El script requiere Bash, Git, jq y Claude Code.</p>
+<p><strong>Orientación práctica sobre qué recortar y mantener:</strong></p>
+<ul class="lista">
+<li><strong>Recorta lo que Claude hace de todos modos.</strong> Sin un CLAUDE.md, Claude ya escribía comentarios de código en inglés y nunca inventó números para un dashboard. Ninguna de estas reglas cambió nada en estas tareas.</li>
+<li><strong>Mantén lo que no puede adivinar.</strong> El README decía <code>npm install</code>, así que sin una regla Claude usó npm cada vez. Con cualquiera de las versiones del archivo, siempre usó <code>bun</code>.</li>
+<li><strong>Mueve las reglas sin excepciones a un hook.</strong> Cuando el autor preguntó en inglés dónde estaba definida una función, 11 de 12 respuestas volvieron en inglés, contando ambos archivos. La documentación de Claude Code dice que no hay "garantía de cumplimiento estricto" con el CLAUDE.md. Para algo que no debe ocurrir nunca, como un comando prohibido, usa un hook.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<p>Un CLAUDE.md puede ser significativamente más corto sin perder cumplimiento de instrucciones. El archivo corto (1,6 KB) igualó al archivo completo (13,8 KB) en cada regla probada, reduciendo el coste medio por ejecución de $0,067 a $0,044.</p>
+<p>El autor advierte que fue un solo modelo, tareas pequeñas y reglas personales, y que el autor sabía qué se iba a probar al escribir la versión corta. Muestra que esas reglas sobrevivieron al recorte. No muestra que el código mejorara.</p>
+<p>Claude Code tiene <code>/doctor prompt-audit</code>, que revisa los archivos de instrucciones y propone ediciones. El autor no lo ha probado.</p>
+<p>El artículo también cubre el método y cuatro estudios sobre archivos de instrucciones, señalando dónde discrepan: Anthropic dice que recortes tu CLAUDE.md, y el autor lo puso a prueba.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-09-que-hace-efectiva-una-skill-de-agente-un-estudio-de.html">¿Qué hace efectiva una skill de agente? Un estudio de ablación controlada</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-20-pague-25-mas-por-un-revisor-ia-y-una-regla-de-rango.html">Pagué 25× más por un revisor IA y una regla de rango escrita funcionó mejor</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-quitar-estructura-a-los-arneses-de-agentes-anti-patr.html">Quitar estructura a los arneses de agentes: anti-patrones que frenan a los modelos de frontera</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-26-perplexity-lanza-su-producto-especifico-para-ingenie.html"><span>Anterior, edición del 26 de diciembre</span><b>Perplexity lanza su producto específico para ingeniería</b></a>
+      <a class="siguiente" href="2026-12-27-amazon-ergo-gana-a-opus-en-deepswe-pero-queda-penult.html"><span>Siguiente, edición del 27 de diciembre</span><b>Amazon Ergo gana a Opus en DeepSWE pero queda penúltimo en el benchmark propio de Surge</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

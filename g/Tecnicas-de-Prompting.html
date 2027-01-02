@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Técnicas de prompting. Faro de Alejandría</title>
+<meta name="description" content="Guía de Técnicas de prompting: lo demostrado y las piezas que la sostienen.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html" aria-current="page">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<section class="cabeza-pagina rejilla" aria-labelledby="g-nombre">
+  <div>
+    <p class="rastro"><a href="../biblioteca.html?concepto=Tecnicas-de-Prompting">Biblioteca, este concepto</a><span>Cómo pedir las cosas</span></p>
+    <h1 id="g-nombre">Técnicas de prompting</h1>
+    <p class="rotulo">14 piezas</p>
+  </div>
+</section>
+
+<div class="con-lateral">
+<div>
+<section class="rejilla" aria-labelledby="gs1">
+  <div>
+    <h2 id="gs1" class="apartado">Lo demostrado hoy</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Cómo planteas la tarea cambia cuánto trabaja el agente:</strong> en Claude Code, cambiar solo el encuadre modificó turnos y tiempo, mientras el resultado apenas se movió. En nanoGPT costó +0.9 turnos (IC [+0.4, +1.4]) con tiempo de pared casi igual, 91 a 92 s (<a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>).</li>
+<li><strong>Más sesiones agotan el tiempo con el encuadre completo:</strong> el 39 % de las sesiones agotó los 1200 s frente al 5 % sin añadidos, con p = 0.019 según el test exacto de Fisher (<a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>).</li>
+<li><strong>Mantener un estado explícito de las instrucciones ayuda en conversaciones largas:</strong> la idea es tratar cada instrucción como un objeto con estados (activa, sustituida, revocada) para que el modelo sepa qué sigue vigente. Las mejoras medias sobre modelos Qwen3 base fueron +6.4 (4B), +10.3 (8B) y +12.7 (32B) (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>Con ese estado, la satisfacción se mantiene en diálogos largos:</strong> en SEQUOR, el modelo base pierde entre 16 y 33 puntos en los primeros 30 turnos, y StateIF pierde unos 3 (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>Una explicación plausible pero incorrecta en el log empuja al modelo a parches que tapan el síntoma:</strong> el cambio en la preferencia por el parche raíz fue de −0,600 log-odds, con intervalo aprox. 95 % [−1,023; −0,177], en 80 casos y 20 familias (<a href="../p/2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html" rel="noopener noreferrer">Diagnóstico plausible</a>).</li>
+<li><strong>Los agentes escriben más código del necesario, y una restricción corta lo reduce:</strong> el tamaño mediano del parche va de 0,67× a 8,20× el de la referencia, según el agente. Con el prompt, el OES baja −40 % de media (IC 95 %: 29–50 %) en 13 de 14 modelos (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+<li><strong>Los parches cercanos al tamaño de la referencia aciertan más:</strong> resuelven el 59,6 % en la franja de 1 a 1,5× frente al 34,8 % por encima de 10× (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs2">
+  <div>
+    <h2 id="gs2" class="apartado">Cómo ha evolucionado</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>2026-11:</strong> el primer estudio mostró que el encuadre de la tarea mueve el esfuerzo del agente sin cambiar mucho el resultado final (<a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>).</li>
+<li><strong>2026-12:</strong> StateIF propuso el estado de instrucciones como mecanismo de control en conversaciones largas (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>2026-12:</strong> el estudio del diagnóstico plausible midió cómo una pista errónea desvía la reparación de código (<a href="../p/2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html" rel="noopener noreferrer">Diagnóstico plausible</a>).</li>
+<li><strong>2026-12:</strong> el estudio del exceso de código añadió una restricción de alcance en el <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">system prompt</button> como medida práctica (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs3">
+  <div>
+    <h2 id="gs3" class="apartado">Qué quedó antiguo o superado</h2>
+    <div class="cuerpo-guia">
+<p>Todas las hojas siguen en estado <code>activo</code>, así que nada queda sustituido. Conviene leerlas con matices: la del 11-29 es un estudio preliminar, y la de StateIF requiere entrenamiento, no solo un prompt (<a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>, <a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</p>
+    </div>
+  </div>
+</section>
+
+<section class="rejilla" aria-labelledby="gs4">
+  <div>
+    <h2 id="gs4" class="apartado">Qué falta por confirmar</h2>
+    <div class="cuerpo-guia">
+<ul class="lista">
+<li><strong>Coste real:</strong> ninguna hoja publica cifras de coste en dólares ni de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> por la instrucción adicional. En StateIF, el bloque de estado al inicio de cada razonamiento añade tokens, pero no sabemos cuánto (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>Solo una familia de modelos:</strong> StateIF se evalúa solo con Qwen3 y necesita cold start y GRPO. No hay resultados con otras familias (<a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html" rel="noopener noreferrer">StateIF</a>).</li>
+<li><strong>Correlación, no causa:</strong> el vínculo entre parche de tamaño justo y acierto es observacional (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+<li><strong>Mucho del efecto son tests:</strong> si se excluyen los archivos de test, la reducción baja del 40 % al 14 % (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+<li><strong>El resultado depende del modelo:</strong> GPT-5.4 empeora en resolución (−7,6 pp) y Sonnet 4.6 mejora (+6,4 pp) (<a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html" rel="noopener noreferrer">Agentes que escriben de más</a>).</li>
+<li><strong>Muestras pequeñas:</strong> el estudio del diagnóstico plausible usa 24 casos en el repositorio real, y el de encuadre usa 8 tareas de kernels (<a href="../p/2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html" rel="noopener noreferrer">Diagnóstico plausible</a>, <a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html" rel="noopener noreferrer">Enfoque de la tarea</a>).</li>
+</ul>
+    </div>
+  </div>
+</section>
+</div>
+<section class="lateral lateral-guia" aria-labelledby="gs5">
+  <h2 id="gs5" class="apartado">Las piezas, de la más reciente a la más antigua</h2>
+  <ul class="entradas">
+        <li class="entrada" data-id="93f2a9fc84a0" data-temas="coding-y-devtools agentes-y-orquestadores" data-herramientas="claude codex"><span class="fecha">1-1-27</span><span><a href="../p/2027-01-01-con-o-sin-marco-que-aporta-d-poaf-a-los-agentes-de-c.html">¿Con o sin marco? Qué aporta D-POAF a los agentes de código: contexto, trazabilidad y adaptación gobernada</a></span><span class="pie">arxiv.org, 9 min</span></li>
+        <li class="entrada" data-id="8bf24b770e4d" data-temas="eficiencia-y-costes" data-herramientas=""><span class="fecha">29-12-26</span><span><a href="../p/2026-12-29-is-it-the-edit-or-the-rerun-decomposing-recorded-rep.html">Is It the Edit or the Rerun? Decomposing Recorded Repairs in Reflective Prompt Optimization</a></span><span class="pie">arxiv.org, 7 min</span></li>
+        <li class="entrada" data-id="77a2b34d6c42" data-temas="prompting-y-contexto eficiencia-y-costes" data-herramientas=""><span class="fecha">29-12-26</span><span><a href="../p/2026-12-29-ordercover-busqueda-presupuestada-con-estructura-sob.html">OrderCover: búsqueda presupuestada con estructura sobre órdenes de componentes de prompt</a></span><span class="pie">arxiv.org, 6 min</span></li>
+        <li class="entrada" data-id="098198d513f9" data-temas="prompting-y-contexto eficiencia-y-costes" data-herramientas=""><span class="fecha">29-12-26</span><span><a href="../p/2026-12-29-evolucion-de-prompts-en-google-cloud-una-sola-reflex.html">Evolución de prompts en Google Cloud: una sola reflexión funciona igual de bien que algoritmos evolutivos</a></span><span class="pie">dev.to, 9 min</span></li>
+        <li class="entrada" data-id="954fa208b011" data-temas="coding-y-devtools agentes-y-orquestadores" data-herramientas="claude"><span class="fecha">28-12-26</span><span><a href="../p/2026-12-28-como-delegar-tareas-mas-grandes-a-claude-code-manten.html">Cómo delegar tareas más grandes a Claude Code manteniendo el control</a></span><span class="pie">addyo.substack.com, 7 min</span></li>
+        <li class="entrada" data-id="6e5fa95825c3" data-temas="coding-y-devtools agentes-y-orquestadores" data-herramientas=""><span class="fecha">23-12-26</span><span><a href="../p/2026-12-23-balas-tracer-mantener-el-codigo-generado-por-ia-bajo.html">Balas tracer: mantener el código generado por IA bajo control</a></span><span class="pie">aihero.dev, 4 min</span></li>
+        <li class="entrada" data-id="2dda80c4b4bd" data-temas="prompting-y-contexto coding-y-devtools eficiencia-y-costes" data-herramientas=""><span class="fecha">23-12-26</span><span><a href="../p/2026-12-23-17-tecnicas-para-mejorar-tu-aplicacion-con-llm.html">17 técnicas para mejorar tu aplicación con LLM</a></span><span class="pie">aihero.dev, 5 min</span></li>
+        <li class="entrada" data-id="e86c773126ef" data-temas="open-source-y-local prompting-y-contexto" data-herramientas=""><span class="fecha">20-12-26</span><span><a href="../p/2026-12-20-asr-en-arabe-con-nvidia-nemotron-3-5-transcribe-por.html">ASR en árabe con NVIDIA Nemotron 3.5 Transcribe: por qué importa el idioma del prompt</a></span><span class="pie">huggingface.co, 6 min</span></li>
+        <li class="entrada" data-id="5a75674da0fb" data-temas="herramientas-y-dia-a-dia prompting-y-contexto" data-herramientas=""><span class="fecha">18-12-26</span><span><a href="../p/2026-12-18-martin-fowler-domina-la-narrativa-y-delega-los-visua.html">Martin Fowler: domina la narrativa y delega los visuales a la IA</a></span><span class="pie">martinfowler.com, 7 min</span></li>
+        <li class="entrada" data-id="d0f90d89ac4e" data-temas="prompting-y-contexto coding-y-devtools" data-herramientas=""><span class="fecha">16-12-26</span><span><a href="../p/2026-12-16-prompts-directos-superan-a-los-corteses-tras-reinten.html">Prompts directos superan a los corteses tras reintentos en generación de código multilingüe</a></span><span class="pie">arxiv.org, 7 min</span></li>
+        <li class="entrada" data-id="7dba96ba0ac7" data-temas="coding-y-devtools prompting-y-contexto eficiencia-y-costes" data-herramientas=""><span class="fecha">4-12-26</span><span><a href="../p/2026-12-04-los-agentes-de-codigo-escriben-de-mas-y-un-prompt-co.html">Los agentes de código escriben de más, y un prompt corto lo reduce</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="964198a7c253" data-temas="prompting-y-contexto coding-y-devtools evaluacion-y-seguridad" data-herramientas=""><span class="fecha">3-12-26</span><span><a href="../p/2026-12-03-cuando-un-diagnostico-plausible-empeora-la-reparacio.html">Cuando un diagnóstico plausible empeora la reparación de código verificada</a></span><span class="pie">arxiv.org, 10 min</span></li>
+        <li class="entrada" data-id="9503cc62f8cc" data-temas="prompting-y-contexto" data-herramientas=""><span class="fecha">1-12-26</span><span><a href="../p/2026-12-01-stateif-seguir-el-ciclo-de-vida-de-las-instrucciones.html">StateIF: seguir el ciclo de vida de las instrucciones en conversaciones largas</a></span><span class="pie">arxiv.org, 8 min</span></li>
+        <li class="entrada" data-id="00b58e4385b8" data-temas="prompting-y-contexto coding-y-devtools evaluacion-y-seguridad" data-herramientas="claude"><span class="fecha">29-11-26</span><span><a href="../p/2026-11-29-cambia-el-enfoque-de-la-tarea-el-comportamiento-de-c.html">¿Cambia el enfoque de la tarea el comportamiento de Claude Code? Estudio preliminar</a></span><span class="pie">xinyadu.github.io, 7 min</span></li>
+      </ul>
+</section>
+</div>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.8" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Guía">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

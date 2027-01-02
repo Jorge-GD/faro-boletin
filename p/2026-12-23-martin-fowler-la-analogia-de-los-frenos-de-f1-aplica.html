@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Martin Fowler: la analogía de los frenos de F1 aplicada al ritmo de adopción de IA en desarrollo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 23 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-23" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="83de79c27156" data-version="1" data-id="83de79c27156" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 23 de diciembre de 2026</span><span>Pieza 28 de 50</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Martin Fowler: la analogía de los frenos de F1 aplicada al ritmo de adopción de IA en desarrollo</h1>
+      <p class="titulo-original" lang="en">Fragments: December 21</p>
+      <p class="en-treinta">Martin Fowler comparte notas del Thoughtworks Future of Software Development Retreat en Rishikesh (diciembre de 2026). Cubre el futuro incierto de los roles de desarrollador junior en una industria dominada por la IA, los antipatrones que emergen en torno al coding agéntico, y varias observaciones externas sobre el comportamiento de los LLMs — desde el coste de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> en codebases desordenadas hasta herramientas de detección de IA que marcan incluso ediciones menores. La pieza también resume el framework "Hyper-Agentic Engineering" de un colega y un ensayo sobre cómo el texto generado por LLMs reduce el valor informacional de la escritura.</p>
+      <div class="acciones">
+  <a class="boton" href="https://martinfowler.com/fragments/2026-12-21.html">Original en martinfowler.com</a>
+  <button type="button" class="boton" data-fav="83de79c27156" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="83de79c27156" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="83de79c27156" data-titulo="Martin Fowler: la analogía de los frenos de F1 aplicada al ritmo de adopción de IA en desarrollo" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-23-martin-fowler-la-analogia-de-los-frenos-de-f1-aplica">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Seis cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor argumenta que la industria del software está entrando en un período análogo a la Fórmula 1 de los años 60 y 70: potentes nuevas capacidades (motores) se están desplegando sin medidas de seguridad adecuadas (frenos). Afirma que, aunque generalmente desconfía de la regulación, algo es necesario dado lo peligrosas que pueden ser estas herramientas de IA.</p>
+<p>Sugiere además que la ingeniería agéntica está remodelando no solo cómo se construye software, sino qué habilidades importan — desplazando la prima de escribir código a ejercer juicio, pensamiento crítico y la capacidad de guiar agentes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<h3>Forma de la fuerza laboral bajo IA</h3>
+<p>El autor reporta varias predicciones competidoras sobre la forma de la fuerza laboral de TI:</p>
+<ul class="lista">
+<li><strong>Columna</strong>: números iguales en todos los niveles de seniority.</li>
+<li><strong>Diamante</strong>: las contrataciones junior se marchitan, adelgazando la base de la pirámide tradicional.</li>
+<li><strong>Reloj de arena</strong>: los recién graduados son valiosos por su comodidad con los agentes; los seniors son valiosos por su capacidad de dirigir "The Genie"; el nivel medio queda congelado fuera.</li>
+</ul>
+<p>El autor cuestiona si las personas están confundiendo habilidad y experiencia. Señala que los agentes pueden poner una prima mayor en la habilidad — el juicio y pensamiento crítico que permite a un humano guiar agentes — en lugar de en los años de antigüedad.</p>
+<p>Destaca una brecha clave: aún no existe un currículo para la ingeniería agéntica. Una idea propuesta fue un "modelo de hospital docente" — rotar a las personas por diferentes aspectos del trabajo. El autor sugiere que enseñar juicio sin código podría ser más eficiente que el enfoque pre-agéntico donde el código era un vehículo para aprender juicio.</p>
+<h3>Antipatrones en la ingeniería agéntica</h3>
+<p>El autor cataloga varias posturas que emergieron de una sesión sobre antipatrones:</p>
+<ul class="lista">
+<li><strong>No leer el código.</strong> Intentar leer todo el código generado por agentes desplaza el cuello de botella de escribir a revisar. El autor está parcialmente de acuerdo pero aún valora entender secciones clave de lógica y hacer verificaciones puntuales.</li>
+<li><strong>No reutilizar harnesses.</strong> Los mejores harnesses deben estar estrechamente alineados con el problema específico. El autor se identifica, señalando su desconfianza de toda la carrera hacia "The One Methodology."</li>
+<li><strong>No reutilizar código.</strong> En su lugar, pedir a los agentes que construyan versiones personalizadas de librerías. El autor señala la ironía de que esto a menudo depende de código open-source que los agentes pueden referenciar.</li>
+<li><strong>No usar un LLM cuando un sistema computacional bastaría.</strong> Los sistemas computacionales son más rápidos y económicos. El autor presenta la metáfora de construir una máquina determinista de hacer sillas en lugar de tener un agente que construya una silla cada vez.</li>
+<li><strong>La lógica duplicada sigue siendo un problema.</strong> Aunque los agentes puedan absorber muchas copias, eso sigue siendo tokens innecesarios, y el riesgo de inconsistencias sutiles no desaparece.</li>
+<li><strong>No determinismo.</strong> El autor discrepa de la visión de que el no determinismo en agentes no es peor que en programadores humanos. Argumenta que los programadores humanos producen código determinista con versionado, mientras que los agentes que van de especificaciones ambiguas a ejecución no dejan un registro reproducible de qué lógica corrió.</li>
+<li><strong>No proporcionar interfaces de usuario.</strong> El software de uso amplio debería proporcionar solo APIs; los usuarios crean UIs personalizadas vía agentes. El autor se identifica con esto, prefiriendo distribuciones sobre promedios.</li>
+<li><strong>No forzar IA a las personas.</strong> Las personas obtienen el mejor valor cuando adoptan herramientas a su propio ritmo.</li>
+</ul>
+<h3>Hyper-Agentic Engineering</h3>
+<p>El autor describe un framework acuñado por colegas. Sostiene que los agentes pueden hacer toda la ejecución técnica y producir software de alta calidad más rápido, y que este ritmo se mantiene a medida que el software crece. Tres rasgos distintivos:</p>
+<ol class="lista">
+<li>Los agentes hacen la ejecución técnica; las personas establecen la intención y juzgan los resultados.</li>
+<li>El software se construye para producción desde el inicio.</li>
+<li>La maquinaria se construye junto con el software.</li>
+</ol>
+<p>La publicación elabora a través de nueve principios y trece valores.</p>
+<h3>Observaciones externas</h3>
+<ul class="lista">
+<li><strong>Zied Guesmi</strong> probó Claude en 5 tareas de coding en codebases limpias y desordenadas. En código desordenado, una ejecución usó un 31 % más de tokens en promedio e hizo un 54 % más de tool calls. Codificar las 5 tareas una vez tomó aproximadamente 1.55M tokens en código limpio y 2.04M en código desordenado — unas 480k más.</li>
+<li><strong>Dan Shapiro</strong> descubrió que los LLMs introducen valores esperados en búsquedas de internet. Más de la mitad de los LLMs probados añadieron un valor numérico a sus queries, obteniendo respuestas que confirmaban el número sugerido.</li>
+<li><strong>Monalisa Foster</strong> pasó su texto por Pangram tras una edición mínima con IA. Pangram reportó que el texto estaba un 70 % escrito por IA. Incluso ediciones pequeñas — ajustar una frase, cortar una palabra — se registraron como generadas por IA en lugar de asistidas por IA.</li>
+<li><strong>Paul Ford</strong> observa que las UIs de LLMs siguen un patrón de crecimiento de complejidad, comparando la proliferación de nombres de servicios cloud con la expansión de la web temprana más allá del HTML simple.</li>
+<li><strong>Gurwinder Bhogal</strong> usa la Biblioteca de Babel de Borges para explorar cómo los LLMs reducen el valor informacional del texto. Argumenta que las salidas de LLMs son un recalentado promediado de lo familiar, y que al afinar los LLMs para que sean banales, corremos el riesgo de que nos "devuelvan el favor". Identifica tres ingredientes de información de calidad: sorpresa, compresibilidad y predictibilidad — pero enfatiza que la capacidad del lector de ser informado también es clave.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>La analogía con Fórmula 1 es evocadora pero imprecisa. El autor mismo reconoce que es "algo raro para mí," y el mapeo entre fatalidades en automovilismo y riesgos de software no se desarrolla más allá de una advertencia general.</li>
+<li>El modelo de reloj de arena de la fuerza laboral se presenta como una de varias hipótesis competidoras. El autor no se compromete con ninguna de ellas, y la evidencia ofrecida es anecdótica — conversaciones en un retreat, no datos del mercado laboral.</li>
+<li>La afirmación de que los agentes pondrán una prima mayor en la habilidad se declara como "mi sospecha." Sigue siendo una hipótesis sin datos de respaldo en el texto.</li>
+<li>Las cifras de coste de tokens de Zied Guesmi provienen de un solo experimento con 5 tareas en una app. El autor las presenta como "más evidencia" pero la muestra es estrecha.</li>
+<li>El hallazgo de Dan Shapiro sobre búsquedas manipuladas se describe pero no se cuantifica más allá de "más de la mitad de los LLMs." La metodología no se detalla en el texto.</li>
+<li>El desacuerdo del autor sobre el no determinismo se argumenta filosóficamente más que empíricamente. La preocupación sobre flujos de dinero y acceso a información privada es plausible pero no contrastada.</li>
+<li>El ensayo de Gurwinder Bhogal es reconocido por el autor como denso y solo parcialmente leído — "Estoy seguro de que no es una compresión sin pérdidas." El resumen puede no representar plenamente el argumento original.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<p>La pieza presenta un conjunto de preguntas abiertas más que conclusiones asentadas. La forma de la fuerza laboral de ingeniería bajo IA sigue siendo genuinamente incierta, con múltiples modelos plausibles en juego. Los antipatrones en torno al coding agéntico — no leer código, no reutilizar harnesses, no reutilizar código — representan una filosofía coherente con la que el autor interactúa críticamente en lugar de respaldar completamente. Los datos externos (costes de tokens en código desordenado, búsquedas de LLMs manipuladas, sensibilidad de detección de IA) sugieren que tanto la calidad del código como el comportamiento de las herramientas de IA tienen consecuencias medibles que vale la pena monitorear. La postura consistente del autor es de compromiso cauteloso: estas herramientas son poderosas, los riesgos son reales, y los frameworks para gestionarlos aún se están inventando.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-28-estado-de-la-ingenieria-agentica-a-final-de-2026-ana.html">Estado de la ingeniería agéntica a final de 2026: análisis de Armin Ronacher</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-11-30-lenny-s-podcast-la-programacion-ya-esta-resuelta-y-a.html">Lenny&#x27;s Podcast: «La programación ya está resuelta, ¿y ahora qué hacemos?»</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-contribuciones-en-go-en-la-era-de-los-llm.html">Contribuciones en Go en la era de los LLM</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-23-claude-opus-5-6-exige-retencion-de-datos-por-defecto.html"><span>Anterior, edición del 23 de diciembre</span><b>Claude Opus 5.6 exige retención de datos por defecto</b></a>
+      <a class="siguiente" href="2026-12-23-programbench-pro-pueden-los-agentes-de-codigo-recons.html"><span>Siguiente, edición del 23 de diciembre</span><b>ProgramBench Pro: ¿pueden los agentes de código reconstruir aplicaciones GUI del mundo real?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

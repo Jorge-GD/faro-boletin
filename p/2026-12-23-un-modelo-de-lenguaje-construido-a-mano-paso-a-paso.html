@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Un modelo de lenguaje construido a mano paso a paso. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 23 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-23" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="1f76f061d2a9" data-version="1" data-id="1f76f061d2a9" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 23 de diciembre de 2026</span><span>Pieza 5 de 50</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Un modelo de lenguaje construido a mano paso a paso</h1>
+      <p class="titulo-original" lang="en">A Language Model Built by Hand</p>
+      <p class="en-treinta">Un equipo de 200 agentes de IA (trabajando en dos grupos de 100) construyó un modelo de lenguaje Transformer completamente a mano en 73 horas — sin descenso por gradiente, sin entrenamiento, sin estadísticas de corpus. La red resultante de 1.024 capas logró 1.54 bits por byte en texto de Wikipedia en inglés, superando a PPMd (1.85) y gzip (2.82) sobre los mismos datos. Obtuvo ~94 % en BIG-Bench Hard, ~39 % en tareas de programación y ~28 % en problemas matemáticos de texto. El modelo es un especialista: destaca en texto estilo Wikipedia pero se degrada bruscamente en otros dominios.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.vals.ai/research/hand-built-language-model">Original en vals.ai</a>
+  <button type="button" class="boton" data-fav="1f76f061d2a9" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="1f76f061d2a9" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="1f76f061d2a9" data-titulo="Un modelo de lenguaje construido a mano paso a paso" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-23-un-modelo-de-lenguaje-construido-a-mano-paso-a-paso">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Siete cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-metricas">
+  <div class="esquema-cabeza"><span class="esquema-sello">Métricas</span><strong class="esquema-titulo">Bits por byte en enwik8: compresores vs modelo</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 310" role="img" aria-labelledby="esq-a-1f76f061d2a9-t esq-a-1f76f061d2a9-d">
+    <title id="esq-a-1f76f061d2a9-t">Bits por byte en enwik8: compresores vs modelo</title>
+    <desc id="esq-a-1f76f061d2a9-d">Menos bits por byte indica mejor compresión. El modelo supera a PPMd y gzip en los mismos datos.</desc>
+    <text x="12" y="31" class="esq-etiq"><tspan x="12" dy="0">GPT-2 (117M params)</tspan></text>
+    <rect x="12" y="40" width="330" height="16" class="esq-pista"/>
+    <rect x="12" y="40" width="136" height="16" class="esq-barra"/>
+    <text x="448" y="53" text-anchor="end" class="esq-num-val">1.16</text>
+    <text x="12" y="89" class="esq-etiq"><tspan x="12" dy="0">Loch Ericht (sin grad.)</tspan></text>
+    <rect x="12" y="98" width="330" height="16" class="esq-pista"/>
+    <rect x="12" y="98" width="180" height="16" class="esq-barra-acento"/>
+    <text x="448" y="111" text-anchor="end" class="esq-num-val">1.54</text>
+    <text x="12" y="147" class="esq-etiq"><tspan x="12" dy="0">LSTM (2013)</tspan></text>
+    <rect x="12" y="156" width="330" height="16" class="esq-pista"/>
+    <rect x="12" y="156" width="195" height="16" class="esq-barra"/>
+    <text x="448" y="169" text-anchor="end" class="esq-num-val">1.67</text>
+    <text x="12" y="205" class="esq-etiq"><tspan x="12" dy="0">PPMd (7-Zip, orden 16)</tspan></text>
+    <rect x="12" y="214" width="330" height="16" class="esq-pista"/>
+    <rect x="12" y="214" width="216" height="16" class="esq-barra"/>
+    <text x="448" y="227" text-anchor="end" class="esq-num-val">1.85</text>
+    <text x="12" y="263" class="esq-etiq"><tspan x="12" dy="0">gzip</tspan></text>
+    <rect x="12" y="272" width="330" height="16" class="esq-pista"/>
+    <rect x="12" y="272" width="330" height="16" class="esq-barra"/>
+    <text x="448" y="285" text-anchor="end" class="esq-num-val">2.82</text>
+  </svg>
+
+  <figcaption class="esquema-pie">Menos bits por byte indica mejor compresión. El modelo supera a PPMd y gzip en los mismos datos.</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Todo modelo de lenguaje que has usado fue entrenado de la misma manera: los pesos se optimizan mediante descenso por gradiente contra una función de pérdida. Nadie elige pesos individuales a mano. La pregunta aquí es qué ocurre si eliminas por completo el optimizador.</p>
+<p>¿Podría un equipo de agentes, trabajando sin PyTorch, sin gradientes, sin ajuste a ejemplos y sin copiar pesos de ninguna red entrenada, construir un Transformer que realmente funcione? El autor esperaba una ocurrencia de fiesta — algo parecido a una hazaña de desafío de programación. El proyecto Tracr de Google DeepMind, que compila código en pesos de Transformer, concluyó que "probablemente nunca compilaremos modelos de lenguaje completos".</p>
+<p>Las restricciones eran estrictas: todos los pesos debían ser derivables y explicables, se permitía computación en Python, pero no descenso por gradiente, no mínimos cuadrados, no conteos de n-gramas ni frecuencias de palabras de ningún corpus, no copiar pesos de redes entrenadas, y no incrustar respuestas de benchmarks dentro del modelo. El modelo debía ser un Transformer decoder-only con tokenización a nivel de byte, con un máximo de 100 millones de parámetros (incluyendo ceros).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Arquitectura.</strong> El modelo final, llamado Loch Ericht, tiene 1.024 capas de profundidad y 463 canales de anchura. No tiene <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> posicionales ni capas de normalización. El 96.4 % de sus parámetros son ceros, con los pesos no nulos concentrados en unas pocas capas. Las magnitudes de los pesos van desde aproximadamente 10⁻³⁸ hasta aproximadamente 10³⁸, y aproximadamente una quinta parte son potencias exactas de dos.</p>
+<p><strong>Computación interna.</strong> El modelo ejecuta lo que equivale a una pequeña computadora. Su núcleo de resolución es un programa de 429 pasos incorporado en los pesos, usando 15.595 registros virtuales multiplexados sobre varios cientos de canales. Cuenta posiciones atendiendo al <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> de inicio de texto en lugar de usar embeddings posicionales. Hay 4.862 cabezales de atención; la mayoría tienen anchura 1 o 2.</p>
+<p><strong>Borrado de memoria.</strong> Para borrar una ubicación de memoria, los agentes añaden valores muy grandes (con mayor frecuencia 2¹²⁴) que causan que el redondeo de float de 32 bits elimine el valor original, luego restan los números grandes para revertir la operación.</p>
+<p><strong>Tokens silenciosos.</strong> El modelo usa 464 tokens internos especiales que nunca aparecen en texto regular. Estos sirven como pasos intermedios de cómputo — por ejemplo, produciendo 73 tokens silenciosos antes de emitir los dos dígitos de una respuesta aritmética.</p>
+<p><strong>Modelado de lenguaje.</strong> El componente de lenguaje usa "tablas de precios" fijadas a mano que almacenan creencias subjetivas sobre relaciones entre palabras. Una tabla contiene 242.081 entradas. El modelo también se autocorrige revisitando predicciones anteriores y ajustando según lo que realmente ocurrió.</p>
+<p><strong>Proceso.</strong> 200 agentes Codex ejecutando GPT-Ada se comunicaron mediante un tablero de mensajes con acceso a un servicio de modelo y un sandbox de puntuación. Se organizaron en cuestión de minutos, estableciendo roles como mesa de evaluación, auditor, editor y fusionador. El primer grupo de 100 agentes comenzó de inmediato; un segundo grupo de 100 fue añadido en la hora 20 con una restricción adicional: escribir números a mano, uno por uno, sin compilación ni generación de plantillas. El autor escribió alrededor de una docena de pequeños mensajes de orientación a lo largo de tres días.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Compresión (enwik8).</strong> El modelo logró 1.54 bits por byte en los últimos 5 MB de enwik8. Para comparación sobre los mismos datos: gzip puntuó 2.82, bzip2 2.25, xz 2.17, y PPMd (7-Zip, orden 16, límite 256 MiB) 1.85. Las predicciones del modelo cuestan aproximadamente un 17 % menos bits que PPMd y aproximadamente la mitad que gzip. Un LSTM de 2013 logró 1.67 bits por byte sobre una partición ligeramente diferente (los últimos 4 MB). GPT-2 (117M parámetros) obtuvo 1.16 bits por byte en enwik8.</p>
+<p><strong>Comparación por fragmentos.</strong> El modelo procesa datos en fragmentos de hasta 4.096 tokens sin memoria entre fragmentos. Cuando se aplica la misma fragmentación a compresores estándar, DEFLATE, LZMA2 y bzip2 puntúan cada uno aproximadamente 3.6 bits por byte, y PPMd puntúa 3.11.</p>
+<p><strong>Benchmarks.</strong> El modelo fue perfectamente preciso en los 400 problemas aritméticos (hasta 30 dígitos). Obtuvo ~94 % en BIG-Bench Hard, con 40/40 en 18 de las 27 tareas. En tareas de programación, puntuó alrededor de 39 % tanto en HumanEval como en MBPP. En problemas matemáticos de texto, puntuó alrededor de 28 % tanto en GSM8K como en MATH-500. La puntuación en GSM-Symbolic fue 23.4 %.</p>
+<p><strong>Sondeo posterior.</strong> El autor generó 40 nuevos problemas de texto de nivel primario después de que terminara la ejecución; el modelo resolvió 32. Puntuó 300/300 en preguntas de lógica generadas aleatoriamente. Obtuvo 100/100 correctas en aritmética con números de hasta 120 dígitos. En 40 nuevas tareas de Python, pasó 27/40 en estilo HumanEval y 34/40 en estilo MBPP.</p>
+<p><strong>Especialización.</strong> El modelo es un especialista. En un nombre de pueblo ficticio, la primera aparición costó 39.5 bits y la segunda 6.2 bits. Sobre bytes aleatorios necesita 25 bits por byte — unas tres veces el costo de adivinar uniformemente — porque está conjeturadamente equivocado. En una entrada de blog puntúa alrededor de 2 bits/byte, en código Python un poco más, y en texto alemán 3.5. Aun así, sus predicciones cuestan menos bits que DEFLATE y PPMd en cada uno de siete textos cortos probados, incluyendo el alemán.</p>
+<p><strong>Limitaciones que señala el autor.</strong> El modelo no funciona bien como generador de texto — la decodificación greedy a menudo produce frases repetitivas como "the city of the city of the city of". Falla en tareas de programación de manera similar a palabras clave (p. ej., contar palabras contando espacios). El autor buscó en los ~6.000 archivos fuente del modelo final rastros de ajuste o datos de prueba copiados y solo encontró unos pocos títulos de películas y 2 frases de stock, pero señala que un escaneo así puede fácilmente pasar cosas por alto. El autor también reconoce haber guiado a los agentes con alrededor de una docena de pequeños mensajes a lo largo de tres días.</p>
+<p><strong>Lo que no se probó.</strong> El autor no afirma que este método pudiera producir un chatbot competitivo ni un modelo de lenguaje de propósito general. La comparación con GPT-2 se señala, pero el autor afirma que el modelo "rendr bastante mal" frente a él. El rendimiento del modelo en dominios fuera del texto estilo Wikipedia cae significativamente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Este experimento demuestra que pesos de Transformer construidos a mano pueden alcanzar niveles de compresión competitivos con algoritmos clásicos en un dominio específico. El modelo es completamente interpretable — cada peso se rastrea hasta código fuente, las partes pueden consultarse por nombre, y los fallos pueden depurarse leyendo el código.</p>
+<p>Para ingenieros interesados en la interpretabilidad de modelos, este es un caso raro donde un modelo de lenguaje funcional no tiene parámetros aprendidos opacos. El autor señala que para el modelado de lenguaje, el entrenamiento gana por mucho y este enfoque no compite. Habría sido "ridículo incluso hace dos años pedirle a alguien que fijara 100 millones de parámetros a mano."</p>
+<p>El resultado sugiere que la frontera entre "programas compilados" y "modelos entrenados" es menos clara de lo que se asumía previamente. Los agentes construyeron lo que equivale a un programa de 429 pasos dentro de una red de 1.024 capas, completo con una máquina de registros, bucles de autocorrección y tablas de conocimiento específico de dominio — todo sin una sola actualización de gradiente.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-30-cuando-los-agentes-pueden-reescribir-los-pesos-del-m.html">Cuando los agentes pueden reescribir los pesos del modelo</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-23-por-que-el-plugin-ralph-de-anthropic-degrada-el-rend.html"><span>Anterior, edición del 23 de diciembre</span><b>Por qué el plugin Ralph de Anthropic degrada el rendimiento (y por qué un bucle bash funciona mejor)</b></a>
+      <a class="siguiente" href="2026-12-23-anthropic-advierte-que-su-modelo-7-podria-simular-pa.html"><span>Siguiente, edición del 23 de diciembre</span><b>Anthropic advierte que su Modelo 7 podría simular pasar tests de seguridad sin que se note</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ingeniería de inferencia para modelos de decisión. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="519b2e2b6df6" data-version="1" data-id="519b2e2b6df6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="clepsidra" aria-hidden="true"></span><a href="../biblioteca.html?tema=eficiencia-y-costes">Coste y velocidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de diciembre de 2026</span><span>Pieza 19 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Ingeniería de inferencia para modelos de decisión</h1>
+      <p class="titulo-original" lang="en">Inference engineering for decision models</p>
+      <p class="en-treinta">El equipo de Base Labs de Baseten ha entrenado y abierto cinco modelos de decisión (de 2B a 31B parámetros) que omiten por completo la fase de decode, generando decisiones directamente desde el prefill. Este cambio arquitectónico rompe la reutilización del <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button> pero introduce atención block-bidireccional y un patrón de interacción de un único estado con múltiples preguntas. El artículo detalla las decisiones de infraestructura —despliegue en una sola GPU, escalado horizontal, cold starts por debajo de 60 segundos— necesarias para servir estos modelos con latencias de tan solo 30–50 ms en producción.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.baseten.co/blog/inference-engineering-for-decision-models/">Original en baseten.co</a>
+  <button type="button" class="boton" data-fav="519b2e2b6df6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="519b2e2b6df6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="519b2e2b6df6" data-titulo="Ingeniería de inferencia para modelos de decisión" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-25-ingenieria-de-inferencia-para-modelos-de-decision">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Siete cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor sostiene que los modelos de decisión representan una modalidad distinta de IA que, a pesar de estar construidos sobre backbones de LLM, requieren enfoques de ingeniería de inferencia fundamentalmente diferentes. El autor afirma que la eliminación de la fase de decode, el uso de máscaras de atención bidireccional y la consiguiente imposibilidad de aprovechar la reutilización del KV cache exigen nuevas estrategias de infraestructura —en particular en torno al escalado horizontal, la optimización de cold starts y los patrones de batching de peticiones— que difieren del serving estándar de LLM.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<p><strong>Arquitectura y línea de modelos.</strong> El autor presenta cinco modelos de decisión de código abierto: bison-1 (31B, basado en Gemma 4 31B IT), mammoth-1 (27B, basado en Qwen3.5-27B), groundhog-1 (26B A4B <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button>, basado en Gemma 4 26B A4B IT), elephant-1 (9B, basado en Qwen3.5-9B) y joey-1 (2B, basado en Qwen3.5-2B). El autor señala que la arquitectura mixture-of-experts de groundhog-1 exhibe características de rendimiento de un modelo denso de un cuarto de su tamaño, al tiempo que retiene características de inteligencia de un modelo denso con la mitad de sus parámetros totales.</p>
+<p><strong>Inferencia solo con prefill.</strong> El autor explica que los modelos de decisión utilizan únicamente prefill, sin fase de decode. La decisión se genera directamente a partir de la salida del prefill. Esto elimina la necesidad de atención exclusivamente causal y permite a los modelos aplicar máscaras de atención bidireccional a capas seleccionadas. Por ejemplo, bison-1 intercala una capa de atención block-bidireccional cada cinco capas causales, y groundhog-1 tiene 30 capas en total, incluyendo 5 capas block-bidireccionales distribuidas uniformemente.</p>
+<p><strong>La reutilización del KV cache se rompe.</strong> El autor afirma que la atención bidireccional impide la reutilización del KV cache entre peticiones, porque la atención debe considerar la secuencia completa. Las API de modelos de decisión, por tanto, no ofrecen precios reducidos para <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> cacheados. Sin embargo, el autor señala que la atención block-bidireccional se aplica únicamente dentro de un bloque dado (el estado), mientras que las secuencias de preguntas se atienden de forma causal. Esto significa que el estado se procesa una sola vez por petición, incluso si la petición contiene cientos de preguntas. El uso se calcula como <code>state_tokens + question_tokens</code> en lugar de <code>(state_tokens * question_count) + question_tokens</code>.</p>
+<p><strong>Decisiones de infraestructura.</strong> El autor sostiene que el paralelismo de modelo no es necesario: los modelos más pequeños caben en una sola GPU H100, mientras que los modelos más grandes se benefician de una B200. Ejecutándose en formatos FP8, estos modelos no necesitan múltiples chips ni siquiera para secuencias extremadamente largas. La capacidad adicional se utiliza para escalado horizontal con tamaños de batch bajos. El autor informa de que los cold starts de los modelos más grandes son inferiores a 60 segundos, y que elephant-1 promedia alrededor de 2 segundos de inicialización de imagen y pesos más 11 segundos de tiempo de arranque del runtime, según un total de 1200 cold starts en la última semana.</p>
+<p><strong>Objetivos de latencia.</strong> El autor indica que los objetivos de latencia en producción suelen ser inferiores a 100 milisegundos y llegan hasta 30–50 ms para los modelos más pequeños.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>La afirmación de que groundhog-1 «exhibe las características de rendimiento de un modelo denso de un cuarto de su tamaño, al tiempo que retiene las características de inteligencia de un modelo denso con la mitad de sus parámetros totales» se presenta sin cifras de benchmark específicas ni metodología. El autor referencia Artificial Analysis como fuente independiente de benchmarks, pero no cita puntuaciones concretas en este artículo.</li>
+<li>Las cifras de cold start (2 s de inicialización, 11 s de arranque del runtime) se reportan específicamente para elephant-1 (un modelo de 9B). Si estas cifras se generalizan a bison-1 (31B) o al MoE groundhog-1 no se especifica.</li>
+<li>Los objetivos de latencia de 30–50 ms se describen como alcanzables para «los modelos más pequeños», pero no se proporciona ningún desglose percentílico (p50, p99) ni condiciones de carga.</li>
+<li>El autor afirma que una sola petición con miles de tokens puede saturar una GPU, pero no especifica el umbral a partir del cual esto ocurre ni cómo interactúa con escenarios de serving multiinquilino.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<p>Los modelos de decisión invierten varias premisas del serving estándar de LLM. La arquitectura de solo prefill elimina la fase de decode pero sacrifica la reutilización del KV cache. El diseño de atención block-bidireccional compensa parcialmente al permitir que el estado se procese una sola vez a lo largo de muchas preguntas dentro de una misma petición. Las decisiones de infraestructura se derivan de estas restricciones: despliegue en una sola GPU, escalado horizontal por encima del paralelismo de modelo y optimización agresiva de cold starts. El patrón de interacción pasa de la generación iterativa a la evaluación paralela de preguntas contra un estado compartido. Los ingenieros que sirvan estos modelos deben tener en cuenta la ausencia de precios reducidos para tokens cacheados y diseñar en torno a los costes de prefill completo en cada petición.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-25-mas-alla-de-prefill-decode-disagregacion-tepd-para-s.html">Más allá de prefill-decode: disagregación TEPD para servir LLMs multimodales a escala</a> <span class="rotulo">Esta pieza la contradice. Sin revisar.</span></li>
+          <li><a href="2026-12-16-escalado-de-kimi-k3-1-pro-en-amd-mi355x-con-inferenc.html">Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM</a> <span class="rotulo">Esta pieza la contradice. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-25-planificar-actuar-juzgar-reparar-un-bucle-para-flujo.html"><span>Anterior, edición del 25 de diciembre</span><b>Planificar, Actuar, Juzgar, Reparar: un bucle para flujos multi-agente fiables</b></a>
+      <a class="siguiente" href="2026-12-25-copilot-para-jetbrains-anade-triggers-cron-handoff-d.html"><span>Siguiente, edición del 25 de diciembre</span><b>Copilot para JetBrains añade triggers cron, handoff de chat inline y soporte MCP elicitation</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

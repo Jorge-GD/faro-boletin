@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CuVerFlo: arnés agéntico para generar kernels CUDA en Rust formalmente verificados. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="20c67ce1134f" data-version="3" data-id="20c67ce1134f" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 8 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">CuVerFlo: arnés agéntico para generar kernels CUDA en Rust formalmente verificados</h1>
+      <p class="titulo-original" lang="en">CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels</p>
+      <p class="en-treinta">CuVerFlo es un <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> agéntico que combina el verificador Verus con una biblioteca de axiomas de punto flotante confiable (<code>kfloat</code>) y un modelo de ejecución GPU (<code>klaunch</code>) para verificar formalmente kernels CUDA en Rust escritos por agentes de codificación LLM. Evaluado sobre 30 tareas de kernel de KernelBench Level 1, el mejor agente (Claude Opus) produjo kernels formalmente verificados y confirmados para las 30 tareas dentro de un presupuesto de 10 llamadas al verificador por tarea. El harness protege contra la manipulación de la especificación, suposiciones no autorizadas, instrucciones PTX incompatibles y reward hacking.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.29125v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="20c67ce1134f" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="20c67ce1134f" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="20c67ce1134f" data-titulo="CuVerFlo: arnés agéntico para generar kernels CUDA en Rust formalmente verificados" data-version="3" data-receta="en-es-69ba2b50" data-slug="2026-12-20-cuverflo-arnes-agentico-para-generar-kernels-cuda-en">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un ingeniero que trabaja en aprendizaje automático acelerado por GPU escribe cada vez más kernels CUDA en Rust. NVIDIA ha introducido modelos de programación en Rust para su plataforma CUDA, y frameworks como Burn admiten computación GPU mediante backends basados en Rust. Desarrollar estos kernels exige un esfuerzo de ingeniería sustancial, por lo que los equipos recurren a agentes de codificación LLM para automatizar la implementación.</p>
+<p>El peligro es silencioso. Un kernel incorrecto puede ejecutarse sin fallar mientras produce resultados numéricos erróneos. Durante el entrenamiento, tales errores se propagan a través de los cálculos de gradiente y las actualizaciones de parámetros, comprometiendo silenciosamente el modelo resultante. Benchmarks existentes como KernelBench aceptan un kernel cuya salida coincide con PyTorch sobre entradas aleatorias, pero KernelBench-Verified ha demostrado que los modelos frontier escriben kernels que pasan pruebas reforzadas y siguen siendo incorrectos. Las pruebas por sí solas no pueden establecer la corrección.</p>
+<p>El ingeniero necesita una forma de demostrar —no solo probar— que un kernel generado por un agente satisface su especificación para todas las entradas admisibles, no solo para las muestreadas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>CuVerFlo separa dos preguntas: si un kernel CUDA en Rust <em>puede</em> demostrarse correcto en Verus, y si una prueba que Verus verifica puede <em>confiarse</em>.</p>
+<p><strong>Base de prueba confiable.</strong> Dos bibliotecas pequeñas y confiables responden la primera pregunta:</p>
+<ul class="lista">
+<li><strong><code>kfloat</code></strong> — una biblioteca de 20 axiomas que da a Verus la semántica IEEE 754 de los operadores Rust de precisión simple. Contiene nueve axiomas de operadores (cuatro aritméticos, cinco de comparación), cuatro axiomas de propagación de NaN y siete axiomas opcionales de error de redondeo. Cada axioma se activa por el registro de una operación ejecutada, de modo que el agente escribe Rust convencional y nunca escribe un axioma directamente. La biblioteca cubre un subconjunto de IEEE 754 suficiente para las 30 tareas estudiadas.</li>
+<li><strong><code>klaunch</code></strong> — un modelo confiable de ejecución GPU que conecta las pruebas sobre hilos individuales con garantías sobre las salidas del kernel completo.</li>
+</ul>
+<p><strong>Harness agéntico.</strong> El harness guía al agente mediante un refinamiento iterativo:</p>
+<ol class="lista">
+<li>El agente parte de un scaffold de kernel y una especificación formal escrita en Verus.</li>
+<li>Utiliza la retroalimentación de Verus para refinar tanto la implementación en Rust como su prueba.</li>
+<li>El harness <strong>rechaza cambios en la especificación</strong> y <strong>suposiciones no autorizadas</strong>, asegurando que la prueba aborde la tarea original.</li>
+<li>Tras la verificación, el harness <strong>escanea el código PTX compilado</strong> en busca de instrucciones cuyo comportamiento aritmético sea incompatible con el modelo de aritmética flotante predefinido.</li>
+<li>El harness <strong>ejecuta el kernel compilado en la GPU</strong>, comparando sus salidas con un oráculo verificado.</li>
+</ol>
+<p><strong>Definición de tarea.</strong> Cada tarea parte de un programa PyTorch de KernelBench Level 1. Una especificación se escribe una vez por tarea en Verus, definiendo la salida para toda entrada que cumpla su precondición. La especificación tiene en cuenta las sutilezas de IEEE 754: los dos ceros, los valores NaN no ordenados y la suma de punto flotante no asociativa. La salida del agente es un kernel CUDA en Rust y una prueba en Verus de que satisface la especificación.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Qué se midió.</strong> Cuatro agentes frontier — Claude Code 2.1.322 con Claude Opus 5.5 y Claude Sonnet 5.5, y Codex 0.167.1 con gpt-6.1-sol y gpt-6.1-terra — fueron evaluados sobre 30 tareas que abarcan cinco grupos de operaciones: operaciones elementales, multiplicación de matrices, reducciones, pérdidas y convoluciones. Cada agente intentó cada tarea una sola vez, con un presupuesto máximo de 10 llamadas al verificador por sesión. La evaluación se ejecutó en una NVIDIA GeForce RTX 3070 con 8 GiB de memoria, CUDA 13.0 y Verus 0.2026.10.18.</p>
+<p><strong>Resultados clave.</strong></p>
+<ul class="lista">
+<li>Los 30 kernels de referencia fueron confirmados.</li>
+<li>Con el harness completo, <strong>opus produjo un kernel confirmado en 30 de 30 tareas</strong> y <strong>sol en 28 de 30 tareas</strong>.</li>
+<li>Los agentes rara vez escribieron una prueba que se verificara al primer intento. Sonnet y terra no tuvieron ningún kernel aceptado antes de su quinta llamada al verificador.</li>
+<li>Una obligación sobre la propiedad de las escrituras de salida contabilizó más de la mitad de las pruebas fallidas, un patrón consistente con los hallazgos de Browne et al.</li>
+</ul>
+<p><strong>Lo que los autores no afirman.</strong></p>
+<ul class="lista">
+<li>Los resultados <strong>no establecen cuán estables son las tasas</strong>, dado que cada agente intentó cada tarea una sola vez.</li>
+<li>El éxito de opus y sol <strong>sugiere</strong> que Verus puede extenderse para verificar kernels CUDA en Rust; no prueba una aplicabilidad general.</li>
+<li><code>kfloat</code> cubre solo un subconjunto de IEEE 754 suficiente para las 30 tareas estudiadas. Se ofrecen operaciones adicionales, pero <strong>no están garantizadas</strong>.</li>
+<li>La versión inicial de la base de prueba se mantiene <strong>deliberadamente simple y limitada</strong>. El trabajo futuro incluye expandir sus bibliotecas para admitir todas las operaciones de KernelBench.</li>
+<li>La solidez de los axiomas no es comprobada por Verus en sí mismo; un axioma no sólido fallaría silenciosamente. Los autores encontraron dos axiomas individualmente plausibles que juntos permitieron a Verus demostrar falsedades sin advertencia, y añadieron comprobaciones de consistencia en consecuencia.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si estás construyendo kernels GPU en Rust y usas agentes LLM para generarlos, CuVerFlo aborda un riesgo real: un agente puede producir un kernel que supere cada prueba que le lances y aun así ser incorrecto. Al exigir una prueba formal contra la especificación original —y al reforzar el pipeline contra la manipulación de la especificación, el reward hacking y las discrepancias aritméticas a nivel PTX— CuVerFlo podría ofrecer a los ingenieros una garantía de corrección más sólida que las pruebas basadas en benchmarks por sí solas.</p>
+<p>El enfoque está actualmente limitado a las 30 tareas de KernelBench Level 1 estudiadas y al subconjunto de IEEE 754 que cubre <code>kfloat</code>. Los autores señalan que expandirlo a todas las operaciones de KernelBench es trabajo futuro. Los resultados sugieren que la combinación de una base de prueba confiable con un harness agéntico es una dirección viable, pero la estabilidad de las tasas de éxito reportadas sigue sin establecerse.</p>
+<h3>Pruébalo</h3>
+<p>Las tareas, especificaciones, base de prueba, pipeline de evaluación y bucle del agente están disponibles en <code>github.com/meunaught/CuVerFlo</code>.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-10-agentes-de-ia-escriben-el-motor-de-dinamica-molecula.html">Agentes de IA escriben el motor de dinámica molecular en GPU más rápido conocido</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-11-de-vibe-coding-a-verified-coding-verificacion-asisti.html">De vibe-coding a verified-coding: verificación asistida por IA de un fork de vLLM</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-diffo-auditoria-diferencial-de-formalizaciones-de-co.html">Diffo: auditoría diferencial de formalizaciones de código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-codeverifier-verificacion-generativa-de-estados-de-c.html"><span>Anterior, edición del 20 de diciembre</span><b>CodeVerifier: verificación generativa de estados de código en evolución para feedback temprano y recompensas de RL</b></a>
+      <a class="siguiente" href="2026-12-20-cuando-termina-un-span-de-mlflow-para-una-respuesta.html"><span>Siguiente, edición del 20 de diciembre</span><b>¿Cuándo termina un span de MLflow para una respuesta en streaming?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

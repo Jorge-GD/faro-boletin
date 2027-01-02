@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conectar Devin a GCP con Workload Identity Federation: lo que la documentación no cuenta. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de enero de 2027.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2027-01-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="27828f11a685" data-version="1" data-id="27828f11a685" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 2 de enero de 2027</a><span>Pieza 4 de 15</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">Conectar Devin a GCP con Workload Identity Federation: lo que la documentación no cuenta</h1>
+      <p class="titulo-original" lang="en">Wiring Devin to GCP with Workload Identity Federation — And What the Docs Don&#x27;t Tell You</p>
+      <p class="en-treinta">Este artículo describe cómo conectar el agente de IA Devin a los Cloud Audit Logs de Google Cloud mediante Workload Identity Federation (WIF) en lugar de claves de cuenta de servicio de larga duración. Los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> viven 60 segundos, nada duradero queda en el lado del agente, y cada acceso es atribuible a un ID de sesión. El autor repasa cinco errores poco evidentes —desajuste del issuer empresarial, binario CLI ausente, variación de org_id entre organizaciones, intercambio de token vía proxy de git y permisos de logs de Data Access— junto con la configuración de Terraform y una cadena de verificación manual.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/toyama0919/wiring-devin-to-gcp-with-workload-identity-federation-and-what-the-docs-dont-tell-you-4m78">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="27828f11a685" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="27828f11a685" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="27828f11a685" data-titulo="Conectar Devin a GCP con Workload Identity Federation: lo que la documentación no cuenta" data-version="1" data-receta="en-es-f5e503b7" data-slug="2027-01-02-conectar-devin-a-gcp-con-workload-identity-federatio">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">Conectar Devin a GCP con Workload Identity Federation</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-27828f11a685-t esq-a-27828f11a685-d">
+    <title id="esq-a-27828f11a685-t">Conectar Devin a GCP con Workload Identity Federation</title>
+    <desc id="esq-a-27828f11a685-d">Flujo de autenticación OIDC que elimina credenciales estáticas; tokens de 60 s, sin secretos duraderos en el agente</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">Sesión de Devin</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">El agente genera un token OIDC de identidad</tspan><tspan x="80" dy="19">de sesión (60 s)</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">Pool de WIF</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">El pool valida el issuer OIDC y el provider</tspan><tspan x="80" dy="19">confía en Devin</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">Impersonar cuenta de servicio</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">La identidad federada impersona una SA de</tspan><tspan x="80" dy="19">solo lectura</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="378" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">Cloud Logging</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Acceso a Cloud Audit Logs; Data Access</tspan><tspan x="80" dy="19">requiere rol privado</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">Flujo de autenticación OIDC que elimina credenciales estáticas; tokens de 60 s, sin secretos duraderos en el agente</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>El artículo explica cómo configurar Workload Identity Federation entre Devin (un agente de programación con IA) y GCP para que el agente pueda leer Cloud Audit Logs sin portar una credencial estática. El flujo es:</p>
+<p><strong>Sesión de Devin → token OIDC → pool de WIF → impersonar cuenta de servicio → Cloud Logging</strong></p>
+<p>Hacen falta tres piezas en el lado de GCP: un pool de workload identity, un provider que confíe en el issuer OIDC de Devin y una cuenta de servicio de solo lectura que la identidad federada puede impersonar. En el lado del agente, una acción del blueprint (<code>setup-gcp-oidc</code>) escribe un archivo de credencial de cuenta externa y exporta <code>GOOGLE_APPLICATION_CREDENTIALS</code>. Cada refresco de token vuelve a ejecutar un ejecutable, así que nunca se escribe en disco una credencial de larga duración.</p>
+<p>La motivación del autor es directa: una clave JSON de cuenta de servicio es un bearer token de larga duración residing en un sistema que, por diseño, ejecuta código generado y pega la salida en el chat. WIF elimina ese riesgo por completo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<p>El valor del artículo está en cinco errores que le costaron al autor un tiempo considerable de depuración y que no aparecen en la documentación oficial.</p>
+<h3>Error 1: el issuer empresarial no es el que aparece en la documentación</h3>
+<p>Todos los ejemplos usan <code>https://app.devin.ai</code>. En un despliegue empresarial dedicado, el issuer es tu propio dominio; por ejemplo, <code>https://yourcompany.devinenterprise.com</code>. La coincidencia del issuer es exacta, esquema incluido, sin barra final. Copiar la documentación literalmente hace que el intercambio falle con un error poco informativo. El autor recomienda confirmar que ambos endpoints de descubrimiento (<code>/.well-known/openid-configuration</code> y <code>/.well-known/jwks.json</code>) son accesibles desde internet público antes de escribir nada de Terraform, porque GCP obtiene las claves por sí mismo.</p>
+<h3>Error 2: no hay binario CLI, y el token en crudo es un archivo en disco</h3>
+<p>La documentación hace referencia a un comando <code>devin-oidc token</code> que no viene preinstalado. La acción del blueprint lo coloca en <code>/usr/local/bin/devin-oidc</code>. El token de identidad de la sesión vive en <code>/opt/.devin/oidc_token</code> (sobrescribible con <code>$DEVIN_OIDC_TOKEN_FILE</code>). Puedes decodificar los claims sin instalar nada usando un fragmento corto de Python. El token previo al intercambio lleva solo siete claims: <code>account_id</code>, <code>devin_id</code>, <code>exp</code>, <code>iat</code>, <code>iss</code>, <code>org_id</code>, <code>token_use</code>. El conjunto más rico —<code>sub</code>, <code>aud</code>, <code>jti</code>, <code>devin_trigger</code>, <code>service_user_id</code> y <code>requesting_user_id</code> en sesiones iniciadas por una persona— aparece únicamente en el token ya intercambiado.</p>
+<h3>Error 3: una cuenta puede contener varias orgs, y org_id difiere entre ellas</h3>
+<p>Una única cuenta empresarial puede contener varias organizaciones. El claim <code>org_id</code> refleja la org que inició la sesión. El autor descubrió que todas las pruebas se habían hecho a través de una sesión disparada por API desde una integración <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> autenticada como un service user perteneciente a una org distinta de la que una persona ve en la web app. Mismo account ID, distinto <code>org_id</code>, distinto <code>sub</code>. Una sesión iniciada por una persona desde la web app habría sido denegada. La lección: verifica desde la ruta que realmente ejecutarás en producción y obtén el ID de organización desde la propia página de ajustes de la org, no desde el token que tengas a mano.</p>
+<h3>Error 4: el intercambio de token puede tener que pasar por el proxy de git</h3>
+<p>El CLI envía un intercambio de token RFC 8693 a <code>{issuer}/api/oidc/token</code>. En algunas orgs, ese endpoint lo rechaza con un mensaje que te remite a un proxy local de sesión en <code>http://git-manager.local:7000/oidc/token</code>. El CLI lo tiene como fallback integrado, así que usando la acción del blueprint nunca te darás cuenta. Solo lo encounters cuando haces el intercambio a mano con curl durante la depuración.</p>
+<h3>Error 5: los logs de Data Access son entradas de log privadas</h3>
+<p>Las alertas de audit log suelen vigilar <code>DATA_READ</code>, <code>DATA_WRITE</code> y <code>ADMIN_READ</code>. Estos son logs de Data Access, que Cloud Logging trata como entradas de log privadas. Leerlos requiere <code>logging.privateLogEntries.list</code>, que vive en exactamente un rol predefinido: <code>roles/logging.privateLogViewer</code>. Con solo <code>roles/logging.viewer</code>, la API devuelve éxito y cero entradas: sin error de permisos, simplemente una lista vacía indistinguible de "no ha pasado nada". Concede ambos: <code>privateLogViewer</code> para las entradas y <code>viewer</code> para leer los metric filters.</p>
+<h3>Alcance de attribute_condition</h3>
+<p>El autor evalúa si conviene restringir el <code>attribute_condition</code> más allá del alcance de la org. Dos claims son candidatos:</p>
+<ul class="lista">
+<li><strong><code>automation_id</code></strong> — identifica la automatización de Devin que inició la sesión. Parece un buen filtro, pero los miembros de la org pueden crear automatizaciones, así que cualquiera que pueda iniciar una sesión alcanza la misma condición. Es una barrera contra el accidente, no una frontera contra la intención.</li>
+<li><strong><code>requesting_user_id</code></strong> — la persona que inició la sesión, firmada por el issuer y no autoasignable. Esta sí es una frontera real dentro de la org. Sin embargo, solo existe en sesiones iniciadas por una persona. Las sesiones disparadas por automatización o por programador no tienen requesting user, y referenciar un campo ausente en CEL hace fallar la condición. Hace falta una rama condicional usando <code>has()</code> para soportar ambas rutas.</li>
+</ul>
+<p>El autor se quedó en el alcance de la org porque la org en cuestión es un workspace dedicado a un solo equipo. El riesgo se gestiona en otro sitio: roles de solo lectura, una allowlist explícita de proyectos, sin claves, tokens de 60 segundos y atributos de sesión en la pista de auditoría.</p>
+<h3>Acceso entre proyectos</h3>
+<p>Una cuenta de servicio es una identidad global, así que el acceso entre proyectos no necesita nada en el lado de WIF. Concede IAM en los proyectos destino y el mismo token impersonado los lee a todos. El autor consideró concesiones a nivel de carpeta pero descartó el enfoque: los proyectos monitorizados estaban repartidos en al menos cinco carpetas, y la carpeta más obvia habría concedido de más a 36 proyectos y aun así se habría perdido 15. Se prefirió una allowlist explícita de proyectos en Terraform: el diff es revisable y añadir un proyecto es un cambio de una línea. Espera alrededor de un minuto de propagación de IAM tras una concesión nueva.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<p>El artículo proporciona una cadena de verificación manual completa con cuatro pasos, cada uno fallando de forma distinta:</p>
+<ol class="lista">
+<li><strong>Acuñar un token de Devin</strong> para la audiencia de WIF (vía el proxy de git si hace falta). Si falla aquí, el problema es el issuer o el proxy.</li>
+<li><strong>Intercambiar en STS</strong> (<code>sts.googleapis.com/v1/token</code>). Si falla aquí, el problema es el <code>attribute_condition</code>: decodifica el token y compara <code>sub</code> con lo que escribiste.</li>
+<li><strong>Impersonar la cuenta de servicio</strong> vía <code>iamcredentials.googleapis.com</code>. Si falla aquí, el problema es el binding <code>workloadIdentityUser</code> o un retraso de propagación.</li>
+<li><strong>Leer una entrada de Data Access</strong> vía <code>logging.googleapis.com/v2/entries:list</code>. Una lista vacía sin error significa que falta <code>privateLogViewer</code>.</li>
+</ol>
+<p>El autor advierte de decirle al agente que no imprima tokens, porque si no pegará una credencial viva en el log del chat.</p>
+<p>Las ideas clave, de forma concisa:</p>
+<ul class="lista">
+<li>El issuer en un despliegue dedicado es tu dominio, no el de los ejemplos.</li>
+<li><code>org_id</code> varía según la org dentro de una misma cuenta. Prueba desde la ruta que ejecutarás en producción.</li>
+<li><code>/opt/.devin/oidc_token</code> te da los claims sin instalar nada.</li>
+<li><code>roles/logging.viewer</code> devuelve una lista vacía para los logs de Data Access, no un error.</li>
+<li><code>attribute_condition</code> lee la aserción en crudo, así que puedes restringir GCP sin tocar la configuración del agente.</li>
+<li>Una cuenta de servicio más IAM por proyecto supera a las concesiones a nivel de carpeta cuando tus proyectos no tienen la forma de tus carpetas.</li>
+</ul>
+<p>El resultado es un agente que lee audit logs de producción a través de un conjunto definido de proyectos, sin portar ninguna credencial más de 60 segundos, con cada acceso atribuible a un ID de sesión.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 2 de enero de 2027</a>: quince piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-12-muse-como-cerebro-arquitectura-de-cerebro-ligero-y-m.html">Muse como cerebro: arquitectura de cerebro ligero y manos locales, y economía de tokens</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-20-github-apps-now-trust-actions-workflows-as-credentia.html">GitHub Apps now trust Actions workflows as credentials</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2027-01-02-abforge-automatizar-el-diseno-de-estudios-de-ablacio.html"><span>Anterior, edición del 2 de enero</span><b>ABForge: automatizar el diseño de estudios de ablación en LLMs</b></a>
+      <a class="siguiente" href="2027-01-02-codex-desktop-envia-diffs-de-git-sin-consentimiento.html"><span>Siguiente, edición del 2 de enero</span><b>Codex Desktop envía diffs de Git sin consentimiento aunque las analíticas estén desactivadas</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

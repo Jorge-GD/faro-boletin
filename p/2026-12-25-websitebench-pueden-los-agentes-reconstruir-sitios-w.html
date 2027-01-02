@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WebsiteBench: ¿pueden los agentes reconstruir sitios web solo explorando el navegador?. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="32df23d98fbf" data-version="1" data-id="32df23d98fbf" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de diciembre de 2026</span><span>Pieza 14 de 35</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">WebsiteBench: ¿pueden los agentes reconstruir sitios web solo explorando el navegador?</h1>
+      <p class="titulo-original" lang="en">WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</p>
+      <p class="en-treinta">WebsiteBench es un benchmark de 70 sitios web full-stack que consiste en pedir a agentes de IA que exploren un sitio de referencia a través de un navegador y lo reconstruyan como una réplica offline funcional en un plazo de 16 horas. En ocho modelos de frontera, las tasas globales de tests superados oscilan entre el 7,3 % y el 26,1 %. El mejor modelo, Claude Opus 5.5, supera el 71,2 % de los tests individuales de respuesta de página, pero solo el 21,8 % de los tests de flujo interactivo. Los agentes no logran reproducir el 89,7 % de los flujos con estado que exploran. El hallazgo central: los agentes actuales pueden renderizar páginas, pero no pueden reconstruir de forma fiable el comportamiento con estado oculto que hay detrás de ellas.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.39766">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="32df23d98fbf" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="32df23d98fbf" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="32df23d98fbf" data-titulo="WebsiteBench: ¿pueden los agentes reconstruir sitios web solo explorando el navegador?" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-25-websitebench-pueden-los-agentes-reconstruir-sitios-w">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Doce cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Imagina que te entregan una aplicación web funcional — un sitio de reservas, una plataforma de recetas, un feed social — y te piden reconstruirla desde cero. Puedes navegar, rellenar formularios y observar lo que ocurre en pantalla. Pero no puedes ver el código fuente, el esquema de base de datos ni las rutas de la API. Debes deducir, solo mediante la interacción, qué entradas son válidas, si una cuenta recién registrada persiste entre sesiones y si enviar un formulario en una página cambia lo que otro usuario ve.</p>
+<p>Esta es la situación que WebsiteBench plantea a los agentes de IA. Los benchmarks anteriores evalúan si un agente puede completar tareas en sitios existentes (benchmarks de agentes web) o bien proporcionan capturas de pantalla fijas, prototipos o especificaciones escritas de antemano (benchmarks de generación de sitios web). Ninguno exige a un agente que descubra el comportamiento de un sitio a través de sus propias interacciones y luego lo reconstruya como una aplicación full-stack ejecutable. La brecha es significativa: muchos comportamientos del sitio dependen de estado oculto, acciones previas o actualizaciones entre páginas que las capturas estáticas no revelan. Un agente debe elegir qué rutas y estados inspeccionar sin saber de antemano qué se le ha escapado.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>WebsiteBench consta de 70 tareas de reconstrucción de sitios web full-stack en nueve categorías. Cada sitio de referencia replica la funcionalidad central de un servicio web de uso extendido, combinando interfaces de usuario, lógica de aplicación y datos persistentes. Dieciséis expertos en desarrollo web construyen y revisan entre sí el corpus: un experto construye cada referencia local a partir de una especificación, mientras un segundo experto la revisa de forma independiente y redacta los tests ocultos.</p>
+<p>Cada tarea se ejecuta en tres etapas aisladas:</p>
+<ol class="lista">
+<li>
+<p><strong>Paquete de tarea.</strong> Cada sitio empaqueta una réplica local fija junto con su entorno de contenedor, una solución oracle verificada por expertos, verificadores ocultos e instrucciones públicas. El código fuente de referencia, la solución oracle y los tests ocultos permanecen fuera del alcance del agente.</p>
+</li>
+<li>
+<p><strong>Ejecución del agente.</strong> El agente interactúa con la referencia solo a través de una pasarela de navegador restringida. Puede navegar, interactuar con controles, recuperar medios permitidos e inspeccionar capturas de pantalla del viewport y metadatos de la página. JavaScript, CSS, exportaciones HTML, respuestas de API y código fuente del servidor permanecen bloqueados. El agente construye su candidato en un espacio de trabajo local separado y puede volver a consultar la referencia en cualquier momento durante un presupuesto de 16 horas.</p>
+</li>
+<li>
+<p><strong>Evaluación offline.</strong> Tras finalizar la generación, un contenedor de evaluación independiente compila la entrega desde el código fuente sin acceso a la red y ejecuta 46 916 tests ocultos. Estos tests cubren tres niveles: Request (respuestas individuales de página), Browser (flujos de varios pasos, transiciones de estado entre páginas y persistencia tras reinicio) y System (cumplimiento de la compilación y comportamiento tras reinicio). Las aserciones puntuadas verifican únicamente comportamientos descubribles a través de la interfaz de navegador permitida, excluyendo detalles internos de la implementación.</p>
+</li>
+</ol>
+<p>La métrica principal agrupa los tests de todos los sitios elegibles de cada modelo, ponderando cada sitio por su número de tests (entre 302 y 2 016 tests por sitio).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Rendimiento general.</strong> En ocho modelos de frontera, las tasas globales de tests superados (agregadas) oscilan entre el 7,3 % (Qwen3.8-Max) y el 26,1 % (Claude Opus 5.5). Claude Opus 5.5 supera el 71,2 % de los tests Request, pero solo el 21,8 % de los tests Browser. La brecha entre T1 y T2 se amplía en lugar de cerrarse a medida que los modelos mejoran, abarcando de 24,6 a 49,4 puntos porcentuales en los ocho modelos. Los tests Browser constituyen el 84,8 % del conjunto oculto (39 765 de 46 916 tests), y la clasificación Overall coincide de forma idéntica con la clasificación Browser en todos los modelos.</p>
+<p><strong>Modos de fallo.</strong> El análisis de trayectorias revela tres modos de fallo: (1) exploración insuficiente, (2) incapacidad de implementar el comportamiento observado y (3) abandono anticipado pese a quedar tiempo sustancial. Los agentes exploran las páginas superficiales mucho más a fondo que las transiciones de estado ocultas. Todos los modelos completan menos flujos con estado que flujos de solo lectura a lo largo de las ejecuciones completas (8,8 %–36,5 % con estado frente a 33,8 %–52,9 % de solo lectura). Los agentes no logran reproducir el 89,7 % de los flujos con estado que exploran en los sitios web de referencia.</p>
+<p><strong>Trazas de exploración humana.</strong> En un experimento aparte sobre 18 sitios web, proporcionar a Grok 4.6 trazas de exploración humana aumenta su puntuación media por sitio del 2,8 % al 9,8 %. Los autores señalan que las mejoras provienen principalmente de lograr que un sitio se inicie, más que de recuperar su comportamiento interactivo y persistente.</p>
+<p><strong>Limitaciones declaradas por los autores.</strong> El benchmark evalúa a los agentes en entornos locales con stubs a través de una única interfaz que elimina JavaScript y CSS, intercambiando realismo de producción por reproducibilidad. La cobertura de tests está acotada por flujos predefinidos — verifica la concordancia con la referencia, no la equivalencia total. Las comprobaciones SSIM binarias basadas en checkpoints pasan por alto la usabilidad en vivo y son sensibles a leves variaciones de renderizado. Los resultados capturan la fidelidad conductual, no las causas raíz; los registros de trayectorias revelan posibles fallos de exploración o implementación, pero ofrecen evidencia correlacional, no causal. Los autores sugieren que el progreso puede requerir una planificación, un seguimiento de estado y una autoverificación más sólidas a lo largo de horizontes extensos, así como evaluaciones más amplias entre modelos y con múltiples ejecuciones sobre la fiabilidad de los agentes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si trabajas en agentes de IA o desarrollo de software automatizado, WebsiteBench sugiere que los modelos de frontera actuales pueden seguir teniendo dificultades significativas con tareas que exigen descubrir comportamiento oculto mediante la interacción y traducir esa comprensión en código funcional. La gran brecha entre el rendimiento en respuestas de página y el rendimiento en flujos interactivos indica que renderizar una página es un problema mucho más sencillo que reconstruir la lógica con estado que hay detrás.</p>
+<p>Para equipos que construyen herramientas de desarrollo basadas en agentes, el hallazgo de que los agentes no logran reproducir el 89,7 % de los flujos con estado que exploran podría señalar un cuello de botella en cómo los agentes planifican, rastrean el estado y verifican sus propias implementaciones a lo largo de horizontes extensos. La observación de que las trazas de exploración humana aportan solo mejoras modestas podría sugerir que una mejor exploración por sí sola no es suficiente — el problema más difícil podría ser convertir el comportamiento descubierto en código correcto y persistente.</p>
+<p>El benchmark y su infraestructura de evaluación están disponibles públicamente en el repositorio de GitHub de TIGER-AI-Lab y en website-bench.com.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-27-amazon-ergo-gana-a-opus-en-deepswe-pero-queda-penult.html">Amazon Ergo gana a Opus en DeepSWE pero queda penúltimo en el benchmark propio de Surge</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-11-25-cuando-compensan-los-subagentes-paralelos-al-program.html">¿Cuándo compensan los subagentes paralelos al programar? Estudio sobre construcción de repositorios</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-23-programbench-pro-pueden-los-agentes-de-codigo-recons.html">ProgramBench Pro: ¿pueden los agentes de código reconstruir aplicaciones GUI del mundo real?</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2027-01-02-webprogrambench-pueden-los-agentes-de-codigo-reconst.html">webProgramBench: ¿Pueden los agentes de código reconstruir aplicaciones web completas desde cero?</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2027-01-01-webdevhorizon-evaluar-agentes-de-codigo-en-la-entreg.html">WebDevHorizon: evaluar agentes de código en la entrega completa de funcionalidades web</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-26-3dgameagentbench-evaluar-agentes-de-codigo-bajo-requ.html">3DGameAgentBench: evaluar agentes de código bajo requisitos cambiantes</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-25-agent-venus-empujando-la-frontera-capacidad-segurida.html"><span>Anterior, edición del 25 de diciembre</span><b>Agent-Venus: empujando la frontera capacidad-seguridad en agentes eficientes con Mixture-of-Experts</b></a>
+      <a class="siguiente" href="2026-12-25-firecracker-vs-gvisor-para-sandboxes-de-agentes-de-i.html"><span>Siguiente, edición del 25 de diciembre</span><b>Firecracker vs. gVisor para sandboxes de agentes de IA</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Los benchmarks de recuperación de código subestiman la calidad real de los modelos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 23 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-23" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b2032858a3d4" data-version="3" data-id="b2032858a3d4" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 23 de diciembre de 2026</span><span>Pieza 33 de 50</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">Los benchmarks de recuperación de código subestiman la calidad real de los modelos</h1>
+      <p class="titulo-original" lang="en">Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality</p>
+      <p class="en-treinta">Los benchmarks de recuperación de código etiquetan erróneamente como negativos implementaciones alternativas válidas, lo que hace que la comparación entre modelos sea poco fiable. Los autores de MegaCode auditan 11.861 pares consulta-código en seis benchmarks y descubren que el 58,9 %–92,6 % de los candidatos considerados relevantes por GPT-5.4 llevan una etiqueta negativa original. Abordan tanto la evaluación como el entrenamiento: un protocolo unificado de juicio por LLM re-anota todos los benchmarks de forma consistente, y un dataset filtrado por <button type="button" class="glosario-termino" data-termino="reranker" aria-expanded="false">reranker</button> de 193M pares (texto, código) curados semánticamente entrena modelos de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> a cuatro escalas (0,5B–7B). El modelo de 0,5B ajustado supera a los embeddings abiertos previos de recuperación de código de hasta 8B parámetros, y el modelo de 7B supera a la mejor baseline en 4,6 puntos en MRR@10.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.33656">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="b2032858a3d4" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b2032858a3d4" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b2032858a3d4" data-titulo="Los benchmarks de recuperación de código subestiman la calidad real de los modelos" data-version="3" data-receta="en-es-69ba2b50" data-slug="2026-12-23-los-benchmarks-de-recuperacion-de-codigo-subestiman">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Trece cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un ingeniero que construye un sistema de búsqueda de código o un pipeline de generación aumentada por recuperación necesita modelos de embeddings fiables para emparejar consultas en lenguaje natural con código fuente. Dos obstáculos prácticos dificultan el progreso más de lo necesario.</p>
+<p><strong>Los benchmarks penalizan respuestas correctas.</strong> Los benchmarks estándar de recuperación de código emparejan cada consulta con un único fragmento de referencia. Cuando un modelo recupera una implementación diferente pero igualmente válida, no recibe crédito. En una auditoría de 11.861 pares consulta-código muestreados en seis benchmarks, entre el 58,9 % y el 92,6 % de los candidatos marcados como relevantes por GPT-5.4 no aparecen en las etiquetas positivas originales. Esto significa que el rendimiento medido está sistemáticamente deprimido, y las comparaciones entre modelos se vuelven inestables porque diferentes benchmarks utilizan protocolos de anotación distintos.</p>
+<p><strong>Los datos de entrenamiento son ruidosos.</strong> La mayoría de los modelos existentes construyen corpus de pre-entrenamiento extrayendo docstrings de funciones como consultas de texto y emparejándolas con la función correspondiente. Estas reglas heurísticas introducen un ruido sustancial: los docstrings pueden estar desactualizados, ser demasiado genéricos o describir una funcionalidad diferente a la del código que acompañan. Una gran fracción de los candidatos heurísticos (comentario, función) no supera comprobaciones básicas de relevancia semántica.</p>
+<p>En conjunto, estos problemas hacen que un equipo que intenta seleccionar o mejorar un modelo de embeddings de código se enfrente a señales de evaluación poco fiables y datos de entrenamiento de baja calidad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El marco MegaCode aborda ambos problemas mediante un pipeline unificado.</p>
+<p><strong>Evaluación unificada con juicio de LLM.</strong> En lugar de depender de anotaciones heterogéneas e incompletas de los benchmarks, los autores adoptan un único protocolo: un LLM ajustado por instrucciones (Claude-Opus-4.6) re-anota los 10 candidatos recuperados por cada modelo bajo un prompt fijo. Esto sustituye las etiquetas humanas inconsistentes por un estándar semántico consistente, permitiendo una comparación justa entre benchmarks. El juez de evaluación se mantiene deliberadamente separado del modelo utilizado durante la construcción de los datos de entrenamiento.</p>
+<p><strong>Curación semántica de datos mediante reranking.</strong> El pipeline de entrenamiento parte del subconjunto smol-ids de Stack v2, filtrado a licencias aprobadas por OSI en 14 lenguajes de programación. Tree-sitter analiza los archivos fuente para identificar los límites de las funciones y los comentarios asociados. Los comentarios de una sola línea consecutivos y los bloques de docstring contiguos se fusionan en tramos unificados, y las anotaciones estructuradas (listas de parámetros, etiquetas de retorno) se eliminan para prevenir filtración léxica. Esto produce aproximadamente 300M candidatos de pares (comentario, código).</p>
+<p>Para filtrar estos pares, los autores entrenan un reranker. Un embedder temporal (basado en qwen2.5-coder-0.5B) recupera las 20 funciones más cercanas para 100k comentarios representativos, produciendo 2M pares candidatos. Un conjunto de supervisión de 100k se etiqueta con Qwen3-32B bajo un prompt de relevancia detallado. Un reranker cross-encoder basado en qwen2.5-coder-1.5B se ajusta para aproximar estos juicios del LLM. El reranker filtra luego el pool completo de 300M con un umbral de alta confianza, produciendo el dataset final MegaCode de 193M pares positivos (texto, código).</p>
+<p><strong>Entrenamiento del modelo.</strong> Los modelos de embeddings se entrenan a cuatro escalas (0,5B, 1,5B, 3B, 7B) mediante aprendizaje contrastivo sobre el dataset curado. Un conjunto de <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">ajuste fino</button> de 680k consultas, cada una con al menos un positivo y al menos un negativo difícil extraído por el reranker, se utiliza para la fase de ajuste fino.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Qué se midió.</strong> Los autores evalúan sobre seis benchmarks: CoSQA, CoSQA+, CSN-Orig, CSN-Adv, CSN-Query y RepoQA. La métrica principal es MRR@10 bajo el protocolo unificado de juicio por LLM, reportándose también nDCG@10.</p>
+<p><strong>Resultados clave.</strong></p>
+<ul class="lista">
+<li>El modelo de 0,5B ajustado alcanza un MRR@10 promedio superior al de los embeddings abiertos previos de recuperación de código evaluados con hasta 8B parámetros.</li>
+<li>El modelo de 7B ajustado supera a la mejor baseline en 4,6 puntos.</li>
+<li>El filtrado semántico mejora el MRR@10 promedio en 1,7 puntos (de 83,78 a 85,51) en el ablation.</li>
+<li>El ajuste fino con negativos difíciles mejora el MRR@10 promedio en 2,5 puntos (de 85,51 a 88,05).</li>
+<li>Escalar el modelo ajustado de 0,5B a 7B mejora el MRR@10 promedio en 2,3 puntos (de 88,2 a 90,5).</li>
+<li>Estos resultados sugieren que el filtrado semántico y la construcción de negativos difíciles contribuyen con ganancias comparables o mayores que el escalado de parámetros de 0,5B a 7B.</li>
+</ul>
+<p><strong>Lo que los autores señalan que no probaron o reconocen como limitaciones.</strong></p>
+<ul class="lista">
+<li>El juez LLM (Claude-Opus-4.6) se utiliza como protocolo comparativo consistente, no como referencia humana validada. La sensibilidad a paráfrasis del prompt puede afectar los resultados y se deja para trabajo futuro.</li>
+<li>La evaluación se trunca en el puesto 10 sobre pools recuperados específicos de cada modelo en lugar de un conjunto de candidatos fijo y exhaustivamente anotado. Documentos relevantes pueden aparecer por debajo del puesto 10 y no se cubren.</li>
+<li>La auditoría de positivos ocultos cubre únicamente los 1.543 pares con etiqueta original 0 y etiqueta GPT-5.4 de 1.</li>
+<li>Los modelos MegaCode siguen siendo competitivos bajo las etiquetas originales de los benchmarks, pero no son uniformemente los modelos con mejor rendimiento.</li>
+<li>Los benchmarks con consultas naturales escritas por usuarios (CoSQA, CoSQA+, CSN-Query) siguen siendo sustancialmente más difíciles que los benchmarks derivados de docstrings, lo que sugiere que el progreso medido únicamente sobre evaluación basada en docstrings puede sobreestimar la preparación para el mundo real.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si construyes o evalúas sistemas de búsqueda de código, navegación de repositorios o generación aumentada por recuperación, este trabajo ofrece dos conclusiones prácticas.</p>
+<p>Primero, el protocolo unificado de evaluación con juicio de LLM puede ayudar a los equipos a comparar modelos de embeddings de forma más justa, evitando el problema de las anotaciones incompletas de los benchmarks que deprimen y distorsionan el rendimiento medido. Los autores publican los datos de auditoría y el marco de evaluación con este fin.</p>
+<p>Segundo, el dataset MegaCode y los checkpoints de los modelos proporcionan un recurso de entrenamiento amplio y curado semánticamente. Los resultados sugieren que invertir en calidad de datos —filtrado semántico y minería de negativos difíciles— puede producir mayores ganancias de recuperación que simplemente escalar los parámetros del modelo. Que el modelo de 0,5B ajustado supere a modelos previos más grandes podría ser relevante para equipos con presupuestos de inferencia limitados.</p>
+<p>El corpus del dataset y los checkpoints de los modelos están disponibles públicamente en https://huggingface.co/collections/GigaCode/megacode, y el código de entrenamiento y evaluación está en https://github.com/GigaCode-AI/MegaCode-Embeddings.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2027-01-01-ragossip-inferir-que-documentos-estan-indexados-en-u.html">RAGossip: inferir qué documentos están indexados en un sistema RAG</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-23-rattle-el-nuevo-lenguaje-de-anthropic-70-de-codigo-o.html"><span>Anterior, edición del 23 de diciembre</span><b>Rattle, el nuevo lenguaje de Anthropic: 70 % de código open source y menos del 6 % netamente nuevo</b></a>
+      <a class="siguiente" href="2026-12-23-jfrog-descubre-casi-5-000-skills-maliciosas-para-age.html"><span>Siguiente, edición del 23 de diciembre</span><b>JFrog descubre casi 5.000 skills maliciosas para agentes de IA en skills.sh que instalan un infostealer de Windows</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

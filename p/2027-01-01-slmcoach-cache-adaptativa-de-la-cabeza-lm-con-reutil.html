@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SLMCoach: caché adaptativa de la cabeza LM con reutilización entre turnos para inferencia eficiente en modelos pequeños. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 1 de enero de 2027.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2027-01-01" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="ed8be17efa55" data-version="1" data-id="ed8be17efa55" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="clepsidra" aria-hidden="true"></span><a href="../biblioteca.html?tema=eficiencia-y-costes">Coste y velocidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 1 de enero de 2027</span><span>Pieza 29 de 30</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">SLMCoach: caché adaptativa de la cabeza LM con reutilización entre turnos para inferencia eficiente en modelos pequeños</h1>
+      <p class="titulo-original" lang="en">SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference</p>
+      <p class="en-treinta">SLMCoach es un framework de caching adaptativo al contexto que explota la localidad temporal entre turnos de diálogo para reutilizar filas del LM-head en small language models. Evaluado sobre MultiWOZ 2.2, reduce el footprint del LM-head un 99.2 % y la memoria GPU pico un 51.5 %, manteniendo la fidelidad de respuesta respecto a la inferencia con head completo. A fidelidad equivalente, reduce el movimiento de datos del LM-head un 7.5× frente a la carga aislada por query.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.49216v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="ed8be17efa55" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="ed8be17efa55" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="ed8be17efa55" data-titulo="SLMCoach: caché adaptativa de la cabeza LM con reutilización entre turnos para inferencia eficiente en modelos pequeños" data-version="1" data-receta="en-es-69ba2b50" data-slug="2027-01-01-slmcoach-cache-adaptativa-de-la-cabeza-lm-con-reutil">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Catorce cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un ingeniero que despliega un small language model en un dispositivo edge se enfrenta a un cuello de botella de memoria creciente. Los parámetros dependientes del vocabulario — la tabla de <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> y el LM-head — representan una fracción sustancial del modelo. En arquitecturas como Llama-3.2-1B, Gemma-3-1B y Qwen-3-0.6B, esta proporción aumenta a medida que los modelos se reducen, alcanzando el 62 % en Gemma-3-270M.</p>
+<p>En un despliegue típico, el LM-head completo reside en memoria CPU mientras solo un subconjunto con presupuesto limitado se mantiene en memoria GPU. Los métodos existentes de reducción de vocabulario (poda estática a nivel de corpus, enfoques adaptativos a la tarea como VocabTailor) tratan cada query de forma independiente. Desatienden la localidad temporal inherente a las interacciones multi-turno. En conversaciones reales usuario–IA, los temas se revisitán y se refinan de forma incremental entre turnos. Esto crea oportunidades de reutilización de vocabulario entre turnos que los métodos aislados por query pasan por alto. Como resultado, las filas reutilizables se transfieren repetidamente a través del interconectado CPU–GPU, generando una sobrecarga de movimiento de datos evitable.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>SLMCoach formula el problema del caching de LM-head entre turnos y lo aborda mediante tres componentes:</p>
+<p><strong>Construcción de vocabulario base específico del diálogo.</strong> SLMCoach primero construye un prior de vocabulario compacto a partir de profiling offline. Extrae <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de salida residuales — tokens no proporcionados ya por el contexto de serving — y estima la prevalencia de tokens a nivel de corpus mediante ocurrencia a nivel de sesión. Los tokens se ordenan por prevalencia y se forma un conjunto global de vocabulario a partir del prefijo más corto que cubre una fracción objetivo de cobertura. Este prior global se condiciona después al diálogo en curso combinando estadísticas a nivel de corpus con estimaciones específicas del servicio, usando un parámetro de suavizado para estabilizar datos de servicio escasos.</p>
+<p><strong>Adaptación consciente del contexto y la reutilización.</strong> Dado que la demanda de tokens evoluciona a lo largo del diálogo, SLMCoach adapta online el prior derivado del profiling. Considera la prevalencia reciente del diálogo (a partir de los turnos completados más recientes), la relevancia respecto a la query actual y señales de reutilización entre turnos para ajustar dinámicamente qué filas del LM-head conservar.</p>
+<p><strong>Gestión de caché de LM-head con presupuesto.</strong> SLMCoach mantiene de forma incremental una caché residente en GPU reutilizando filas ya residentes y transfiriendo solo las que faltan. Esto evita el movimiento redundante de parámetros que los métodos aislados por query generan cuando se necesitan las mismas filas en turnos consecutivos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Benchmark y configuración.</strong> La evaluación se realizó sobre MultiWOZ 2.2, un benchmark de diálogo multi-dominio y multi-turno. La evaluación utilizó 512 sesiones que contienen 3,842 queries de usuario (7.5 turnos por sesión de media), con un split disjunto de 512 sesiones reservado para el profiling offline. Las respuestas generadas por Full-head Resident sirvieron como referencias oracle.</p>
+<p><strong>Resultados de eficiencia (Tabla 1).</strong> Con 2,048 filas residentes, SLMCoach logró:</p>
+<ul class="lista">
+<li>Footprint del LM-head de 2.50 MiB (frente a 320.00 MiB con head completo), una reducción del 99.2 %.</li>
+<li>Memoria GPU pico de 0.2785 GiB, una reducción del 51.5 % respecto a la carga con head completo (0.5750 GiB).</li>
+<li>Tráfico H2D medio por query de 0.3343 MiB, frente a 0.3421 MiB para VocabTailor y 320.000 MiB para la carga con head completo.</li>
+<li>TPOT medio de 6.82 ms y latencia end-to-end media de 202.82 ms, comparables a VocabTailor (6.82 ms / 202.95 ms).</li>
+</ul>
+<p><strong>Fidelidad de respuesta (Tabla 2).</strong> Medida frente a las respuestas oracle de Full-head Resident, SLMCoach logró BERTScore F1 de 85.23, ROUGE-L de 86.73, BLEU-4 de 78.64, METEOR de 86.52, prefijo coincidente del 74.56 % y ratio de longitud de 0.994. Estas cifras superaron ligeramente las de VocabTailor en todas las métricas.</p>
+<p><strong>Movimiento de datos.</strong> A fidelidad de respuesta equivalente, SLMCoach reduce el movimiento de datos del LM-head un 7.5× frente a la carga aislada por query.</p>
+<p><strong>Lo que los autores no probaron.</strong> La evaluación se limitó a MultiWOZ 2.2. Los autores sugieren como direcciones futuras explorar técnicas más sofisticadas, como modelado eficiente basado en grafos, para capturar estructuras lingüísticas y discursivas más ricas. No se reportan resultados en otros benchmarks ni escenarios de despliegue.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si despliegas IA conversacional multi-turno en dispositivos edge con recursos limitados, SLMCoach puede ofrecer una vía práctica para reducir los costes de memoria y movimiento de datos sin sacrificar la calidad de respuesta. La idea clave — que turnos de diálogo adyacentes comparten un solapamiento sustancial de vocabulario — podría aplicarse a cualquier interacción multi-turno donde los temas se revisitán de forma incremental. El diseño de tres etapas del framework (profiling offline, adaptación online, caching con presupuesto) podría servir como arquitectura de referencia para equipos que construyen pipelines de reducción de vocabulario. Sin embargo, los resultados se demuestran actualmente en un único benchmark, y la generalización a otros dominios de diálogo o cargas de trabajo de turno único podría requerir validación adicional.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-just-redefine-the-portal-freeing-agent-context-manag.html">Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-28-token-de-2-kb-compresion-del-kv-cache-compartido-ent.html">Token de 2 KB: compresión del KV cache compartido entre capas para inferencia de contexto largo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2027-01-01-el-estado-de-los-llms-en-2026-que-cambio-que-funcion.html"><span>Anterior, edición del 1 de enero</span><b>El estado de los LLMs en 2026: qué cambió, qué funcionó y qué sigue</b></a>
+      <a class="siguiente" href="2027-01-01-inferencia-local-suficientemente-buena-en-mac.html"><span>Siguiente, edición del 1 de enero</span><b>Inferencia local «suficientemente buena» en Mac</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

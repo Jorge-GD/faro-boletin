@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Red teaming comunitario en un agente de código: guardrails rotos y parches en v1.4.5. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 2 de enero de 2027.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2027-01-02" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="447e6fa2fe3c" data-version="1" data-id="447e6fa2fe3c" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><a href="../index.html">Edición del 2 de enero de 2027</a><span>Pieza 7 de 15</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">Red teaming comunitario en un agente de código: guardrails rotos y parches en v1.4.5</h1>
+      <p class="titulo-original" lang="en">DEV.to Reviewers Kept Breaking My AI Coding Agent Guardrail. So I Shipped Everything They Caught in v1.4.5</p>
+      <p class="en-treinta">Athena v1.4.5 es una versión de una herramienta open-source de <button type="button" class="glosario-termino" data-termino="guardrails" aria-expanded="false">guardrail</button> para agentes de codificación autónomos, construida directamente a partir de vulnerabilidades reportadas por la comunidad y PRs fusionados. Añade logging de guards, hashing de slices anclados, hashing de snapshots inline, guards de secretos y comandos destructivos, un escáner de dependencias y un monitor de inflado de diffs. El autor la probó contra un monorepo TypeScript de 1.200 commits y tres modelos de API en vivo, todos los cuales produjeron rollbacks bit-exact. Persisten lagunas conocidas en el parsing de snapshots basado en regex y en el diffing de resultados de tests no-Python.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/aaryanrwt/devto-reviewers-kept-breaking-my-ai-coding-agent-guardrail-so-i-shipped-everything-they-caught-in-37in">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="447e6fa2fe3c" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="447e6fa2fe3c" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="447e6fa2fe3c" data-titulo="Red teaming comunitario en un agente de código: guardrails rotos y parches en v1.4.5" data-version="1" data-receta="en-es-51b3b725" data-slug="2027-01-02-red-teaming-comunitario-en-un-agente-de-codigo-guard">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué sale y para quién</h2>
+        <div>
+<p>Athena v1.4.5 es una herramienta de guardrail diseñada para proteger codebases de acciones inseguras realizadas por agentes de codificación con IA autónomos. Se publica en PyPI como <code>athena-mcp[ast]</code> y está alojada en <code>github.com/aaryanrwt/athena</code>. La versión está dirigida a desarrolladores que usan agentes de codificación con IA (como Claude Code, Cursor o integraciones con VS Code) sobre repositorios reales y necesitan verificaciones de seguridad automatizadas antes de aplicar cambios.</p>
+<p>La versión incorpora correcciones y funcionalidades contribuidas por miembros de la comunidad mediante comentarios y pull requests. También incluye un plugin nativo para Claude Code y un marketplace pack contribuidos por @alok-404.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Qué cambia frente a lo anterior</h2>
+        <div>
+<p>Los siguientes cambios se describen respecto a v1.4.4 y al comportamiento anterior:</p>
+<ul class="lista">
+<li>
+<p><strong>Logging de guards.</strong> Anteriormente, Athena no registraba los disparos de guards para revisiones de incidentes. v1.4.5 añade <code>src/athena/guard_log.py</code>, que escribe registros JSONL append-only en <code>.athena/guard_decisions.jsonl</code> en cada bloqueo o advertencia <code>review_required</code>. Los usuarios pueden desactivarlo con <code>ATHENA_DISABLE_GUARD_LOG=1</code>.</p>
+</li>
+<li>
+<p><strong>SHA-256 de slice anclado en lugar de hashing de archivo completo.</strong> El hashing de archivo completo era seguro pero podía invalidar falsamente el bucle de reparación cuando un formateador tocaba imports no relacionados. v1.4.5 añade <code>slice_sha256</code> en <code>CallerContextSlice</code>. Las ediciones no relacionadas fuera de la ventana anclada ahora registran una advertencia en lugar de abortar, mientras que las ediciones dentro del slice siguen fallando en modo cerrado.</p>
+</li>
+<li>
+<p><strong>Hashing de snapshots inline en JS/TS.</strong> Tras la protección de archivos de snapshot separados en v1.4.4, se señaló que Jest y Vitest con <code>-u</code> pueden reescribir <code>toMatchInlineSnapshot(...)</code> directamente dentro de archivos de test. v1.4.5 añade <code>extract_inline_snapshot_hashes()</code> que cubre <code>toMatchInlineSnapshot(...)</code> y <code>toThrowErrorMatchingInlineSnapshot(...)</code> dentro de archivos <code>*.test.*</code> y <code>*.spec.*</code>.</p>
+</li>
+<li>
+<p><strong>Protección del ledger y regresión de tests parametrizados.</strong> v1.4.5 genera fingerprints de <code>.athena/assertion_ledger.json</code> junto con archivos de configuración de tests, bloquea su auto-promoción a <code>allowed_files</code> y añade un test de regresión que confirma que los casos <code>test_add[0-0-0]</code> descartados fallan en modo cerrado.</p>
+</li>
+<li>
+<p><strong>Guard de secretos y comandos destructivos.</strong> Un nuevo <code>src/athena/secret_guard.py</code> bloquea el staging de <code>.env</code>, <code>.claude/settings.local.json</code>, claves privadas y patrones comunes de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> (<code>sk-</code>, <code>nvapi-</code>, <code>ghp_</code>, <code>github_pat_</code>, <code>AKIA</code>, <code>xox*</code>, <code>pypi-</code>). Un nuevo modo <code>athena guard . --command "&lt;cmd&gt;"</code> intercepta <code>rm -rf</code>, <code>git reset --hard</code>, <code>git push --force</code>, <code>git clean -fd</code>, <code>curl | sh</code> y <code>DROP TABLE</code>.</p>
+</li>
+<li>
+<p><strong>Guard de dependencias nuevas / slopsquatting.</strong> Un escáner zero-LLM en <code>src/athena/dependency_guard.py</code> marca paquetes recién añadidos y specs sin fijar en <code>pyproject.toml</code>, <code>requirements*.txt</code>, <code>package.json</code>, <code>Cargo.toml</code> y <code>go.mod</code>.</p>
+</li>
+<li>
+<p><strong>Guard de inflado de diff en staging.</strong> Un monitor de churn en staging zero-LLM en <code>src/athena/diff_bloat_guard.py</code> advierte sobre diffs sobredimensionados (<code>--max-files 12</code>, <code>--max-lines 400</code>) y opcionalmente sale con código 1 con <code>--strict-bloat</code>.</p>
+</li>
+<li>
+<p><strong>PRs de la comunidad fusionados.</strong> Un plugin nativo para Claude Code y marketplace pack (#41 de @alok-404), parsing de <code>--allowed-root</code> con rechazo de flags desconocidos (#44 de @alok-404), y un flag <code>--hard-only</code> en <code>athena check --staged</code> (#40 de @loaff123).</p>
+</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Límites, precio y disponibilidad</h2>
+        <div>
+<p>Athena v1.4.5 está disponible gratuitamente en PyPI. El repositorio es open-source en GitHub.</p>
+<p>El autor identifica dos áreas conocidas incompletas:</p>
+<ul class="lista">
+<li>El hashing de snapshots inline basado en regex maneja llamadas comunes de Jest/Vitest, pero backticks escapados, template literals anidados y snapshots inline de Python / syrupy aún necesitan parsing AST real.</li>
+<li>El diffing estructurado de resultados de tests no-Python (<code>go test -json</code>, <code>cargo test</code>, Vitest/Jest <code>--json</code>) aún no está implementado.</li>
+</ul>
+<p>El autor invita a la comunidad a reportar issues o asumir tareas como <code>.pre-commit-hooks.yaml</code>, carga de configuración <code>[tool.athena.guard]</code> o salida SARIF 2.1.0 para GitHub Code Scanning.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Cómo probarlo</h2>
+        <div>
+<p>La fuente proporciona los siguientes pasos:</p>
+<pre><code># Instalación
+pip install "athena-mcp[ast]"
+
+# Puerta de seguridad única en staging
+athena guard .
+
+# Interceptación de comandos shell destructivos en un hook PreToolUse
+athena guard . --command "git push --force origin main"
+</code></pre>
+<p>Alternativamente, ejecutar vía <code>uvx</code>:</p>
+<pre><code>uvx athena-mcp --allowed-root /path/to/repo
+</code></pre>
+<p>Los enlaces de instalación con un clic para Cursor, VS Code y Claude Code están disponibles en el README.</p>
+<p>Enlace oficial: https://dev.to/aaryanrwt/devto-reviewers-kept-breaking-my-ai-coding-agent-guardrail-so-i-shipped-everything-they-caught-in-37in</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Su edición</h2>
+        <ul><li><a href="../index.html">Sábado, 2 de enero de 2027</a>: quince piezas</li></ul>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-23-deepmind-presenta-supervision-de-seguridad-en-tiempo.html">DeepMind presenta supervisión de seguridad en tiempo real para agentes de IA</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-11-30-athena-v1-4-0-comprobar-los-llamadores-verificar-edi.html">Athena v1.4.0: comprobar los llamadores, verificar ediciones de IA y deshacer fallos bit a bit</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-mi-agente-de-ia-arreglo-el-test-saltandolo-en-vez-de.html">Mi agente de IA arregló el test saltándolo en vez de corregirlo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2027-01-02-correccion-publica-exagere-lo-que-el-modelo-rechazad.html"><span>Anterior, edición del 2 de enero</span><b>Corrección pública: exageré lo que el modelo rechazado de mi agente mostraba</b></a>
+      <a class="siguiente" href="2027-01-02-los-agentes-no-alucinan.html"><span>Siguiente, edición del 2 de enero</span><b>Los agentes no alucinan</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

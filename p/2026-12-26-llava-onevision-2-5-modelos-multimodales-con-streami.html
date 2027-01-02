@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LLaVA-OneVision-2.5: modelos multimodales con streaming a 30 fps nativo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 26 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-26" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="89063081766c" data-version="1" data-id="89063081766c" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 26 de diciembre de 2026</span><span>Pieza 10 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">LLaVA-OneVision-2.5: modelos multimodales con streaming a 30 fps nativo</h1>
+      <p class="titulo-original" lang="en">LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence</p>
+      <p class="en-treinta">LLaVA-OneVision-2.5 (OV2.5) es un modelo multimodal unificado que gestiona tanto la comprensión de vídeo offline como el streaming causal hasta 30 fps con un único conjunto de pesos. Sustituye el muestreo uniforme de fotogramas por Adaptive Peak-Canvas (APC), un esquema de tokenización codec-nativa que extrae costes de bits de movimiento y residuo directamente del bitstream de vídeo para asignar <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> visuales de forma adaptativa. Una arquitectura de inferencia dúplex fork-and-commit desacopla la percepción visual continua de la generación de respuestas. A escala 9B, OV2.5 lidera 22 de 23 benchmarks de vídeo offline frente a Qwen3.5, requiriendo 2,3–24,1× menos tokens visuales para igualar o superar el rendimiento máximo de Qwen3.5.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.38897">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="89063081766c" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="89063081766c" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="89063081766c" data-titulo="LLaVA-OneVision-2.5: modelos multimodales con streaming a 30 fps nativo" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-26-llava-onevision-2-5-modelos-multimodales-con-streami">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Quince cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un ingeniero que construye un sistema de comprensión de vídeo se enfrenta a un compromiso persistente. La mayoría de los modelos vision-language de pesos abiertos —incluidos Qwen3-VL, Qwen3.5, Molmo2 y VideoChat3— se apoyan en el muestreo uniforme de fotogramas para la tokenización de vídeo. Con este esquema, el número de tokens visuales crece linealmente con la tasa de muestreo. Los modelos offline deben intercambiar resolución temporal frente a duración del vídeo dentro de un presupuesto de contexto fijo. En entornos de streaming, asistentes recientes como VideoChat3, JoyAI-VL y MOSS-VL operan habitualmente a 1–4 fps, lo que dificulta capturar movimiento rápido y eventos transitorios.</p>
+<p>Modelos propietarios como GPT-6.3 Astra emplean análisis de vídeo agéntico y multipaso, revisitando selectivamente momentos críticos a tasas de fotogramas más altas. Sin embargo, la percepción continua en entornos dinámicos requiere capturar eventos transitorios antes de que se conozca su relevancia. Ningún modelo abierto de pesos existentes ofrece una representación visual unificada y de pasada única que soporte tanto la comprensión densa de vídeo offline como el streaming en tiempo real a 30 fps.</p>
+<p>Trabajos previos codec-nativos como OV2.0 introdujeron lienzos I/P, pero presentan dos limitaciones. Su política Readiness se basa en umbrales de coste de bits a nivel de clip, lo que produce recuentos de tokens impredecibles que impiden el streaming causal. Su selección de bloques sin restricción sobrevalora las regiones de alto movimiento, creando puntos ciegos espaciales. Mientras tanto, los sistemas de streaming existentes o bien usan pesos separados para inferencia offline y streaming (MOSS-VL), o bien suspenden el procesamiento visual durante la generación de respuestas, interrumpiendo el entrenamiento conjunto.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>OV2.5 se construye sobre OneVision-Encoder ViT y Qwen3.5, usando un único conjunto de pesos y una interfaz visual compartida alineada por bloques. Dos diseños complementarios abordan los retos de representación y ejecución.</p>
+<p><strong>Tokenización Adaptive Peak-Canvas (APC).</strong> En lugar de calcular flujo óptico o diferencias de fotogramas en espacio de píxeles, APC extrae costes de bits de codificación directamente del bitstream del decodificador de vídeo con una sobrecarga desdeñable. Estos costes de bits capturan tanto el gasto de bits de vectores de movimiento como el de residuos respecto a fotogramas de referencia. Para cada fotograma candidato, los bits del decodificador se agregan dentro de cada parche de 16×16 píxeles, se comprimen mediante log(1+x), se normalizan por el percentil 99 y se aplican max-pooling sobre bloques de 3×3 parches para obtener costes de bits por bloque a nivel de fotograma en [0,1].</p>
+<p>Dado un presupuesto objetivo de C lienzos con I anclas, APC muestrea fotogramas candidatos de forma uniforme y los particiona en I segmentos contiguos. El fotograma líder de cada segmento se conserva como un lienzo I completo. Los C−I lienzos P restantes se asignan entre los segmentos proporcionalmente a su actividad de movimiento estimada (costes de bits a nivel de bloque sumados). Dentro de cada ventana P, APC selecciona el bloque del fotograma con mayor puntuación en cada ubicación espacial, garantizando una cobertura espacial completa bajo un presupuesto de tokens fijo. Los bloques seleccionados se ordenan por sus coordenadas de origen y se empaquetan en lienzos P con Nv = Q tokens visuales.</p>
+<p>Para el streaming causal, la misma regla de selección construye una ancla I y un lienzo P por segundo, garantizando una cobertura espacial completa bajo un presupuesto de tokens fijo sin anticipación futura.</p>
+<p><strong>Inferencia dúplex fork-and-commit.</strong> Un flujo padre persistente procesa los lienzos codec entrantes y determina cuándo responder. Una vez activado, un decodificador hijo se bifurca desde una instantánea congelada del caché KV del padre y genera una respuesta completa. Esto desacopla la percepción visual continua de la generación de respuestas, permitiendo interacciones de streaming receptivas al tiempo que preserva las capacidades de razonamiento offline.</p>
+<p><strong>Entrenamiento.</strong> El entrenamiento sigue cinco etapas progresivas: calentamiento del adaptador sobre 558K pares imagen-descripción, alineación visión-lenguaje sobre 85M imágenes, preentrenamiento multimodal con 260M imágenes web recaptionizadas, ajuste de instrucciones para vídeos largos con secuencias de 100K tokens (43 % vídeo de formato largo) y ajuste unificado offline-online con longitud de contexto de 128K (19 % episodios de streaming).</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Comprensión de vídeo offline.</strong> OV2.5 fue evaluado en 23 benchmarks de comprensión general de vídeo, movimiento a alta tasa de fotogramas, vídeo de formato largo y grounding temporal. A escala 9B, OV2.5 lidera 22 de 23 benchmarks frente a Qwen3.5. A escala 4B, lidera 21 de 23. Resultados clave a 9B incluyen Video-MME w/o sub en 74,3 (frente a 73,0 para Qwen3.5), MVBench en 77,2 (frente a 67,1) y JumpScore mAP en 86,1 (frente a 27,1).</p>
+<p><strong>Eficiencia de tokens visuales.</strong> OV2.5-9B alcanza puntuaciones máximas más altas en los diez benchmarks de vídeo probados, requiriendo 2,3–24,1× menos tokens visuales para igualar o superar el rendimiento máximo de Qwen3.5-9B. En grounding temporal QVHighlights, OV2.5-9B alcanza 60,1 mIoU con solo 1.055 tokens, superando el máximo de Qwen3.5-9B de 58,6 con 25.404 tokens.</p>
+<p><strong>Comprensión de vídeo en streaming.</strong> OV2.5 fue evaluado en OVO-Bench, StreamingBench, OmniMMI, ProactiveVideoQA, InteractionBench y StreamArena. A escala 9B, OV2.5 alcanza una puntuación global de 72,0 en OVO-Bench y 86,0 en StreamingBench RTVU, frente a MOSS-VL-Realtime-11B (70,2 y 82,9) y JoyAI-VL-Interaction-8B (61,4 y 83,2).</p>
+<p><strong>Ablación de APC.</strong> Ablaciones controladas a escala 4B muestran que APC consigue de forma consistente una perplejidad de validación menor que la política Readiness de OV2.0 bajo presupuestos de tokens equivalentes. Cambiar de Readiness a APC con pesos de modelo fijos reduce la PPL en los 143 checkpoints evaluados. El entrenamiento con APC reduce aún más la PPL, produciendo una reducción total de 0,0120 en el checkpoint final.</p>
+<p><strong>Letra pequeña.</strong> Los autores señalan que los resultados de streaming de VideoChat3-4B se obtienen principalmente de su propia evaluación. Para la evaluación offline, la rejilla de búsqueda de Qwen3.5 es al menos tan grande como la de OV2.5 (p. ej., 27 frente a 16 configuraciones en LVBench a 4B). Cada resultado se obtiene de una única ejecución con decodificación greedy. El artículo no reporta resultados más allá de las escalas 4B y 9B, ni evalúa en dominios fuera de los cubiertos por los benchmarks listados.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si estás construyendo aplicaciones que requieren comprensión de vídeo en tiempo real —como monitorización en vivo, asistentes interactivos o percepción robótica—, OV2.5 ofrece un único modelo que gestiona tanto el análisis offline como el streaming causal hasta 30 fps sin pesos separados ni percepción suspendida durante la generación. El enfoque codec-nativo puede ser especialmente relevante si trabajas con fuentes de vídeo comprimidas, ya que APC aprovecha información del bitstream ya disponible en lugar de requerir decodificación adicional o cálculo de flujo óptico.</p>
+<p>Las ganancias significativas de eficiencia en tokens sugieren que OV2.5 podría reducir costes de inferencia en escenarios de despliegue donde el presupuesto de tokens visuales es una restricción. La arquitectura fork-and-commit puede resultar atractiva para ingenieros que necesitan percepción visual ininterrumpida mientras generan respuestas, evitando los gaps de latencia que afectan a los sistemas que suspenden el procesamiento durante la generación de salida.</p>
+<p>Los autores liberan sus modelos, datos y código, lo que podría acelerar la adopción en entornos de investigación y producción centrados en la inteligencia de streaming a tasa de fotogramas completa.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-23-miniskydive-agente-full-duplex-open-source-para-inte.html">MiniSkydive: agente full-dúplex open-source para interacción en tiempo real con el escritorio</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-04-qwen4-35b-a3b-modelo-moe-multimodal-con-licencia-apa.html">Qwen4-35B-A3B: modelo MoE multimodal con licencia Apache-2.0 y contexto de 1M tokens</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-26-nunca-se-me-habia-ocurrido-llamar-a-un-servidor-mcp.html"><span>Anterior, edición del 26 de diciembre</span><b>Nunca se me había ocurrido llamar a un servidor MCP desde mi propio código</b></a>
+      <a class="siguiente" href="2026-12-26-primitivas-a-prueba-de-la-bitter-lesson-para-constru.html"><span>Siguiente, edición del 26 de diciembre</span><b>Primitivas a prueba de la Bitter Lesson para construir agentes fiables</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

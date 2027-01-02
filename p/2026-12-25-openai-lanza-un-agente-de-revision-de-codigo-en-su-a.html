@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OpenAI lanza un agente de revisión de código en su Agents API. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0e846abb95f2" data-version="1" data-id="0e846abb95f2" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de diciembre de 2026</span><span>Pieza 6 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">OpenAI lanza un agente de revisión de código en su Agents API</h1>
+      <p class="titulo-original" lang="en">OpenAI&#x27;s Code Review Agent (3 minute read)</p>
+      <p class="en-treinta">OpenAI ha lanzado un agente de revisión de código predefinido (<code>openai-code-review-v1</code>) que revisa pull requests mediante prompts, skills y configuraciones extraídas de las herramientas internas de OpenAI. El agente compara el head commit con la merge base, traza los inputs a través de ambas versiones para detectar posibles regresiones y clasifica los hallazgos por impacto. Requiere acceso de solo lectura a GitHub, se ejecuta sin sandbox y admite overrides personalizables por sesión, incluida la división en <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> para revisiones grandes.</p>
+      <div class="acciones">
+  <a class="boton" href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review?utm_source=tldrai">Original en developers.openai.com</a>
+  <button type="button" class="boton" data-fav="0e846abb95f2" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0e846abb95f2" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0e846abb95f2" data-titulo="OpenAI lanza un agente de revisión de código en su Agents API" data-version="1" data-receta="en-es-51b3b725" data-slug="2026-12-25-openai-lanza-un-agente-de-revision-de-codigo-en-su-a">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">Agente de revisión de código openai-code-review-v1</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-0e846abb95f2-t esq-a-0e846abb95f2-d">
+    <title id="esq-a-0e846abb95f2-t">Agente de revisión de código openai-code-review-v1</title>
+    <desc id="esq-a-0e846abb95f2-d">OpenAI pone a disposición externa las prácticas internas de revisión de PR mediante su Agents API</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">Configurar credenciales</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">Establecer OPENAI_API_KEY y crear token</tspan><tspan x="80" dy="19">de GitHub de solo lectura</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">Crear vault y credential</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">Almacenar el token de GitHub en un vault</tspan><tspan x="80" dy="19">vía el SDK de OpenAI</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">Iniciar sesión de revisión</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">Pasar agent_id, vault_ids, URL del PR y</tspan><tspan x="80" dy="19">SHAs de entrada al agente</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="378" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">Leer informe de revisión</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Polling hasta completado y extracción del</tspan><tspan x="80" dy="19">informe Markdown</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">OpenAI pone a disposición externa las prácticas internas de revisión de PR mediante su Agents API</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué sale y para quién</h2>
+        <div>
+<p>OpenAI ha lanzado un agente de revisión de código predefinido identificado como <code>openai-code-review-v1</code>. Está diseñado para equipos que revisan pull requests en GitHub y quieren una revisión automatizada de primer paso. El agente incluye un modelo, instrucciones de revisión y herramientas de GitHub de solo lectura. Su intención es servir como plantilla que los equipos pueden personalizar para sus propios flujos de revisión.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Qué cambia frente a lo anterior</h2>
+        <div>
+<p>La fuente no describe una versión anterior de este agente. Presenta el agente como una nueva oferta predefinida dentro de la Agents API. El agente se basa en prompts, skills y configuraciones utilizados en las herramientas internas y los agentes de OpenAI para revisar pull requests, poniendo esas prácticas internas a disposición externa por primera vez.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Límites, precio y disponibilidad</h2>
+        <div>
+<ul class="lista">
+<li>El agente se ejecuta sin sandbox y requiere acceso de solo lectura a GitHub.</li>
+<li>Requiere un <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> de GitHub de acceso detallado con lectura en <strong>Contents</strong> y <strong>Pull requests</strong>.</li>
+<li>El agente comprueba el base tip, el head y el número de archivos en GitHub antes y después de la revisión. Si alguno de estos cambia a mitad de la revisión, se detiene.</li>
+<li>Los subagentes están desactivados de forma predeterminada. Cuando se activan, <code>max_concurrent_subagents</code> puede configurarse en 2.</li>
+<li>El entorno puede configurarse como <code>{"type": "none"}</code> (el valor predeterminado) o como un sandbox <code>openai_hosted</code> especificado en línea.</li>
+<li>La fuente no proporciona información de precios.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Cómo probarlo</h2>
+        <div>
+<p>La fuente proporciona los siguientes pasos:</p>
+<ol class="lista">
+<li><strong>Configura <code>OPENAI_API_KEY</code></strong> en tu servidor.</li>
+<li><strong>Crea un token de GitHub de acceso detallado</strong> para los repositorios que necesites, otorgando acceso de lectura a Contents y Pull requests.</li>
+<li><strong>Configura <code>GITHUB_TOKEN</code></strong> en tu servidor junto a <code>OPENAI_API_KEY</code>. Mantén el token fuera de los prompts y del código fuente.</li>
+<li><strong>Crea un vault</strong> usando el cliente del SDK:</li>
+</ol>
+<pre><code>vault = client.beta.agents.vaults.create(
+    name="GitHub credentials", metadata={"external_user_id": "user_123"}
+)
+</code></pre>
+<ol start="5" class="lista">
+<li><strong>Almacena el token de GitHub</strong> en el vault creando una credential que apunte a <code>https://api.githubcopilot.com/mcp/readonly</code>:</li>
+</ol>
+<pre><code>credential = client.beta.agents.vaults.credentials.create(
+    vault_id,
+    name="GitHub access token",
+    auth={
+        "type": "static_bearer",
+        "mcp_server_url": mcp_url,
+        "token": access_token,
+    },
+)
+</code></pre>
+<ol start="6" class="lista">
+<li><strong>Inicia una sesión</strong> configurando <code>agent_id</code> como <code>openai-code-review-v1</code> y pasando el vault ID en <code>vault_ids</code>. Incluye la URL del PR y cuatro valores en <code>input</code>: <code>base_tip</code>, <code>head</code>, <code>merge_base</code> y <code>changed_files</code> (usando SHAs completos).</li>
+</ol>
+<pre><code>session = client.beta.agents.sessions.create(
+    agent_id="openai-code-review-v1",
+    environment={"type": "none"},
+    vault_ids=["vault_123"],
+    input=(
+        "Review https://github.com/OWNER/REPO/pull/123.\n"
+        "merge_base=MERGE_BASE_SHA, base_tip=BASE_TIP_SHA,\n"
+        "head=HEAD_SHA, changed_files=1"
+    ),
+)
+</code></pre>
+<ol start="7" class="lista">
+<li><strong>Lee el informe</strong> haciendo polling a <code>GET /v1/agents/sessions/{session_id}/turns</code> hasta que el turno se complete. Si su estado es <code>completed</code>, lista los elementos de la sesión con <code>GET /v1/agents/sessions/{session_id}/items</code> y lee el informe en Markdown del último mensaje del asistente.</li>
+</ol>
+<p><strong>Personalización:</strong> Puedes sobrescribir cualquier valor predeterminado para una única sesión pasando <code>agent</code> junto a <code>agent_id</code> con solo los campos que quieras cambiar. Configurar <code>agent.instructions</code> reemplaza las instrucciones predefinidas. Configurar <code>agent.tools</code> reemplaza la lista completa de herramientas. Para activar subagentes, configura <code>agent.multi_agent.enabled</code> en <code>true</code> y <code>agent.multi_agent.max_concurrent_subagents</code> en 2.</p>
+<p>Enlace oficial: https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review?utm_source=tldrai</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-30-openai-para-desarrolladores-en-2025-resumen-de-model.html">OpenAI para desarrolladores en 2025: resumen de modelos, API y plataforma para agentes en producción</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-01-mas-agentes-menos-puntos-ciegos-como-funciona-la-rev.html">Más agentes, menos puntos ciegos: cómo funciona la revisión de código de GitHub Copilot</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-14-escalando-el-juicio-de-ingenieria-en-roblox-autonomi.html">Escalando el juicio de ingeniería en Roblox: autonomía segura en revisión de código con IA</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-como-meesho-usa-ia-para-aprobar-pull-requests-de-baj.html">Cómo Meesho usa IA para aprobar pull requests de bajo riesgo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-25-openai-detalla-sus-tres-nuevos-modos-de-interaccion.html"><span>Anterior, edición del 25 de diciembre</span><b>OpenAI detalla sus tres nuevos modos de interacción para agentes de código: Persistent Mode, Skydive y Dots</b></a>
+      <a class="siguiente" href="2026-12-25-openai-and-anthropic-disprove-exponential-time-hypot.html"><span>Siguiente, edición del 25 de diciembre</span><b>OpenAI and Anthropic disprove exponential time hypothesis with subexponential 3SAT algorithms</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

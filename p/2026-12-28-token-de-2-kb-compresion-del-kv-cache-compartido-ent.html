@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Token de 2 KB: compresión del KV cache compartido entre capas para inferencia de contexto largo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 28 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-28" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b16705a682eb" data-version="1" data-id="b16705a682eb" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="clepsidra" aria-hidden="true"></span><a href="../biblioteca.html?tema=eficiencia-y-costes">Coste y velocidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 28 de diciembre de 2026</span><span>Pieza 9 de 12</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">Token de 2 KB: compresión del KV cache compartido entre capas para inferencia de contexto largo</h1>
+      <p class="titulo-original" lang="en">The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache</p>
+      <p class="en-treinta">KVBits comprime las keys y values de todas las capas de un <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> cacheado en un único código int4 compartido de 2 KB (compresión bruta de 64–72×). Un kernel Triton fusionado realiza la atención directamente en el espacio del código, sin desempaquetar nunca las keys ni las values a bf16. Cada capa lee solo una porción cíclica local a su profundidad, reduciendo el tráfico de memoria por capa 2.67× por debajo de bf16. En Qwen3-4B y Llama-3.1-8B-Instruct, el método retiene el 98.8–99.3 % del bf16 exacto en LongBench de 8 tareas, iguala bf16 en la recuperación de agujas RULER de 32k, y decodifica más rápido que FlashDecoding bf16 con tamaños de batch equivalentes en una L4 de 24 GB. Permite batches 21–32× mayores, soportando hasta 64 secuencias de 32k concurrentes.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.40502">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="b16705a682eb" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b16705a682eb" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b16705a682eb" data-titulo="Token de 2 KB: compresión del KV cache compartido entre capas para inferencia de contexto largo" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-28-token-de-2-kb-compresion-del-kv-cache-compartido-ent">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>45 cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">KVBits: compresión KV-cache con atención sin materializar</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-b16705a682eb-t esq-a-b16705a682eb-d">
+    <title id="esq-a-b16705a682eb-t">KVBits: compresión KV-cache con atención sin materializar</title>
+    <desc id="esq-a-b16705a682eb-d">Comprime keys y values de todas las capas en un código int4 compartido de 2 KB por token (64–72× compresión)</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">Normalizar entre capas</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">Resta de media rotada y ponderación por</tspan><tspan x="80" dy="19">segundos momentos de queries</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="378" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">Código compartido int4</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">Fragmentación cíclica por sectores: cada</tspan><tspan x="80" dy="19">capa lee solo 3/8 del código</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="378" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">Atención sin materializar</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">Kernel Triton fusionado opera directo sobre</tspan><tspan x="80" dy="19">códigos 2 KB</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">Destilación KL offline</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Encoder y decoder ligeros entrenados en 4–6</tspan><tspan x="80" dy="19">h sobre una GPU L4</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">Comprime keys y values de todas las capas en un código int4 compartido de 2 KB por token (64–72× compresión)</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un ingeniero de serving que despliega un modelo de contexto largo en una GPU de 24 GB choca rápido con un muro. En Qwen3-4B (36 capas), cachear las keys y values de un token en bf16 ocupa 147 KB. Un solo prompt de 32k tokens consume 4.7 GB de <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button>. La GPU se queda sin memoria con apenas cuatro secuencias de 32k tokens concurrentes, y con solo dos en Llama-3.1-8B. Servir 64 peticiones de 32k concurrentes requeriría más de 300 GB solo de KV cache.</p>
+<p>Incluso cuando la caché cabe, cada token generado debe transferir gigabytes desde HBM, dejando el cómputo mayormente ocioso. Los enfoques existentes enfrentan compromisos difíciles:</p>
+<ul class="lista">
+<li><strong><button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">Cuantización</button> por capa</strong> (KIVI, KVQuant) reduce cada capa de forma independiente a ~2 bits por valor, dejando intacta la redundancia entre capas.</li>
+<li><strong>Evicción de tokens</strong> (StreamingLLM, H2O, SnapKV) descarta tokens antiguos para ajustarse a presupuestos de memoria, pero falla cuando una consulta posterior necesita el contexto descartado.</li>
+<li><strong>Compresión entre capas</strong> (KVTC, PiedPiperKV) alcanza 20–45× pero ralentiza la decodificación: KVTC debe descomprimir de vuelta a bf16 antes de la atención, mientras que PiedPiperKV reconstruye las keys y values de cada capa al vuelo, decodificando 1.6–2.3× más lento que bf16.</li>
+</ul>
+<p>La pregunta es si un único token de 2 KB puede igualar la precisión de bf16 y decodificar más rápido.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>KVBits reemplaza las keys y values de todas las capas de un token cacheado con un único código int4 compartido de 2 KB. Mantiene exactos en bf16 solo los primeros 4 tokens sink y los últimos 128 tokens recientes. El método tiene cuatro pasos:</p>
+<p><strong>Paso 1 — Normalizar entre capas.</strong> Las keys y values de diferentes capas están en escalas muy distintas. El método resta una media de keys rotada (estimada sobre texto de calibración) para que no se gasten bits en una función conocida de la posición. A continuación, pondera las direcciones según cómo las usa la atención, empleando los segundos momentos empíricos de las queries para priorizar las coordenadas que más importan.</p>
+<p><strong>Paso 2 — Comprimir en un código compartido con fragmentación cíclica por sectores.</strong> Cada token se almacena como un único vector int4 de 4,096 valores (2,048 bytes) a través de todas las capas. Bajo la fragmentación global + cíclica por sectores, cada capa lee y escribe solo 3/8 del código: un pequeño bloque global compartido (256 coordenadas) más un sector local a su profundidad (1,280 coordenadas) que envuelve las coordenadas restantes como un buffer circular. Esto reduce el tráfico HBM por capa a 1.5 KB/token (2.67× por debajo de bf16) sin aproximación alguna.</p>
+<p><strong>Paso 3 — Atención de cero materialización.</strong> Dado que decodificar desde el código es lineal, la atención se ejecuta directamente sobre los códigos de 2 KB sin materializar nunca las keys ni las values. En el Paso 1, el decodificador de keys se integra en la query y se puntúa contra los códigos. En el Paso 2, los códigos se promedian ponderados por los pesos de atención y el decodificador de values se aplica una sola vez. Las keys y values nunca se reconstruyen.</p>
+<p><strong>Paso 4 — Entrenamiento por <button type="button" class="glosario-termino" data-termino="distillation" aria-expanded="false">destilación</button> KL.</strong> Manteniendo todos los pesos del LLM congelados, el encoder y decoder lineales ligeros se entrenan offline mediante destilación KL contra la caché exacta sobre secuencias con pasajes repetidos y saltos de posición de largo alcance. Se trata de una pasada única que toma 4–6 horas en una sola GPU L4, sin búsqueda en tiempo de escritura durante la inferencia.</p>
+<p>El método se despliega como un backend de caché drop-in de Hugging Face (KVBits) con un kernel Triton fusionado de decodificación. Es una generalización post-hoc, entre capas e int4, de Multi-Head Latent Attention (MLA) que funciona sobre cualquier modelo GQA preentrenado sin cambiar sus pesos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Modelos probados:</strong> Qwen3-0.6B-Base (28 capas), Qwen3-4B (36 capas) y Meta-Llama-3.1-8B-Instruct (32 capas). Todos los benchmarks de evaluación —LongBench, RULER y arXiv— están estrictamente excluidos del entrenamiento.</p>
+<p><strong>Resultados de precisión:</strong></p>
+<ul class="lista">
+<li>En Qwen3-4B a 2 KB/token (compresión bruta de 72×), KVBits obtiene 56.92 frente a 57.31 en LongBench de 8 tareas (99.32 % del bf16 exacto). Alcanza un 100 % en recuperación de pasajes y se mantiene dentro de 1.4 puntos o supera bf16 en 7 de 8 tareas.</li>
+<li>En Llama-3.1-8B-Instruct (compresión bruta de 64×), retiene el 98.83 % en LongBench e iguala bf16 en RULER de 32k (100 % en todas las tareas de aguja).</li>
+<li>Combinado con evicción SnapKV al 50 % alcanza 1 KB/token (compresión bruta de 144×) con el 99.37 % de bf16, sin caída de precisión respecto a KVBits por sí solo.</li>
+<li>Con el mismo presupuesto de 2 KB/token, StreamingLLM cae a 40.19 (−16.73 puntos), mientras que SnapKV baja a 54.87 (95.7 %). KIVI-2, que usa una caché 13.5× mayor (27.6 KB/token), obtiene una puntuación ligeramente inferior (56.62).</li>
+</ul>
+<p><strong>Resultados de velocidad (en una NVIDIA L4 de 24 GB):</strong></p>
+<ul class="lista">
+<li>A contexto de 32k, KVBits decodifica 1.05–1.13× más rápido end-to-end que FlashDecoding bf16 con tamaños de batch equivalentes (1.44× en Qwen3-0.6B).</li>
+<li>Es 7.9–9.0× más rápido que reconstruir K/V por capa.</li>
+<li>Permite batches 21–32× mayores: hasta 64 secuencias de 32k concurrentes (más de 2M de tokens cacheados) y un rendimiento pico 2.0–5.25× superior.</li>
+</ul>
+<p><strong>Ablación de ancho de bits:</strong> Bajar de int4 provoca un abrupto descenso en la recuperación. Pasar a int2 aumenta los fallos de copia a 32k un 5.7× y reduce los spans perfectos del 57 % al 5 %. Pasar a int1 aumenta los fallos 20× con un 0 % de spans perfectos. Con un presupuesto equivalente de 1,024 B/token, 2,048 variables int4 superan claramente a 1,024 variables int8 en similitud de copia a 4k (0.68 frente a 0.48) y perplejidad (12.95 frente a 13.32).</p>
+<p><strong>Coste de entrenamiento:</strong> Qwen3-4B entrena durante 3,600 pasos (6.4 h) y Llama-3.1-8B durante 3,600 pasos (3.9 h) en una sola GPU L4.</p>
+<p><strong>Limitaciones declaradas por los autores:</strong></p>
+<ul class="lista">
+<li>La latencia de prefill iguala a bf16 (aunque la VRAM pico de prefill se reduce en 3.6 GB en Qwen3-4B).</li>
+<li>El codec integrado añade una sobrecarga fija de parámetros (453.8 MB en Qwen3-4B, 5.6 %; 403.4 MB en Llama-3.1-8B, 2.5 %), amortizada a partir de ≈3,100 tokens. Esto es despreciable para contexto largo o serving en batch, pero no para prompts individuales de menos de 3k.</li>
+<li>La codificación post-RoPE acota la precisión al horizonte reparado S_pos. Extender a 128k simplemente fija S_pos &gt; 128k offline.</li>
+<li>Probar en modelos de 32B–70B y trazas de razonamiento queda como trabajo futuro.</li>
+<li>El model.generate() de PyTorch eager sigue incurriendo en sobrecarga de dispatch de Python.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si sirves modelos de contexto largo en GPUs con memoria limitada, KVBits podría permitirte ejecutar muchas más secuencias concurrentes sin actualizar hardware. En una sola L4 de 24 GB, podría soportar hasta 64 secuencias de 32k concurrentes donde bf16 se limitaría a cuatro. El método se combina con políticas de evicción de tokens como SnapKV, por lo que podrías alcanzar una compresión bruta de 144× sin caída de precisión medida en los benchmarks probados.</p>
+<p>El paso de entrenamiento es un coste offline único de unas pocas horas en una GPU. Durante la inferencia no hay búsqueda en tiempo de escritura. El backend de caché drop-in de Hugging Face no requiere parchear el modelo.</p>
+<p>Sin embargo, la sobrecarga del codec puede no compensar para prompts individuales de menos de ~3,100 tokens. Los autores no han probado modelos de más de 8B parámetros, y la precisión está acotada al horizonte de posición reparado. La ganancia de ancho de banda de 2.67× debería transferirse a GPUs A100/H100, pero los autores señalan que leer las matrices de pesos integradas cuesta 227 MB/paso (&lt;0.8 ms en L4, &lt;0.08 ms en H100) y se amortiza con el tamaño de batch.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-delta-softmax-attention-borrado-selectivo-de-claves.html">Delta-Softmax Attention: borrado selectivo de claves con memoria constante para contexto largo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-18-la-vida-media-decreciente-de-la-ventaja-en-inferenci.html">La vida media decreciente de la ventaja en inferencia</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-29-hapc-compresion-de-kv-cache-consciente-del-historial.html">HAPC: compresión de KV cache consciente del historial para consultas desconocidas</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-calculadora-de-memoria-de-modelos-llm-por-arquitectu.html">Calculadora de memoria de modelos LLM por arquitectura (Sebastian Raschka)</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2027-01-01-slmcoach-cache-adaptativa-de-la-cabeza-lm-con-reutil.html">SLMCoach: caché adaptativa de la cabeza LM con reutilización entre turnos para inferencia eficiente en modelos pequeños</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-28-como-delegar-tareas-mas-grandes-a-claude-code-manten.html"><span>Anterior, edición del 28 de diciembre</span><b>Cómo delegar tareas más grandes a Claude Code manteniendo el control</b></a>
+      <a class="siguiente" href="2026-12-28-mi-agente-dijo-que-observo-la-pagina-durante-diez-mi.html"><span>Siguiente, edición del 28 de diciembre</span><b>Mi agente dijo que observó la página durante diez minutos; en realidad miró dos veces</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

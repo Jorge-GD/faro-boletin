@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Neutrino-2: razonamiento de frontera 26B comprimido en 4,8 GB. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 26 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-26" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a768abdb72be" data-version="1" data-id="a768abdb72be" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="puerta" aria-hidden="true"></span><a href="../biblioteca.html?tema=open-source-y-local">Modelos abiertos</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 26 de diciembre de 2026</span><span>Pieza 14 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Neutrino-2: razonamiento de frontera 26B comprimido en 4,8 GB</h1>
+      <p class="titulo-original" lang="en">Neutrino-2: Frontier 26B Reasoning in 4.8 GB (13 minute read)</p>
+      <p class="en-treinta">Fermion Research lanza <strong>Neutrino-2</strong>, un modelo de razonamiento de 26.400 millones de parámetros comprimido a <strong>4.8 GB</strong> — 11× más pequeño que sus pesos de 16 bits. Retiene el <strong>98.8 %</strong> de la precisión de la versión oficial en nueve benchmarks y alcanza la mayor densidad de inteligencia de cualquier modelo abierto, con 16.8 puntos por GB. En un Apple M5 MacBook Air de 16 GB sin ventilador mantiene hasta <strong>102.1 <button type="button" class="glosario-termino" data-termino="tokens-s" aria-expanded="false">tok/s</button></strong> con una cabeza de <button type="button" class="glosario-termino" data-termino="speculative-decoding" aria-expanded="false">decodificación especulativa</button> personalizada. Se entrega con <strong>Fermion-KV</strong>, una nueva compresión de caché KV que ajusta el contexto completo de 131,072 <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> en <strong>6.3 GB</strong> de RAM, y con <strong>Fermion Collider</strong>, una interfaz de agente open-source (Apache-2.0). Los pesos están disponibles bajo la Fermion Community License 1.1.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.fermionresearch.com/research/neutrino-2/?utm_source=tldrai">Original en fermionresearch.com</a>
+  <button type="button" class="boton" data-fav="a768abdb72be" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a768abdb72be" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a768abdb72be" data-titulo="Neutrino-2: razonamiento de frontera 26B comprimido en 4,8 GB" data-version="1" data-receta="en-es-51b3b725" data-slug="2026-12-26-neutrino-2-razonamiento-de-frontera-26b-comprimido-e">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>33 cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué sale y para quién</h2>
+        <div>
+<p>Fermion Research ha lanzado <strong>Neutrino-2</strong>, un modelo de razonamiento comprimido a menos de 2 bits construido sobre Inkling-2-Mini de Thinking Machines Lab. El modelo tiene 26.400 millones de parámetros y cabe en un archivo de pesos de <strong>4.8 GB</strong>.</p>
+<p>Componentes clave publicados hoy:</p>
+<ul class="lista">
+<li><strong>Pesos del modelo Neutrino-2</strong> — un modelo de razonamiento de 26.4B con arquitectura en bucle, comprimido a 4.8 GB.</li>
+<li><strong>Fermion-KV</strong> — un nuevo algoritmo de compresión de caché KV que ajusta el contexto completo de 131,072 tokens en 6.3 GB de RAM total en un portátil de 16 GB.</li>
+<li><strong>Cabeza de decodificación especulativa personalizada</strong> — una cabeza draft de 131 MB (2.7 % del tamaño del modelo) entrenada con más de 165 millones de <button type="button" class="glosario-termino" data-termino="reasoning-tokens" aria-expanded="false">tokens de razonamiento</button>, matemáticas, edición de código y llamadas a herramientas generados por el propio Neutrino-2.</li>
+<li><strong>Kernels nativos</strong> — kernels fused de menos de 2 bits para Apple Metal 4, ARM64 NEON y NVIDIA CUDA (Turing a Blackwell, SM75 a SM120).</li>
+<li><strong>Fermion Collider</strong> — una interfaz de agente open-source (Apache-2.0) para Neutrino-2 sin dependencias.</li>
+<li><strong>fermion-research</strong> — un paquete Python que proporciona chat local, un Studio en navegador, un servidor compatible con OpenAI, kernels compilados y Fermion-KV.</li>
+</ul>
+<p>El público objetivo abarca usuarios locales en portátiles de consumo, equipos empresariales que necesitan serving de alto rendimiento y desarrolladores que crean agentes específicos de dominio.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Qué cambia frente a lo anterior</h2>
+        <div>
+<h3>Retención de precisión</h3>
+<p>Neutrino-2 retiene el <strong>98.8 %</strong> de la precisión media de la versión oficial de 19.5 GB en nueve benchmarks. La fuente indica que ningún otro lanzamiento de menos de 2 bits retiene más. La tabla comparativa de la fuente:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Tamaño</th>
+<th>Retención sobre base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neutrino-2</td>
+<td>4.8 GB</td>
+<td>98.8 %</td>
+</tr>
+<tr>
+<td>Majorana-1</td>
+<td>5.6 GB</td>
+<td>98.3 %</td>
+</tr>
+<tr>
+<td>Bonsai 2.5 27B</td>
+<td>6.0 GB</td>
+<td>97.4 % (reportado)</td>
+</tr>
+<tr>
+<td>Majorana-1S</td>
+<td>4.9 GB</td>
+<td>96.9 % (reportado)</td>
+</tr>
+<tr>
+<td>LookAtMyQuant v4</td>
+<td>4.7 GB</td>
+<td>93.6 %</td>
+</tr>
+<tr>
+<td>Loyal Pack-of-Pups</td>
+<td>11.6 GB</td>
+<td>92.0 % (reportado)</td>
+</tr>
+<tr>
+<td>Loyal-Puli 30B</td>
+<td>7.0 GB</td>
+<td>85.0 % (reportado)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Resultados de benchmarks frente a la versión oficial</h3>
+<p>Neutrino-2 empata con la versión oficial en MATH-500 (98.40 %) y la supera en HumanEval+ (93.29 % frente a 92.68 %), BFCL (78.06 % frente a 76.13 %) y MGSM de 11 idiomas (89.78 % frente a 89.38 %). Su media es del 86.97 % en los nueve benchmarks frente al 88.01 % de la versión oficial.</p>
+<h3>Densidad de inteligencia</h3>
+<p>La fuente reporta que Neutrino-2 alcanza <strong>16.8 puntos por GB</strong>, la mayor densidad de inteligencia de cualquier modelo abierto disponible hoy. Las versiones comunitarias de modelos en bucle se habían estancado entre 7 GB y 9 GB perdiendo aún precisión. Neutrino-2 se sitúa en 4.8 GB con el bucle de razonamiento completo intacto.</p>
+<h3>Sin bucles de repetición</h3>
+<p>La fuente indica que Neutrino-2 completó los 11,689 prompts de evaluación sin un solo bucle de repetición, directamente desde sus pesos empaquetados de 4.8 GB. Otros lanzamientos de menos de 2 bits reportedly bloquean tokens para evitar bucles de repetición o descomprimen hasta 56 GB a 112 GB dentro de runtimes de servidor.</p>
+<h3>Velocidad</h3>
+<p>En un Apple M5 MacBook Air de 16 GB sin ventilador, Neutrino-2 alcanza hasta <strong>102.1 tok/s</strong> sostenidos con la cabeza de decodificación especulativa. Sin la cabeza alcanza 44.4 tok/s, lo que la fuente describe como 1.7× más rápido que el modelo de 25B+ más rápido probado. Con la cabeza es más de 6× más rápido que Bonsai 2.5 27B. Solo con núcleos de CPU (GPU desactivada) alcanza 17.3 tok/s, lo que según la fuente es más rápido que Bonsai 2.5 27B, Gemma 4 12B y Loyal-Puli 30B ejecutándose en la GPU completa. En una NVIDIA H100 sirve 2,073 tok/s con batch 288.</p>
+<h3>Fermion-KV</h3>
+<p>La fuente presenta Fermion-KV como un nuevo algoritmo de compresión de caché KV. En un MacBook Air de 16 GB mantiene el contexto completo de 131,072 tokens en 6.3 GB de RAM total, con la caché ocupando 0.85 GB. Con 65K de contexto hace el prefill 1.85× más rápido y decodifica 1.35× más rápido que FP16 sin comprimir. La fuente reporta que supera a SealKV con el mismo presupuesto de memoria en cuatro familias de modelos abiertos.</p>
+<h3>Cara a cara frente a Qwen4-35B-A3B</h3>
+<p>La fuente ejecutó Qwen4-35B-A3B oficial de 16 bits (113.6 GB, 24× el tamaño de Neutrino-2) en el mismo <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button>. Neutrino-2 promedia 87.0 % frente al 86.4 % de Qwen4, liderando en IFEval por 9.7 puntos, en MBPP+ por 5.6, y en HumanEval+ y MATH-500.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Límites, precio y disponibilidad</h2>
+        <div>
+<h3>Requisitos de hardware</h3>
+<ul class="lista">
+<li><strong>Macs con Apple silicon</strong>: funciona en M5 MacBook Air (16 GB). La fuente señala que los Macs M1 y M2 también ejecutan Neutrino-2 pero "sufren el mayor impacto y aún no saturan su ancho de banda de memoria". Fermion dice que están optimizando para M1 y M2 "muy pronto".</li>
+<li><strong>GPUs NVIDIA</strong>: Turing o posterior (SM75+), 8 GB o más de VRAM.</li>
+<li><strong>Plataformas</strong>: macOS, Linux, Windows.</li>
+</ul>
+<h3>Licencia</h3>
+<p>Los pesos de Neutrino-2 se publican bajo la <strong>Fermion Community License 1.1</strong>:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Uso</th>
+<th>Términos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Investigación, educación y uso personal</td>
+<td>Gratis</td>
+</tr>
+<tr>
+<td>Empresas con ingresos anuales inferiores a US$1M y financiación inferior a US$1M</td>
+<td>Gratis (registrarse una vez)</td>
+</tr>
+<tr>
+<td>Empresas más grandes</td>
+<td>Licencia comercial (fermionresearch.com/deploy)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fermion Collider es open-source bajo <strong>Apache-2.0</strong>.</p>
+<h3>Qué aún no está disponible</h3>
+<ul class="lista">
+<li>La publicación open-source independiente de Fermion-KV con soporte para CUDA Hopper y vLLM se describe como próxima "en un par de días".</li>
+<li>Neutrino-2 Forge para post-entrenamiento personalizado se menciona como próximo.</li>
+<li>La optimización para M1/M2 se describe como "muy pronto".</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Cómo probarlo</h2>
+        <div>
+<p>La fuente proporciona los siguientes pasos:</p>
+<p><strong>Instalación:</strong></p>
+<pre><code>pip install -U fermion-research
+</code></pre>
+<p>Esto instala el runtime de Neutrino-2 y Collider en Macs con Apple silicon y en Linux/Windows con GPUs NVIDIA.</p>
+<p><strong>Chat interactivo en terminal:</strong></p>
+<pre><code>fermion chat neutrino-2
+</code></pre>
+<p><strong>Servidor local compatible con OpenAI:</strong></p>
+<pre><code>fermion serve neutrino-2 --kv auto
+</code></pre>
+<p>Esto inicia una API local en el puerto 8000. La flag <code>--kv</code> acepta <code>auto</code>, <code>compact</code> o <code>fp16</code>.</p>
+<p><strong>Interfaz Studio en navegador:</strong></p>
+<pre><code>fermion studio neutrino-2
+</code></pre>
+<p><strong>Fermion Collider (agente interactivo):</strong></p>
+<pre><code>collider
+</code></pre>
+<p><strong>Uso mediante el cliente Python de OpenAI:</strong></p>
+<pre><code>from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://127.0.0.1:8000/v1",
+    api_key="fermion-local",
+)
+resp = client.chat.completions.create(
+    model="neutrino-2",
+    messages=[{"role": "user", "content": "Prove infinitely many primes are 4k+3."}],
+)
+print(resp.choices[0].message.content)
+</code></pre>
+<p><strong>Adjuntar herramientas <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> personalizadas a Collider:</strong></p>
+<pre><code>collider --mcp-config ./mcp.json
+</code></pre>
+<p>Usa <code>--effort high</code> para razonamiento profundo. La configuración por defecto usa esfuerzo de razonamiento medio con hasta 16,384 tokens de salida y un cortacircuitos de bucle integrado.</p>
+<p>Los pesos están disponibles en Hugging Face. Las especificaciones completas y los benchmarks están en la página del modelo Neutrino-2. La documentación está en fermionresearch.com/docs.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-el-modelo-ergo-de-amazon-es-abierto-pero-nadie-lo-ej.html">El modelo Ergo de Amazon es abierto, pero nadie lo ejecuta de forma económica</a> <span class="rotulo">Esta pieza la contradice. Sin revisar.</span></li>
+          <li><a href="2026-12-20-espa-asistente-personal-eficiente-y-seguro-con-model.html">ESPA: asistente personal eficiente y seguro con modelos de billones de parámetros en dispositivos de consumo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-23-lfm3-hasta-4-5-mas-rapido-en-portatiles-y-moviles-co.html">LFM3 hasta 4,5× más rápido en portátiles y móviles con drafters DFlash2</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-26-como-google-construyo-una-plataforma-de-ia-para-la-c.html"><span>Anterior, edición del 26 de diciembre</span><b>Cómo Google construyó una plataforma de IA para la cadena de suministro de data centers con ADK y MCP</b></a>
+      <a class="siguiente" href="2026-12-26-rsibench-pueden-los-agentes-mejorar-sus-propios-arne.html"><span>Siguiente, edición del 26 de diciembre</span><b>RSIBench: ¿Pueden los agentes mejorar sus propios arneses?</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

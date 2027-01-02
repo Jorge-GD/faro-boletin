@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Antes de dejar cocinar a tu agente, expándale la mente: TLA+ detecta bugs que los tests no ven. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 29 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-29" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="3ad73ec7d48b" data-version="1" data-id="3ad73ec7d48b" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 29 de diciembre de 2026</span><span>Pieza 5 de 27</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">Antes de dejar cocinar a tu agente, expándale la mente: TLA+ detecta bugs que los tests no ven</h1>
+      <p class="titulo-original" lang="en">Before You Let Your Agent Cook, Blow Its Mind</p>
+      <p class="en-treinta">Se pidió a un agente de coding que hiciera seguro reintentar un worker de reembolso y que escribiera un test que lo demostrara. El agente produjo un bucle de reintento con una clave de idempotencia y un mock test que pasaba — pero la clave se regeneraba en cada intento usando <code>uuid4()</code>, invalidando la deduplicación del proveedor. El autor usa model checking con TLA+ para demostrar cómo se manifiesta el bug, cómo una solución ingenua falla cuando el proveedor olvida claves antiguas, y por qué la clave de idempotencia debe generarse una sola vez en el momento de la aprobación y persistirse con el job.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/copyleftdev/before-you-let-your-agent-cook-blow-its-mind-40e6">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="3ad73ec7d48b" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="3ad73ec7d48b" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="3ad73ec7d48b" data-titulo="Antes de dejar cocinar a tu agente, expándale la mente: TLA+ detecta bugs que los tests no ven" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-29-antes-de-dejar-cocinar-a-tu-agente-expandale-la-ment">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Dos cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">TLA+ detecta bugs que los tests no ven</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-3ad73ec7d48b-t esq-a-3ad73ec7d48b-d">
+    <title id="esq-a-3ad73ec7d48b-t">TLA+ detecta bugs que los tests no ven</title>
+    <desc id="esq-a-3ad73ec7d48b-d">Flujo recomendado para validar diseño de un agente antes de tocar código de producción</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="342" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">Romper el diseño</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">Pedir al agente que rompa el diseño</tspan><tspan x="80" dy="19">bajo una regla explícita</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="342" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">Modelar en TLA+</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">Modelar worker y proveedor; ejecutar</tspan><tspan x="80" dy="19">TLC y reportar traza fallida</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="342" height="94" class="esq-caja"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">Cambiar y reejecutar</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">Variar una decisión de diseño y romper</tspan><tspan x="80" dy="19">un supuesto de la solución</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="342" height="94" class="esq-caja"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">Test de regresión</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Convertir el contraejemplo en test y</tspan><tspan x="80" dy="19">ejecutarlo en ambas versiones</tspan></text>
+    <path d="M408 281 L434 281 L434 171 L414 171" class="esq-bucle"/>
+    <path d="M420 166 L412 171 L420 176" class="esq-flecha-acento"/>
+    <text x="444" y="226" transform="rotate(-90 444 226)" text-anchor="middle" class="esq-bucle-txt">Si falla, ajustar y reejecutar TLC</text>
+  </svg>
+
+  <figcaption class="esquema-pie">Flujo recomendado para validar diseño de un agente antes de tocar código de producción</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor sostiene que cuando se pide a un agente de coding que corrija un bug de seguridad ante reintentos, puede producir código que pasa sus propios tests mientras alberga un defecto de corrección sutil. El autor afirma que herramientas de especificación formal como TLA+ son valiosas no porque sustituyan la revisión de código, sino porque permiten cambiar un supuesto, mantener todos los modos de fallo en juego, y ver exactamente cómo una solución rompe el sistema. El autor sugiere que antes de dejar que un agente edite código de producción, primero se le debería pedir que rompa el diseño bajo restricciones explícitas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<p><strong>El escenario.</strong> Priya pide $96 en mariscos. Falta su lobster roll. El reembolso adeudado es de $18. El autor pide a un agente de coding que haga el worker de reembolso seguro ante reintentos y que escriba un test.</p>
+<p><strong>La solución del agente.</strong> El agente produce un bucle de reintento con dos intentos, una clave de idempotencia generada mediante <code>uuid4()</code>, y una excepción de fallback <code>OutcomeUnknown</code>. Un mock test simula un timeout seguido de un éxito y pasa.</p>
+<p><strong>El bug oculto.</strong> El mock no tiene libro contable. En producción, un timeout puede significar dos cosas: la solicitud nunca llegó al proveedor, o el proveedor procesó el reembolso pero la respuesta se perdió. Si la respuesta se perdió, el proveedor ya creó un reembolso de $18. El reintento llega con un UUID nuevo de <code>uuid4()</code>, así que el proveedor ve una instrucción nueva y crea un segundo reembolso de $18. Ambos caben dentro del cargo original de $96.</p>
+<p><strong>La solución propuesta.</strong> Generar la clave de idempotencia una sola vez al aprobar el reembolso (p. ej., R-17), guardarla junto con el cargo y el monto, y recargarla en cada entrega de ese job. Usar solo el ID del cargo es arriesgado porque un segundo reembolso legítimo sobre el mismo cargo sería suprimido.</p>
+<p><strong>Model checking con TLA+.</strong> El autor modela el worker y el proveedor por separado en TLA+ y ejecuta TLC con una aprobación, un worker, y como máximo dos intentos. El modelo permite que solicitudes desaparezcan y respuestas se pierdan tras el procesamiento. El invariante comprobado es <code>AtMostOne == refunds &lt;= 1</code>.</p>
+<p>Con <code>Stable</code> establecido en false (número de intento como clave), TLC produce una traza de contraejemplo:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Paso</th>
+<th>Acción</th>
+<th>Claves recordadas</th>
+<th>Reembolsos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Estado inicial</td>
+<td>Ninguna</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Procesar</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PerderRespuesta</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Procesar</td>
+<td>1, 2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con <code>Stable</code> establecido en true (misma clave en ambos intentos), TLC explora nueve estados distintos y no encuentra violación — siempre que el proveedor registre la clave y el reembolso de forma atómica y recuerde la clave el tiempo suficiente.</p>
+<p><strong>El proveedor puede olvidar.</strong> Cuando el autor da permiso al proveedor para expirar claves antiguas, TLC encuentra un nuevo contraejemplo. El proveedor descarta su registro de la clave 1 entre la respuesta perdida y el reintento. La misma clave ahora parece nueva, y se crea un segundo reembolso de $18. El autor cita la documentación de la API v1 de Stripe, que indica que las claves pueden eliminarse una vez que tienen al menos 24 horas de antigüedad.</p>
+<p><strong>El flujo de trabajo recomendado.</strong> El autor propone un prompt estructurado para el agente: primero, pedirle que rompa el diseño bajo una regla establecida; luego modelar el worker y el proveedor en TLA+; ejecutar TLC sobre el diseño actual y reportar la traza fallida; cambiar una decisión de diseño y volver a ejecutar; después, romper un supuesto del que depende la solución; finalmente, convertir el contraejemplo en un test de regresión y ejecutarlo en ambas versiones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>El modelo TLA+ del autor asume una sola aprobación, un worker, y como máximo dos intentos. El autor reconoce que un worker desconectado también satisface <code>AtMostOne</code>, y que la propiedad de liveness (resolución eventual) no se comprueba. El modelo deja abiertos para revisión los workers superpuestos, el comportamiento real del proveedor, y el pago eventual.</li>
+<li>El autor señala que si el agente "funde el procesamiento del reembolso y la entrega de la respuesta en un acto glorioso e indivisible, está especificando un universo con una red mejor que la nuestra." Esta es una preocupación válida, pero el autor no explora cuán común es este error de modelado en la práctica ni cómo detectarlo sistemáticamente.</li>
+<li>La sugerencia de detener los reintentos automáticos para jobs fuera de la ventana de idempotencia garantizada y conciliar manualmente se presenta como una recomendación, pero el autor no discute el costo operativo ni la viabilidad de este enfoque a escala.</li>
+<li>La afirmación del autor de que TLA+ "justificó su existencia" al exponer cómo la solución rompe el sistema se basa en un único escenario. El autor no compara este enfoque con métodos de verificación alternativos (p. ej., property-based testing, chaos engineering) que también podrían haber detectado el bug.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li><strong>Las claves de idempotencia deben ser estables entre reintentos.</strong> Generar una clave nueva por intento invalida el propósito. La clave debe estar ligada a la decisión de negocio (la aprobación), no al intento de entrega.</li>
+<li><strong>Los mocks sin libro contable ocultan bugs reales.</strong> Un mock que lanza un timeout y luego tiene éxito en el reintento no modela el caso en que el proveedor ya procesó la solicitud. El test pasa, pero el comportamiento en producción es incorrecto.</li>
+<li><strong>Los modelos formales exponen supuestos.</strong> TLA+ permitió cambiar un supuesto (clave estable vs. clave por intento, el proveedor recuerda vs. olvida) e ver inmediatamente si el invariante se mantiene. Esto es más difícil de hacer solo con tests.</li>
+<li><strong>La solución para un bug puede crear otro.</strong> Cambiar a una clave estable solo funciona si el proveedor recuerda la clave el tiempo suficiente. Si las claves expiran, la misma clave puede reutilizarse como si fuera nueva.</li>
+<li><strong>Antes de dejar que un agente edite código, pídele que rompa el diseño.</strong> El autor sugiere darle al agente los modos de fallo, el contrato del proveedor, y una regla que deba violar, y luego pedirle un modelo y un contraejemplo antes de tocar código de producción.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Andamiaje para modelos débiles</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-13-tu-agente-de-ia-se-recupero-de-un-fallo-pero-recuper.html">Tu agente de IA se recuperó de un fallo, pero ¿recuperó el estado correcto?</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-tests-escritos-por-ia-pasaban-hasta-que-les-aplique.html">Tests escritos por IA pasaban… hasta que les apliqué 113 mutaciones</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2027-01-01-un-agente-de-trading-duplico-una-compra-de-bitcoin-t.html">Un agente de trading duplicó una compra de Bitcoin: TLA+ explica por qué</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-29-de-forks-de-proveedor-a-plugins-nativos-la-evolucion.html"><span>Anterior, edición del 29 de diciembre</span><b>De forks de proveedor a plugins nativos: la evolución de la arquitectura de hardware de vLLM Ascend</b></a>
+      <a class="siguiente" href="2026-12-29-quien-verifica-al-agente-el-trabajo-del-agente-regis.html"><span>Siguiente, edición del 29 de diciembre</span><b>¿Quién verifica al agente? El trabajo del agente registrado como humano infla los efectos medidos de la adopción de agentes de código</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

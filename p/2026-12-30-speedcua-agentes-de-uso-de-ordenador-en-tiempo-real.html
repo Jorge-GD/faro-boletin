@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SpeedCUA: agentes de uso de ordenador en tiempo real con auto-juego asimétrico. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="5f1cd447426d" data-version="1" data-id="5f1cd447426d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de diciembre de 2026</span><span>Pieza 6 de 19</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">SpeedCUA: agentes de uso de ordenador en tiempo real con auto-juego asimétrico</h1>
+      <p class="titulo-original" lang="en">Real-Time Computer Use Agents with Asymmetric Self-Play</p>
+      <p class="en-treinta">SpeedCUA combina un modelo ejecutor de 4B con un modelo supervisor de 27B para construir un agente de uso de computadora que actúa lo bastante rápido para tareas en tiempo real. El ejecutor realiza acciones GUI y de código mientras el supervisor proporciona planes, correcciones y toma de control — todo de forma asíncrona, de modo que el ejecutor nunca se bloquea esperando al modelo más grande. Un nuevo método de RL llamado Collaborative Self-Play entrena ambos modelos para adaptarse mutuamente. Bajo el protocolo cua-speedrun, SpeedCUA alcanza 65.6 % en OSWorld-Verified en 146.2 s por tarea (una aceleración de 2.14× respecto a la línea base de solo 27B con una ganancia de 3.0 puntos) y obtiene 35.0 % <button type="button" class="glosario-termino" data-termino="zero-shot" aria-expanded="false">zero-shot</button> en Realtime-Bench, superando a todas las líneas base especializadas en CUA para tareas interactivas web y de juegos.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.41976">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="5f1cd447426d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="5f1cd447426d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="5f1cd447426d" data-titulo="SpeedCUA: agentes de uso de ordenador en tiempo real con auto-juego asimétrico" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-30-speedcua-agentes-de-uso-de-ordenador-en-tiempo-real">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>21 cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Despliegas un agente de uso de computadora para gestionar un flujo de reserva de entradas. El entorno cambia constantemente — los asientos se ocupan, los precios varían — mientras tu agente sigue razonando sobre su próximo clic. Cuando finalmente actúa, la oportunidad ya desapareció.</p>
+<p>Esta es la tensión central para los CUA interactivos: la competencia en la tarea por sí sola no garantiza una interacción oportuna. Benchmarks como Realtime-Bench muestran que el rendimiento del agente se degrada sustancialmente cuando los entornos siguen evolucionando durante la inferencia. Los agentes deben actuar antes de que la ventana se cierre.</p>
+<p>Los modelos más pequeños ofrecen menor latencia pero tienen dificultades con la planificación y la recuperación de errores. OpenCUA-7B reporta una tasa de éxito de 26.6 % en OSWorld-Verified, frente al 34.8 % de OpenCUA-32B. Combinar un modelo pequeño con uno más grande puede reducir esta brecha, pero los frameworks de orquestación existentes coordinan los modelos principalmente mediante prompting y asignación de roles. El modelo pequeño típicamente espera al modelo grande en cada paso, bloqueando la ejecución y perdiendo su ventaja de velocidad.</p>
+<p>Lo que se necesita es un sistema donde el modelo rápido siga actuando mientras el modelo lento razona en segundo plano — y donde ambos modelos aprendan a colaborar eficazmente en lugar de depender de orquestación diseñada a mano.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p><strong>Arquitectura asimétrica.</strong> SpeedCUA utiliza dos modelos con roles distintos:</p>
+<ul class="lista">
+<li>Un <strong>ejecutor de 4B</strong> realiza acciones GUI, acciones de control de tareas y comandos Python o Bash ejecutables. Mantiene un contexto compacto, reteniendo como máximo cuatro observaciones pasadas (las capturas de pantalla se descartan cuando salen de la ventana visual, pero las acciones permanecen en el historial de texto).</li>
+<li>Un <strong>supervisor de 27B</strong> proporciona planes, orientación correctiva, revisión de finalización y puede tomar el control de tareas difíciles. Genera respuestas estructuradas con cuatro campos: <em>status</em>, <em>reason</em>, <em>advice</em> y <em>checks</em>. Recibe como máximo seis capturas de pantalla distintas por llamada.</li>
+</ul>
+<p>El supervisor entrega la orientación de forma <strong>asíncrona</strong>. El ejecutor continúa actuando mientras las llamadas al supervisor en segundo plano están en curso. Las respuestas se incorporan en los límites de decisión del ejecutor. El controlador coordina cuatro modos: Plan (emitido al inicio de la tarea), Watch (monitoreo en segundo plano) y toma de control cuando sea necesario.</p>
+<p><strong>Collaborative Self-Play RL.</strong> El entrenamiento progresa en rondas. Cada ronda:</p>
+<ol class="lista">
+<li>Recoge rollouts conjuntos de ambos modelos interactuando juntos.</li>
+<li>Actualiza el supervisor con el ejecutor congelado.</li>
+<li>Actualiza el ejecutor con el nuevo supervisor congelado.</li>
+</ol>
+<p>Ambos modelos comparten una recompensa que combina el éxito en la tarea con un bono por completar la tarea en menos pasos (coeficiente de bono por paso λ = 1). Esto incentiva la velocidad junto con la precisión. El supervisor aprende a adaptar su orientación a las capacidades en evolución del ejecutor, mientras el ejecutor aprende a usar esa asistencia de manera efectiva.</p>
+<p><strong>Detalles de entrenamiento.</strong> El ejecutor se inicializa desde Qwen3.5-4B y el supervisor desde Qwen3.8-27B. Dos épocas de warm-up SFT utilizan 6k trayectorias de interacción GUI curadas de AgentNet, CUA-Gym y tareas sintéticas. El RL online utiliza una tasa de aprendizaje constante de 10⁻⁶, muestrea 32 tareas por actualización con 8 rollouts por tarea, y ejecuta 2 rondas de self-play con 50 actualizaciones por fase.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>OSWorld-Verified (protocolo cua-speedrun, subconjunto de 50 tareas):</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Puntuación (%)</th>
+<th>Tiempo (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solo ejecutor 4B</td>
+<td>37.1</td>
+<td>223.7</td>
+</tr>
+<tr>
+<td>Solo operador 27B</td>
+<td>62.6</td>
+<td>313.0</td>
+</tr>
+<tr>
+<td><strong>SpeedCUA (4B+27B)</strong></td>
+<td><strong>65.6</strong></td>
+<td><strong>146.2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>SpeedCUA logra una aceleración de 2.14× respecto a la línea base de solo 27B con una ganancia de 3.0 puntos en la puntuación (65.6 % vs. 62.6 %).</p>
+<p><strong>OSWorld 2.0 (protocolo cua-speedrun, subconjunto de 52 tareas):</strong></p>
+<p>SpeedCUA obtiene 26.5 % en 2568.5 s, una aceleración de 1.67× respecto a la línea base de solo 27B (28.6 % en 4301.8 s). La puntuación es ligeramente inferior a la línea base de solo 27B, lo que sugiere un compromiso entre puntuación y tiempo en tareas más difíciles.</p>
+<p><strong>Windows Agent Arena:</strong></p>
+<p>SpeedCUA obtiene 63.8 % en 266.5 s, empatando de cerca con la línea base de solo 27B (63.9 % en 311.8 s) mientras es más rápido.</p>
+<p><strong>Realtime-Bench (zero-shot, 12 tareas web + 8 tareas de juegos):</strong></p>
+<p>SpeedCUA alcanza una puntuación general de 35.0 % (41.7 % en web, 25.0 % en juegos). Todas las líneas base especializadas en CUA obtienen 0.0 % en general. Entre los modelos generales, OpenAI Skydive obtiene 90.0 %, mientras que Qwen3.8-27B obtiene 5.0 % y Claude Sonnet 5 obtiene 0.0 %.</p>
+<p><strong>Lo que los autores no afirman:</strong></p>
+<ul class="lista">
+<li>Los resultados de Realtime-Bench son zero-shot; SpeedCUA no fue entrenado con estas tareas.</li>
+<li>Los autores señalan un compromiso entre puntuación y tiempo en OSWorld 2.0, donde la puntuación de SpeedCUA (26.5 %) es inferior a la línea base de solo 27B (28.6 %).</li>
+<li>El tiempo por tarea excluye el aprovisionamiento del entorno, la configuración de la tarea, la inicialización del agente y la verificación final.</li>
+<li>El artículo no reporta ablations que aíslen la contribución de la entrega asíncrona frente al método de entrenamiento RL por separado.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si estás construyendo agentes que deben interactuar con entornos que cambian mientras el agente razona — reserva de entradas, juego en vivo, asistencia en tiempo real — SpeedCUA ofrece una receta concreta. La idea clave es que no necesitas elegir entre velocidad y competencia. Un modelo pequeño puede actuar rápido mientras un modelo más grande lo guía, siempre que ambos se comuniquen de forma asíncrona y sean entrenados juntos.</p>
+<p>El método de Collaborative Self-Play RL podría generalizarse más allá del uso de computadora a cualquier escenario donde un actor rápido y un razonador lento deban cooperar. La recompensa compartida con bono por paso sugiere que la velocidad puede optimizarse directamente en lugar de tratarse como un efecto secundario del tamaño del modelo.</p>
+<p>Los resultados en Realtime-Bench sugieren que los modelos CUA especializados entrenados en tareas de escritorio pueden no transferirse a escenarios interactivos con presión de tiempo sin adaptación. El rendimiento zero-shot de SpeedCUA allí puede indicar que la estructura ejecutor–supervisor podría ayudar a cerrar esta brecha, aunque los autores no lo prueban directamente.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-23-miniskydive-agente-full-duplex-open-source-para-inte.html">MiniSkydive: agente full-dúplex open-source para interacción en tiempo real con el escritorio</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-20-los-agentes-van-async-subagentes-en-segundo-plano-pa.html">Los agentes van async: subagentes en segundo plano para tareas largas</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2027-01-01-youtu-vl-gui-agente-compacto-solo-gui-para-operar-or.html">Youtu-VL-GUI: agente compacto solo-GUI para operar ordenadores multiplataforma</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-30-niels-provos-sobre-bcrypt-honeypots-agentes-de-ia-e.html"><span>Anterior, edición del 30 de diciembre</span><b>Niels Provos sobre bcrypt, honeypots, agentes de IA e imaginar cómo las cosas salen mal</b></a>
+      <a class="siguiente" href="2026-12-30-vulnerabilidad-de-elevacion-de-privilegios-en-azure.html"><span>Siguiente, edición del 30 de diciembre</span><b>Vulnerabilidad de elevación de privilegios en Azure Arc SQL Server (CVE-2026-62895) descubierta con Claude</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

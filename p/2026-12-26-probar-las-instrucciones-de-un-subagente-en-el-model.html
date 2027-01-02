@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Probar las instrucciones de un subagente en el modelo en el que se ejecuta. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 26 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-26" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="c4eb86307d48" data-version="1" data-id="c4eb86307d48" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 26 de diciembre de 2026</span><span>Pieza 16 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Probar las instrucciones de un subagente en el modelo en el que se ejecuta</h1>
+      <p class="titulo-original" lang="en">Testing a subagent&#x27;s instructions on the model it runs on</p>
+      <p class="en-treinta">Un <button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagente</button> de Claude Code fijado a Haiku mediante su línea <code>model:</code> en el frontmatter no encontró los aprendizajes almacenados fuera de la carpeta por defecto, mientras que las mismas instrucciones en Opus funcionaron siempre. La causa raíz era que un modelo más grande compensaba las lagunas en las instrucciones explorando por su cuenta. La solución fue reemplazar un paso vago de "busca en cada carpeta de ese tipo" con un comando <code>find</code> explícito que el modelo más pequeño ejecutara de forma fiable. Probar los cambios del subagente en el modelo especificado en la línea <code>model:</code> — no solo en el modelo por defecto de la sesión — es esencial.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/puritanic/testing-a-subagents-instructions-on-the-model-it-runs-on-440d">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="c4eb86307d48" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="c4eb86307d48" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="c4eb86307d48" data-titulo="Probar las instrucciones de un subagente en el modelo en el que se ejecuta" data-version="1" data-receta="en-es-f5e503b7" data-slug="2026-12-26-probar-las-instrucciones-de-un-subagente-en-el-model">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>Un subagente de Claude Code llamado <code>learnings-researcher</code> está definido con <code>model: haiku</code> en su frontmatter. Su función es buscar los aprendizajes documentados de un repositorio (archivos Markdown cortos en <code>docs/solutions/</code>) antes de comenzar un nuevo trabajo. Un informe de error indicaba que el subagente se saltaba los aprendizajes guardados fuera de la carpeta por defecto, en un directorio de notas aparte señalado por un archivo de configuración.</p>
+<p>El autor probó inicialmente las instrucciones del subagente usando agentes de propósito general que leían el archivo de definición como texto plano. En esa configuración, la línea <code>model: haiku</code> no tenía efecto — los agentes se ejecutaban en Opus, el modelo de la conversación principal. Todas las primeras pruebas pasaron en Opus, así que el error parecía no reproducirse.</p>
+<p>Un agente revisor detectó la línea <code>model: haiku</code>. Tres ejecuciones en Haiku no encontraron el aprendizaje en ninguna. El autor ejecutó entonces las instrucciones antiguas en ambos modelos con el mismo proyecto y prompt, cinco veces cada uno. Opus encontró el aprendizaje externo en 5 de 5 ejecuciones. Haiku lo encontró en 0 de 5.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<p><strong>Por qué divergieron los modelos.</strong> Las cinco ejecuciones de Opus detectaron el <button type="button" class="glosario-termino" data-termino="worktree" aria-expanded="false">worktree</button> de git, listaron el checkout principal, encontraron el archivo de configuración y siguieron la ruta hasta la carpeta de notas — aunque nada en las instrucciones les indicaba que lo hicieran. Las ejecuciones de Haiku siguieron las instrucciones literalmente, miraron solo en <code>docs/solutions/</code> y reportaron que no había ningún aprendizaje relevante. Un modelo más grande compensó lo que las instrucciones dejaban fuera explorando por su cuenta.</p>
+<p><strong>La primera corrección tenía un defecto oculto.</strong> Añadía un paso para ejecutar un script y buscar en la carpeta que imprimiera, salvo que el prompt ya mencionara <code>docs/solutions/</code>. Pero más de cien prompts anteriores para este subagente mencionaban <code>docs/solutions/</code>, así que la excepción habría omitido el nuevo paso casi siempre. El autor solo había probado en Opus con prompts que no mencionaban la carpeta, por lo que ninguna ejecución podía haber expuesto el problema.</p>
+<p><strong>La corrección funcional reemplazó una instrucción vaga con un comando explícito.</strong> Tras eliminar la excepción, Haiku encontró el aprendizaje externo en todas las ejecuciones, pero en 2 de 3 solo miró el nivel superior del checkout y se saltó las carpetas <code>docs/solutions/</code> anidadas. La versión final le da al subagente un comando <code>find</code> concreto para ejecutar desde la raíz del checkout, imprimiendo rutas absolutas:</p>
+<pre><code>cd &lt;checkout&gt; &amp;&amp;
+  find "$PWD/." \( -name node_modules -o -name '.?*' \) -prune \
+    -o -type d -path '*/docs/solutions' -print
+</code></pre>
+<p>Con este comando, Haiku encontró el aprendizaje externo en 6 de 6 ejecuciones y buscó en la carpeta anidada en 6 de 6.</p>
+<p><strong>Resumen de resultados:</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Instrucciones</th>
+<th>Modelo</th>
+<th>Encontró el aprendizaje externo</th>
+<th>Buscó en la carpeta anidada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antiguas</td>
+<td>Opus</td>
+<td>5 de 5</td>
+<td>5 de 5</td>
+</tr>
+<tr>
+<td>Antiguas</td>
+<td>Haiku</td>
+<td>0 de 8</td>
+<td>6 de 8</td>
+</tr>
+<tr>
+<td>Primera corrección, excepción eliminada</td>
+<td>Haiku</td>
+<td>3 de 3</td>
+<td>1 de 3</td>
+</tr>
+<tr>
+<td>Con el comando find</td>
+<td>Haiku</td>
+<td>6 de 6</td>
+<td>6 de 6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cómo configurar la prueba correctamente.</strong> Si el subagente ya está instalado, iniciarlo por nombre aplica la línea <code>model:</code>, siempre que la llamada no pase un modelo propio y <code>CLAUDE_CODE_SUBAGENT_MODEL_FORCE</code> no esté definido. Al comparar versiones desde archivos, pide a Claude que pase <code>model: "haiku"</code> en la llamada que inicia el agente de propósito general. Esto sigue siendo una aproximación — una línea <code>tools</code> en el archivo también se ignora. Ejecuta primero la versión antigua con el mismo modelo, proyecto y prompt, y confirma que falla, porque si pasa la prueba no puede demostrar que la nueva versión corrige algo.</p>
+<p><strong>Comprobar qué modelo usó cada ejecución.</strong> Claude Code mantiene una transcripción de cada sesión de subagente. Un pequeño script puede extraer el modelo de cada transcripción:</p>
+<pre><code>cd ~/.claude/projects/&lt;project&gt;/&lt;session&gt;/subagents &amp;&amp;
+  for meta in agent-*.meta.json; do
+    jq -j '.description + ": "' "$meta"
+    jq -rn '[inputs.message.model? // empty] | unique | join(", ")' \
+      "${meta%.meta.json}.jsonl"
+  done
+</code></pre>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li><strong>Prueba los cambios del subagente en el modelo de su línea <code>model:</code>.</strong> Un modelo más grande puede compensar las lagunas en las instrucciones explorando por su cuenta, así que una prueba superada te dice más sobre el modelo que sobre el texto que escribiste.</li>
+<li><strong>Usa prompts reales de sesiones anteriores.</strong> Conserva su redacción, incluidas las partes que parezcan redundantes — en este caso, la mención redundante de <code>docs/solutions/</code> habría desactivado silenciosamente la corrección.</li>
+<li><strong>Cuando un paso tiene una única forma correcta de hacerlo, dale al subagente el comando.</strong> Listar carpetas es algo que un comando hace siempre de la misma manera. Las instrucciones vagas como "busca en cada carpeta de ese tipo, incluidas las anidadas" pueden no ser seguidas de forma fiable por un modelo más pequeño.</li>
+<li><strong>Las ejecuciones de Haiku tardaron entre 13 y 25 segundos cada una</strong>, así que apenas había motivo para saltarse las pruebas en ese modelo.</li>
+<li><strong>Un proyecto desechable no aísla un subagente de las instrucciones globales.</strong> Algunas ejecuciones de Haiku buscaron en la carpeta de notas de un proyecto no relacionado debido a una regla global, lo que podría enmascarar o falsear un resultado positivo.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+          <li><a href="../g/Scaffolding-Modelos-Debiles.html">Andamiaje para modelos débiles</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-11-28-tu-tarea-mas-barata-de-ia-corre-en-tu-modelo-mas-car.html">¿Tu tarea más barata de IA corre en tu modelo más caro?</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-20-pague-25-mas-por-un-revisor-ia-y-una-regla-de-rango.html">Pagué 25× más por un revisor IA y una regla de rango escrita funcionó mejor</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-26-rsibench-pueden-los-agentes-mejorar-sus-propios-arne.html"><span>Anterior, edición del 26 de diciembre</span><b>RSIBench: ¿Pueden los agentes mejorar sus propios arneses?</b></a>
+      <a class="siguiente" href="2026-12-26-deeprsi-v1-1-evaluar-agentes-en-problemas-reales-de.html"><span>Siguiente, edición del 26 de diciembre</span><b>DeepRSI v1.1: evaluar agentes en problemas reales de investigación en ML</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

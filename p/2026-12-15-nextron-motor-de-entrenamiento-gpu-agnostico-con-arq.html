@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NexTron: motor de entrenamiento GPU-agnóstico con arquitectura centrada en RAM. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="7eeea3425cf0" data-version="2" data-id="7eeea3425cf0" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 18 de 36</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">NexTron: motor de entrenamiento GPU-agnóstico con arquitectura centrada en RAM</h1>
+      <p class="titulo-original" lang="en">NexTron: Next-Generation Training Engine for Frontier Models</p>
+      <p class="en-treinta">NexTron, el motor de entrenamiento de Physion Labs, rompe el acoplamiento entre la escala del modelo y la capacidad de memoria de la GPU. Almacena los estados persistentes del modelo (pesos maestros, momentos del optimizador) en la RAM del host y mantiene solo el conjunto de trabajo de cómputo en la HBM de la GPU. En 14 modelos abiertos de 4B a 2,8 billones de parámetros sobre 8 a 224 GPUs NVIDIA H100, alcanza hasta un 54,9 % de MFU (la parte de la potencia máxima de la GPU que se aprovecha) en BF16, escala el preentrenamiento <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> a 224 GPUs al 97,5 % del rendimiento lineal (con un modelo 35B-A4B) y, en cuatro modelos, logra 1,13–6,6× el rendimiento por GPU que NVIDIA publica para Megatron Bridge, aunque en condiciones distintas (longitud de las secuencias, <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> por paso y número de GPUs). El mismo motor funciona en GPUs AMD MI325X con hasta un 45,6 % de MFU, lo que lo hace agnóstico de GPU. En RL en línea, con Qwen3.8-27B, completa las iteraciones GRPO entre 1,3 y 3,3× más rápido que veRL y Miles en el mismo hardware.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.20313">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="7eeea3425cf0" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="7eeea3425cf0" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="7eeea3425cf0" data-titulo="NexTron: motor de entrenamiento GPU-agnóstico con arquitectura centrada en RAM" data-version="2" data-receta="en-es-6764861d" data-slug="2026-12-15-nextron-motor-de-entrenamiento-gpu-agnostico-con-arq">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>35 cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>El entrenamiento con precisión mixta y Adam requiere 16 bytes por parámetro: pesos y gradientes en media precisión, pesos maestros FP32 y dos momentos del optimizador FP32. Para modelos de billones de parámetros, esto equivale a decenas de terabytes antes de las activaciones.</p>
+<p>Los backends convencionales alojan estos estados en la HBM de la GPU mediante paralelismo de modelo o sharding. Sin embargo, solo una fracción de estos estados se necesita en cada momento. Los estados del optimizador se acceden únicamente durante las actualizaciones de parámetros. Mantener estados inactivos en la HBM se paga a expensas del tamaño de batch, la longitud de contexto y la eficiencia computacional.</p>
+<p>El problema es particularmente agudo en los modelos Mixture-of-Experts (MoE), donde el número total de parámetros supera con creces el número de parámetros activos por token. El paralelismo que se añade para que el modelo quepa no siempre lo hace más rápido: puede aumentar la comunicación y empeorar el desequilibrio de carga.</p>
+<p>El resultado es un ecosistema de entrenamiento donde la escala del modelo y la eficiencia de entrenamiento están estrechamente acopladas a la capacidad de memoria de la GPU. Los modelos más grandes exigen más GPUs, y las GPUs dedican una parte significativa de su HBM a estados que permanecen inactivos durante la mayor parte de cada paso de entrenamiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>NexTron introduce una arquitectura centrada en RAM que separa los estados persistentes del modelo del cómputo en la GPU.</p>
+<p><strong>Colocación de estados.</strong> Todos los estados persistentes del modelo — pesos maestros FP32, gradientes FP32 y momentos del optimizador Adam FP32 — residen en la RAM del host. La HBM de la GPU contiene solo el conjunto de trabajo de cómputo: los pesos de capa y las activaciones necesarios para el paso forward y backward actual.</p>
+<p><strong>Streaming de capas y co-planificación.</strong> El runtime transmite las capas a la GPU según sea necesario y superpone la transferencia de datos y las actualizaciones de estados con la ejecución en la GPU. Esta co-planificación oculta la latencia de las transferencias del host al dispositivo detrás del cómputo.</p>
+<p><strong>Paralelismo de contexto.</strong> Para secuencias largas, NexTron divide cada secuencia entre múltiples GPUs. Esto distribuye la memoria de activaciones y el cómputo de atención, que crecen lineal y cuadráticamente con la longitud de la secuencia, respectivamente.</p>
+<p><strong>Agnosticismo de GPU.</strong> El mismo motor entrena los mismos modelos en GPUs NVIDIA y AMD. Utiliza cómputo BF16 con pesos maestros FP32 y estados Adam en ambas plataformas. La elección de GPU pasa a ser una cuestión de rendimiento de hardware en lugar de compatibilidad de software.</p>
+<p><strong>Extensibilidad.</strong> La arquitectura es agnóstica a la aritmética de capas y a la regla de actualización del optimizador. El artículo demuestra multiplicaciones de matrices FP8 y el optimizador Muon sobre el mismo diseño centrado en RAM.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Rendimiento en NVIDIA H100</h3>
+<p>En 14 modelos abiertos densos y MoE que abarcan de 4B a 2,8 billones de parámetros sobre 8 a 224 GPUs NVIDIA H100:</p>
+<ul class="lista">
+<li>Los cinco modelos densos (4B–30B parámetros) se entrenaron en un único nodo cada uno, alcanzando un 44,8–54,9 % de MFU y 443–543 TFLOPS por GPU.</li>
+<li>Los nueve modelos MoE se ejecutaron en uno a 28 nodos, alcanzando un 16,5–41,1 % de MFU. Los modelos MoE realizan menos cómputo por parámetro transferido, por lo que el mismo motor alcanza un MFU más bajo en ellos.</li>
+<li>Kimi-K3.1-Pro, el modelo más grande con 2,8 billones de parámetros, se entrenó en 224 GPUs con un 34,6 % de MFU y 342,7 TFLOPS por GPU.</li>
+</ul>
+<h3>Escalado</h3>
+<p>Para un modelo MoE 35B-A4B con el optimizador Muon, NexTron alcanzó el 97,5 % del escalado lineal ideal en 224 GPUs. Para Qwen3.8-Flash-Next-180B, el rendimiento total alcanzó el 99,8 % del escalado lineal ideal al pasar de 16 a 64 GPUs, con un rendimiento por GPU que se mantuvo dentro de 155,9–156,5 TFLOPS en todas las escalas.</p>
+<h3>Entrenamiento de contexto largo</h3>
+<p>Se demostró el entrenamiento de parámetros completos en secuencias de hasta un millón de tokens. A 256K tokens, Qwen3.8-27B se entrenó con un 42,7 % de MFU en un nodo. A un millón de tokens, Kimi-K3.1-Pro se entrenó en 224 GPUs con un 31,4 % de MFU.</p>
+<h3>Resultados de agnosticismo de GPU</h3>
+<p>En ocho GPUs AMD Instinct MI325X, NexTron alcanzó hasta un 45,6 % de MFU y hasta 4,44× el rendimiento de ROCm + Megatron (en Gemma-4-26B-A4B; en Qwen3.8-27B fue 2,06×). Con los mismos modelos y datos, un único nodo MI325X entrenó 1,22–1,67× los tokens por segundo de un único nodo NVIDIA H200.</p>
+<h3>Comparación con líneas base</h3>
+<p>Frente a las ejecuciones más rápidas publicadas por NVIDIA con Megatron Bridge (solo las hay para cuatro de los 14 modelos), NexTron alcanzó 1,13–6,6× el rendimiento por GPU, en condiciones que no son iguales (ver la letra pequeña). Frente a Megatron Core y DeepSpeed ZeRO-3, alcanzó 3,35–21,4× el rendimiento, también en condiciones distintas. En Muse-Glimmer-30B, la ejecución más rápida de NVIDIA utilizó multiplicaciones de matrices FP8 en cuatro veces más GPUs; NexTron, en BF16, alcanzó 1,13× su rendimiento.</p>
+<h3>Convergencia</h3>
+<p>En Qwen3.8-27B con filas de 64K tokens, la pérdida de NexTron difirió de la de Megatron en H200 en un 0,11 % de media y como máximo un 0,35 %. Esto es menor que la diferencia entre las pérdidas de Megatron en dos arquitecturas de GPU distintas (0,31 % de media, como máximo 0,76 %). Tras el <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">ajuste fino</button>, la nota media en diez pruebas fue parecida a la de Megatron Core: algo peor en Qwen3.8-27B (0,651 frente a 0,657) y algo mejor en Gemma-4-26B-A4B (0,638 frente a 0,628). DeepSpeed ZeRO-3 quedó por debajo de NexTron en los dos (0,626 y 0,616).</p>
+<h3>RL en línea</h3>
+<p>NexTron alcanzó 1,3–3,3× el rendimiento de iteraciones GRPO de veRL y Miles en Qwen3.8-27B utilizando las mismas 16 GPUs. La generación de rollout tomó 131–136 s en cada configuración de veRL, así que los autores atribuyen la mejora al backend de entrenamiento.</p>
+<h3>Letra pequeña</h3>
+<ul class="lista">
+<li>El MFU se calcula en relación con el rendimiento máximo denso BF16 por GPU (989 TFLOPS para H100 y H200, 1.307,4 TFLOPS para MI325X, 2.250 TFLOPS para B300).</li>
+<li>Cada paso de entrenamiento cuenta tres veces los FLOPs del forward, excluye la recomputación y cuenta los pares de tokens de atención solo dentro de muestras individuales.</li>
+<li>Los valores de comparación con Megatron Bridge son las ejecuciones de parámetros completos en H100 más rápidas que NVIDIA publica para cada modelo.</li>
+<li>Los valores de Megatron Core y DeepSpeed ZeRO-3 (solo en Qwen3.8-27B y Gemma-4-26B-A4B) y los tiempos de veRL y Miles provienen de experimentos de benchmarking previos de los autores. El 3,35–21,4× tampoco sale de condiciones iguales: Megatron Core y DeepSpeed ZeRO-3 usaron 16 GPUs y una mezcla multimodal (no solo texto) de ajuste fino supervisado (SFT), con secuencias de hasta 32K tokens.</li>
+<li>Frente a Megatron Bridge no se mide lo mismo. Megatron Bridge entrena secuencias completas de 4.096 tokens, con datos públicos o de prueba. NexTron entrena muestras reales de SFT, de 661 a 1.534 tokens de media (unos 14.000 en Gemma-4-26B-A4B), empaquetadas en secuencias más largas, y calcula la atención solo dentro de cada muestra. Por eso el coste de la atención es distinto.</li>
+<li>Tampoco coinciden los tokens por paso, y eso cambia el rendimiento. Megatron Bridge frente a NexTron: 131.072 frente a 1.048.576 en Gemma-4-26B-A4B, 786.432 frente a unos 394.000 en Muse-Glimmer-30B y 5,24 millones frente a 1.048.576 en Nemotron-3-Super-120B.</li>
+<li>Tampoco el número de GPUs: salvo en Gemma-4-26B-A4B (las mismas), NexTron usa la mitad o la cuarta parte que la ejecución de NVIDIA con la que se compara.</li>
+<li>AMD frente a NVIDIA en Qwen3.8-Flash-Next-180B (el 1,67×): el nodo MI325X entrenó secuencias de 160K tokens y el H200, de 64K.</li>
+<li>Los nodos de comparación MI325X y H200 son instancias en la nube que no permiten la vinculación NUMA.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>NexTron abarca el ciclo completo de entrenamiento: preentrenamiento, postentrenamiento y aprendizaje por refuerzo en línea. Dentro del mismo presupuesto de hardware, permite entrenar modelos mucho más grandes a la vez que extrae un rendimiento computacional sustancialmente mayor de las GPUs existentes.</p>
+<p>Los casos de uso principales incluyen:</p>
+<ul class="lista">
+<li><strong>Entrenamiento</strong> de modelos densos y MoE de 4B a 2,8 billones de parámetros. El preentrenamiento MoE escaló casi linealmente hasta 224 GPUs en la prueba con un modelo 35B-A4B.</li>
+<li><strong>Entrenamiento de contexto largo</strong> en secuencias de hasta un millón de tokens.</li>
+<li><strong>RL en línea</strong> como backend de actualización de política, completando iteraciones GRPO más rápido que veRL o Miles en hardware idéntico (comparado solo con Qwen3.8-27B).</li>
+<li><strong>Entrenamiento en GPUs NVIDIA o AMD</strong> con el mismo motor.</li>
+</ul>
+<p>Las implicaciones abarcan la economía y la sostenibilidad. Una mayor eficiencia de entrenamiento puede reducir el consumo energético, transformar la economía del desarrollo de IA y disminuir las barreras para la investigación de IA fronteriza.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-05-minimax-m4-modelo-multimodal-de-2-74-billones-de-par.html">MiniMax M4: modelo multimodal de 2,74 billones de parámetros con contexto de 1 millón de tokens</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2027-01-01-river-1-base-modelo-abierto-de-2-66-billones-de-para.html">River-1-Base: modelo abierto de 2,66 billones de parámetros</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-20-espa-asistente-personal-eficiente-y-seguro-con-model.html">ESPA: asistente personal eficiente y seguro con modelos de billones de parámetros en dispositivos de consumo</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-11-entrenando-el-proximo-olmo-con-tpus-de-google-cloud.html">Entrenando el próximo Olmo con TPUs de Google Cloud</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-31-lossslice-separar-el-acceso-al-contexto-de-la-actual.html">LossSlice: separar el acceso al contexto de la actualización de tokens en transformers KV compartidos</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-trazar-una-decision-de-agente-hasta-dos-eventos-inde.html"><span>Anterior, edición del 15 de diciembre</span><b>Trazar una decisión de agente hasta dos eventos independientes con OpenTelemetry</b></a>
+      <a class="siguiente" href="2026-12-15-tests-escritos-por-ia-pasaban-hasta-que-les-aplique.html"><span>Siguiente, edición del 15 de diciembre</span><b>Tests escritos por IA pasaban… hasta que les apliqué 113 mutaciones</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

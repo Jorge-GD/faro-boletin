@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Un agente de trading duplicó una compra de Bitcoin: TLA+ explica por qué. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 1 de enero de 2027.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2027-01-01" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="d4e2f490801d" data-version="1" data-id="d4e2f490801d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 1 de enero de 2027</span><span>Pieza 26 de 30</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">Un agente de trading duplicó una compra de Bitcoin: TLA+ explica por qué</h1>
+      <p class="titulo-original" lang="en">Your Trading Agent Bought Bitcoin Twice. TLA+ Knows Why.</p>
+      <p class="en-treinta">Un agente de trading simulado reintenta una orden de compra con timeout usando el mismo client order ID. La lista de órdenes abiertas del exchange devuelve vacía — pero esa lista vacía es ambigua: puede significar que la orden nunca llegó, o que la orden ya se ejecutó. El agente reintenta, y la cantidad total comprada excede el monto autorizado. El autor usa model checking con TLA+ (vía TLC) para explorar catorce configuraciones acotadas, demostrando que una lógica de reintento ingenua ante timeouts ambiguos puede causar sobrecompra. La lección central: antes de reenviar una orden automáticamente, debes establecer un punto a partir del cual la orden original ya no pueda ejecutarse.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/copyleftdev/your-trading-agent-bought-bitcoin-twice-tla-knows-why-5ck3">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="d4e2f490801d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="d4e2f490801d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="d4e2f490801d" data-titulo="Un agente de trading duplicó una compra de Bitcoin: TLA+ explica por qué" data-version="1" data-receta="en-es-a6aa027d" data-slug="2027-01-01-un-agente-de-trading-duplico-una-compra-de-bitcoin-t">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor argumenta que la lógica de reintento automático en agentes de trading puede duplicar silenciosamente la ejecución de órdenes cuando el endpoint de órdenes abiertas del exchange no puede distinguir entre "orden nunca recibida" y "orden ya ejecutada." El autor sostiene que consultar solo la lista de órdenes abiertas es evidencia insuficiente para justificar un reintento, porque una orden completamente ejecutada sale de esa lista. El autor sugiere que sin una forma definitiva de descartar una ejecución posterior de la orden original, el software debería negarse a reenviar y escalar a un humano.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<p><strong>La lista vacía ambigua.</strong> El agente (aprobación P-17) envía un BUY de 0.010 BTC, recibe un timeout, luego consulta las órdenes abiertas y obtiene una lista vacía. El autor señala que una lista vacía es consistente con dos escenarios: el exchange nunca recibió la orden, o el exchange ya la ejecutó. Una orden ejecutada abandona la lista de órdenes abiertas por completo.</p>
+<p><strong>El escenario de sobrecompra.</strong> El autor modela el exchange como que permite reutilizar el client order ID tras una ejecución completa. En una ejecución de TLC, la primera orden se ejecuta por 0.010 BTC, el acuse de recibo se pierde, la consulta de órdenes abiertas devuelve vacío, y el agente reintenta con el mismo ID. El reintento se ejecuta parcialmente, llevando el total a 0.015 BTC — ya excediendo la autorización de 0.010 BTC. Una ejecución separada confirma que el total puede alcanzar 0.020 BTC.</p>
+<p><strong>La corrección basada en historial y sus límites.</strong> El autor modifica el modelo para que el worker consulte un registro completo de órdenes aceptadas, incluyendo las finalizadas. TLC verificó los 20 estados alcanzables en ese modelo, y nada excedió 0.010 BTC. Sin embargo, cuando el autor permite que la primera solicitud llegue tarde (aún en tránsito cuando se dispara el timeout), la búsqueda en el historial no encuentra esa orden, el reintento se envía, y ambas órdenes se ejecutan — excediendo nuevamente el límite. La búsqueda "dijo la verdad" pero "no podía ver el futuro."</p>
+<p><strong>El enfoque de park-for-review.</strong> Tras un miss ambiguo, el worker pone el trabajo en revisión en lugar de reintentar. Con un solo sender y sin otra ruta de entrega, el límite se mantuvo. El autor reconoce el trade-off: si la primera solicitud se pierde, el trabajo queda en revisión para siempre.</p>
+<p><strong>Escenarios multi-worker y replay.</strong> El autor prueba seis configuraciones adicionales:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Desafío</th>
+<th>Compra máxima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un segundo worker también recibe el trabajo</td>
+<td>0.020 BTC</td>
+</tr>
+<tr>
+<td>Ambos workers honran un claim de despacho atómico</td>
+<td>0.010 BTC</td>
+</tr>
+<tr>
+<td>El worker crashea y pierde un claim en memoria</td>
+<td>0.020 BTC</td>
+</tr>
+<tr>
+<td>El claim sobrevive a ese reinicio</td>
+<td>0.010 BTC</td>
+</tr>
+<tr>
+<td>Una capa de entrega reproduce un mensaje por debajo de ese claim</td>
+<td>0.020 BTC</td>
+</tr>
+<tr>
+<td>El venue también recuerda el ID durante todo ese replay</td>
+<td>0.010 BTC</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Comportamiento específico del exchange.</strong> El autor señala que Binance Spot acota el client ID a las órdenes abiertas — una vez que la orden anterior se ejecuta, el mismo ID puede aceptarse de nuevo. Coinbase Advanced Trade describe devolver la orden existente cuando un client order ID colisiona, pero el autor no inferiría de eso un período de retención ilimitado.</p>
+<p><strong>Alcance de la verificación.</strong> El autor ejecutó catorce configuraciones acotadas: ocho permitieron una sobrecompra, seis se mantuvieron dentro del límite. El autor reprodujo 1,161 transiciones etiquetadas distintas a través de los catorce grafos completos de TLC contra un exchange de prueba en Python para verificar la contabilidad.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li><strong>El alcance del modelo es estrecho.</strong> El autor declara explícitamente que el modelo cubre una aprobación, como máximo dos envíos, solo órdenes de compra, y sin cancelación, reemplazo, reloj de caída del venue ni límite de gasto a nivel de cuenta. Los sistemas de trading reales involucran mucha más complejidad, por lo que los resultados pueden no generalizarse sin mayor modelado.</li>
+<li><strong>Las catorce configuraciones están deliberadamente elegidas.</strong> El autor reconoce que "ocho de catorce no es una probabilidad." La proporción de configuraciones de sobrecompra frente a seguras refleja decisiones de diseño, no una distribución estadística de resultados del mundo real.</li>
+<li><strong>Ambas implementaciones podrían compartir una suposición errónea.</strong> El autor señala que el modelo TLC y el exchange de prueba en Python "podrían seguir compartiendo una suposición errónea sobre un exchange." La verificación comprueba consistencia interna, no corrección frente al comportamiento de cada exchange real.</li>
+<li><strong>El comportamiento del exchange es ficticio.</strong> El exchange del autor permite reutilización de ID tras una ejecución completa y tiene "bastante liquidez." Los exchanges reales pueden imponer garantías diferentes, haciendo que el escenario específico de sobrecompra dependa de detalles contractuales a nivel de exchange que varían por venue.</li>
+<li><strong>La política de park-for-review tiene un costo de liveness.</strong> El autor reconoce que si la primera solicitud realmente se pierde, el trabajo permanece en revisión indefinidamente. El modelo "no promete que cada orden termine," lo cual puede ser inaceptable en contextos de producción donde la finalización de la orden importa.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<p>La idea central es que una lista de órdenes abiertas vacía no es prueba de que una orden nunca fue recibida. Antes de implementar reintentos automáticos para órdenes de trading con timeout, necesitas establecer una de dos cosas: o bien un punto a partir del cual la orden original ya no pueda ejecutarse, o bien un mecanismo que impida que ambas copias gasten la misma aprobación. Si no puedes establecer eso, el sistema debería decir "no lo sé" y escalar. El autor sugiere invitar a la persona que posee el cliente HTTP a la revisión de diseño, porque los clientes HTTP "tienden a enviar un representante dos veces." El autor provee un laboratorio reproducible (Python 3.10 o posterior) con los comandos <code>python3 venue.py</code> y <code>python3 test_venue.py</code> para explorar los escenarios offline.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-29-antes-de-dejar-cocinar-a-tu-agente-expandale-la-ment.html">Antes de dejar cocinar a tu agente, expándale la mente: TLA+ detecta bugs que los tests no ven</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-13-tu-agente-de-ia-se-recupero-de-un-fallo-pero-recuper.html">Tu agente de IA se recuperó de un fallo, pero ¿recuperó el estado correcto?</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2027-01-01-lofar-extender-modelos-mucho-mas-alla-de-su-longitud.html"><span>Anterior, edición del 1 de enero</span><b>LoFaR: extender modelos mucho más allá de su longitud de entrenamiento de forma eficiente</b></a>
+      <a class="siguiente" href="2027-01-01-alibaba-lanza-qwen-image-3-5-y-qwen-audio-4-tts-los.html"><span>Siguiente, edición del 1 de enero</span><b>Alibaba lanza Qwen Image 3.5 y Qwen Audio 4 (TTS): los mejores en su categoría, pero ya no son abiertos</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

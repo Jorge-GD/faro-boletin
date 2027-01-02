@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MemGist: memoria híbrida autónoma para LLMs en tareas de largo horizonte. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 31 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-31" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="2612772ccf9b" data-version="1" data-id="2612772ccf9b" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 31 de diciembre de 2026</span><span>Pieza 4 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">MemGist: memoria híbrida autónoma para LLMs en tareas de largo horizonte</h1>
+      <p class="titulo-original" lang="en">MemGist: Towards Autonomous Hybrid Memory for Large Language Models</p>
+      <p class="en-treinta">MemGist es una arquitectura de memoria nativa para LLMs basados en Transformer que combina representaciones latentes compactas con fragmentos de texto literal en un banco de memoria híbrido. El modelo decide de forma autónoma qué almacenar, cuándo recordar y cuándo recuperar texto exacto. Construido sobre Qwen3.5-4B, alcanza una precisión media del 44.44 % en cinco benchmarks de memoria conversacional a largo largo plazo — la mejor entre los métodos de memoria nativa — al tiempo que ofrece una aceleración de decodificación de 3.66× frente a Transformers de contexto completo con 128K de contexto.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.45943">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="2612772ccf9b" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="2612772ccf9b" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="2612772ccf9b" data-titulo="MemGist: memoria híbrida autónoma para LLMs en tareas de largo horizonte" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-31-memgist-memoria-hibrida-autonoma-para-llms-en-tareas">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Ocho cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cuando un asistente basado en LLM gestiona conversaciones largas o interacciones multi-sesión, el enfoque estándar de mantener una caché KV completa resulta costoso. Tanto la memoria de GPU como el cálculo por paso crecen linealmente con la longitud del contexto. Los ingenieros que quieren reducir este coste se enfrentan a dos estrategias amplias, cada una con sus propios puntos de dolor.</p>
+<p>Los <strong>sistemas de memoria externa</strong> (p. ej., pipelines de <button type="button" class="glosario-termino" data-termino="rag" aria-expanded="false">RAG</button>, Mem0) segmentan o resumen los historiales de interacción, los almacenan en bases de datos externas y recuperan contenido relevante en tiempo de inferencia. A medida que los historiales crecen, los costes de recuperación aumentan y la calidad puede deteriorarse. La indexación de segmentos de texto aislados limita a los recuperadores a la semántica superficial y pasa por alto asociaciones contextuales más amplias. Las diferencias en los espacios de representación entre el sistema externo y el LLM también pueden introducir desalineación semántica.</p>
+<p>Las <strong>arquitecturas de memoria nativa</strong> integran las operaciones de memoria en el cálculo propio del LLM. Sin embargo, los enfoques existentes todavía luchan con dos retos:</p>
+<ul class="lista">
+<li><strong>Pérdida de información.</strong> Comprimir el historial en representaciones latentes compactas puede descartar detalles de grano fino como fechas exactas, valores numéricos y la redacción original.</li>
+<li><strong>Adaptabilidad limitada.</strong> Las estrategias de acceso a memoria fijas no pueden satisfacer necesidades de información dinámicas que varían entre consultas o evolucionan durante el razonamiento.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>MemGist se inspira en cómo los humanos combinan la memoria interna con registros externos. Introduce tres mecanismos centrales:</p>
+<h3>Banco de memoria híbrido</h3>
+<p>MemGist empareja representaciones latentes compactas con sus fragmentos de texto literal correspondientes. Durante el prefilling, el modelo comprime la información histórica en los estados ocultos de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> especiales <code>&lt;store&gt;</code> insertados en límites de texto predefinidos (p. ej., final de una oración o párrafo). El modelo determina de forma autónoma si conservar el estado oculto de cada token <code>&lt;store&gt;</code> junto con su fragmento de texto asociado. Los vectores latentes se mantienen en GPU; el texto literal se almacena fuera de GPU.</p>
+<h3>Recordación latente autónoma durante la decodificación</h3>
+<p>Durante la decodificación, el modelo genera de forma autónoma tokens especiales <code>&lt;recall&gt;</code> para recuperar representaciones latentes relevantes en la memoria de trabajo. Las claves y valores proyectados de las memorias recordadas se concatenan con la caché KV local para el cálculo conjunto de atención. Esto significa que la recuperación de memoria está integrada directamente en el mecanismo de atención nativo del LLM en lugar de depender de un recuperador externo.</p>
+<h3>Recuperación literal bajo demanda</h3>
+<p>Cuando las representaciones latentes proporcionan información insuficiente, MemGist puede recuperar adicionalmente el texto literal correspondiente para recuperar detalles de grano fino. Dado que los estados <code>&lt;store&gt;</code> están codificados sobre el contexto circundante, forman naturalmente índices de memoria contextualizados que guían directamente una recuperación literal precisa.</p>
+<h3>Entrenamiento multi-etapa</h3>
+<p>MemGist utiliza un plan de entrenamiento de cuatro etapas:</p>
+<ol class="lista">
+<li><strong>Aprendizaje de memoria latente</strong> — el modelo aprende a codificar y utilizar memorias latentes mediante <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">ajuste fino</button> supervisado.</li>
+<li><strong>Aprendizaje de memoria adaptativa</strong> — el modelo aprende decisiones de almacenamiento adaptativas (usando Gumbel-Sigmoid para el gating diferenciable) y el disparo autónomo de recordación dispersa.</li>
+<li><strong>Recuperación literal</strong> — el modelo aprende a complementar las memorias latentes con evidencia literal cuando es necesario.</li>
+<li><strong>Aprendizaje por refuerzo</strong> — el modelo refina sus estrategias de gestión de memoria mediante exploración basada en la retroalimentación de la tarea bajo presupuestos de acceso a memoria predefinidos.</li>
+</ol>
+<p>La implementación usa Qwen3.5-4B como backbone, con las capas 7.ª, 15.ª y 23.ª seleccionadas como capas de memoria.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Benchmarks y configuración</h3>
+<p>MemGist fue evaluado en cinco benchmarks de memoria conversacional a largo plazo: LoCoMo, LoCoMo-Plus, LongMemEval-S, PersonaMem y PersonaMem-v2. Estos abarcan recuerdo factual, razonamiento temporal, inferencia multi-hop, retención entre sesiones y perfilado dinámico de usuarios.</p>
+<h3>Resultados principales</h3>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Tamaño</th>
+<th>LoCoMo</th>
+<th>LoCoMo-Plus</th>
+<th>LongMemEval-S</th>
+<th>PersonaMem</th>
+<th>PersonaMem-v2</th>
+<th>Media</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contexto completo</td>
+<td>4B</td>
+<td>50.35</td>
+<td>15.05</td>
+<td>58.47</td>
+<td>53.00</td>
+<td>45.60</td>
+<td>44.49</td>
+</tr>
+<tr>
+<td>MemOnce (mejor baseline nativo)</td>
+<td>4B</td>
+<td>49.63</td>
+<td>27.76</td>
+<td>42.93</td>
+<td>47.00</td>
+<td>39.60</td>
+<td>41.38</td>
+</tr>
+<tr>
+<td><strong>MemGist</strong></td>
+<td><strong>4B</strong></td>
+<td><strong>51.39</strong></td>
+<td><strong>32.83</strong></td>
+<td><strong>50.80</strong></td>
+<td><strong>50.20</strong></td>
+<td><strong>37.00</strong></td>
+<td><strong>44.44</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>MemGist supera al baseline de memoria nativa más fuerte (MemOnce) en un 7.4 % de puntuación media. Con thinking activado, MemGist alcanza una precisión media del 44.44 %, igualando casi el 44.49 % alcanzado por el baseline de contexto completo con thinking desactivado. Los autores reportan una aceleración de decodificación de 3.66× frente a Transformers de contexto completo eager con 128K de contexto.</p>
+<h3>Indexación contextualizada</h3>
+<p>En LoCoMo, la indexación contextualizada nativa de MemGist se comparó frente a recuperadores léxicos (BM25), densos (Qwen3-<button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">Embedding</button>-0.6B, BGE-M3, Contriever-MSMARCO) e híbridos. La evaluación midió la cobertura completa de evidencia entre los ocho enunciados principales en 1.527 consultas, divididas en subconjuntos de solapamiento alto (≥50 % de solapamiento léxico, 624 consultas) y bajo (&lt;50 %).</p>
+<h3>Lo que los autores señalan como limitaciones</h3>
+<ul class="lista">
+<li>Entrenar un modelo para coordinar múltiples representaciones y operaciones de memoria impone demandas sustanciales tanto de datos como de recursos computacionales.</li>
+<li>La gestión autónoma de memoria depende de las capacidades de razonamiento subyacentes del modelo backbone.</li>
+<li>Las interacciones sostenidas del mundo real pueden requerir operaciones de memoria más sofisticadas, como el olvido selectivo y la consolidación de memoria.</li>
+<li>Los autores sugieren que mejoras adicionales podrían ser posibles mediante el escalado a modelos más grandes y más datos de entrenamiento.</li>
+</ul>
+<p>El entrenamiento usó 64, 96, 80 y 72 GPUs NVIDIA A100 en las Etapas 1–4, respectivamente, con ocho GPUs adicionales para evaluación en la Etapa 4. La eficiencia de inferencia se midió en una única GPU NVIDIA A800.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si estás construyendo aplicaciones LLM que requieren memoria conversacional a largo plazo — asistentes personalizados, agentes multi-sesión o cualquier sistema que deba recordar información a lo largo de interacciones extendidas — MemGist ofrece un patrón de diseño que merece estudiarse. La idea clave es que no tienes que elegir entre eficiencia y fidelidad. Al emparejar vectores latentes compactos con texto literal y dejar que el propio modelo decida cuándo consultar cada uno, puedes reducir la sobrecarga de memoria y cómputo de la inferencia de contexto completo manteniendo el acceso a detalles de grano fino.</p>
+<p>La arquitectura está implementada en un modelo de 4B parámetros y evaluada en benchmarks de memoria conversacional. El enfoque de entrenamiento multi-etapa — progresando desde la codificación básica de memoria latente hasta la gestión híbrida autónoma — podría orientar el diseño de sistemas aumentados con memoria. Sin embargo, los autores señalan que el comportamiento de escalado con modelos más grandes y más datos de entrenamiento sigue por explorar, y que el despliegue en el mundo real puede exigir capacidades adicionales como el olvido selectivo y la consolidación de memoria.</p>
+<p>Fuente: https://arxiv.org/abs/2612.45943</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-delta-softmax-attention-borrado-selectivo-de-claves.html">Delta-Softmax Attention: borrado selectivo de claves con memoria constante para contexto largo</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-08-31-gated-memory-routing-decidir-que-conservar-del-histo.html">Gated-Memory Routing: decidir qué conservar del historial para coordinar agentes sin inflar el coste</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-29-cuando-el-pensamiento-se-asienta-memoria-de-razonami.html">Cuando el pensamiento se asienta: memoria de razonamiento persistente para agentes LLM de largo horizonte</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-31-vllm-router-anade-planificacion-consciente-de-agente.html"><span>Anterior, edición del 31 de diciembre</span><b>vLLM-Router añade planificación consciente de agentes para sesiones multi-turno</b></a>
+      <a class="siguiente" href="2026-12-31-como-funcionan-los-llms-guia-visual-e-intuitiva.html"><span>Siguiente, edición del 31 de diciembre</span><b>Cómo funcionan los LLMs: guía visual e intuitiva</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

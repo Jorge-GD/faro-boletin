@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gradientes concentrados amplifican el olvido: proyección de dirección dominante para aprendizaje continuo multimodal. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="3005a156469d" data-version="2" data-id="3005a156469d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="balanza" aria-hidden="true"></span><a href="../biblioteca.html?tema=modelos-y-benchmarks">Modelos y sus notas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de diciembre de 2026</span><span>Pieza 12 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Gradientes concentrados amplifican el olvido: proyección de dirección dominante para aprendizaje continuo multimodal</h1>
+      <p class="titulo-original" lang="en">Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning</p>
+      <p class="en-treinta">Cuando un LLM multimodal se ajusta secuencialmente sobre múltiples tareas usando <button type="button" class="glosario-termino" data-termino="lora" aria-expanded="false">LoRA</button>, se produce olvido catastrófico porque las actualizaciones de la nueva tarea se concentran en los mismos parámetros de alta sensibilidad de los que dependen las tareas anteriores. DiGPro detecta esta concentración a partir de un buffer corto de gradientes recientes, extrae el subespacio dominante mediante eigendecomposición de una pequeña matriz de Gram, y atenúa la componente paralela de cada nuevo gradiente antes del paso del optimizador. No requiere datos de tareas pasadas ni subespacios almacenados. En benchmarks cross-modal y centrados en visión, DiGPro reduce el olvido medio manteniendo una precisión final competitiva.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.32044">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="3005a156469d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="3005a156469d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="3005a156469d" data-titulo="Gradientes concentrados amplifican el olvido: proyección de dirección dominante para aprendizaje continuo multimodal" data-version="2" data-receta="en-es-69ba2b50" data-slug="2026-12-25-gradientes-concentrados-amplifican-el-olvido-proyecc">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Doce cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un ingeniero ajusta un LLM multimodal sobre una secuencia de tareas — por ejemplo, captioning de audio, luego QA de imagen, luego QA de vídeo — usando adaptadores LoRA en las capas de atención. Tras entrenar en la última tarea, el modelo rinde mal en las anteriores. Esto es olvido catastrófico.</p>
+<p>LoRA reduce el número de parámetros entrenables en comparación con el <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> completo, lo que limita la interferencia en principio. Sin embargo, el fine-tuning secuencial con LoRA sigue provocando un olvido significativo en la práctica. El ingeniero necesita un método que reduzca el olvido sin almacenar datos ni ejemplares de tareas pasadas, y sin que la memoria ni el cómputo crezcan a medida que la secuencia de tareas se alarga.</p>
+<p>La aproximación estándar de segundo orden para el aumento de la pérdida en tareas antiguas es:</p>
+<p>$$\Delta\mathcal{L}^{\text{old}} \approx \frac{1}{2}\sum_{i} F_{i}^{\text{old}} \cdot \Delta\theta_{i}^{2}$$</p>
+<p>donde $F_{i}^{\text{old}}$ es la información de Fisher diagonal de la tarea antigua y $\Delta\theta_{i}$ es el cambio de parámetro derivado del entrenamiento en la nueva tarea. El olvido en cada parámetro depende del producto entre la sensibilidad de la tarea antigua y el cuadrado de la actualización de la nueva tarea. Incluso si dos tareas modifican los mismos parámetros, la gravedad del olvido depende de cómo la nueva tarea distribuye sus actualizaciones entre ellos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Los autores identifican dos patrones en ocho tareas que abarcan las modalidades de audio, imagen y vídeo:</p>
+<p><strong>Patrón 1 — Parámetros compartidos de alta sensibilidad.</strong> Los parámetros con los $p\%$ más altos de Fisher se comparten intensamente entre tareas. La razón entre la superposición de Jaccard observada y la aleatoria por pares oscila entre 40× en $p=1\%$ hasta 2× en $p=50\%$.</p>
+<p><strong>Patrón 2 — Concentración desigual de las actualizaciones.</strong> Las tareas difieren notablemente en cómo distribuyen sus actualizaciones entre esos parámetros compartidos. El rango efectivo de Fisher varía más de 5× entre tareas. Algunas tareas dispersan la energía de actualización de forma uniforme; otras la concentran en un subconjunto reducido.</p>
+<p>Cuando una nueva tarea concentra sus actualizaciones, estas tienden a recaer sobre los mismos parámetros de alta sensibilidad de los que dependen las tareas anteriores, amplificando el producto $F_{i}^{\text{old}} \cdot \Delta\theta_{i}^{2}$ en los parámetros más críticos para las tareas previas.</p>
+<p><strong>La idea clave:</strong> Esta concentración deja una firma detectable en el flujo de gradientes. La Proposición 1 muestra que cuando la Fisher diagonal está concentrada, las direcciones normalizadas de los gradientes se concentran en los mismos parámetros. Esto significa que la concentración puede detectarse a partir de gradientes recientes sin calcular la información de Fisher directamente.</p>
+<p><strong>DiGPro</strong> opera de la siguiente manera:</p>
+<ol class="lista">
+<li><strong>Buffer circular.</strong> Mantener un buffer $\mathbf{V} \in \mathbb{R}^{K \times d}$ con las $K$ direcciones de gradiente normalizadas más recientes (pre-proyección, de modo que el subespacio refleje la estructura intrínseca de la tarea).</li>
+<li><strong>Matriz de Gram.</strong> Formar $\mathbf{G} = \mathbf{V}\mathbf{V}^\top \in \mathbb{R}^{K \times K}$, mantenida de forma incremental con un coste de $\mathcal{O}(Kd)$ por paso.</li>
+<li><strong>Eigendecomposición.</strong> Eigendecomponer la pequeña matriz de Gram con un coste de $\mathcal{O}(K^{2.376})$ para extraer las direcciones dominantes con selección adaptativa de rango.</li>
+<li><strong>Proyección.</strong> Descomponer el gradiente actual en componentes paralela y perpendicular respecto al subespacio dominante. Atenuar la componente paralela antes del paso del optimizador.</li>
+</ol>
+<p>En cada frontera entre tareas, el buffer y la matriz de Gram se reinician. Un breve calentamiento de $W$ pasos permite que la estimación del subespacio se estabilice antes de que la proyección se active. El método no requiere datos de tareas previas ni subespacios almacenados.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Benchmarks y modelos.</strong></p>
+<ul class="lista">
+<li><strong>Setting I (cross-modal):</strong> Ocho tareas secuenciales que abarcan audio, imagen y vídeo. Modelo base: Llama-3.1-8B con CLIP (visión), BEATs (audio) y proyectores Q-Former. Se probaron tres órdenes de tareas para verificar la robustez.</li>
+<li><strong>Setting II (MLLM-DCL):</strong> Cinco tareas puramente visuales (Sensing → Medical → Driving → Science → Finance). Modelo base: LLaVA-1.5-7B.</li>
+</ul>
+<p><strong>Resultados en MLLM-DCL (Tabla 2):</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Método</th>
+<th>AvgAcc ↑</th>
+<th>AvgFgt ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LoRA-FT</td>
+<td>54.55 ± 0.16</td>
+<td>14.06 ± 0.20</td>
+</tr>
+<tr>
+<td>O-LoRA</td>
+<td>56.08 ± 0.15</td>
+<td>11.97 ± 0.18</td>
+</tr>
+<tr>
+<td>CL-<button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button></td>
+<td>55.88 ± 0.16</td>
+<td>13.31 ± 0.19</td>
+</tr>
+<tr>
+<td>SEFE</td>
+<td>59.93 ± 0.14</td>
+<td>7.43 ± 0.15</td>
+</tr>
+<tr>
+<td>KeepLoRA</td>
+<td>64.44 ± 0.12</td>
+<td>2.69 ± 0.08</td>
+</tr>
+<tr>
+<td><strong>DiGPro</strong></td>
+<td><strong>65.34 ± 0.10</strong></td>
+<td><strong>2.27 ± 0.07</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>DiGPro alcanza la mejor precisión media (65.34 %) y el menor olvido medio (2.27 %) en este benchmark, superando al siguiente mejor método (KeepLoRA) en ambas métricas. Los resultados se reportan como media ± desviación estándar sobre tres ejecuciones (seeds 42, 123, 999).</p>
+<p><strong>Lo que los autores señalan que no probaron:</strong></p>
+<ul class="lista">
+<li>Experimentos con modelos más grandes (p. ej., 70B) para verificar si la hipótesis del subespacio dominante se mantiene a medida que crece la dimensión efectiva del gradiente.</li>
+<li>Explotar la estructura matricial de bajo rango de los adaptadores LoRA (trabajando por separado en el espacio factorizado de las matrices $\mathbf{A}$/$\mathbf{B}$) podría mejorar la eficiencia en entornos de dimensionalidad muy alta.</li>
+<li>La extensión a métodos de eficiencia paramétrica distintos de LoRA y al fine-tuning completo queda como trabajo futuro.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si estás ajustando un LLM multimodal secuencialmente entre tareas y observas degradación en las tareas anteriores a pesar de usar LoRA, DiGPro ofrece una intervención ligera. Añade una sobrecarga mínima — un pequeño buffer circular, actualizaciones incrementales de la matriz de Gram y una eigendecomposición barata de una matriz $K \times K$ — sin requerir acceso a datos de tareas pasadas. El método puede resultar especialmente relevante cuando las secuencias de tareas son largas o cuando almacenar ejemplares no es viable por sensibilidad de los datos o restricciones de memoria.</p>
+<p>El enfoque podría sugerir una aplicabilidad más amplia: cualquier escenario en el que las actualizaciones secuenciales de gradientes se concentren en parámetros compartidos sensibles podría beneficiarse de detectar y suprimir las direcciones dominantes en el flujo de gradientes. Sin embargo, los autores señalan que la validación en modelos más grandes y en entornos distintos de LoRA sigue siendo una cuestión abierta.</p>
+<h3>Pruébalo</h3>
+<p>El repositorio del proyecto está disponible en: https://github.com/AMAP-ML/DiGPro</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-25-realmente-olvido-tu-llm-midiendo-la-evocacion-factua.html">¿Realmente olvidó tu LLM? Midiendo la evocación factual durante el post-entrenamiento</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-25-como-se-comportan-mal-los-modelos-actuales-en-escena.html"><span>Anterior, edición del 25 de diciembre</span><b>Cómo se comportan mal los modelos actuales en escenarios de agente</b></a>
+      <a class="siguiente" href="2026-12-25-agent-venus-empujando-la-frontera-capacidad-segurida.html"><span>Siguiente, edición del 25 de diciembre</span><b>Agent-Venus: empujando la frontera capacidad-seguridad en agentes eficientes con Mixture-of-Experts</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

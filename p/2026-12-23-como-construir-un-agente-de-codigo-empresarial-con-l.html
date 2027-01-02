@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cómo construir un agente de código empresarial con LangSmith. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 23 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-23" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="73130901bd69" data-version="1" data-id="73130901bd69" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 23 de diciembre de 2026</span><span>Pieza 23 de 50</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Cómo construir un agente de código empresarial con LangSmith</h1>
+      <p class="titulo-original" lang="en">How to Build a Company Coding Agent with LangSmith</p>
+      <p class="en-treinta">LangChain publicó una guía paso a paso para construir un <strong>company coding agent</strong> — un único agente compartido por todo el equipo que trabaja sobre repositorios compartidos, gestiona solicitudes desde Slack, se ejecuta según horarios programados y abre pull requests. El agente se construye con <strong>LangSmith Managed Agents</strong>, una plataforma que gestiona la infraestructura para que los desarrolladores se centren en el comportamiento del agente. La guía cubre la configuración del modelo, las instrucciones, las skills, el sandboxing, la integración con GitHub, la aprobación human-in-the-loop, la planificación, la memoria, el despliegue y el tracing. Una encuesta reciente de Stack Overflow mostró que el 73 % de los desarrolladores ya usan asistentes y agentes de IA a diario.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/how-to-build-a-company-coding-agent">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="73130901bd69" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="73130901bd69" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="73130901bd69" data-titulo="Cómo construir un agente de código empresarial con LangSmith" data-version="1" data-receta="en-es-f5e503b7" data-slug="2026-12-23-como-construir-un-agente-de-codigo-empresarial-con-l">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Dos cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>El artículo aborda un problema concreto: a medida que los agentes de código ganan capacidad — encontrar y escribir mejoras, enviar cambios a GitHub, abrir PRs y trabajar a través de fuentes como Slack — los equipos necesitan una forma de desplegar un <strong>único agente compartido por todo el equipo</strong>. LangChain lo denomina <em>company coding agent</em>.</p>
+<p>Desplegar un agente así plantea preguntas singulares:</p>
+<ul class="lista">
+<li>¿En nombre de quién actúa el agente?</li>
+<li>¿Qué se le permite hacer?</li>
+<li>¿Qué acciones necesitan la aprobación de una persona?</li>
+<li>¿Cómo se obtiene visibilidad sobre lo que hizo el agente?</li>
+</ul>
+<p>Las respuestas están en lo que LangChain denomina el <strong>company <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button></strong>: una infraestructura compartida que permite que cada agente viva donde las personas ya trabajan, verifique la identidad del usuario, organice la memoria, ejecute código en un sandbox y se ejecute según un horario.</p>
+<p>La guía explica cómo construir este agente desde cero con <strong>LangSmith Managed Agents</strong>, que proporciona una plataforma para construir y ejecutar agentes persistentes sin gestionar la infraestructura subyacente. Cada capacidad se corresponde con su propio archivo o directorio en el proyecto:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Directorio / Archivo</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent.py</code></td>
+<td>Definir el harness y elegir el modelo</td>
+</tr>
+<tr>
+<td><code>instructions.md</code></td>
+<td><button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">System prompt</button> que guía el comportamiento del agente</td>
+</tr>
+<tr>
+<td><code>skills/</code></td>
+<td>Playbooks específicos por tarea que se cargan cuando son relevantes</td>
+</tr>
+<tr>
+<td><code>sandbox/</code></td>
+<td>Sistema de archivos y shell aislados para ejecutar código</td>
+</tr>
+<tr>
+<td><code>middleware/</code></td>
+<td>Código que se ejecuta en puntos específicos de la ejecución</td>
+</tr>
+<tr>
+<td><code>tools/mcp.py</code></td>
+<td>Conectar con servidores <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button> remotos para obtener herramientas</td>
+</tr>
+<tr>
+<td><code>channels/</code></td>
+<td>Hacer que el agente esté disponible en servicios como Slack</td>
+</tr>
+<tr>
+<td><code>schedules/</code></td>
+<td>Ejecutar el agente según un horario recurrente</td>
+</tr>
+<tr>
+<td><code>memory.py</code></td>
+<td>Conservar conocimiento entre conversaciones</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<h3>Configuración del modelo y del harness</h3>
+<p>El agente se define en <code>agent.py</code> mediante <code>define_deep_agent</code>, que acepta cualquier modelo soportado. La guía usa <code>anthropic:claude-sonnet-5</code> como ejemplo. El harness es agnóstico del modelo, por lo que cambiar de proveedor requiere modificar un único parámetro.</p>
+<h3>Instrucciones y skills</h3>
+<p>El archivo <code>instructions.md</code> forma el system prompt permanente del agente. Define qué tipos de solicitudes gestiona el agente y cómo las aborda. Las <strong>Skills</strong> son carpetas reutilizables de instrucciones para tareas específicas. Al arrancar, el agente carga solo los nombres y descripciones de las skills, leyendo las instrucciones completas únicamente cuando una tarea las requiere — esto evita la hinchazón de contexto.</p>
+<h3>Sandboxing y gobernanza</h3>
+<p>Cada conversación obtiene su propio sandbox, de modo que dos tareas nunca se solapan. El auth proxy del sandbox mantiene las credenciales completamente fuera del sandbox. Los secretos permanecen en el workspace de LangSmith y solo se adjuntan a las solicitudes salientes dirigidas a destinos en una lista de permitidos. El sandbox se puede configurar con un <code>idle_ttl_seconds</code> de 600 y un <code>default_timeout</code> de 500 por comando.</p>
+<h3>Middleware para la aplicación de políticas</h3>
+<p>El middleware se ejecuta en cada solicitud, lo que lo convierte en un método fiable para aplicar políticas a nivel de empresa. LangChain incluye middleware predefinido:</p>
+<ul class="lista">
+<li><strong>PIIMiddleware</strong> detecta datos sensibles (p. ej., <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> de GitHub que coinciden con <code>ghp_[A-Za-z0-9]{36}</code>) y puede bloquearlos, redactarlos, enmascararlos o hashearlos.</li>
+<li><strong>ModelCallLimitMiddleware</strong> limita las llamadas al modelo por solicitud (p. ej., <code>run_limit=50</code>).</li>
+<li><strong>ToolCallLimitMiddleware</strong> limita las llamadas a herramientas (p. ej., limitando <code>github__push_files</code> a 5 ejecuciones).</li>
+</ul>
+<h3>Acceso a GitHub y alcance de identidad</h3>
+<p>El servidor MCP de GitHub proporciona herramientas como <code>create_branch</code>, <code>push_files</code>, <code>create_pull_request</code> y <code>list_pull_requests</code>. Las credenciales se almacenan en una <strong>connection</strong> en el workspace de LangSmith, fuera del agente. Las conexiones admiten dos alcances:</p>
+<ul class="lista">
+<li><strong>Alcance de agente</strong>: todos comparten una única credencial, como una cuenta de servicio.</li>
+<li><strong>Alcance de usuario</strong>: cada persona autoriza su propia cuenta de GitHub; los PRs se abren con el nombre del solicitante.</li>
+</ul>
+<p>Un company coding agent no tiene por qué elegir solo una opción. El propio coding agent de LangChain actúa como la persona que le escribió, pero usa su propia identidad de app de GitHub cuando revisa PRs en segundo plano.</p>
+<h3>Aprobación human-in-the-loop</h3>
+<p>Las acciones sensibles como <code>create_pull_request</code> pueden restringirse con el parámetro <code>interrupt_on</code>. La ejecución se pausa hasta que alguien aprueba o rechaza la acción.</p>
+<h3>Planificación y memoria</h3>
+<p>En LangChain, el 50 % de las ejecuciones de Managed Agents se activa mediante una programación. Los horarios se definen con una expresión cron (p. ej., <code>"0 8 * * *"</code> en <code>America/Los_Angeles</code>) y un prompt, con los resultados entregados en un destino especificado como un canal de Slack.</p>
+<p>La memoria se divide en dos capas:</p>
+<ul class="lista">
+<li><strong>Memoria del agente</strong>: hechos compartidos sobre el repositorio de los que se beneficia todo el equipo.</li>
+<li><strong>Memoria de usuario</strong>: las preferencias de una persona, mantenidas por separado para que nunca se filtren al trabajo de otros.</li>
+</ul>
+<h3>Tracing</h3>
+<p>Managed Agents traza cada ejecución en LangSmith automáticamente, sin código adicional. Cada traza muestra qué inició la ejecución, cada llamada al modelo y a herramientas, y cualquier error o latencia.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li>Un company coding agent requiere cuatro componentes centrales: un modelo ejecutándose dentro de un harness, instrucciones y skills que capturan cómo el equipo escribe y revisa código, un sandbox con su propia copia del codebase y acceso a GitHub para enviar el trabajo.</li>
+<li>La mayor parte del esfuerzo del equipo debería destinarse a definir lo que el agente sabe y a elegir a qué infraestructura y servicios puede acceder.</li>
+<li>El proyecto se estructura con la CLI <code>mda</code> (<code>uvx --from managed-deepagents mda init coding-agent</code>) y se despliega con <code>uv run mda deploy</code>.</li>
+<li>LangSmith Agent Server está disponible de forma gratuita con una cuenta LangSmith Plus hasta el 31 de diciembre de 2026.</li>
+<li>El agente finalizado recibe solicitudes en Slack, se ejecuta según un horario, solicita aprobación antes de abrir cualquier PR y registra cada ejecución como una traza que el equipo puede revisar.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Memoria-de-Agentes.html">Memoria de agentes</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-seis-patrones-para-construir-agentes-persistentes.html">Seis patrones para construir agentes persistentes</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-10-construir-agentes-persistentes-white-paper-de-langch.html">Construir agentes persistentes (white paper de LangChain)</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-31-dar-identidad-github-propia-a-los-agentes-de-codigo.html">Dar identidad GitHub propia a los agentes de código</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-langsmith-managed-agents-agentes-persistentes-con-cu.html">LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-26-perplexity-lanza-su-producto-especifico-para-ingenie.html">Perplexity lanza su producto específico para ingeniería</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-23-gusano-ai-hulud-se-propaga-por-repositorios-github-a.html"><span>Anterior, edición del 23 de diciembre</span><b>Gusano &#x27;AI Hulud&#x27; se propaga por repositorios GitHub apuntando a credenciales de agentes de código</b></a>
+      <a class="siguiente" href="2026-12-23-openrouter-ofrece-inferencia-cifrada-los-proveedores.html"><span>Siguiente, edición del 23 de diciembre</span><b>OpenRouter ofrece inferencia cifrada: los proveedores ya no pueden leer tus prompts</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

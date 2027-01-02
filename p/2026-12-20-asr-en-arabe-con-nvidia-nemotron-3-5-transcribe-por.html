@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ASR en árabe con NVIDIA Nemotron 3.5 Transcribe: por qué importa el idioma del prompt. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e86c773126ef" data-version="1" data-id="e86c773126ef" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="puerta" aria-hidden="true"></span><a href="../biblioteca.html?tema=open-source-y-local">Modelos abiertos</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 44 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">ASR en árabe con NVIDIA Nemotron 3.5 Transcribe: por qué importa el idioma del prompt</h1>
+      <p class="titulo-original" lang="en">Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</p>
+      <p class="en-treinta">NVIDIA publicó una evaluación que muestra que escribir la instrucción de transcripción en árabe en lugar de en inglés reduce significativamente el word error rate (WER) en habla árabe al usar Nemotron 3.5 Transcribe. En el conjunto de prueba SADA de 6,189 clips, la instrucción en árabe redujo el WER en 11.28 puntos porcentuales (de 56.55 % a 45.27 %) y recortó las salidas predominantemente en scripts no árabes de 2,317 a 422 clips. Un experimento dos por dos mostró que tanto el idioma como la redacción de la instrucción contribuyeron a la mejora, con un efecto de interacción de 4.57 puntos. A lo largo de seis conjuntos de prueba de benchmarks en árabe (46,757 clips), la instrucción en árabe redujo el WER medio en 5.12 puntos. El modelo es open-weight en Hugging Face.</p>
+      <div class="acciones">
+  <a class="boton" href="https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts">Original en huggingface.co</a>
+  <button type="button" class="boton" data-fav="e86c773126ef" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e86c773126ef" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e86c773126ef" data-titulo="ASR en árabe con NVIDIA Nemotron 3.5 Transcribe: por qué importa el idioma del prompt" data-version="1" data-receta="en-es-51b3b725" data-slug="2026-12-20-asr-en-arabe-con-nvidia-nemotron-3-5-transcribe-por">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>35 cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué sale y para quién</h2>
+        <div>
+<p>NVIDIA publicó una evaluación técnica sobre cómo el idioma del prompt afecta al reconocimiento automático del habla (ASR) en árabe con Nemotron 3.5 Transcribe, un modelo de habla que sigue instrucciones. El modelo combina un codificador de voz que convierte el audio en <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> y un modelo de lenguaje que genera una transcripción a partir de esos embeddings y la instrucción de texto del usuario.</p>
+<p>La evaluación está dirigida a desarrolladores e investigadores que trabajan en transcripción de árabe. Cubre seis conjuntos de prueba de benchmarks procedentes de SADA, Common Voice 18.0, MASC limpio y ruidoso, MGB-2 y Casablanca, con un total de 46,757 clips y aproximadamente 60 horas de audio. El modelo está disponible como modelo open-weight en Hugging Face.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Qué cambia frente a lo anterior</h2>
+        <div>
+<p>La fuente no describe una versión anterior del modelo ni una estrategia de prompt previa. En cambio, compara dos condiciones de prompt —instrucción en inglés frente a instrucción en árabe— sobre el mismo modelo, pesos, ajustes de decodificación y scorer.</p>
+<p><strong>Comparación emparejada en SADA (6,189 clips):</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Prompt</th>
+<th>WER</th>
+<th>CER</th>
+<th>Salidas predominantemente no árabes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inglés</td>
+<td>56.55 %</td>
+<td>38.00 %</td>
+<td>2,317 de 6,189</td>
+</tr>
+<tr>
+<td>Árabe</td>
+<td>45.27 %</td>
+<td>24.85 %</td>
+<td>422 de 6,189</td>
+</tr>
+</tbody>
+</table></div>
+<p>La mejora del WER fue de 11.28 puntos porcentuales. Los clips que pasaron de script no árabe a script árabe representaron la mayor parte de la ganancia (9.24 puntos en 1,900 clips). La precisión también mejoró en los 3,835 clips que produjeron salida en script árabe bajo ambos prompts, contribuyendo con 1.82 puntos.</p>
+<p><strong>Experimento dos por dos (idioma frente a redacción):</strong></p>
+<p>Una prueba de traducción cruzada separó el efecto del idioma de la instrucción del de la redacción. Con el contenido original en inglés, cambiar al árabe redujo el WER en 10.47 puntos. Con el contenido original en árabe, cambiar de inglés a árabe redujo el WER en 5.90 puntos. La diferencia de 4.57 puntos entre estos efectos (intervalo de remuestreo de la fuente al 95 %: de 3.38 a 5.62 puntos) constituye una interacción: el efecto del idioma del prompt dependía de la redacción.</p>
+<p>Simply naming Arabic inside an English prompt did not recover the gain. «Transcribe this Arabic audio» redujo el WER en solo 2.31 puntos. Reemplazar «Language: as spoken» por «Language: Arabic» no mejoró el WER.</p>
+<p><strong>Comparación de seis conjuntos:</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Conjunto de prueba</th>
+<th>Clips</th>
+<th>WER / CER anterior en inglés</th>
+<th>WER / CER en árabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SADA</td>
+<td>6,189</td>
+<td>56.41 % / 37.85 %</td>
+<td>45.27 % / 24.85 %</td>
+</tr>
+<tr>
+<td>Common Voice 18</td>
+<td>10,471</td>
+<td>12.39 % / 4.58 %</td>
+<td>11.75 % / 4.05 %</td>
+</tr>
+<tr>
+<td>MASC limpio</td>
+<td>8,612</td>
+<td>23.55 % / 8.93 %</td>
+<td>19.47 % / 5.15 %</td>
+</tr>
+<tr>
+<td>MASC ruidoso</td>
+<td>9,394</td>
+<td>37.26 % / 16.07 %</td>
+<td>32.14 % / 11.17 %</td>
+</tr>
+<tr>
+<td>MGB-2</td>
+<td>5,365</td>
+<td>14.50 % / 6.25 %</td>
+<td>13.38 % / 5.43 %</td>
+</tr>
+<tr>
+<td>Casablanca</td>
+<td>6,726</td>
+<td>71.92 % / 40.85 %</td>
+<td>63.32 % / 29.27 %</td>
+</tr>
+<tr>
+<td>Media no ponderada de seis conjuntos</td>
+<td>46,757</td>
+<td>36.01 % / 19.09 %</td>
+<td>30.89 % / 13.32 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ambas métricas disminuyeron en todos los conjuntos. El WER medio cayó 5.12 puntos y el CER 5.77 puntos. Las ejecuciones en inglés y en árabe utilizaron hardware diferente, por lo que esto constituye evidencia más amplia de un patrón y no un segundo experimento completamente emparejado.</p>
+<p><strong>Observaciones arquitectónicas:</strong></p>
+<p>En ocho clips inspeccionados, la salida del codificador de audio y los embeddings que entraban al modelo de lenguaje fueron idénticos a nivel de bits bajo ambos prompts. La divergencia apareció dentro de los estados ocultos del modelo de lenguaje. Una sonda separada mostró que la diferencia de script a menudo era visible en el primer <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> generado que contenía script. Con el prompt en inglés, ese token fue clasificado como tamil en 590 clips de SADA; con el prompt en árabe, el tamil apareció en solo 178.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Límites, precio y disponibilidad</h2>
+        <div>
+<ul class="lista">
+<li>La comparación emparejada utilizó solo el conjunto de prueba SADA, que está sesgado hacia habla najdí, khaliyi y hijazi.</li>
+<li>Casablanca tuvo el WER más alto de los seis conjuntos de prueba con la instrucción en árabe, con un 63.32 %.</li>
+<li>Las instrucciones probadas son una pequeña muestra de lo que los desarrolladores podrían escribir.</li>
+<li>La comparación de seis conjuntos utilizó ejecuciones de inferencia y hardware diferentes para inglés y árabe.</li>
+<li>La ganancia obtenida con instrucciones en árabe fue inesperada porque el entrenamiento utilizó prompts de instrucción en inglés, aparte de palabras clave de context-biasing.</li>
+<li>Una restricción de decodificación que bloqueaba tokens no árabes aumentó el WER de 56.55 % a 75.85 %, resultando contraproducente.</li>
+<li>Mover la instrucción en árabe al mensaje de sistema redujo las salidas en script tamil pero elevó el WER de 45.27 % a 47.93 %.</li>
+<li>El modelo es open-weight en Hugging Face. No se indica ningún precio en la fuente.</li>
+<li>El Open Universal Arabic ASR Leaderboard ha listado Nemotron 3.5 Transcribe desde el 25 de noviembre de 2026. A fecha de 9 de diciembre de 2026, su entrada pública reporta un WER medio del 37.55 % y un CER medio del 20.80 %. El WER del 30.89 % y el CER del 13.32 % de esta publicación proceden de una evaluación separada con instrucción en árabe.</li>
+<li>Modelos construidos específicamente para árabe reportan medias más bajas en ese leaderboard.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Cómo probarlo</h2>
+        <div>
+<p>La fuente indica los siguientes pasos:</p>
+<ol class="lista">
+<li>Descarga los pesos desde la ficha del modelo NVIDIA Nemotron 3.5 Transcribe en Hugging Face.</li>
+<li>Usa la instrucción en árabe en el mensaje del usuario, antes del audio. La instrucción probada fue: «فرّغ هذا التسجيل الصوتي كما نُطق حرفياً، باللهجة العربية المنطوقة (فصحى أو عامية)، بالحروف العربية. لا تترجم ولا تصحح الكلام. أخرج النص فقط.»</li>
+<li>Evalúa tus instrucciones en inglés y en árabe sobre una muestra representativa de tu propio audio con un scorer fijo, como el <code>eval.py</code> del leaderboard, antes de elegir una.</li>
+<li>Para adaptación específica a dialectos, consulta los flujos de trabajo de <button type="button" class="glosario-termino" data-termino="fine-tuning" aria-expanded="false">fine-tuning</button> de NeMo enlazados en la fuente (guía paso a paso de dialectos del árabe saudí y una guía general para otros idiomas, dominios o acentos).</li>
+</ol>
+<p>Enlace oficial: https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+          <li><a href="../g/Tecnicas-de-Prompting.html">Técnicas de prompting</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-11-gemini-transcribe-1-nuevo-modelo-de-transcripcion-de.html">Gemini Transcribe 1: nuevo modelo de transcripción de Google</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-prompts-directos-superan-a-los-corteses-tras-reinten.html">Prompts directos superan a los corteses tras reintentos en generación de código multilingüe</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-como-openai-construyo-la-interfaz-inteligente-de-cha.html"><span>Anterior, edición del 20 de diciembre</span><b>Cómo OpenAI construyó la Interfaz Inteligente de ChatGPT</b></a>
+      <a class="siguiente" href="2026-12-20-crisp-validity-criteria-for-intervention-based-chain.html"><span>Siguiente, edición del 20 de diciembre</span><b>CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

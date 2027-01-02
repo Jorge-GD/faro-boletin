@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¿Fusionado pero mantenido? Refactorización y calidad de código en pull requests escritos por agentes. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 29 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-29" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="b97ea11bee12" data-version="1" data-id="b97ea11bee12" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 29 de diciembre de 2026</span><span>Pieza 21 de 27</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">¿Fusionado pero mantenido? Refactorización y calidad de código en pull requests escritos por agentes</h1>
+      <p class="titulo-original" lang="en">Merged, but Maintained? Refactoring and Code Quality in Agent-Authored Pull Requests</p>
+      <p class="en-treinta">Un estudio a gran escala de aproximadamente 5 millones de pull requests de GitHub — de diez agentes autónomos de programación y desarrolladores humanos en C++, Java, JavaScript y Python — concluye que los agentes refactorizan menos a menudo y con menor diversidad que los humanos, pero sus refactorizaciones tienden a afectar regiones de código más grandes. Los PRs creados por agentes y fusionados muestran una mayor prevalencia de code smells, sin embargo las variaciones medianas en la mayoría de las métricas estáticas de mantenibilidad son mínimas. Tras la fusión, las refactorizaciones introducidas por agentes se retienen a tasas comparables a las humanas, pero los archivos tocados por agentes reciben más commits de seguimiento. Los autores sugieren que el alcance de la refactorización, los cambios en code smells y la actividad de seguimiento — no un deterioro generalizado de la calidad — son las principales señales para revisar las contribuciones de agentes.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.42292v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="b97ea11bee12" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="b97ea11bee12" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="b97ea11bee12" data-titulo="¿Fusionado pero mantenido? Refactorización y calidad de código en pull requests escritos por agentes" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-29-fusionado-pero-mantenido-refactorizacion-y-calidad-d">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Doce cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los agentes autónomos de programación (ACAs) ahora abren pull requests en repositorios de código abierto a gran escala. Entre mayo de 2025 y mayo de 2026, los ACAs populares asistieron en la apertura de aproximadamente 6 millones de PRs de GitHub. Las tendencias recientes de adopción sugieren que cerca del 80 % de los nuevos desarrolladores en GitHub en 2025 usan Copilot dentro de su primera semana. Los mantenedores que revisan estas contribuciones se enfrentan a una pregunta práctica: ¿en qué se diferencia el código creado por agentes del código creado por humanos en términos de comportamiento de refactorización y mantenibilidad?</p>
+<p>La investigación previa se ha centrado en un conjunto reducido de agentes, lenguajes de programación o repositorios con muchas estrellas, a menudo procedentes del mismo dataset. Sigue sin aclararse cómo las contribuciones de agentes transforman el código en diferentes contextos de repositorio, ni si los cambios observados persisten tras la fusión. La evidencia existente en PRs de Java muestra que el 26,1 % de los commits de agentes implica explícitamente refactorización, mientras que el 53,9 % de sus refactorizaciones carece de intención declarada. Se ha demostrado que el código creado por agentes presenta mayor churn y tasas de supervivencia más bajas que el código creado por humanos, pero esos análisis cubren únicamente ventanas de observación cortas y no evalúan implicaciones más amplias de mantenibilidad.</p>
+<p>Este estudio aborda esas lagunas construyendo el mayor dataset de PRs creados por agentes y por humanos con metadatos asociados, que cubre 10 ACAs y contribuidores humanos en cuatro lenguajes de programación, y rastreando la evolución posterior a la fusión durante dos meses.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>Los autores extraen PRs con metadatos correspondientes de repositorio, commit, usuario y archivo durante un período de ocho meses (mayo–diciembre de 2025), utilizando el endpoint de búsqueda GraphQL de GitHub y la REST API. Dirigen la atención hacia diez ACAs: Claude Code, CodeGen, Codex, Copilot, Cosine, Cursor, Devin, Jules, Junie y OpenHands. Los PRs creados por agentes se identifican mediante señales explícitas de autoría que incluyen identidades del autor del PR, patrones de nombres de ramas head y marcadores de atribución en el cuerpo del PR. Los PRs creados por humanos excluyen contribuciones de bots y agénticas.</p>
+<p>Del dataset completo de aproximadamente 5 millones de PRs, los autores aplican un muestreo estratificado por lenguaje de programación, fecha de creación y popularidad del repositorio para producir una muestra de 321 986 PRs fusionados de humanos y seis agentes de alta actividad (Codex, Copilot, Claude, Cursor, Jules y Devin). Para cada PR, se clona el repositorio, se extraen los archivos del lenguaje dominante y se construyen instantáneas previas, posteriores y longitudinales. Herramientas específicas por lenguaje calculan detectores de refactorización, herramientas de code smells (siguiendo la taxonomía de Mäntylä), métricas estáticas de mantenibilidad y dos meses de evolución de archivos posterior a la fusión.</p>
+<p>El análisis aborda cuatro preguntas de investigación: cómo difieren los PRs creados por agentes y por humanos en frecuencia, tipo y alcance de refactorización; qué diferencias existen en los resultados de mantenibilidad; cómo se relacionan las características del repositorio con estos efectos; y cómo evolucionan las contribuciones creadas por agentes tras la fusión.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Frecuencia de refactorización.</strong> De los 321 986 PRs, el análisis de refactorización tuvo éxito en 321 327 (99,8 %). Aproximadamente el 26,5 % de los PRs contiene al menos una operación de refactorización. La refactorización es más frecuente en PRs creados por humanos (28,9 %) que en los creados por agentes (25,9 %), con tasas de agentes que oscilan desde el 23,8 % para Cursor hasta el 29,7 % para Jules.</p>
+<p><strong>Tipo y alcance de refactorización.</strong> Los PRs humanos están dominados por cambios de alto nivel (60,4 %), mientras que los patrones de los ACA varían más entre agentes, oscilando desde el 35,8 % para Devin hasta el 65,2 % para Copilot. Los PRs humanos tienen mayor densidad de refactorización y mayor diversidad que los ACA. En contraste, los cambios de los ACA tienden a afectar regiones de código más grandes, particularmente para Devin, Claude, Cursor y Jules. La mayoría de las diferencias son estadísticamente significativas dado el gran tamaño de la muestra, con tamaños de efecto que oscilan mayoritariamente de pequeño a mediano.</p>
+<p><strong>Code smells y mantenibilidad.</strong> Los PRs creados por agentes y fusionados muestran una mayor prevalencia de code smells. Sin embargo, las variaciones medianas en la mayoría de las métricas estáticas de mantenibilidad son mínimas, y la mayoría de los efectos ACA–humano son desde despreciables hasta pequeños, lo que indica poco impacto para el PR fusionado promedio. Los autores señalan que el Maintainability Index no refleja code smells, duplicación ni densidad de documentación, y por tanto no debería usarse de forma aislada para juzgar la calidad del código de los ACA.</p>
+<p><strong>Contexto del repositorio.</strong> El lenguaje y la popularidad del repositorio muestran diferencias más claras que el dominio por sí solo. Las diferencias de refactorización son más pronunciadas en Python, Java y en repositorios de baja y media popularidad.</p>
+<p><strong>Evolución posterior a la fusión.</strong> Las refactorizaciones introducidas por agentes generalmente se retienen a tasas comparables a las refactorizaciones creadas por humanos. Sin embargo, los archivos tocados por agentes reciben más commits de seguimiento y muestran mayor volatilidad temprana en algunos indicadores. Los autores sugieren que esto puede reflejar integración o evolución más bien que menor calidad, consistente con el alto churn temprano reportado en trabajos previos.</p>
+<p><strong>Amenazas a la validez.</strong> La atribución de ACA es difícil de observar plenamente, ya que los agentes pueden contribuir mediante flujos de trabajo no rastreables, mientras que los desarrolladores también pueden omitir la divulgación de asistencia de IA. El diseño observacional captura asociaciones más que efectos causales, dado que otros factores como el tipo de tarea pueden confundir la comparación. Muchos sistemas ACA probablemente evolucionaron durante el período de recolección de datos, y sus versiones exactas de modelo o producto a menudo no son observables desde los metadatos de GitHub. Los autores restringen deliberadamente el análisis a PRs fusionados, de modo que los hallazgos caracterizan contribuciones aceptadas más que toda la producción del agente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Para los mantenedores, el estudio sugiere que el recuento de refactorizaciones por sí solo puede infravalorar la magnitud de los cambios del agente, dado que los agentes típicamente refactorizan menos a menudo pero sobre regiones más grandes, particularmente en proyectos de baja y media popularidad. Las revisiones podrían por tanto priorizar el alcance de la refactorización, junto con los cambios en code smells, y contemplar más commits de seguimiento en archivos tocados por agentes.</p>
+<p>Para los desarrolladores de agentes, las regiones más grandes afectadas por sus refactorizaciones motivan resaltar su alcance y ejecutar verificaciones estáticas de calidad antes de abrir un PR.</p>
+<p>Para los investigadores, los PRs de agentes fusionados siguen diferenciándose en calidad de código y actividad posterior a la fusión, lo cual una única puntuación como el Maintainability Index oscurece. Los autores sugieren que las evaluaciones de agentes deberían rastrear múltiples señales de calidad más allá de la fusión, y que futuros estudios podrían extender la ventana posterior a la fusión, examinar dinámicas de revisión y analizar tipos de tarea para separar efectos de delegación de los de autoría.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+          <li><a href="../herramientas/copilot.html">GitHub Copilot</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-11-como-refactorizan-los-agentes-de-ia-y-como-lo-percib.html">Cómo refactorizan los agentes de IA y cómo lo perciben los desarrolladores</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-29-quien-verifica-al-agente-el-trabajo-del-agente-regis.html">¿Quién verifica al agente? El trabajo del agente registrado como humano infla los efectos medidos de la adopción de agentes de código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-29-vime-v0-4-0-entrenamiento-rl-de-alto-rendimiento-y-f.html"><span>Anterior, edición del 29 de diciembre</span><b>vime v0.4.0: entrenamiento RL de alto rendimiento y fiable entre plataformas de hardware</b></a>
+      <a class="siguiente" href="2026-12-29-2026-el-ano-en-que-la-ia-cambio-la-seguridad-para-si.html"><span>Siguiente, edición del 29 de diciembre</span><b>2026, el año en que la IA cambió la seguridad para siempre</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

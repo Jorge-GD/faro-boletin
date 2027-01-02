@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Más allá de prefill-decode: disagregación TEPD para servir LLMs multimodales a escala. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 25 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-25" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="004b0485ead9" data-version="1" data-id="004b0485ead9" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="clepsidra" aria-hidden="true"></span><a href="../biblioteca.html?tema=eficiencia-y-costes">Coste y velocidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 25 de diciembre de 2026</span><span>Pieza 1 de 35</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Más allá de prefill-decode: disagregación TEPD para servir LLMs multimodales a escala</h1>
+      <p class="titulo-original" lang="en">Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation</p>
+      <p class="en-treinta">Cloudflare extendió su arquitectura de disagregación prefill-decode (PD) para separar también la tokenización y la codificación visual en servicios escalables de forma independiente, denominando al resultado disagregación tokenize-encode-prefill-decode (TEPD). En producción sobre DeepSeek-V4.1-Flash-1214, el <button type="button" class="glosario-termino" data-termino="ttft" aria-expanded="false">TTFT</button> p95 cayó un 51,9 % (de 10,31 s a 4,96 s) mientras servía un 24,2 % más de prompt <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> por segundo. El tokenizer se ejecuta en CPUs; solo cuatro réplicas de codificador con una sola GPU soportan todo el despliegue en producción. El enrutado consciente de la <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV cache</button> elevó las tasas de acierto de caché en GPU del 58,2 % al 87,3 % en el benchmark QuALITY.</p>
+      <div class="acciones">
+  <a class="boton" href="https://blog.cloudflare.com/tepd-disaggregation/">Original en blog.cloudflare.com</a>
+  <button type="button" class="boton" data-fav="004b0485ead9" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="004b0485ead9" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="004b0485ead9" data-titulo="Más allá de prefill-decode: disagregación TEPD para servir LLMs multimodales a escala" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-25-mas-alla-de-prefill-decode-disagregacion-tepd-para-s">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>30 cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Cuando se sirven LLMs multimodales a escala, el pipeline de inferencia involucra más que solo prefill y decode. Antes de que prefill pueda comenzar, la entrada debe convertirse en tokens —típicamente en la CPU—, lo que puede inflar significativamente el tiempo hasta el primer token (TTFT), especialmente cuando grandes solicitudes compiten por recursos de tokenización.</p>
+<p>Ejecutar la tokenización, la codificación visual y el prefill en el mismo pod crea varios problemas concretos:</p>
+<ul class="lista">
+<li><strong>Encolamiento de solicitudes.</strong> La tokenización es intensiva en CPU. Con un único worker de tokenización (el valor por defecto en la mayoría de motores de inferencia OSS como vLLM), una solicitud grande puede retrasar cada solicitud posterior. Las GPUs permanecen inactivas esperando a que la CPU prepare el trabajo.</li>
+<li><strong>Contención de memoria GPU.</strong> El codificador visual requiere memoria GPU para pesos, cálculos intermedios y <button type="button" class="glosario-termino" data-termino="embeddings" aria-expanded="false">embeddings</button> en caché. Esta asignación estática reduce la memoria disponible para la KV cache. Las solicitudes multimodales grandes llegan de forma esporádica, dejando la memoria dedicada al codificador mayormente inactiva en promedio.</li>
+<li><strong>Aislamiento de fallos.</strong> Un fallo fatal durante el procesamiento de imágenes puede sacar de servicio un pod de prefill completo, interrumpiendo solicitudes no relacionadas. Reiniciar pods de prefill puede tardar varios minutos en recargar los pesos del modelo e inicializar el motor de inferencia.</li>
+<li><strong>Rigidez de escalado.</strong> Una carga de trabajo de prompts de texto largo puede necesitar capacidad sustancial de tokenización sin usar el codificador visual en absoluto. Cuando todas las etapas se ejecutan juntas, escalar cualquiera de ellas implica escalar todas, incluyendo GPUs costosas.</li>
+</ul>
+<p>Además, las cachés del procesador de imágenes y del codificador visual eran locales a pods individuales. Una solicitud enrutada a un pod diferente podía incurrir en costes redundantes de preprocesamiento y codificación, incluso cuando el historial de la conversación estaba disponible en la KV cache distribuida.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La arquitectura TEPD de Cloudflare separa cuatro etapas en servicios escalables de forma independiente, orquestados por un balanceador de carga personalizado escrito en Rust.</p>
+<h3>Servicio de Tokenizador</h3>
+<p>El servicio de tokenizador ejecuta el entrypoint <code>launch render</code> de vLLM, que realiza el chat templating y la tokenización sin cargar pesos del modelo ni iniciar un motor de inferencia. Devuelve la secuencia completa de IDs de tokens junto con las posiciones y longitudes de los placeholders de imagen.</p>
+<p>Para DeepSeek-V4.1-Flash-1214, el modelo determina el tamaño de su rejilla de características visuales basándose en las dimensiones de la imagen y no en su contenido. Cloudflare reproduce este algoritmo de dimensionamiento en el balanceador de carga, calculando las dimensiones de la rejilla directamente desde la cabecera de la imagen sin decodificar píxeles. Por ejemplo, una imagen de 1024 × 768 produce una rejilla de 19 × 25 características visuales, ocupando 496 posiciones de tokens. Esto permite al balanceador de carga tokenizar la solicitud completa y determinar el estado de acierto de la KV cache antes de invocar el codificador.</p>
+<h3>Enrutado Consciente de la KV Cache</h3>
+<p>Con la secuencia completa de tokens, el balanceador de carga estima cuánto del prompt puede reutilizar cada GPU de prefill. Reproduce el algoritmo de page-hashing de vLLM, combinando los IDs de tokens de cada página, los identificadores de imagen y el hash de la página anterior.</p>
+<p>Los prefijos en caché se buscan en tres niveles:</p>
+<ul class="lista">
+<li><strong>L1, L2:</strong> memoria GPU y DRAM del host en pods de prefill individuales.</li>
+<li><strong>L3:</strong> Mooncake, la KV cache distribuida.</li>
+</ul>
+<p>Un servicio en Rust llamado <strong>KV Lookup</strong> mantiene un índice de páginas en caché de consistencia eventual suscribiéndose a eventos ZeroMQ publicados por vLLM y Mooncake. Durante el despliegue, cada réplica de KV Lookup rastreó aproximadamente 745 millones de claves de caché de Mooncake en unos 10 GiB de RAM usando hashes compactos de 64 bits, con una latencia de búsqueda p95 de 5 ms.</p>
+<p>La estimación del tiempo de prefill tiene en cuenta los tokens en caché a cargar desde Mooncake, los tokens sin caché, el coste cuadrático de la atención, la sobrecarga del paso del scheduler y las solicitudes ya encoladas.</p>
+<h3>Servicio de Codificador</h3>
+<p>El codificador ejecuta vLLM en modo <code>--mm-encoder-only</code> sobre GPUs dedicadas. El transformer visual de DeepSeek es autónomo, lo que permite servirlo de forma independiente sin cargar el modelo de lenguaje.</p>
+<p>Optimizaciones clave:</p>
+<ul class="lista">
+<li>Las imágenes cubiertas completamente por un prefijo de KV cache reutilizable omiten la recodificación por completo.</li>
+<li>El codificador transfiere los embeddings visuales directamente a la memoria GPU del pod de prefill seleccionado usando el Encoder Cache (EC) Connector de vLLM y el transporte RDMA de Mooncake, saltándose el balanceador de carga.</li>
+<li>El balanceador de carga reenvía una solicitud de solo metadatos a los pods de prefill y decode en paralelo, permitiendo que prefill comience a cargar páginas KV en caché sin esperar a que cada imagen termine de codificarse.</li>
+</ul>
+<p>Cada GPU de prefill reserva un buffer de 4 GiB para embeddings visuales. Cloudflare envió una corrección upstream al EC Connector de Mooncake en vLLM para liberar los embeddings cuando una solicitud termina, previniendo fugas de buffer.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Benchmarks del Tokenizador</h3>
+<p>Cada réplica de CPU ejecutaba un worker de renderizado de vLLM con tres vCPUs, usando fastokens 0.3.5 (un tokenizador BPE con backend en Rust). Curaron prompts de 64K tokens a partir de 16 libros de dominio público.</p>
+<ul class="lista">
+<li>El throughput escaló de forma casi lineal: de 5,25 millones de tokens de entrada por segundo con una réplica a 29,13 millones con seis.</li>
+<li>Con prompts de 64K, dos renderers igualaron la tokenización local a 104 solicitudes por segundo. La espera p95 de un worker de renderizado fue inferior a 1 ms.</li>
+<li>Para prompts de un millón de tokens a 4,5 solicitudes por segundo, el TTFT p50 subió de 1,01 segundos con tokenización local a 1,43 segundos con dos renderers. Un único renderer gastó un promedio de 10 ms tokenizando un prompt de un millón de tokens y 73 ms convirtiendo IDs de tokens a JSON.</li>
+</ul>
+<h3>Benchmarks de Desagregación del Codificador</h3>
+<p>Desplegaron una configuración base PD junto con TEPD, ambas usando un único prefill 4×H200 y un único pod de decode 8×H200. TEPD usó cuatro réplicas de codificador 1×H200 y cuatro réplicas de tokenizador solo-CPU. Reprodujeron 512 preguntas de MP-DocVQA, cada una con cuatro a seis páginas de documento, a niveles de concurrencia de 4, 16 y 32.</p>
+<ul class="lista">
+<li>A 4 solicitudes concurrentes, TEPD entregó 2,3× el throughput de solicitudes de PD. A 32, eso creció a 4,2× (o 3,1× por GPU activa).</li>
+<li>El TTFT p90 cayó un 84 %, de 3,16 segundos a 0,49 segundos.</li>
+<li>Ambas configuraciones reutilizaron el 99,36 % de los prompt tokens. A 32 solicitudes concurrentes, TEPD codificó 278 imágenes en lugar de 1.485 —una reducción del 81 %.</li>
+</ul>
+<h3>Enrutado Consciente de la KV Cache (Benchmark QuALITY)</h3>
+<p>Ejecutaron el conjunto completo de validación de QuALITY (2.086 preguntas en 115 artículos) cinco veces a 48 solicitudes concurrentes.</p>
+<ul class="lista">
+<li>La tasa de acierto de caché en GPU subió del 58,2 % al 87,3 %.</li>
+<li>Las obtenciones desde Mooncake (L3) cayeron del 33,2 % al 5,0 % de los prompt tokens.</li>
+<li>El tiempo de cola del motor cayó un 84 %.</li>
+</ul>
+<h3>Resultados en Producción (DeepSeek-V4.1-Flash-1214)</h3>
+<p>Tras migrar el tráfico de producción a TEPD:</p>
+<ul class="lista">
+<li>El TTFT p50 cayó por debajo de un segundo.</li>
+<li>El TTFT p95 cayó un 51,9 %, de 10,31 segundos a 4,96 segundos.</li>
+<li>El throughput aumentó un 24,2 % en prompt tokens por segundo.</li>
+<li>El tiempo de espera en cola de prefill p99 se redujo a la mitad, de 4,43 a 2,20 segundos.</li>
+<li>Los aciertos de caché L1 subieron del 34 % al 51 %. Para tokens ausentes en L1, la reutilización de Mooncake subió del 76 % al 86 %.</li>
+<li>El 92,36 % de las codificaciones redundantes fueron omitidas para solicitudes multimodales con prefijos en caché.</li>
+</ul>
+<h3>Letra Pequeña</h3>
+<ul class="lista">
+<li>La arquitectura fue inicialmente implementada y evaluada en DeepSeek-V4.1-Flash-1214. Los autores indican que la aplicarán a todos los modelos de su servicio, pero no reportan resultados para otros modelos.</li>
+<li>La vista de la caché de KV Lookup es de consistencia eventual. Pueden ocurrir predicciones incorrectas de acierto de caché si un prefijo en caché es expulsado después de la decisión de omitir la codificación. El pod de prefill detecta los embeddings ausentes y falla rápidamente, permitiendo un reintento.</li>
+<li>El parche de scheduling del conector Mooncake (comenzar las lecturas tan pronto como se asignan las páginas de destino) fue desarrollado después de las pruebas iniciales de staging. El retraso mediano de scheduling de 486 ms para lecturas de Mooncake refleja la versión sin parche.</li>
+<li>Los autores señalan que están trabajando en parches upstream para vLLM y colaborando con el equipo de SGLang para habilitar la disagregación TEPD en ese motor, pero no reportan resultados de esos esfuerzos.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si sirves LLMs multimodales a escala, la disagregación TEPD sugiere que separar la tokenización y la codificación visual del prefill puede reducir significativamente la latencia de cola y aumentar el throughput. La clave arquitectónica es que cada etapa del pipeline tiene perfiles de recursos diferentes —tokenización ligada a CPU, codificación ligada a GPU y prefill ligado a GPU— y acoplarlas te obliga a escalar el recurso más costoso para igualar la etapa menos exigente.</p>
+<p>El enfoque puede ser particularmente valioso cuando:</p>
+<ul class="lista">
+<li>Tu carga de trabajo mezcla prompts de texto largo con solicitudes intensivas en imágenes, creando demandas de recursos desiguales.</li>
+<li>Sirves conversaciones multi-turno con imágenes, donde la codificación redundante de imágenes sin cambios infla la latencia.</li>
+<li>Necesitas enrutado preciso consciente de la KV cache sin depender de cabeceras de afinidad de sesión proporcionadas por el cliente.</li>
+</ul>
+<p>El servicio de tokenizador es ligero (solo-CPU, usando el renderer propio de vLLM), y el codificador puede ejecutarse con tan solo cuatro réplicas de una sola GPU para tráfico de producción. El servicio KV Lookup escala eficientemente, rastreando cientos de millones de claves de caché en una RAM modesta.</p>
+<p>Cloudflare declara que extenderá esta arquitectura al resto de su catálogo de modelos y está trabajando en contribuciones upstream tanto a vLLM como a SGLang.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-31-vllm-router-anade-planificacion-consciente-de-agente.html">vLLM-Router añade planificación consciente de agentes para sesiones multi-turno</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-25-ingenieria-de-inferencia-para-modelos-de-decision.html">Ingeniería de inferencia para modelos de decisión</a> <span class="rotulo">La contradice otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-cokv-aceleracion-de-serving-multi-agente-mediante-pr.html">CoKV: aceleración de serving multi-agente mediante propiedad de páginas KV</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-12-infire-lecciones-de-construir-un-motor-de-inferencia.html">Infire: lecciones de construir un motor de inferencia en Rust, ahora de código abierto</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+          <li><a href="2026-12-16-escalado-de-kimi-k3-1-pro-en-amd-mi355x-con-inferenc.html">Escalado de Kimi K3.1 Pro en AMD MI355X con inferencia disagregada multi-nodo en vLLM</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-23-maquinas-que-construi-mientras-dormia-flujos-de-trab.html"><span>Anterior, edición del 23 de diciembre</span><b>Máquinas que construí mientras dormía: flujos de trabajo con IA mientras el usuario descansa</b></a>
+      <a class="siguiente" href="2026-12-25-todo-lo-que-necesitas-para-llevar-un-agente-a-produc.html"><span>Siguiente, edición del 25 de diciembre</span><b>Todo lo que necesitas para llevar un agente a producción según LangChain</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

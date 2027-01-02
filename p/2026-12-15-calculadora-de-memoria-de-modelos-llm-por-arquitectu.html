@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calculadora de memoria de modelos LLM por arquitectura (Sebastian Raschka). Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 15 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-15" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="bb18d9852ed1" data-version="1" data-id="bb18d9852ed1" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="clepsidra" aria-hidden="true"></span><a href="../biblioteca.html?tema=eficiencia-y-costes">Coste y velocidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 15 de diciembre de 2026</span><span>Pieza 28 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Calculadora de memoria de modelos LLM por arquitectura (Sebastian Raschka)</h1>
+      <p class="titulo-original" lang="en">LLM Memory Calculator</p>
+      <p class="en-treinta">Una calculadora de memoria para LLM estima la memoria GPU necesaria para ejecutar un modelo de lenguaje grande calculando dos componentes: los pesos del modelo y la <button type="button" class="glosario-termino" data-termino="kv-cache" aria-expanded="false">KV-cache</button>. La memoria de pesos equivale al número de parámetros multiplicado por los bits de peso divididos entre 8. La memoria de KV-cache equivale a los elementos cacheados por <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> multiplicados por la longitud de contexto, el tamaño de batch y los bits de cache divididos entre 8. Por ejemplo, Qwen3 8B en BF16 requiere 16 GB para los pesos y 4.5 GiB para la KV-cache con 32K tokens. La herramienta también clasifica los modelos que caben dentro de un presupuesto de memoria GPU dado.</p>
+      <div class="acciones">
+  <a class="boton" href="https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/">Original en sebastianraschka.com</a>
+  <button type="button" class="boton" data-fav="bb18d9852ed1" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="bb18d9852ed1" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="bb18d9852ed1" data-titulo="Calculadora de memoria de modelos LLM por arquitectura (Sebastian Raschka)" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-15-calculadora-de-memoria-de-modelos-llm-por-arquitectu">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Quince cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Desplegar un modelo de lenguaje grande en una GPU requiere saber exactamente cuánta memoria consumirá el modelo. Una estimación ingenua de «8 mil millones de parámetros × 2 bytes = 16 GB» se salta detalles críticos. La diferencia entre GB (10⁹ bytes) y GiB (2³⁰ bytes) ya reduce 16 GB a 14.90 GiB. Más allá de los pesos, la KV-cache puede igualar o incluso superar la memoria de pesos en niveles de <button type="button" class="glosario-termino" data-termino="quantized" aria-expanded="false">cuantización</button> más bajos. Los profesionales necesitan una forma fiable de estimar la memoria total de inferencia antes de comprometerse con una compra de GPU o con una elección de modelo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>La calculadora emplea dos fórmulas para estimar la memoria total:</p>
+<p><strong>Bytes de pesos</strong> = número de parámetros × bits de peso ÷ 8</p>
+<p><strong>Bytes de KV-cache</strong> = elementos cacheados por token × tokens de contexto × tamaño de batch × bits de cache ÷ 8</p>
+<p>Ambas fórmulas convierten bits en bytes dividiendo entre 8. Para pesos BF16, cada parámetro usa 16 ÷ 8 = 2 bytes.</p>
+<p>El cálculo de la KV-cache depende de la arquitectura del modelo. Para Qwen3 8B con grouped-query attention (GQA), 32 query heads comparten keys y values en grupos de 4, lo que produce 8 KV heads. Cada token almacena 8 × 128 = 1,024 entradas en cache_k y la misma cantidad en cache_v. A lo largo de 36 bloques transformer, esto totaliza 36 × 2 × 1,024 = 73,728 elementos cacheados por token.</p>
+<p>En BF16, eso equivale a 73,728 × 2 = 147,456 bytes, o 144 KiB por token. Con una KV-cache de 8 bits, cada elemento ocupa 1 byte, lo que da 72 KiB por token.</p>
+<p>La calculadora también gestiona casos especiales. Para modelos mixture-of-experts (<button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button>) como Qwen3 30B-A3B, se cuentan los 30B parámetros completos para los pesos aunque solo unos 3B estén activos por token, porque distintos tokens pueden activar distintos expertos. Para modelos con tablas de búsqueda n-gram, como Qwen4 35B-A3B, las tablas añaden una memoria significativa (p. ej., 20B × 4 ÷ 8 = 10 GB a 4 bits por peso) y opcionalmente pueden descentrgarse.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El ejemplo desarrollado demuestra que un contexto de 4K con tamaño de batch 8 y un contexto de 32K con tamaño de batch 1 producen la misma memoria total: 20.83 GB (19.40 GiB). Esto se debe a que los pesos se cargan una sola vez y ambas configuraciones cachean keys y values para 32,768 tokens en total.</p>
+<p>Con cuantización de pesos a 4 bits, la KV-cache (4.5 GiB) se vuelve mayor que los pesos del modelo (3.73 GiB) para Qwen3 8B con contexto de 32K. Esto pone de relieve que cuantizar solo los pesos no minimiza la memoria si la KV-cache se mantiene en precisión completa.</p>
+<p>Se aplican varios supuestos y limitaciones:</p>
+<ul class="lista">
+<li>La estimación de 3.73 GiB de pesos asume exactamente 4 bits por peso, ignorando factores de escala, zero points, padding y pesos de mayor precisión.</li>
+<li>Los system prompts compartidos se cuentan una vez por secuencia dentro del batch, no compartidos entre secuencias.</li>
+<li>Las capas de sliding-window se cuentan solo por el tamaño de su ventana cuando la librería de inferencia descarta las entradas más antiguas.</li>
+<li>Se excluyen los búferes de índice temporales, el estado recurrente fijo y las capas opcionales de predicción multi-token.</li>
+<li>La herramienta asume de forma predeterminada que todos los pesos residen en una única GPU.</li>
+<li>La memoria GPU restante tras los pesos y la KV-cache debe albergar activaciones, búferes temporales y la sobrecarga del asignador de memoria.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>La calculadora cumple dos funciones. Primera, estima la memoria total de inferencia para un modelo, longitud de contexto, tamaño de batch y ajustes de precisión dados. Segunda, encuentra los modelos con mayor puntuación que caben dentro de un presupuesto de memoria GPU especificado. Los usuarios introducen un presupuesto de memoria y un porcentaje de reserva, y la herramienta clasifica hasta cinco modelos según un índice seleccionado.</p>
+<h3>Pruébalo</h3>
+<ol class="lista">
+<li>Abre la calculadora de memoria para LLM en un navegador con JavaScript activado.</li>
+<li>Selecciona Qwen3 8B y ajusta la precisión de pesos a BF16. Introduce una longitud de contexto de 32,768 tokens con tamaño de batch 1. Verifica que la estimación total es de aproximadamente 20.83 GB (19.40 GiB).</li>
+<li>Cambia la precisión de pesos a 4 bits. Observa que la KV-cache (4.5 GiB) ahora supera a la memoria de pesos (3.73 GiB).</li>
+<li>Cambia la precisión de la KV-cache a 8 bits. La KV-cache baja a 2.25 GiB, y los pesos vuelven a ser el componente mayor.</li>
+<li>Cambia al modo «Find models for my GPU». Introduce 24 GB con una reserva del 10 % para ver qué modelos caben dentro de 21.6 GB.</li>
+<li>Prueba el ejemplo de Qwen4 35B-A3B. Activa la opción «Offload n-gram tables» y observa el cambio de 10 GB en la estimación de pesos.</li>
+</ol>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-el-modelo-ergo-de-amazon-es-abierto-pero-nadie-lo-ej.html">El modelo Ergo de Amazon es abierto, pero nadie lo ejecuta de forma económica</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-11-20-inkling-2-mini-rendimiento-puntero-para-montarlo-en.html">Inkling 2 Mini: rendimiento puntero para montarlo en local</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-28-token-de-2-kb-compresion-del-kv-cache-compartido-ent.html">Token de 2 KB: compresión del KV cache compartido entre capas para inferencia de contexto largo</a> <span class="rotulo">La mejora otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-11-28-gemma-4-e4b-en-una-tarjeta-de-4-gb-las-mismas-respue.html">Gemma 4 E4B en una tarjeta de 4 GB: las mismas respuestas que en 8 GB, a cambio de tiempo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-15-dige-destilacion-on-policy-con-granularidad-desacopl.html"><span>Anterior, edición del 15 de diciembre</span><b>DIGE: destilación on-policy con granularidad desacoplada para tareas de razonamiento</b></a>
+      <a class="siguiente" href="2026-12-15-governance-de-agentes-ia-mediante-verificacion-forma.html"><span>Siguiente, edición del 15 de diciembre</span><b>Governance de agentes IA mediante verificación formal del arnés de software</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

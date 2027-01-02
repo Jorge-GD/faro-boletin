@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modelo on-device de Apple como backend de un agente Strands: CLI, Python y Rust. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 12 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-12" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a08384830f3d" data-version="2" data-id="a08384830f3d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="puerta" aria-hidden="true"></span><a href="../biblioteca.html?tema=open-source-y-local">Modelos abiertos</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 12 de diciembre de 2026</span><span>Pieza 13 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Modelo on-device de Apple como backend de un agente Strands: CLI, Python y Rust</h1>
+      <p class="titulo-original" lang="en">Apple&#x27;s free on-device model as a Strands agent backend: CLI, Python and Rust</p>
+      <p class="en-treinta">macOS 27 incorpora <code>fm serve</code>, un servidor local para el modelo on-device de Apple que habla la API de Chat Completions con tool calls, sin API key y sin coste por <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button>. El autor conectó tres harnesses de agente Strands (CLI, Python, Rust) a él mediante un pequeño proxy y probó edición de código y capacidades básicas. El modelo de 20B pasó 61 de 81 comprobaciones de capacidad pero solo 23 de 96 ediciones de código nuevas — y 22 de esas 23 ediciones correctas vinieron del rewrite del proxy, no de la edición del propio agente. Apple lista "Create code" entre las capacidades a evitar.</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/aws-heroes/apples-free-on-device-model-as-a-strands-agent-backend-cli-python-and-rust-19i3">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="a08384830f3d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a08384830f3d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a08384830f3d" data-titulo="Modelo on-device de Apple como backend de un agente Strands: CLI, Python y Rust" data-version="2" data-receta="en-es-f5e503b7" data-slug="2026-12-12-modelo-on-device-de-apple-como-backend-de-un-agente">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Siete cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>macOS 27 introduce <code>fm serve</code>, un servidor local que expone los modelos foundation on-device de Apple mediante una API de Chat Completions con soporte de tool calls. El autor sometió este servidor a una prueba de estrés como backend para el <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> de agente Strands — el framework open-source de agentes de AWS disponible en versiones CLI, Python y Rust. La prueba se ejecutó en un MacBook Pro (M3 Max, 36 GB) con macOS 27.2.1, Strands CLI 0.7.0, Python 0.7.0 y Rust 0.1.0, el 9 de diciembre de 2026.</p>
+<p>La familia de modelos se llama AFM (Apple Foundation Models). Existen tres variantes:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Parámetros</th>
+<th>Contexto</th>
+<th>Se ejecuta en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AFM 3 Core</td>
+<td>3B</td>
+<td>4K (M1) u 8K (M2 y posteriores, macOS 27.2+)</td>
+<td>Tu Mac (<code>system</code>)</td>
+</tr>
+<tr>
+<td>AFM 3 Core Advanced</td>
+<td>20B (1–4B activos)</td>
+<td>8K</td>
+<td>Tu Mac (<code>system</code>)</td>
+</tr>
+<tr>
+<td>AFM 3 Cloud</td>
+<td>n/a</td>
+<td>32K</td>
+<td>Los servidores de Apple (<code>pcc</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los Macs M3 y posteriores con al menos 12 GB reciben el modelo de 20B. Los Macs M1 y M2, y los Macs M3 y M4 con 8 GB, reciben el de 3B. La <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> de 8.192 tokens es fija y cuenta todo: prompt, definiciones de herramientas, salida de herramientas y respuesta.</p>
+<p>Un pequeño proxy en Python se interpone entre el harness y <code>fm serve</code> porque el modelo rechaza ciertas construcciones de schema que usan las herramientas del harness, como <code>anyOf</code>, <code>title</code> en un campo string y uniones nullable.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<p><strong>Comprobaciones de capacidad (tareas pequeñas):</strong> 61 de 81 ensayos superados en los tres harnesses. Escribir scripts, recuperar notas mediante herramientas <button type="button" class="glosario-termino" data-termino="mcp" aria-expanded="false">MCP</button>, escribir archivos SVG y escribir páginas HTML pasaron todas las veces. Leer un archivo (4 de 9), contar elementos de una herramienta (10 de 18) y escribir FizzBuzz (2 de 9) no lo lograron.</p>
+<p><strong>Edición de código (ediciones nuevas):</strong> Solo 23 de 96 ediciones de código nuevas fueron correctas. Las 23 provenían de apenas dos tareas: añadir una función <code>is_palindrome</code> (12 de 12) y arreglar un bucle que se detiene tras el primer elemento (11 de 12). Las otras seis tareas fallaron en los 72 intentos. De los 23 archivos correctos, 22 vinieron del rewrite completo del archivo por parte del proxy y solo 1 de la edición del propio agente.</p>
+<p><strong>Ediciones de práctica:</strong> Las 40 pasaron en todos los harnesses, pero el autor ajustó el proxy contra estas. La edición del propio agente por sí sola solo logró 23 (CLI), 26 (Python) y 17 (Rust) de 66 intentos.</p>
+<p><strong>Advertencia de licencia:</strong> Los términos de <code>fm license</code> incluyen una cláusula sobre no acceder a los modelos de Apple de forma programática salvo que esté expresamente permitido. El autor interpreta que apuntar un agente a un servidor local constituye acceso programático y no encontró dónde lista Apple qué está permitido.</p>
+<p><strong>Modelo cloud (<code>pcc</code>):</strong> La cuota diaria es pequeña — la del autor se agotó tras menos de 150 peticiones. Al superar la cuota, <code>fm serve</code> responde a una petición por defecto con HTTP 200 y el error dentro del stream, y a una petición con <code>stream: false</code> con HTTP 429, mientras que <code>/health</code> sigue indicando que la cuota está bien.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li>El modelo on-device de Apple puede funcionar para lo que Apple lista: resúmenes, extracción y clasificación. No pudo editar código de forma fiable.</li>
+<li>Las 23 ediciones correctas de 96 sugieren que el modelo tiene dificultades con tareas de modificación de código más allá de patrones muy simples. En 47 de los 73 fallos, el archivo no cambió en absoluto.</li>
+<li>El rewrite del proxy — no la edición del propio agente — hizo la mayor parte del trabajo de edición. Esto sugiere que el uso directo de la herramienta de edición del modelo es débil, mientras que su capacidad de reescribir un archivo pequeño completo es mayor.</li>
+<li>La ventana fija de 8.192 tokens es una restricción dura. Todo cuenta hacia ella, y la sesión lanza <code>contextSizeExceeded</code> al llegar al límite.</li>
+<li>Los términos de licencia pueden restringir este tipo de acceso programático. El autor no encontró dónde lista Apple qué está permitido.</li>
+<li>Apple lista explícitamente "Create code" entre las "Capabilities to avoid" para el modelo on-device. El autor enmarca esta prueba entera como una prueba de estrés, no como una recomendación.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-06-27-agentes-de-codificacion-locales-modelos-de-pesos-abi.html">Agentes de codificación locales: modelos de pesos abiertos como alternativa a Claude Code y Codex</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-12-openface-archivo-permanente-de-modelos-de-ia-de-codi.html"><span>Anterior, edición del 12 de diciembre</span><b>OpenFace: archivo permanente de modelos de IA de código abierto</b></a>
+      <a class="siguiente" href="2026-12-12-presentacion-oficial-de-gpt-6-3-astra-el-nuevo-model.html"><span>Siguiente, edición del 12 de diciembre</span><b>Presentación oficial de GPT-6.3 Astra, el nuevo modelo insignia de OpenAI</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

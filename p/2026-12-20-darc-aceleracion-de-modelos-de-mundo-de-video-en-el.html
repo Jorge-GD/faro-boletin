@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DARC: aceleración de modelos de mundo de vídeo en el borde mediante reanclaje adaptativo a defectos. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="caaeaed52931" data-version="1" data-id="caaeaed52931" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="clepsidra" aria-hidden="true"></span><a href="../biblioteca.html?tema=eficiencia-y-costes">Coste y velocidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 40 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">DARC: aceleración de modelos de mundo de vídeo en el borde mediante reanclaje adaptativo a defectos</h1>
+      <p class="titulo-original" lang="en">Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring</p>
+      <p class="en-treinta">DARC es un controlador libre de entrenamiento que acelera la inferencia de world models de vídeo prediciendo las salidas de la red neuronal en pasos de denoising seleccionados en lugar de ejecutar el modelo completo. Conserva dos evaluaciones frescas recientes como anclas, utiliza la geometría del estado y el progreso del timestep para extrapolar salidas entre ellas, y calibra su predictor mediante retroalimentación diferida de cada llamada fresca. En cuatro world models, siete benchmarks y cinco GPUs, DARC logra hasta 3.8× de aceleración y un 74 % menos de energía con calidad cercana a la referencia.</p>
+      <div class="acciones">
+  <a class="boton" href="http://arxiv.org/abs/2612.29444v1">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="caaeaed52931" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="caaeaed52931" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="caaeaed52931" data-titulo="DARC: aceleración de modelos de mundo de vídeo en el borde mediante reanclaje adaptativo a defectos" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-20-darc-aceleracion-de-modelos-de-mundo-de-video-en-el">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Siete cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Los world models de vídeo generan futuros visuales condicionados por observaciones, texto, movimiento de cámara o acciones. Su utilidad depende de que los vídeos generados se mantengan consistentes con esas condiciones de entrada: una trayectoria de cámara debe producir los cambios de punto de vista solicitados, y volver a un lugar debe revelar una escena consistente.</p>
+<p>Sin embargo, generar estos vídeos es computacionalmente costoso. Los modelos de difusión y de flujo evalúan repetidamente una red neuronal para actualizar un latente espaciotemporal, mientras que los modelos autorregresivos repiten el proceso de muestreo a lo largo de fragmentos de vídeo sucesivos. Un world model puede ejecutar su diffusion transformer en cada uno de ~60 pasos de denoising, lo que domina el coste de inferencia.</p>
+<p>Un ingeniero que despliega un modelo de este tipo necesita reducir ese coste preservando la calidad visual y la fidelidad al condicionamiento. El caching — almacenar información de pasos de muestreo anteriores para reutilizarla — es un enfoque natural. Pero el problema no es trivial: reutilizar una salida previa altera el siguiente estado latente, lo que a su vez altera todas las entradas posteriores del modelo. Una evaluación fresca posterior utiliza el estado realmente alcanzado, por lo que no restaura la trayectoria que habría producido la evaluación completa. Mover la reutilización entre distintas porciones del muestreo produce una concordancia sustancialmente diferente con la referencia completamente evaluada, pese a recuentos de evaluación similares.</p>
+<p>La dificultad central es que tanto la predicción como la decisión de cuándo refrescar deben tomarse sin observar la salida actual del modelo, dado que obtenerla requeriría precisamente la evaluación que la reutilización busca evitar.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>DARC opera en la frontera entre el world model y su solver. Preserva el checkpoint, el condicionamiento, la secuencia de timesteps, los nodos del solver y la actualización nativa, seleccionando si cada nodo recibe una salida completa del modelo fresca o predicha.</p>
+<p><strong>Predicción mediante anclas.</strong> DARC conserva las dos evaluaciones frescas más recientes (anclas), almacenando cada una su índice del solver, el timestep, una firma compacta y determinista del estado latente y la salida completa del modelo. Para un nodo candidato más allá de la ancla más reciente, DARC estima el progreso de dos maneras: una coordenada de schedule que mide el progreso del timestep relativo al intervalo de la ancla, y una coordenada de estado que mide el desplazamiento actual de la firma. Combina ambas con una previsión secante para extrapolar el cambio entre las salidas almacenadas, moderado por la última salida fresca.</p>
+<p><strong>Bucle de retroalimentación causal.</strong> DARC cierra un bucle de predicción → medición → reanclaje. Cada evaluación fresca sirve dos veces: como ancla para la predicción y como retroalimentación que mide cuán equivocada fue realmente la previsión guardada antes de esa llamada. Esta discrepancia calibra un coeficiente fusionado utilizado para predicciones posteriores.</p>
+<p><strong>Decisiones de refresco.</strong> Para determinar cuándo debe refrescarse el predictor calibrado, DARC combina el error de previsión medido con la geometría actual del estado. Rastrea el desacuerdo entre el progreso del estado y del timestep, junto con la desviación respecto a la cuerda que une las firmas de estado de las anclas. Estas cantidades determinan una puntuación de exposición que se acumula a lo largo del tiempo.</p>
+<p>La distinción clave frente a métodos anteriores es que DARC mide cuán equivocada fue realmente su previsión, en lugar de confiar en el cambio esperado. Un cambio grande pero predecible conlleva poco defecto, mientras que uno pequeño pero mal predicho puede conlleva un defecto grande.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Qué se midió.</strong> La evaluación abarca cuatro familias de world models (SANA-WM, Cosmos-Predict2.5-2B, MiniWorld, Astra), cinco configuraciones de checkpoint y siete configuraciones de evaluación que cubren generación condicionada por texto, imagen, cámara y acción. Los benchmarks incluyen SANA-Bench, VBench-I2V, VBench-T2V, PAI-Bench-G, DROID, RealEstate10K y un subconjunto reservado del dataset Sekai. La calidad y la eficiencia se midieron en GPUs H200.</p>
+<p><strong>Resultados reportados.</strong> En cuatro modelos, siete benchmarks y cinco GPUs, DARC logra hasta 3.8× de aceleración y un 74 % menos de energía con calidad cercana a la referencia. En SANA-WM con VBench-I2V, DARC reporta 3.3× de aceleración (11.9 s/vídeo frente a 39.9 s/vídeo de referencia) con un 65.0 % de ahorro de energía, mientras que la puntuación de calidad desciende 0.1 puntos (97.6 frente a 97.7). En SANA-Bench, DARC reporta 2.3× de aceleración con un 60.8 % de ahorro de energía. Los autores afirman que DARC se mantiene más cercano al modelo sin acelerar cuando todas las cachés se ejecutan a la misma velocidad.</p>
+<p><strong>Lo que los autores no reclaman.</strong> El artículo no reporta resultados de todos los métodos en todos los benchmarks en el texto proporcionado. Los autores señalan que la señal de enrutamiento ideal — comparar la salida predicha con la salida fresca en el mismo estado alcanzado — no está disponible antes del enrutamiento porque requiere la llamada al modelo bajo consideración. DARC se basa por tanto en mediciones diferidas y en la geometría actual del estado como sustituto práctico. El artículo sugiere que la reutilización es asumible al inicio del muestreo, donde los pasos son pequeños, y costosa al final, donde ambos crecen.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si despliegas world models de vídeo que requieren evaluaciones repetidas de la red neuronal durante el muestreo, DARC ofrece un plugin libre de entrenamiento que podría reducir el coste de inferencia sin modificar el modelo ni el solver. Puede ser especialmente relevante cuando necesitas equilibrar la aceleración frente a la fidelidad a señales de condicionamiento como trayectorias de cámara o acciones.</p>
+<p>El método no requiere entrenamiento adicional y preserva la actualización nativa del solver en cada nodo. Sin embargo, las compensaciones de calidad dependen del modelo y del benchmark. Los autores reportan que el mejor resultado en cada columna entre los métodos acelerados aparece en negrita, y DARC logra la mayor aceleración y los mejores CamMC y PSNR de revisit en SANA-WM, lo que sugiere que puede colocar los refrescos de manera más efectiva que los métodos comparados en esa configuración.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Modelos-Locales-y-Open-Weights.html">Modelos locales y open weights</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-18-auraworld-arnes-de-agente-para-modelos-de-mundo-auto.html">AuraWorld: arnés de agente para modelos de mundo auto-evolutivos basados en código</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-16-draftbridge-puente-entre-borradores-neuronales-y-reu.html">DraftBridge: puente entre borradores neuronales y reutilización de contexto para decodificación especulativa</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-meta-lanza-muse-glimmer-1-5-modelo-abierto-de-30b-pa.html"><span>Anterior, edición del 20 de diciembre</span><b>Meta lanza Muse Glimmer 1.5, modelo abierto de 30B para agentes locales</b></a>
+      <a class="siguiente" href="2026-12-20-cinco-preguntas-basicas-sobre-el-reward-hacking-en-l.html"><span>Siguiente, edición del 20 de diciembre</span><b>Cinco preguntas básicas sobre el reward hacking en las tareas de evaluación de METR</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

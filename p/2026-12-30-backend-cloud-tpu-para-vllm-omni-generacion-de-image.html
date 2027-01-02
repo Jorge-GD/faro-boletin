@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backend Cloud TPU para vLLM-Omni: generación de imagen y vídeo. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 30 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-30" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="a32904d385a6" data-version="1" data-id="a32904d385a6" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="puerta" aria-hidden="true"></span><a href="../biblioteca.html?tema=open-source-y-local">Modelos abiertos</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 30 de diciembre de 2026</span><span>Pieza 11 de 19</span><span>Vigente hasta mayo de 2027</span></p>
+      <h1 id="titulo-pieza">Backend Cloud TPU para vLLM-Omni: generación de imagen y vídeo</h1>
+      <p class="titulo-original" lang="en">Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation</p>
+      <p class="en-treinta">El paquete vllm-omni-torchtpu 0.34.0 lleva el stack de serving omni-modalidad de vLLM-Omni a Cloud TPU v7x (Ironwood). Admite generación de imágenes y vídeo en cuatro familias de modelos — FLUX, Qwen-Image, Wan y LTX-2 — con ejecución paralela escalable hasta 8 dispositivos TPU v7x en un único host. Los pipelines y planificadores de vLLM-Omni se ejecutan sin modificaciones en TPU; el plugin aporta la capa específica de TPU por debajo.</p>
+      <div class="acciones">
+  <a class="boton" href="https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu">Original en vllm.ai</a>
+  <button type="button" class="boton" data-fav="a32904d385a6" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="a32904d385a6" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="a32904d385a6" data-titulo="Backend Cloud TPU para vLLM-Omni: generación de imagen y vídeo" data-version="1" data-receta="en-es-51b3b725" data-slug="2026-12-30-backend-cloud-tpu-para-vllm-omni-generacion-de-image">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">Backend Cloud TPU para vLLM-Omni: imagen y vídeo</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-a32904d385a6-t esq-a-a32904d385a6-d">
+    <title id="esq-a-a32904d385a6-t">Backend Cloud TPU para vLLM-Omni: imagen y vídeo</title>
+    <desc id="esq-a-a32904d385a6-d">vllm-omni-torchtpu 0.34.0 añade serving omni-modal en TPU v7x con 4 familias de modelos y hasta 8 dispositivos</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">Instalar paquetes</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">pip install vllm-torchtpu y</tspan><tspan x="80" dy="19">vllm-omni-torchtpu en la misma versión</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">Servir un modelo</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">Lanzar modelo de difusión (FLUX, Wan,</tspan><tspan x="80" dy="19">Qwen-Image, LTX-2) en TPU v7x</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="378" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">Solicitud de calentamiento</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">La TPU compila el modelo en la primera</tspan><tspan x="80" dy="19">solicitud por resolución o pasos</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">Solicitud de generación</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Enviar petición al endpoint correspondiente</tspan><tspan x="80" dy="19">(ej. /v1/videos/sync)</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">vllm-omni-torchtpu 0.34.0 añade serving omni-modal en TPU v7x con 4 familias de modelos y hasta 8 dispositivos</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué sale y para quién</h2>
+        <div>
+<p>El backend de Cloud TPU para vLLM-Omni se publica como el paquete <strong>vllm-omni-torchtpu 0.34.0</strong>. Amplía vLLM-Omni — que cubre modelos de texto, imagen, vídeo y audio — al hardware Cloud TPU.</p>
+<p>El lanzamiento está dirigido a desarrolladores y equipos que sirven modelos de imagen y vídeo basados en difusión sobre TPU v7x. Se construye sobre vllm-torchtpu, presentado en una publicación de lanzamiento de octubre de 2026.</p>
+<p><strong>Modelos y tareas admitidos:</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Modelos</th>
+<th>PR CI</th>
+<th>Nightly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto-a-imagen</td>
+<td>FLUX.1 schnell</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Texto-a-imagen</td>
+<td>FLUX.1 dev, FLUX.2 klein 4B, Qwen-Image</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Edición de imagen</td>
+<td>Qwen-Image-Edit</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Edición de imagen</td>
+<td>Qwen-Image-Edit-2511</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Texto-a-vídeo</td>
+<td>Wan 2.1 T2V 1.3B</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Texto-a-vídeo</td>
+<td>Wan 2.1 T2V 14B, LTX-2</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Imagen-a-vídeo y VACE</td>
+<td>Wan 2.1 (I2V 480P/720P, VACE 1.3B), Wan 2.2 (I2V A14B, TI2V 5B)</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Qué cambia frente a lo anterior</h2>
+        <div>
+<p>Antes de este lanzamiento, vLLM-Omni no tenía backend de TPU. El nuevo paquete añade un plugin de plataforma que se sitúa sobre vllm-torchtpu-core, permitiendo que el motor de difusión de vLLM-Omni, los workers, el model runner, los planificadores y el servidor de API compatible con OpenAI se ejecuten sin modificaciones en TPU v7x.</p>
+<p>Añadidos clave respecto al stack anterior basado solo en vllm-torchtpu:</p>
+<ul class="lista">
+<li><strong>Soporte para la etapa de difusión</strong> en cuatro familias de modelos (FLUX, Qwen-Image, Wan, LTX-2), que no estaba disponible antes.</li>
+<li><strong>Kernels Pallas personalizados</strong> para operaciones de difusión, incluyendo Pallas flash attention como backend de atención de difusión por defecto (PyTorch SDPA es el fallback) y un kernel fusionado de QK-norm y RoPE para Wan.</li>
+<li><strong>Compilación opt-in</strong> mediante <code>VLLM_OMNI_COMPILE</code> para los transformers de FLUX, Qwen-Image y Wan con <code>torch.compile</code>. Los modelos se ejecutan en modo eager por defecto.</li>
+<li><strong>Paralelismo</strong> en hasta 8 dispositivos TPU v7x en un único host, con paralelismo de tensor, paralelismo CFG, paralelismo de secuencia Ulysses y ring attention.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Límites, precio y disponibilidad</h2>
+        <div>
+<ul class="lista">
+<li><strong>Hardware:</strong> Solo Cloud TPU v7x. El serving multi-host aún no está admitido.</li>
+<li><strong>Python:</strong> Requiere Python 3.12.</li>
+<li><strong>Compilación:</strong> <code>torch.compile</code> para LTX-2 está en la hoja de ruta pero aún no está disponible.</li>
+<li><strong>Paralelismo:</strong> Escala hasta 8 dispositivos en un único host TPU v7x.</li>
+<li><strong>Pruebas:</strong> Cada pull request se prueba automáticamente en TPU v7x en CI. También se ejecutan jobs nightly de un solo chip y multichip. Las salidas se verifican contra resultados de referencia de diffusers.</li>
+<li><strong>Elementos de la hoja de ruta</strong> incluyen: serving multi-host, recetas de serving de difusión para TPU v6e, torch.compile para LTX-2, shape bucketing, TeaCache y Cache-DiT para caching tras verificaciones de calidad, soporte FP8 y soporte para modelos de voz.</li>
+</ul>
+<p>No se proporciona información de precios en la fuente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Cómo probarlo</h2>
+        <div>
+<p>La fuente indica los siguientes pasos:</p>
+<ol class="lista">
+<li><strong>Instalar</strong> vllm-torchtpu y vllm-omni-torchtpu en la misma versión mediante pip, o descargar la imagen de lanzamiento desde Docker Hub. Ambos paquetes parchean vLLM en tiempo de ejecución y deben compilarse para la misma versión de vLLM.</li>
+<li><strong>Servir un modelo</strong> usando el comando adecuado (por ejemplo, Wan2.2 imagen-a-vídeo en un host v7x-8 con 8 dispositivos, usando paralelismo CFG y Ulysses).</li>
+<li><strong>Enviar una solicitud de calentamiento</strong> antes de medir la latencia, porque la TPU compila el modelo en la primera solicitud para cada nueva resolución, número de fotogramas o número de pasos.</li>
+<li><strong>Enviar una solicitud de generación</strong> a través del endpoint correspondiente (por ejemplo, <code>/v1/videos/sync</code> para generación de vídeo a partir de una imagen de entrada local).</li>
+</ol>
+<p>Enlace oficial: https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-29-de-forks-de-proveedor-a-plugins-nativos-la-evolucion.html">De forks de proveedor a plugins nativos: la evolución de la arquitectura de hardware de vLLM Ascend</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-29-magi-2-en-vllm-omni-soporte-inmediato-para-el-mayor.html">MAGI-2 en vLLM-Omni: soporte inmediato para el mayor modelo MoE de difusión abierto</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2027-01-01-alibaba-lanza-qwen-image-3-5-y-qwen-audio-4-tts-los.html">Alibaba lanza Qwen Image 3.5 y Qwen Audio 4 (TTS): los mejores en su categoría, pero ya no son abiertos</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-30-cada-incidente-de-ia-descontrolada-fue-provocado-del.html"><span>Anterior, edición del 30 de diciembre</span><b>Cada incidente de «IA descontrolada» fue provocado deliberadamente</b></a>
+      <a class="siguiente" href="2026-12-30-llamadas-a-herramientas-en-duplex-completo-con-minic.html"><span>Siguiente, edición del 30 de diciembre</span><b>Llamadas a herramientas en dúplex completo con MiniCPM-o 5.5 sobre vLLM-Omni</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

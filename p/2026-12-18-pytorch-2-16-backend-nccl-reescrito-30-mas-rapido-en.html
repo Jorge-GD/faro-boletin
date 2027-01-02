@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PyTorch 2.16: backend NCCL reescrito, 30 % más rápido en compilación y soporte CUDA 13.5. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="03b52da2803d" data-version="2" data-id="03b52da2803d" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="puerta" aria-hidden="true"></span><a href="../biblioteca.html?tema=open-source-y-local">Modelos abiertos</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 18 de diciembre de 2026</span><span>Pieza 1 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">PyTorch 2.16: backend NCCL reescrito, 30 % más rápido en compilación y soporte CUDA 13.5</h1>
+      <p class="titulo-original" lang="en">PyTorch 2.16 ships with rewritten NCCL backend, 30 % faster compile times and CUDA 13.5 support</p>
+      <p class="en-treinta">PyTorch 2.16 incluye 3.206 commits de 597 colaboradores. Añade un backend de transporte Mooncake, TLS opcional para TCPStore y NCCL, collectives funcionales estables, compilación ahead-of-time para serving, kernels Metal nativos en Apple Silicon (attention ~2x más rápido), mejoras de FSDP2 para <button type="button" class="glosario-termino" data-termino="moe" aria-expanded="false">MoE</button> y soporte de plataforma más amplio con wheels de CUDA 13.5 y ROCm 10.2. El backend NCCL legacy se elimina de las builds open-source.</p>
+      <div class="acciones">
+  <a class="boton" href="https://api.daily.dev/r/KqGRQQTsR">Original en api.daily.dev</a>
+  <button type="button" class="boton" data-fav="03b52da2803d" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="03b52da2803d" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="03b52da2803d" data-titulo="PyTorch 2.16: backend NCCL reescrito, 30% más rápido en compilación y soporte CUDA 13.5" data-version="2" data-receta="en-es-51b3b725" data-slug="2026-12-18-pytorch-2-16-backend-nccl-reescrito-30-mas-rapido-en">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cuatro cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>Qué sale y para quién</h2>
+        <div>
+<p>PyTorch 2.16 es una versión del framework de deep learning PyTorch. Está orientada a profesionales del entrenamiento distribuido, el serving de modelos y la inferencia multiplataforma. La versión abarca transporte distribuido, compilación, rendimiento en Apple Silicon y GPUs AMD/Intel, y nuevos wheels de plataforma.</p>
+<p>Áreas clave de funcionalidad:</p>
+<ul class="lista">
+<li><strong>Transporte distribuido</strong>: Un nuevo backend Mooncake en <code>torch.distributed._transport</code> conecta un endpoint con muchos peers. Se añaden soporte multi-peer, una API de notificaciones y slicing de memoria.</li>
+<li><strong>Seguridad</strong>: Cifrado TLS opcional para TCPStore y sockets TCP de NCCL.</li>
+<li><strong>Collectives y backends</strong>: <code>torch.distributed.functional_collectives</code> es ahora estable. La configuración NCCL por collective fluye a través de <code>torch.compile</code>. Los backends c10d definidos en Python son compatibles mediante <code>dist.BackendBase</code>.</li>
+<li><strong>Compilación y serving</strong>: <code>torch.compiler.precompile</code> usa ahora DynamoTracer de forma predeterminada, capturando cortes de grafo y argumentos de palabra clave. AOTInductor gana replay de CUDA graphs.</li>
+<li><strong>Apple Silicon</strong>: Attention, LSTM, FFT y otros operadores pasan a kernels Metal nativos. Se admiten multiplicaciones de matrices MXFP8 y NVFP4 en MPS.</li>
+<li><strong>FSDP2</strong>: Copias Shard(1) nativas, sharding desigual y menor uso de memoria en grupos expert-parallel para entrenamiento MoE.</li>
+<li><strong>Soporte de plataforma</strong>: Wheels de CUDA 13.5 y ROCm 10.2. Kernels de attention FlyDSL y MoE en AMD. Soporte ampliado de attention, MoE y baja precisión en GPUs Intel. oneDNN en los wheels de macOS.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Qué cambia frente a lo anterior</h2>
+        <div>
+<p>Comparado con PyTorch 2.15, que introdujo <code>torch.distributed._transport</code> como prototipo con NIXL como único backend, convirtió el backend NCCL reescrito en el predeterminado, introdujo transportes unilaterales y trajo FP8 a Apple Silicon:</p>
+<ul class="lista">
+<li><strong>Transporte</strong>: Se añade el backend Mooncake junto a NIXL. Las conexiones multi-peer reemplazan el modelo de un transporte por peer. Una API de notificaciones y el slicing de memoria son nuevos.</li>
+<li><strong>TLS</strong>: TCPStore enviaba previamente texto plano sin autenticación. En 2.16 puede cifrar el tráfico con TLS mediante certificados mutuos o claves precompartidas TLS 1.3. NCCL 2.32.3 puede cifrar sockets TCP con una clave precompartida TLS 1.3.</li>
+<li><strong>Collectives funcionales</strong>: Estabilizados en 2.16 con soporte de autograd en funciones base. <code>torch.distributed.nn.functional</code> queda obsoleto.</li>
+<li><strong>Precompile</strong>: En 2.15 solo realizaba un único trace <code>make_fx</code>. En 2.16, DynamoTracer se convierte en el predeterminado, permitiendo capturas que abarcan cortes de grafo, ramas dependientes de la forma y múltiples llamadas.</li>
+<li><strong>AOTInductor</strong>: El replay de CUDA graphs es nuevo en 2.16.</li>
+<li><strong>Apple Silicon</strong>: 2.15 trajo FP8. 2.16 mueve attention, LSTM y FFT a kernels Metal nativos, con attention aproximadamente 2x más rápido que MPSGraph. Se añaden multiplicaciones de matrices MXFP8 y NVFP4.</li>
+<li><strong>FSDP2</strong>: Las copias Shard(1) nativas y el sharding desigual son nuevos. Los grupos expert-parallel en una malla de shard de tamaño 1 ahora omiten completamente el buffer de reduce-scatter.</li>
+<li><strong>Backend NCCL legacy</strong>: Eliminado de las builds open-source. <code>TORCH_DIST_USE_NCCL2=0</code> no tiene efecto.</li>
+<li><strong>Wheels de ROCm</strong>: Pasan a 10.1 y 10.2, reemplazando 7.14 y 10.0 de 2.15.</li>
+<li><strong>NNPACK</strong>: Eliminado. Era aproximadamente 14x más lento que la ruta predeterminada en Apple Silicon.</li>
+<li><strong>FakeTensor</strong>: FakeTensor en C++ mejora el rendimiento un promedio de 22x por operación, reduciendo el tiempo de <code>torch.compile</code> hasta un 30 %.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Límites, precio y disponibilidad</h2>
+        <div>
+<p>PyTorch 2.16 es gratuito y open source. Varias funcionalidades llevan advertencias:</p>
+<ul class="lista">
+<li><strong>TLS para NCCL</strong>: Las builds de NCCL no incluyen soporte TLS de forma predeterminada. Habilitarlo requiere compilar NCCL desde el código fuente con <code>TLS_BACKEND=OPENSS3</code>. Esto no cifra el tráfico RDMA/nvlink.</li>
+<li><strong>Estabilidad de la API</strong>: El transporte distribuido, TLS, FSDP2 MoE, precompile, CUDA graphs de AOTInductor y varias funcionalidades de plataforma están marcados como API inestable.</li>
+<li><strong>Replay de CUDA graphs para AOTInductor</strong>: ROCm aún no es compatible.</li>
+<li><strong>Profiler Cuspy</strong>: Requiere una build de CUDA 13.5 y libcupti 13.5.</li>
+<li><strong>Magma</strong>: Obsoleto y se eliminará en PyTorch 2.17.</li>
+<li><strong>Nota de seguridad</strong>: La fuente indica que las funcionalidades TLS no son "absolutamente suficientes por sí solas para garantizar protección contra un atacante".</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Cómo probarlo</h2>
+        <div>
+<p>La fuente no proporciona pasos. El enlace oficial de la fuente: https://api.daily.dev/r/KqGRQQTsR</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-16-artrl-adaptively-rewriting-tasks-online-for-agentic.html"><span>Anterior, edición del 16 de diciembre</span><b>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</b></a>
+      <a class="siguiente" href="2026-12-18-deepmind-presenta-gemini-live-1-y-gemini-live-duplex.html"><span>Siguiente, edición del 18 de diciembre</span><b>DeepMind presenta Gemini Live 1 y Gemini Live Duplex 1 para conversaciones naturales</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

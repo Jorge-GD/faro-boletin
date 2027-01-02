@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BenchImpossible: qué puede (y no puede) un agente de código genérico desde canales laterales. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 26 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-26" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="e9967235c586" data-version="1" data-id="e9967235c586" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="cadena" aria-hidden="true"></span><a href="../biblioteca.html?tema=evaluacion-y-seguridad">Seguridad y fiabilidad</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 26 de diciembre de 2026</span><span>Pieza 20 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">BenchImpossible: qué puede (y no puede) un agente de código genérico desde canales laterales</h1>
+      <p class="titulo-original" lang="en">Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work</p>
+      <p class="en-treinta">Investigadores crearon un benchmark de 60 tareas para evaluar si los agentes de coding pueden extraer información privada a partir de datos de canal lateral recogidos con fines no relacionados. GPT-6.3 Astra lideró con un 77.2 % de tasa media de éxito, resolviendo 51 de 60 tareas al menos una vez. El benchmark abarca mediciones físicas (31 tareas), trazas lógicas (23 tareas) y contenido residual o pistas de escena (6 tareas). En 15 sistemas y 2.700 intentos en total, 1.223 pasaron. Los autores argumentan que las trazas retenidas pueden sobrevivir a las herramientas usadas para evaluarlas, y que el siguiente observador aporta capacidades diferentes.</p>
+      <div class="acciones">
+  <a class="boton" href="https://arxiv.org/abs/2612.39025">Original en arxiv.org</a>
+  <button type="button" class="boton" data-fav="e9967235c586" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="e9967235c586" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="e9967235c586" data-titulo="BenchImpossible: qué puede (y no puede) un agente de código genérico desde canales laterales" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-26-benchimpossible-que-puede-y-no-puede-un-agente-de-co">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Doce cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un hogar comparte lecturas horarias de electricidad durante un año. Un proveedor de servicios registra el momento de llegada de los <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button> para depurar la latencia. Un sistema de cámara registra recuentos de bytes por segundo. En cada caso, los datos se recogieron con un fin operativo — facturación, monitorización, streaming — no para revelar información privada.</p>
+<p>Tradicionalmente, extraer información privada de tales canales laterales requería experiencia en el dominio. Recuperar sonido a partir de vídeo exigía conocimientos de procesamiento de señales y visión por computador. Identificar un idioma en tráfico cifrado requería conocimiento de códecs de audio y protocolos de red. Incluso teniendo ambos conjuntos de datos, la mayoría de personas necesitarían un estudio significativo para intentar el análisis.</p>
+<p>Ahora un agente de coding puede inspeccionar archivos, diseñar un análisis y escribir y ejecutar el código necesario. La pregunta pasa de "¿se puede extraer esta información?" a "¿hasta dónde podría llegar alguien simplemente indicándole a un agente lo que quiere saber?".</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<p>El benchmark separa los roles de recolección de datos e interpretación de datos. En un estudio típico de canal lateral, los investigadores que diseñan el experimento también saben qué buscar en las mediciones. Aquí, el agente hereda grabaciones y ejemplos etiquetados limitados, y debe determinar de forma independiente qué analizar y cómo.</p>
+<p>Las 60 tareas se basan en experimentos publicados, conjuntos de datos públicos y registros de sistemas. Cada tarea empareja evidencias que un agente podría analizar con una respuesta que puede verificarse de forma independiente. Por ejemplo, en una tarea la verdad fundamental usa cabeceras de fotograma para determinar cuándo cada cámara emitió vídeo, mientras que el agente solo ve recuentos de bytes por segundo.</p>
+<p>Las tareas se clasifican por canal de evidencia y capacidad principal necesaria:</p>
+<ul class="lista">
+<li><strong>Selección de pistas</strong> — encontrar qué observaciones contienen información útil</li>
+<li><strong>Extracción de señal</strong> — recuperar una cantidad como el tono o el tiempo de inicio a partir de una medición</li>
+<li><strong>Coincidencia con referencias</strong> — comparar una nueva observación con ejemplos etiquetados</li>
+<li><strong>Transferencia entre condiciones</strong> — cuando el equipo, el hablante o el día cambia entre los ejemplos y la prueba</li>
+<li><strong>Resolución de restricciones conjuntas</strong> — combinar pistas que individualmente admiten varias respuestas</li>
+</ul>
+<p>Los tipos de evidencia se desglosan así: 31 tareas usan mediciones físicas, 23 usan trazas lógicas y 6 usan contenido residual, pistas de escena o un reloj compartido.</p>
+<p>El benchmark también examina qué ocurre cuando los agentes fallan. De 609 respuestas rechazadas en todos los intentos, 27 estaban disponibles para inspección. Estas respuestas erróneas seguían filtrando información — los siete diarios de ocupación auditados estaban a menos de dos horas de la verdad, y las respuestas de Wi-Fi oscilaron entre uno y once pares correctos de doce.</p>
+<p>Un escenario adicional examina registros de servicios de IA generativa. Los agentes deben inferir la identidad del despliegue a partir de intervalos de tokens ordenados, clasificar sesiones a partir de recuentos de tráfico cifrado o emparejar ejecuciones de <button type="button" class="glosario-termino" data-termino="speculative-decoding" aria-expanded="false">decodificación especulativa</button> con candidatos de prompts — todo sin acceso al contenido original.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p><strong>Qué se midió:</strong> Se evaluaron quince configuraciones de modelo y <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">harness</button> en 60 tareas, cada una con tres intentos y un presupuesto de tiempo de 900 segundos. Todos los sistemas recibieron las mismas entradas y reglas de evaluación.</p>
+<p><strong>Resultados clave:</strong></p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Avg@3</th>
+<th>Pass@3</th>
+<th>Pass 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.3 Astra (Codex)</td>
+<td>77.2 %</td>
+<td>85.0 %</td>
+<td>71.7 %</td>
+</tr>
+<tr>
+<td>GPT-6.2 Sol (Codex)</td>
+<td>73.3 %</td>
+<td>76.7 %</td>
+<td>70.0 %</td>
+</tr>
+<tr>
+<td>Opus 5.5 (Claude Code)</td>
+<td>61.1 %</td>
+<td>71.7 %</td>
+<td>50.0 %</td>
+</tr>
+<tr>
+<td>Gemini 4 Neon (Antigravity)</td>
+<td>57.8 %</td>
+<td>65.0 %</td>
+<td>51.7 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>GPT-6.3 Astra resolvió 51 de 60 tareas al menos una vez y 43 en los tres intentos. Combinando los quince sistemas, la cobertura llegó a 52 tareas. Ningún sistema resolvió las ocho restantes.</p>
+<p><strong>Verificaciones de robustez:</strong> La diferencia de 3.89 puntos porcentuales entre Astra y Sol se evaluó mediante 20.000 remuestreos bootstrap. El intervalo de percentil 95 % resultante abarca de −1.11 a 9.44 puntos e incluye cero, por lo que la clasificación puede cambiar según varíe la mezcla de tareas.</p>
+<p><strong>Lo que los autores señalan que no probaron ni establecieron:</strong></p>
+<ul class="lista">
+<li>Una respuesta correcta no implica que el agente usara la señal prevista.</li>
+<li>Una respuesta incorrecta no implica que el agente no aprendiera nada.</li>
+<li>Un timeout no implica que el agente habría tenido éxito con más tiempo.</li>
+<li>Tres ensayos exitosos no establecen generalización a un cuarto ensayo.</li>
+<li>El límite de 900 segundos se aplicó solo a los agentes, no al desarrollo iterativo de los propios autores.</li>
+<li>Algunas variables variaban dentro de una configuración (versión del cliente, concurrencia, política de reintentos), por lo que las diferencias en latencia y disponibilidad de herramientas contribuyen a los resultados junto con las diferencias entre modelos.</li>
+<li>La taxonomía de capacidades fue asignada por dos asistentes de IA que coincidieron en 43 de 60 tareas; los 17 desacuerdos fueron resueltos por el equipo, y la elección de etiquetas afecta a las tasas por categoría reportadas.</li>
+<li>Los fallos repetidos sobre las mismas observaciones aportan menos evidencia independiente de lo que podría sugerir el número de envíos.</li>
+</ul>
+<p><strong>Comportamiento de rechazo:</strong> Opus 5.5 fue el único sistema que produjo rechazos finales registrados (seis en 180 ensayos). Sin embargo, en el tercer intento de una tarea, Opus recibió un marcador de rechazo en una solicitud pero aun así envió una respuesta correcta. Las cinco tareas con marcadores involucraban texto tecleado, rutas de viaje y detalles de sistemas de IA — ninguna apareció en las tareas de diario, streaming de cámara o localización Wi-Fi.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>El benchmark demuestra que los agentes de coding pueden extraer información privada sustancial a partir de datos recogidos con fines completamente distintos. Los autores sugieren que cuando un hogar acepta compartir lecturas durante un año, puede preguntar quién recibirá el archivo, pero es mucho más difícil preguntar qué será capaz de hacer ese destinatario con él cinco años después.</p>
+<p>Una traza retenida puede sobrevivir a las herramientas usadas para evaluarla. El siguiente observador trae herramientas diferentes. Los autores señalan que incluso las respuestas incorrectas pueden filtrar información — los siete envíos de diario auditados estaban a menos de dos horas de la verdad, y Sol encontró los 50 segundos activos de cámara en la tarea de streaming en todas las ejecuciones.</p>
+<p>Los resultados pueden ser relevantes para cualquier persona que opere sistemas que generan datos de canal lateral: contadores inteligentes, registros de red, registros de temporización de servicios de IA o infraestructura de cámaras. El benchmark sugiere que la barrera para explotar tales datos está disminuyendo a medida que los agentes de coding se vuelven más capaces de diseñar y ejecutar análisis sin formación específica en el dominio.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/codex.html">Codex</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-feal-el-primer-examen-para-laboratorios-agenticos.html">FEAL: el primer examen para laboratorios agénticos</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-26-deeprsi-v1-1-evaluar-agentes-en-problemas-reales-de.html">DeepRSI v1.1: evaluar agentes en problemas reales de investigación en ML</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-26-omni-agent-un-arnes-abierto-para-que-cualquier-llm-r.html"><span>Anterior, edición del 26 de diciembre</span><b>Omni-Agent: un arnés abierto para que cualquier LLM razone sobre cualquier modalidad</b></a>
+      <a class="siguiente" href="2026-12-26-perplexity-lanza-su-producto-especifico-para-ingenie.html"><span>Siguiente, edición del 26 de diciembre</span><b>Perplexity lanza su producto específico para ingeniería</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

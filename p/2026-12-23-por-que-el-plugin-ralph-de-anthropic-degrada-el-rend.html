@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Por qué el plugin Ralph de Anthropic degrada el rendimiento (y por qué un bucle bash funciona mejor). Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 23 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-23" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="1c46186a9d99" data-version="1" data-id="1c46186a9d99" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="rollo" aria-hidden="true"></span><a href="../biblioteca.html?tema=prompting-y-contexto">Cómo pedir las cosas</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 23 de diciembre de 2026</span><span>Pieza 4 de 50</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Por qué el plugin Ralph de Anthropic degrada el rendimiento (y por qué un bucle bash funciona mejor)</h1>
+      <p class="titulo-original" lang="en">Why the Anthropic Ralph plugin sucks (use a bash loop instead)</p>
+      <p class="en-treinta">El autor sostiene que el plugin oficial Ralph de Anthropic para Claude Code socava el mecanismo central que hace efectiva la metodología Ralph. El plugin mantiene todas las iteraciones dentro de una única sesión, lo que provoca que la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> se llene y empuje al LLM hacia una zona de rendimiento degradado. Un simple bucle bash que reinicie con un contexto nuevo en cada iteración evita este problema por completo.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.aihero.dev/why-the-anthropic-ralph-plugin-sucks">Original en aihero.dev</a>
+  <button type="button" class="boton" data-fav="1c46186a9d99" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="1c46186a9d99" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="1c46186a9d99" data-titulo="Por qué el plugin Ralph de Anthropic degrada el rendimiento (y por qué un bucle bash funciona mejor)" data-version="1" data-receta="en-es-a6aa027d" data-slug="2026-12-23-por-que-el-plugin-ralph-de-anthropic-degrada-el-rend">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>Cinco cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>La tesis</h2>
+        <div>
+<p>El autor sostiene que el plugin oficial Ralph de Anthropic para Claude Code rompe fundamentalmente la razón por la que funciona la metodología Ralph. Ralph se basa en mantener el LLM en lo que el autor denomina la "zona inteligente": el primer 40 % de la ventana de contexto. El plugin, al acumular todas las iteraciones en una sola sesión, garantiza que el contexto se llene y que el modelo entre en la "zona tonta" — el último 60 % del contexto — donde el rendimiento se degrada. El autor afirma que un simple bucle bash que reinicie con una ventana de contexto nueva en cada iteración es el enfoque correcto.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Argumentos y datos</h2>
+        <div>
+<p>El autor construye el argumento en torno a cómo los LLM gestionan la carga de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>. A medida que se reciben más tokens, las relaciones entre tokens escalan de forma cuadrática, lo que significa que cada token adicional dificulta que el modelo procese la información y tome buenas decisiones.</p>
+<p>El autor define dos zonas de rendimiento:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Zona</th>
+<th>Posición</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zona inteligente</td>
+<td>Primer 40 % del contexto</td>
+<td>Agudo, competente, toma buenas decisiones</td>
+</tr>
+<tr>
+<td>Zona tonta</td>
+<td>Último 60 % del contexto</td>
+<td>Confundido, errores, rendimiento degradado</td>
+</tr>
+</tbody>
+</table></div>
+<p>El autor afirma que, hacia el 40 % del contexto, los LLM empiezan a entrar en la zona tonta, y que aunque se debate cuál es el límite exacto, todos coinciden en que existe.</p>
+<p><strong>Cómo funciona el bucle bash:</strong> Cada iteración comienza con un contexto vacío. Se cargan el PRD y el archivo de progreso. Claude trabaja en una tarea. El script termina. La siguiente ejecución obtiene otra ventana de contexto nueva. La IA opera siempre en la zona inteligente.</p>
+<p><strong>Cómo lo rompe el plugin:</strong> El plugin utiliza un "stop hook" que intercepta los intentos de salida de Claude y vuelve a introducir el mismo prompt en la sesión. El autor ilustra la degradación:</p>
+<ul class="lista">
+<li>Iteración 1: el contexto está ~20 % lleno</li>
+<li>Iteración 2: el contexto está ~35 % lleno</li>
+<li>Iteración 3: el contexto está ~50 % lleno — ya en la zona tonta</li>
+</ul>
+<p>El autor afirma que tras 3-4 iteraciones la IA trabaja completamente en la zona tonta.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Lo discutible</h2>
+        <div>
+<ul class="lista">
+<li>El autor presenta el límite entre la zona inteligente y la zona tonta en el 40 % como un hecho consolidado, afirmando que "todos coinciden en que el límite existe". Sin embargo, el umbral exacto depende del modelo y no está universalmente establecido. El autor reconoce que existe debate sobre dónde se sitúa el límite, pero no aporta evidencia empírica ni citas que respalden la cifra concreta del 40 %.</li>
+<li>La afirmación de que las relaciones entre tokens "escalan de forma cuadrática" se enuncia sin matizaciones ni fuente. El comportamiento real de escalado varía según la arquitectura y la longitud del contexto.</li>
+<li>Los porcentajes de llenado de contexto por iteración (~20 %, ~35 %, ~50 %) se presentan como ilustrativos, pero no se derivan de datos medidos. El consumo real de contexto depende en gran medida de la complejidad de la tarea, el tamaño de los archivos y el historial de la conversación.</li>
+<li>El autor no aborda si Anthropic podría tener razones de diseño para el enfoque de sesión única, como preservar la continuidad conversacional o permitir que el modelo consulte su propio razonamiento entre iteraciones.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Qué te llevas</h2>
+        <div>
+<p>La recomendación central del autor es directa: si quieres que Ralph funcione de forma efectiva, usa un bucle bash que reinicie con una ventana de contexto nueva en cada iteración en lugar del plugin de Anthropic que mantiene todo en una sola sesión. El autor señala una guía de inicio rápido, 11 consejos adicionales y una guía sobre streaming de resultados AFK con Claude Code como recursos complementarios. El principio subyacente es que Ralph funciona porque es "despiadadamente simple": cada fase reinicia el contexto, manteniendo el LLM en la zona donde rinde al máximo.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Deriva-de-Contexto.html">Deriva de contexto</a></li>
+          <li><a href="../g/Ingenieria-de-Contexto.html">Ingeniería de contexto</a></li>
+        </ul>
+      <h2>Sus herramientas</h2>
+        <ul>
+          <li><a href="../herramientas/claude.html">Claude Code</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-15-los-8-ajustes-de-claude-code-que-estoy-usando-ahora.html">Los 8 ajustes de Claude Code que estoy usando ahora mismo</a> <span class="rotulo">Esta pieza la contradice. Sin revisar.</span></li>
+          <li><a href="2026-12-01-git-harness-un-arnes-de-agente-de-codigo-que-usa-git.html">git-harness: un arnés de agente de código que usa Git como almacén de sesiones</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-25-desarrollo-con-ia-las-especificaciones-no-funcionan.html">Desarrollo con IA: las especificaciones no funcionan</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-23-openai-publica-gpt-6-2-cyber-para-equipos-de-segurid.html"><span>Anterior, edición del 23 de diciembre</span><b>OpenAI publica GPT-6.2 Cyber para equipos de seguridad a través de Daybreak Red</b></a>
+      <a class="siguiente" href="2026-12-23-un-modelo-de-lenguaje-construido-a-mano-paso-a-paso.html"><span>Siguiente, edición del 23 de diciembre</span><b>Un modelo de lenguaje construido a mano paso a paso</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

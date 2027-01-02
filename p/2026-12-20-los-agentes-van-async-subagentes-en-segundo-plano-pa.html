@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Los agentes van async: subagentes en segundo plano para tareas largas. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 20 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-20" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="4ade36aa9099" data-version="1" data-id="4ade36aa9099" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 20 de diciembre de 2026</span><span>Pieza 14 de 49</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Los agentes van async: subagentes en segundo plano para tareas largas</h1>
+      <p class="titulo-original" lang="en">Agents Are Going Async</p>
+      <p class="en-treinta">LangChain introduce <strong><button type="button" class="glosario-termino" data-termino="subagent" aria-expanded="false">subagentes</button> asíncronos</strong> para Deep Agents. El patrón divide un agente en un <strong>orquestador</strong> que mantiene la capacidad de responder al usuario y <strong>subagentes en segundo plano</strong> que ejecutan tareas largas en paralelo. Cinco herramientas gestionan el ciclo de vida de las tareas asíncronas. La funcionalidad está disponible en Python, JavaScript y Managed Agents, con notificaciones de tareas en beta.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/agents-are-going-async">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="4ade36aa9099" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="4ade36aa9099" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="4ade36aa9099" data-titulo="Los agentes van async: subagentes en segundo plano para tareas largas" data-version="1" data-receta="en-es-f5e503b7" data-slug="2026-12-20-los-agentes-van-async-subagentes-en-segundo-plano-pa">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>De qué va</h2>
+        <div>
+<p>Los bucles ReAct estándar se bloquean en cada llamada a herramienta larga, poniendo en cola todo el resto del trabajo detrás de ella. Esta arquitectura no puede satisfacer simultáneamente dos requisitos: <strong>capacidad de respuesta</strong> al usuario y <strong>productividad</strong> con muchas tareas grandes.</p>
+<p>El ecosistema está convergiendo en una arquitectura dividida. Claude Code ejecuta subagentes en segundo plano de forma predeterminada. Los dots de OpenAI delegan el trabajo a workers en segundo plano. DeepSeek <button type="button" class="glosario-termino" data-termino="harness" aria-expanded="false">Harness</button> construyó un router que conversa con las personas mientras workers en segundo plano ejecutan tareas en paralelo.</p>
+<p>LangChain lleva este patrón a Deep Agents con subagentes asíncronos. Un orquestador permanece disponible para el usuario y mantiene organizado el contexto de la conversación. Los subagentes asíncronos funcionan como workers en segundo plano e informan cuando terminan. La capacidad del agente crece con el número de workers en segundo plano en lugar de con la duración de un solo bucle.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Lo más útil</h2>
+        <div>
+<h3>Cómo funcionan los subagentes asíncronos</h3>
+<p>Un sub agente asíncrono funciona como una tarea iniciada con <code>asyncio.create_task</code> o una Promise que aún no se ha esperado. La llamada devuelve de inmediato, el trabajo se ejecuta de forma independiente y el resultado llega más tarde.</p>
+<p>Dos propiedades del sistema lo hacen posible:</p>
+<ul class="lista">
+<li><strong>El usuario puede acceder al orquestador.</strong> Los subagentes ya no retienen su bucle, así que el usuario puede interactuar siempre que el bucle propio del orquestador no esté ocupado.</li>
+<li><strong>Las tareas se ejecutan en paralelo sin bloqueo.</strong> El orquestador lanza subagentes a medida que llega el trabajo, en lugar de esperar a que un lote completo devuelva resultados.</li>
+</ul>
+<h3>Cinco herramientas de gestión</h3>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start_async_task</code></td>
+<td>Inicia un sub agente en su propio hilo; devuelve de inmediato.</td>
+</tr>
+<tr>
+<td><code>check_async_task</code></td>
+<td>Obtiene el estado de una tarea y, una vez finalizada, su resultado.</td>
+</tr>
+<tr>
+<td><code>update_async_task</code></td>
+<td>Envía nuevas instrucciones a una tarea en ejecución.</td>
+</tr>
+<tr>
+<td><code>cancel_async_task</code></td>
+<td>Detiene una tarea en ejecución.</td>
+</tr>
+<tr>
+<td><code>list_async_tasks</code></td>
+<td>Lista todas las tareas y su estado.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Dirección de un sub agente en ejecución</h3>
+<p>El campo <code>update_strategy</code> en la definición de un sub agente controla cómo se gestionan los seguimientos:</p>
+<ul class="lista">
+<li><strong>"interrupt"</strong> (predeterminado): detiene la ejecución actual y la reinicia con la nueva instrucción. Adecuado para correcciones como «usa Postgres en su lugar».</li>
+<li><strong>"enqueue"</strong>: retiene el seguimiento hasta que la ejecución actual termine. Adecuado para añadidos como «ejecuta los tests cuando termines».</li>
+</ul>
+<h3>Mecánica de notificaciones</h3>
+<p>Toda tarea sin terminar aparece listada en el <button type="button" class="glosario-termino" data-termino="system-prompt" aria-expanded="false">prompt de sistema</button> del orquestador. Los resultados llegan por tres vías:</p>
+<ul class="lista">
+<li>Si el orquestador está <strong>ocupado</strong>, comprueba las tareas sin terminar antes de cada llamada al modelo y recoge resultados a mitad de ejecución.</li>
+<li>Si el orquestador está <strong>inactivo</strong>, el sub agente lo despierta con una nueva ejecución.</li>
+<li>Si el orquestador está <strong>en pausa esperando una aprobación</strong>, el resultado llega en cuanto el usuario responde.</li>
+</ul>
+<p>Un sub agente que necesita una aprobación aparece como en espera. El usuario responde en el hilo propio del sub agente sin interrumpir al orquestador.</p>
+<h3>Uso</h3>
+<p>Los subagentes asíncronos están disponibles en Deep Agents para Python y JavaScript, y en Managed Agents. Hacer asíncrono un sub agente requiere un solo campo:</p>
+<pre><code>from managed_deepagents import define_deep_agent
+
+agent = define_deep_agent(
+    name="research-assistant",
+    model="openai:gpt-5.5",
+    subagents=[
+        {
+            "name": "researcher",
+            "description": "Researches a topic in the background.",
+            "system_prompt": "Research the topic and report your findings.",
+            "async": True,
+        },
+    ],
+)
+</code></pre>
+<p>En Managed Agents, cada agente servido también recibe una copia asíncrona del sub agente de propósito general, de modo que puede decidir en tiempo de ejecución si el trabajo delegado se ejecuta en primer plano o en segundo plano.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué te llevas</h2>
+        <div>
+<ul class="lista">
+<li>El bucle ReAct bloqueante está siendo reemplazado por un patrón de orquestador más workers en segundo plano en todo el ecosistema de agentes.</li>
+<li>Los subagentes asíncronos permiten que un agente escale su carga de trabajo horizontalmente (más workers) en lugar de verticalmente (bucles más largos).</li>
+<li>Las cinco herramientas proporcionan control completo del ciclo de vida: iniciar, comprobar, actualizar, cancelar y listar.</li>
+<li>El campo <code>update_strategy</code> da a los desarrolladores control explícito sobre si las correcciones interrumpen o los añadidos se encolan.</li>
+<li>Las notificaciones de tareas están en beta, por lo que la API puede seguir cambiando.</li>
+<li>El patrón podría generalizarse más allá de los subagentes hacia herramientas en general. OpenAI añadió recientemente soporte para llamadas a herramientas asíncronas, donde el modelo sigue trabajando después de llamar a una herramienta y el resultado se envía en una petición posterior.</li>
+<li>Hay un ejemplo funcional de supervisor con subagentes researcher y coder disponible en el repositorio <code>async-deep-agents</code> en Python y TypeScript.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s4" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Arneses-y-Orquestacion.html">Arneses y orquestación</a></li>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-seis-patrones-para-construir-agentes-persistentes.html">Seis patrones para construir agentes persistentes</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-30-speedcua-agentes-de-uso-de-ordenador-en-tiempo-real.html">SpeedCUA: agentes de uso de ordenador en tiempo real con auto-juego asimétrico</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-16-langsmith-managed-agents-agentes-persistentes-con-cu.html">LangSmith Managed Agents: agentes persistentes con cualquier proveedor de modelo</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-20-nuevos-retos-de-ingenieria-de-contexto-a-finales-de.html">Nuevos retos de ingeniería de contexto a finales de 2026</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-20-ataques-basados-en-negociacion-contra-agentes-de-len.html"><span>Anterior, edición del 20 de diciembre</span><b>Ataques basados en negociación contra agentes de lenguaje modelo que extraen información no requerida por la tarea</b></a>
+      <a class="siguiente" href="2026-12-20-107-9-tok-s-con-mistral-5-nano-95b-en-una-sola-rtx-3.html"><span>Siguiente, edición del 20 de diciembre</span><b>107.9 tok/s con Mistral 5 Nano (95B) en una sola RTX 3090 gracias a chonk.cpp</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

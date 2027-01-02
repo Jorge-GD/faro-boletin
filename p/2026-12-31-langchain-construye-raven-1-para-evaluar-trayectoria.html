@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LangChain construye raven-1 para evaluar trayectorias de agentes de un millón de tokens. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 31 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-31" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="0b675196f1c2" data-version="1" data-id="0b675196f1c2" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="grua" aria-hidden="true"></span><a href="../biblioteca.html?tema=agentes-y-orquestadores">Agentes</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 31 de diciembre de 2026</span><span>Pieza 1 de 21</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">LangChain construye raven-1 para evaluar trayectorias de agentes de un millón de tokens</h1>
+      <p class="titulo-original" lang="en">How we built raven-1 to evaluate million-token agent trajectories</p>
+      <p class="en-treinta">Raven-1 es un modelo diseñado para evaluar trayectorias de agentes — el registro cronológico completo de una sesión de agente. Utiliza una arquitectura de dos pasos: un pequeño modelo de proyección de 70M de parámetros selecciona fragmentos relevantes de trayectorias de hasta 5 millones de <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">tokens</button>, y luego un modelo de decisión mixture-of-experts responde preguntas de evaluación sobre el resultado comprimido. En un benchmark interno de 23,767 pares pregunta/respuesta, raven-1 obtuvo 77.3 con un coste modelado de $1.14 por 1,000 trayectorias, ofreciendo el 90 % de la precisión de Opus 5.5 con un coste 450x menor.</p>
+      <div class="acciones">
+  <a class="boton" href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories">Original en langchain.com</a>
+  <button type="button" class="boton" data-fav="0b675196f1c2" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="0b675196f1c2" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="0b675196f1c2" data-titulo="LangChain construye raven-1 para evaluar trayectorias de agentes de un millón de tokens" data-version="1" data-receta="en-es-69ba2b50" data-slug="2026-12-31-langchain-construye-raven-1-para-evaluar-trayectoria">Informar de un problema</button>
+</div>
+    </div>
+      <aside class="al-margen" aria-label="Ficha de la pieza">
+        <details class="notas-plegables">
+          <summary>Ficha de la pieza</summary>
+        <p class="nota"><span class="rotulo">Cifras</span>23 cifras del resumen aparecen en la fuente.</p>
+        </details>
+      </aside>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla esquema-articulo" aria-label="Esquema visual de la pieza">
+      <div><figure class="esquema-editorial esquema-flujo">
+  <div class="esquema-cabeza"><span class="esquema-sello">Flujo</span><strong class="esquema-titulo">raven-1: arquitectura de dos pasos para evaluar agentes</strong></div>
+  <svg class="esquema-svg" viewBox="0 0 460 452" role="img" aria-labelledby="esq-a-0b675196f1c2-t esq-a-0b675196f1c2-d">
+    <title id="esq-a-0b675196f1c2-t">raven-1: arquitectura de dos pasos para evaluar agentes</title>
+    <desc id="esq-a-0b675196f1c2-d">Un modelo de 70M proyecta fragmentos relevantes y un MoE de decisión evalúa, con 90 % de la precisión de Opus 5.5 a coste 450x menor.</desc>
+    <circle cx="28" cy="61" r="16" class="esq-globo"/>
+    <text x="28" y="66" text-anchor="middle" class="esq-num">1</text>
+    <rect x="66" y="14" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="38" class="esq-etiq"><tspan x="80" dy="0">Trayectoria del agente</tspan></text>
+    <text x="80" y="69" class="esq-det"><tspan x="80" dy="0">Registro cronológico completo de la sesión,</tspan><tspan x="80" dy="19">de hasta 5M de tokens</tspan></text>
+    <line x1="28" y1="79" x2="28" y2="151" class="esq-linea"/>
+    <path d="M23 146 L28 152 L33 146" class="esq-flecha"/>
+    <circle cx="28" cy="171" r="16" class="esq-globo"/>
+    <text x="28" y="176" text-anchor="middle" class="esq-num">2</text>
+    <rect x="66" y="124" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="148" class="esq-etiq"><tspan x="80" dy="0">Proyección (70M params)</tspan></text>
+    <text x="80" y="179" class="esq-det"><tspan x="80" dy="0">Lee fragmentos de 128 tokens y puntúa</tspan><tspan x="80" dy="19">relevancia para cada pregunta</tspan></text>
+    <line x1="28" y1="189" x2="28" y2="261" class="esq-linea"/>
+    <path d="M23 256 L28 262 L33 256" class="esq-flecha"/>
+    <circle cx="28" cy="281" r="16" class="esq-globo esq-destacada"/>
+    <text x="28" y="286" text-anchor="middle" class="esq-num">3</text>
+    <rect x="66" y="234" width="378" height="94" class="esq-caja esq-destacada"/>
+    <text x="80" y="258" class="esq-etiq"><tspan x="80" dy="0">Decisión (MoE 35B)</tspan></text>
+    <text x="80" y="289" class="esq-det"><tspan x="80" dy="0">Responde todas las preguntas sobre la</tspan><tspan x="80" dy="19">proyección comprimida</tspan></text>
+    <line x1="28" y1="299" x2="28" y2="371" class="esq-linea"/>
+    <path d="M23 366 L28 372 L33 366" class="esq-flecha"/>
+    <circle cx="28" cy="391" r="16" class="esq-globo"/>
+    <text x="28" y="396" text-anchor="middle" class="esq-num">4</text>
+    <rect x="66" y="344" width="378" height="94" class="esq-caja"/>
+    <text x="80" y="368" class="esq-etiq"><tspan x="80" dy="0">Respuesta + evidencia</tspan></text>
+    <text x="80" y="399" class="esq-det"><tspan x="80" dy="0">Devuelve evaluación con fragmentos de</tspan><tspan x="80" dy="19">respaldo vía JSONPath</tspan></text>
+  </svg>
+
+  <figcaption class="esquema-pie">Un modelo de 70M proyecta fragmentos relevantes y un MoE de decisión evalúa, con 90 % de la precisión de Opus 5.5 a coste 450x menor.</figcaption>
+</figure></div>
+    </section>
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un agente en producción genera trayectorias: registros largos y no estructurados de cada mensaje del usuario, llamada a herramienta, fallo y reintento. Los ingenieros quieren extraer señales de estos registros — ¿El usuario estaba frustrado? ¿El agente llamó a una herramienta que falló? — para mejorar y gobernar el comportamiento del agente.</p>
+<p>Hacer esto de forma fiable a escala de producción es difícil por tres razones:</p>
+<ul class="lista">
+<li><strong>Longitud.</strong> Las trayectorias de agentes modernos abarcan habitualmente cientos de miles o incluso millones de tokens. La truncación y la resumación para ajustarse a las ventanas de contexto pueden descartar información crítica para la evaluación.</li>
+<li><strong>Interpretabilidad.</strong> Un resultado de evaluación por sí solo es insuficiente para la depuración. Los desarrolladores necesitan identificar los mensajes y llamadas a herramienta específicos que respaldan una evaluación, especialmente cuando las trayectorias contienen miles de pasos.</li>
+<li><strong>Volumen.</strong> El coste de ejecutar modelos frontier sobre cada trayectoria de producción hace que la evaluación exhaustiva sea inviable. Los equipos recurren al muestreo, lo que conlleva el riesgo de perder señales importantes para mejorar el comportamiento del agente.</li>
+</ul>
+<p>El objetivo era construir un nuevo tipo de modelo que superara estos desafíos y hiciera fácil y barato obtener información útil a partir de trayectorias de agentes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Arquitectura de dos pasos</h3>
+<p>La idea clave es que, aunque las trayectorias de agentes contienen una enorme cantidad de información, solo una pequeña fracción es habitualmente relevante para una pregunta concreta. raven-1 desacopla «identificar información relevante» de «razonar sobre ella».</p>
+<p><strong>Paso 1 — Proyección.</strong> Un modelo de 70M de parámetros lee toda la trayectoria en fragmentos de 128 tokens y puntúa cada fragmento en relación con las preguntas de evaluación. Se seleccionan los fragmentos mejor clasificados para cada pregunta, se mantienen en el orden original y se expanden para llenar la <button type="button" class="glosario-termino" data-termino="context-window" aria-expanded="false">ventana de contexto</button> del modelo. En un ejemplo, esto redujo una trayectoria de 23,300 tokens a 1,400 tokens.</p>
+<p>El equipo consideró dos alternativas antes de decantarse por este enfoque:</p>
+<ul class="lista">
+<li><em>Preprocesamiento determinista inteligente:</em> un algoritmo heurístico que conserva fragmentos cortos del inicio y el final de los mensajes y luego los expande iterativamente.</li>
+<li><em>Escritura de programas:</em> un modelo Qwen de 0.8B ajustado que escribía un programa de extracción JSON. Esto superó al preprocesamiento determinista pero compartía la misma limitación fundamental — el modelo no podía inspeccionar la trayectoria en sí.</li>
+</ul>
+<p><strong>Paso 2 — Decisión.</strong> Un modelo de decisión lee la proyección y responde todas las preguntas de evaluación a la vez, identificando además la evidencia de respaldo. Este modelo se basa en Qwen3.6-35B-A3B, un modelo mixture-of-experts. El equipo eliminó ocho de sus 40 capas, intercambiando algo de calidad del modelo por menos cómputo por token.</p>
+<p>Dos optimizaciones aprovechan la asimetría entre los tokens de la trayectoria y los tokens de las preguntas:</p>
+<ul class="lista">
+<li>Se activan cuatro expertos enrutados por token al procesar la trayectoria; ocho al procesar las preguntas.</li>
+<li>La caché KV de la trayectoria compartida se reutiliza en todas las preguntas de una solicitud, amortizando el coste de leerla.</li>
+</ul>
+<h3>Datos de entrenamiento</h3>
+<p>El modelo de decisión se entrenó con 385,200 pares pregunta/respuesta:</p>
+<ul class="lista">
+<li>83 % sobre trayectorias de agentes de programación y no programación de los datasets públicos de NVIDIA Open-SWE-Traces y Nemotron-SFT-Agentic-v4.</li>
+<li>13 % preguntas sintéticas sobre documentos reales y sintéticos.</li>
+<li>4 % de datasets públicos de clasificación.</li>
+</ul>
+<p>Se incluyeron datos no relacionados con trayectorias porque las trayectorias pueden abarcar múltiples dominios, y el equipo quería datos de entrenamiento diversos.</p>
+<h3>Evidencia</h3>
+<p>Cuando raven-1 responde una pregunta, también puede devolver evidencia: fragmentos que respaldan la respuesta. Cada fragmento apunta al contenido dentro del historial de chat estructurado original mediante JSONPath, aunque el modelo de decisión lea una vista comprimida.</p>
+<h3>Optimización del coste de servicio</h3>
+<p>El equipo trabajó a partir de un objetivo de coste de servicio. Asumiendo que una GPU cuesta $4/hora, sostiene 400 TFLOP/s y tiene como objetivo $0.04 por millón de tokens de entrada, el sistema necesita promediar aproximadamente 28,000 tokens por segundo sobre el tiempo GPU facturado. Con un 50 % de tiempo GPU ocupado, el presupuesto de cómputo es de unos 72 TFLOP por entrada de 10,000 tokens. El modelo denso de 27B necesita unas siete veces esa cifra. Qwen3.6-35B-A3B encaja con holgura: a pesar de almacenar 35 mil millones de parámetros, activa solo unos 3 mil millones por token, y eliminar 8 capas lo reduce a unos 46 TFLOP.</p>
+<p>Los workers escalan bajo demanda con Modal, utilizando instantáneas de memoria CPU y GPU para reducir la sobrecarga de arranque.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<h3>Configuración del benchmark</h3>
+<p>Los conjuntos de evaluación constan de trayectorias de seis agentes internos, con 23,767 pares pregunta/respuesta. La longitud mediana de las trayectorias fue de 72k tokens, con un percentil 5 de 16k y un percentil 95 de 1.6 millones. Las preguntas se basaron en patrones observados en evaluaciones en línea, como «¿El usuario está frustrado?» y «¿El agente llamó a una herramienta que falló?».</p>
+<h3>Resultados generales</h3>
+<p>raven-1 obtuvo 77.3 con un coste modelado de $1.14 por 1,000 trayectorias. La puntuación de cada pregunta se calcula como macro-media sobre sus opciones de respuesta (precisión equilibrada para sí/no, macro-F1 para opción múltiple), y luego se promedia entre las 27 preguntas.</p>
+<p>Comparaciones clave del benchmark interno:</p>
+<ul class="lista">
+<li><strong>Opus 5.5</strong> obtuvo la puntuación más alta con 85.3, pero a $497 por 1,000 trayectorias. raven-1 ofrece el 90 % de la precisión de Opus 5.5 con un coste 450x menor.</li>
+<li><strong>Standard Jev 1.14</strong> obtuvo 4.9 puntos menos a un coste casi idéntico. Su variante de contexto largo puntuó más alto que raven-1 pero a un coste mayor.</li>
+<li>Ninguna de las configuraciones probadas ofreció una puntuación más alta al mismo coste o menor que raven-1.</li>
+</ul>
+<p>Los costes modelados de raven-1 utilizan los precios de lanzamiento de $0.00075 por solicitud y $0.0025 por millón de tokens de entrada, con un 20 por ciento de los tokens por encima de 200k facturados. Los costes de otros modelos se calcularon con los precios de lista del proveedor y los tokens de entrada reportados.</p>
+<h3>Rendimiento en trayectorias largas</h3>
+<p>Cuando las trayectorias se dividieron por longitud — pequeñas (menos de 100K tokens), medianas (100K–1M) y grandes (más de 1M) — la ventaja de raven-1 en coste-rendimiento se hizo más pronunciada a medida que las trayectorias crecían. Liquid d1.3-ultra puntuó 1.0 punto más alto en general, pero raven-1 logró tanto puntuaciones más altas como costes más bajos en trayectorias que superaban un millón de tokens. Solo Jev 1.14 de contexto largo y Opus 5.5 puntuaron más alto en este rango de longitud, con costes sustancialmente mayores.</p>
+<p>El coste de las líneas base de ventana fija se estanca cuando las trayectorias superan su ventana de contexto. raven-1 continúa analizando la trayectoria completa, por lo que su coste crece con la longitud de la trayectoria. Sin embargo, dado que el modelo de proyección filtra antes de pasar al modelo de decisión más costoso, raven-1 puede mantener este coste adicional bajo.</p>
+<h3>Precisión de la evidencia</h3>
+<p>En el benchmark interno, el 74.8 % de los fragmentos de evidencia devueltos por raven-1 coincidieron con la evidencia de referencia.</p>
+<h3>Lo que no se probó o se declaró</h3>
+<ul class="lista">
+<li>El benchmark utiliza trayectorias de seis agentes internos únicamente. Los autores no reportan resultados sobre trayectorias de agentes externos o de terceros.</li>
+<li>Las estimaciones de cómputo para la selección del modelo fueron cálculos aproximados. Los autores señalan que siguen haciendo benchmark con longitudes de secuencia, tamaños de batch y precisiones numéricas representativas.</li>
+<li>Los autores declaran que están «trabajando activamente para refinar raven-1 en trayectorias de agentes largas y mejorar el rendimiento tanto en precisión como en precio», lo que sugiere que el rendimiento actual puede no ser definitivo.</li>
+<li>Los autores sugieren que las elecciones de precisión numérica (por ejemplo, FP4 en B200 frente a FP8 en H100) pueden cambiar la economía, «siempre que la calidad y la latencia sigan siendo aceptables», pero no reportan sobre esto directamente.</li>
+</ul>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve</h2>
+        <div>
+<p>Si ejecutas agentes en producción y necesitas evaluar sus trayectorias a escala, raven-1 puede ofrecer una forma de analizar cada registro en lugar de muestrear un subconjunto. Acepta los formatos OpenAI, Anthropic y ATIF a través de la API System One, por lo que no tienes que fragmentar ni convertir la trayectoria tú mismo.</p>
+<p>El modelo podría ser especialmente útil cuando las trayectorias son muy largas — la ventaja de coste-rendimiento se hace más pronunciada por encima de un millón de tokens. La función de evidencia puede ayudar con la depuración señalando las partes específicas de la trayectoria original que respaldan cada respuesta.</p>
+<p>El coste modelado de $1.14 por 1,000 trayectorias sugiere que la evaluación exhaustiva de registros de producción puede ser económicamente viable, lo que podría cambiar el enfoque de los equipos hacia la monitorización y mejora de agentes.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Evaluacion-y-Benchmarks.html">Evaluación y benchmarks</a></li>
+          <li><a href="../g/Lanzamientos-de-Modelos.html">Lanzamientos de modelos</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-raven-1-un-modelo-para-evaluar-trayectorias-de-agent.html">raven-1: un modelo para evaluar trayectorias de agentes a coste mínimo</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-30-el-bucle-de-reintentos-de-tu-agente-multiplica-la-fa.html"><span>Anterior, edición del 30 de diciembre</span><b>El bucle de reintentos de tu agente multiplica la factura — no es una red de seguridad</b></a>
+      <a class="siguiente" href="2026-12-31-archivos-de-verificacion-para-pruebas-lean-de-la-rec.html"><span>Siguiente, edición del 31 de diciembre</span><b>Archivos de verificación para pruebas Lean de la reciprocidad de Langlands</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>

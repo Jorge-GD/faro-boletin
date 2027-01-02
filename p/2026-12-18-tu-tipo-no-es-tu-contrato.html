@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-syVXRnJVKWPWgYK5xSXuQQcc2Cxaq4i53M4/WlCp62w='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu tipo no es tu contrato. Faro de Alejandría</title>
+<meta name="description" content="Resumen en español, del 18 de diciembre de 2026.">
+<meta name="theme-color" content="#e8e5da">
+<link rel="icon" type="image/svg+xml" href="../assets/faro-icon.svg?v=d2305bdfdf">
+<script>(function(){var h=document.documentElement,t='dia',d=true;try{if(localStorage.getItem('faro-permiso')==='si'){d=false;t=localStorage.getItem('faro-tema')||'dia'}else if(sessionStorage.getItem('faro-ahora-no')==='1'){d=false}}catch(e){}h.classList.add('con-guion');h.classList.toggle('sin-decidir',d);h.setAttribute('data-tema',t==='noche'?'noche':'dia')})();</script>
+<link rel="preload" href="../assets/fonts/CharisSIL-Regular.woff2?v=6830ec2cf7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Bold.woff2?v=32b61cdd6c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/BarlowSemiCondensed-Medium.woff2?v=16dce31017" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/CharisSIL-Italic.woff2?v=f385bd0001" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/faro.css?v=969f0789c4">
+<link rel="alternate" type="application/atom+xml" title="Faro de Alejandría" href="../feed.xml">
+</head>
+<body data-edicion="2026-12-18" data-informar-en="https://github.com/Jorge-GD/faro-boletin/issues/new">
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="hoja">
+    <div class="cabecera-fila">
+      <span class="pf-tramo pf-a" aria-hidden="true"></span>
+      <a class="marca" href="../index.html">Faro <span>de Alejandría</span></a>
+      <p class="cabecera-pie"><span class="lema">Lecturas sobre IA, resumidas en español</span><button type="button" class="boton" data-cambiar-tema>Pasar a noche</button></p>
+    </div>
+    <nav class="navegacion" aria-label="Secciones"><span class="pf-tramo pf-b" aria-hidden="true"></span><ul><li><a href="../index.html" aria-current="page">Hoy</a></li><li><a href="../buenas-practicas.html">Buenas prácticas</a></li><li><a href="../herramientas.html">Herramientas</a></li><li><a href="../modelos.html">Modelos</a></li><li><a href="../biblioteca.html">Biblioteca</a></li><li><a href="../como-esta-hecho.html">Cómo está hecho</a></li></ul></nav>
+  </div>
+</header>
+<main id="contenido" class="hoja">
+<article data-pieza-id="465f6b09c79c" data-version="1" data-id="465f6b09c79c" aria-labelledby="titulo-pieza">
+  <header class="cabeza-articulo rejilla">
+    <div class="ref"><span class="objeto" data-objeto="compas" aria-hidden="true"></span><a href="../biblioteca.html?tema=coding-y-devtools">Programar con IA</a></div>
+    <div>
+      <p class="rastro"><span>Edición del 18 de diciembre de 2026</span><span>Pieza 12 de 36</span><span>Vigente hasta abril de 2027</span></p>
+      <h1 id="titulo-pieza">Tu tipo no es tu contrato</h1>
+      <p class="titulo-original" lang="en">Your Type Is Not Your Contract</p>
+      <p class="en-treinta">Los sistemas de tipos verifican que un programa satisface las reglas que el compilador comprueba. No verifican que esas reglas coincidan con el contrato de negocio previsto. Una suma de <code>BigDecimal</code> en Java puede devolver 200 a partir de 100 dólares y 100 euros sin ningún error del compilador. El artículo traza la frontera entre lo que establecen los sistemas de tipos y lo que requiere mecanismos de aplicación independientes: validación en tiempo de ejecución, restricciones de base de datos, diagnósticos de hardware y garantías transaccionales. Sostiene que los desarrolladores y los flujos de trabajo asistidos por IA deben distinguir entre «la comprobación pasó» y «el comportamiento es correcto».</p>
+      <div class="acciones">
+  <a class="boton" href="https://dev.to/kenwalger/your-type-is-not-your-contract-5c4j">Original en dev.to</a>
+  <button type="button" class="boton" data-fav="465f6b09c79c" aria-pressed="false">Guardar</button>
+  <button type="button" class="boton" data-leida="465f6b09c79c" aria-pressed="false">Marcar como leída</button>
+  <button type="button" class="boton" data-informar data-pieza="465f6b09c79c" data-titulo="Tu tipo no es tu contrato" data-version="1" data-receta="en-es-6764861d" data-slug="2026-12-18-tu-tipo-no-es-tu-contrato">Informar de un problema</button>
+</div>
+    </div>
+  </header>
+  <div class="con-lateral">
+    <div class="cuerpo-articulo">
+    <section class="rejilla" aria-labelledby="s1">
+      <div>
+        <h2 id="s1"><span class="num">1</span>El problema en la práctica</h2>
+        <div>
+<p>Un método de Java suma dos valores <code>BigDecimal</code> y devuelve el resultado. La aritmética es correcta. Si <code>first</code> contiene 100 dólares y <code>second</code> contiene 100 euros, devuelve 200. El resultado carece de sentido porque las divisas nunca se comprobaron.</p>
+<p>Java no falló al aplicar sus reglas de tipos. El desarrollador no logró expresar una parte relevante del contrato. La seguridad de tipos es una propiedad del programa. La corrección de negocio es una propiedad de su comportamiento respecto a un contrato previsto. Ambas están relacionadas, y ninguna debe confundirse con la otra.</p>
+<p>Este patrón se repite en distintos lenguajes y dominios:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Lenguaje</th>
+<th>Tipo o anotación</th>
+<th>Lo que no queda establecido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java</td>
+<td><code>BigDecimal</code></td>
+<td>Si dos importes monetarios representan la misma divisa</td>
+</tr>
+<tr>
+<td>TypeScript</td>
+<td><code>User</code></td>
+<td>Si el usuario está autorizado para realizar una acción</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>float</code></td>
+<td>Si una <button type="button" class="glosario-termino" data-termino="temperature" aria-expanded="false">temperatura</button> representa una observación de sensor válida</td>
+</tr>
+<tr>
+<td>Rust</td>
+<td><code>ResetToken</code></td>
+<td>Si el <button type="button" class="glosario-termino" data-termino="token" aria-expanded="false">token</button> ya ha sido consumido</td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>time.Time</code></td>
+<td>Si el reloj que produjo la marca de tiempo era fiable</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td><code>DECIMAL(10,2)</code></td>
+<td>Si la transacción registrada realmente ocurrió</td>
+</tr>
+</tbody>
+</table></div>
+<p>En todos los casos el lenguaje hace exactamente lo que promete. Un <code>BigDecimal</code> de Java proporciona aritmética decimal, no una comprensión de las divisas. Un <code>time.Time</code> de Go representa una hora, no un certificado de la precisión del reloj.</p>
+<p>La misma forma aparece fuera del software. La utilización de la CPU puede ser perfectamente normal mientras un servicio está bloqueado. La medición no es errónea. Lo erróneo es lo que concluimos de ella.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s2">
+      <div>
+        <h2 id="s2"><span class="num">2</span>Cómo funciona la idea</h2>
+        <div>
+<h3>Tipos más ricos ayudan, pero solo dentro de su alcance</h3>
+<p>Expresar más del dominio mediante tipos elimina clases enteras de errores. En Rust, newtypes distintos para <code>Celsius</code> y <code>Fahrenheit</code> hacen que pasar uno donde se espera el otro sea un error de compilación. Las uniones discriminadas en TypeScript hacen explícitos los estados de un componente y dan a los desarrolladores exactamente los campos que corresponden a cada estado.</p>
+<p>Estos son los sistemas de tipos en su mejor momento. Aun así, no establecen que una petición fallida transicione un componente al estado de error, ni que una respuesta tardía no sobrescribirá un resultado más reciente. Esos son requisitos de comportamiento que necesitan una implementación y una verificación independientes.</p>
+<h3>El hardware hace concreta la frontera</h3>
+<p>Una sonda de temperatura DS18B20 tiene un valor de reinicio por encendido de 85 °C. Ese valor es un float perfectamente ordinario, y también es una temperatura que el sensor puede reportar legítimamente. Recibir 85 no establece que una conversión se completara. Un reloj en tiempo real DS3231 devolverá una marca de tiempo bien formada mientras su indicador de parada del oscilador señala que el reloj puede haber perdido continuidad. Comunicarse con el dispositivo con éxito por I2C solo establece que se habló con el dispositivo.</p>
+<p>Un tipo de observación validada con un constructor privado podría exigir evidencia de una conversión completada y de un estado de reloj aceptable. Pero el constructor sigue teniendo que realizar las comprobaciones. Decidir qué cuenta como una comprobación depende del contexto de despliegue. En almacenamiento de vino, 85 °C está muy fuera de las condiciones esperadas. En un horno, puede ser completamente ordinario. Un tipo puede preservar una distinción que hemos establecido. No puede establecer los hechos físicos en los que esa distinción se basa.</p>
+<h3>Contratos cuya verdad depende de cuándo se evalúan</h3>
+<p>Un token de restablecimiento de contraseña puede estar correctamente formateado, ser criptográficamente válido, estar asociado a un usuario real y encontrarse dentro de su ventana de expiración. Cada una de esas propiedades sigue siendo verdadera después de que el token haya sido consumido. Su tipo no ha cambiado. Su elegibilidad sí.</p>
+<p>El contrato no es que el token fuera válido en algún momento. Es que el token es elegible en el instante en que se realiza el restablecimiento, y que la operación no puede tener éxito dos veces. La aplicación requiere una actualización condicional atómica a nivel de base de datos, semántica transaccional y manejo en la capa de aplicación del recuento de filas afectadas. Un tipo <code>ValidatedToken</code> organiza el programa y restringe a los llamantes. La operación de base de datos y la semántica transaccional aplican el uso único entre solicitudes concurrentes.</p>
+<h3>¿Dónde debería residir la restricción?</h3>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Restricción</th>
+<th>Mecanismo de aplicación posible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Celsius y Fahrenheit no deben mezclarse accidentalmente</td>
+<td>Tipos de dominio distintos</td>
+</tr>
+<tr>
+<td>El JSON entrante debe contener los campos obligatorios</td>
+<td>Validación de esquema en tiempo de ejecución</td>
+</tr>
+<tr>
+<td>El saldo de una cuenta no debe debitarse dos veces por la misma operación</td>
+<td>Persistencia transaccional y controles de idempotencia</td>
+</tr>
+<tr>
+<td>Un usuario debe tener permiso para modificar un recurso</td>
+<td>Autorización en el límite de ejecución correspondiente</td>
+</tr>
+<tr>
+<td>Una observación de sensor debe llevar información de tiempo fiable</td>
+<td>Diagnósticos de hardware y validación de la observación</td>
+</tr>
+</tbody>
+</table></div>
+<p>Estos mecanismos no son mutuamente excluyentes. La combinación suele valer más que cada parte por separado. Un validador en tiempo de ejecución puede construir un tipo de dominio que dificulte el uso indebido aguas abajo. Una restricción de base de datos puede aplicar un invariante que los tipos de la aplicación también representan.</p>
+<p>Existe una dimensión de coste. Una definición de tipo sofisticada puede prevenir una clase de errores de implementación mientras dificulta que un revisor independiente establezca que la definición expresa la regla de negocio prevista. La abstracción deja de ser algo en lo que se confía y pasa a ser algo que hay que verificar. Una buena abstracción debería hacer más fácil razonar sobre el fallo, no simplemente más fácil expresar el éxito.</p>
+<h3>Cuando el agente satisface todas las comprobaciones</h3>
+<p>El desarrollo asistido por IA agudiza el problema. Un agente puede hacer un cambio, ejecutar el verificador de tipos, leer el error e iterar hasta que pase. El problema empieza cuando satisfacer esas comprobaciones se convierte en un sustituto de establecer el comportamiento previsto. Un agente puede satisfacer todas las restricciones de tipos de un programa y, aun así, pasar por alto una regla de negocio que nunca se expresó en él.</p>
+<p>Lo que nuestros mecanismos habituales establecen realmente:</p>
+<div class="tabla-desplazable" tabindex="0" role="group" aria-label="Tabla: se desplaza a los lados"><table class="tabla-datos">
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Lo que establece un resultado satisfactorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compilación</td>
+<td>El compilador aceptó el programa bajo la configuración seleccionada.</td>
+</tr>
+<tr>
+<td>Verificación estática de tipos</td>
+<td>El programa satisfizo las restricciones de tipos comprobadas por esa herramienta.</td>
+</tr>
+<tr>
+<td>Validación en tiempo de ejecución</td>
+<td>El valor concreto satisfizo las reglas de validación implementadas.</td>
+</tr>
+<tr>
+<td>Pruebas</td>
+<td>El comportamiento probado satisfizo las aserciones bajo las condiciones probadas.</td>
+</tr>
+<tr>
+<td>Verificación de contratos</td>
+<td>La evidencia disponible respalda las afirmaciones especificadas sobre el comportamiento previsto, dentro del alcance de la verificación.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ninguno de estos es un certificado de corrección. Una prueba que pasa puede estar comprobando lo equivocado. Un sistema de tipos sofisticado puede aplicar un invariante expresado con cuidado mientras el negocio requiere uno diferente.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s3">
+      <div>
+        <h2 id="s3"><span class="num">3</span>Qué demostraron y letra pequeña</h2>
+        <div>
+<p>El artículo no presenta una prueba formal ni un estudio empírico. Construye un argumento estructurado mediante ejemplos concretos en múltiples lenguajes y contextos de hardware. Las afirmaciones centrales son:</p>
+<ul class="lista">
+<li><strong>La seguridad de tipos y la corrección de negocio son propiedades distintas.</strong> Un programa puede satisfacer todas las restricciones de tipos y, aun así, violar su contrato previsto.</li>
+<li><strong>Los tipos más ricos eliminan clases de defectos, pero no establecen hechos físicos ni de comportamiento.</strong> Un newtype <code>Celsius</code> previene la mezcla de unidades. No puede confirmar que un sensor completó su conversión.</li>
+<li><strong>Algunos invariantes dependen del momento y la concurrencia.</strong> El tipo de un token no cambia tras su consumo, pero su elegibilidad sí. La aplicación requiere atomicidad a nivel de base de datos, no solo distinción a nivel de tipos.</li>
+<li><strong>El coste de la verificación importa.</strong> Las abstracciones complejas pueden ensanchar el cuello de botella de la verificación, especialmente cuando un agente de IA las produce. Una implementación más sencilla con una comprobación explícita en tiempo de ejecución puede ser más fácil de verificar de forma independiente.</li>
+<li><strong>La pregunta correcta no es si una restricción puede expresarse mediante tipos, sino si el sistema de tipos es el lugar adecuado para expresarla y aplicarla.</strong></li>
+</ul>
+<p>La letra pequeña: el artículo reconoce que los sistemas de tipos están entre las mejores herramientas disponibles para eliminar clases de defectos. No argumenta contra el tipado fuerte. Argumenta contra confiar en los sistemas de tipos para garantías que nunca fueron diseñados para ofrecer.</p>
+        </div>
+      </div>
+    </section>
+    <section class="rejilla" aria-labelledby="s4">
+      <div>
+        <h2 id="s4"><span class="num">4</span>Para qué te sirve y cómo probarlo</h2>
+        <div>
+<p>El artículo está dirigido a desarrolladores que utilizan sistemas de tipos, flujos de trabajo asistidos por IA o hardware embebido. Ofrece un marco para evaluar dónde debería residir cada restricción y qué evidencia se necesita para establecer la corrección.</p>
+<p>Las tres preguntas que conviene tener presentes ante cada mecanismo de verificación:</p>
+<ol class="lista">
+<li><strong>¿Qué establece realmente este mecanismo?</strong></li>
+<li><strong>¿Bajo qué supuestos se sostiene esa garantía?</strong></li>
+<li><strong>¿Qué queda sin verificar?</strong></li>
+</ol>
+<p>Estas preguntas se aplican a un compilador, un registro de estado de un sensor, una transacción de base de datos, una suite de pruebas o una revisión generada por IA de una pull request.</p>
+<h3>Pruébalo</h3>
+<p>Elige una función en tu base de código actual que acepte un parámetro numérico o de cadena. Hazte tres preguntas:</p>
+<ol class="lista">
+<li>
+<p><strong>¿Qué garantiza realmente el tipo?</strong> Si el parámetro es un <code>float</code>, un <code>BigDecimal</code> o un <code>string</code>, el sistema de tipos probablemente garantiza solo la forma del valor, no su validez de dominio, divisa, unidad o contexto de autorización.</p>
+</li>
+<li>
+<p><strong>¿Qué ocurre si el valor es estructuralmente válido pero semánticamente incorrecto?</strong> Escribe una prueba que pase un valor que satisface el tipo pero viola la regla de negocio. Por ejemplo, pasa dos importes monetarios en divisas diferentes a una función de suma. Confirma que la prueba pasa a pesar de que el resultado carece de sentido.</p>
+</li>
+<li>
+<p><strong>¿Dónde aplicarías la restricción que falta?</strong> Decide si la restricción pertenece a un tipo de dominio, un validador en tiempo de ejecución, una restricción de base de datos o un límite de autorización. Implementa el mecanismo de aplicación más pequeño que detecte el error semántico. Después, vuelve a ejecutar tu prueba y confirma que ahora falla.</p>
+</li>
+</ol>
+<p>Este ejercicio refleja la progresión pedagógica sugerida por el artículo: empezar con una función que pasa las comprobaciones de tipos y las pruebas aritméticas, después introducir una violación de dominio y, por último, descubrir qué mecanismo puede aplicar la regla que falta.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <nav class="lateral moverse" id="s5" aria-label="Desde esta pieza">
+    <div>
+      <h2>Sus guías</h2>
+        <ul>
+          <li><a href="../g/Herramientas-y-Flujos-IA.html">Herramientas y flujos de IA</a></li>
+          <li><a href="../g/Verificacion-Ejecutable.html">Verificación ejecutable</a></li>
+        </ul>
+    </div>
+    <div>
+      <h2>Piezas relacionadas</h2>
+        <ul>
+          <li><a href="2026-12-20-deja-de-escribir-reglas-para-agentes-de-codigo-cuand.html">Deja de escribir reglas para agentes de código cuando el código puede imponerlas</a> <span class="rotulo">La confirma otra pieza. Sin revisar.</span></li>
+          <li><a href="2026-12-15-tests-escritos-por-ia-pasaban-hasta-que-les-aplique.html">Tests escritos por IA pasaban… hasta que les apliqué 113 mutaciones</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-10-mas-tests-menos-confianza-pruebas-unitarias-en-la-er.html">Más tests, menos confianza: pruebas unitarias en la era de la IA</a> <span class="rotulo">Esta pieza la confirma. Sin revisar.</span></li>
+          <li><a href="2026-12-15-governance-de-agentes-ia-mediante-verificacion-forma.html">Governance de agentes IA mediante verificación formal del arnés de software</a> <span class="rotulo">Esta pieza la mejora. Sin revisar.</span></li>
+        </ul>
+    </div>
+  </nav>
+  </div>
+  <div class="rejilla nt-fin" aria-hidden="true"><span class="nt-agua"></span></div>
+  <nav class="rejilla" aria-label="Pieza anterior y siguiente">
+    <div class="anterior-siguiente">
+      <a href="2026-12-18-mejora-un-segundo-agente-gemini-el-triaje-de-interru.html"><span>Anterior, edición del 18 de diciembre</span><b>¿Mejora un segundo agente Gemini el triaje de interrupciones de viaje?</b></a>
+      <a class="siguiente" href="2026-12-18-roversi-auto-mejora-recursiva-verificada-con-feedbac.html"><span>Siguiente, edición del 18 de diciembre</span><b>RoVeRSI: auto-mejora recursiva verificada con feedback ruidoso en streams de datos</b></a>
+    </div>
+  </nav>
+</article>
+</main>
+<section class="aviso" aria-labelledby="aviso-titulo">
+  <div class="hoja">
+    <p><b id="aviso-titulo">La web a la medida.</b> Con permiso, este navegador recuerda lo guardado, lo leído y tres respuestas cortas que ordenan las guías y las noticias. No esconden nada.</p>
+    <div class="aviso-botones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">Responder</button><button type="button" class="boton" data-aviso="si">Solo recordar</button><button type="button" class="boton" data-aviso="no">Ahora no</button><button type="button" class="boton" data-privacidad>Qué se guarda</button></div>
+  </div>
+</section>
+<div class="hoja medida-sitio">
+  <form class="medida" id="medida" aria-label="La web a la medida" hidden>
+    <fieldset class="medida-fila"><legend>Asistente que se usa más</legend><div class="medida-opciones"><label><input type="radio" name="herramienta" value="claude"><span>Claude</span></label><label><input type="radio" name="herramienta" value="codex"><span>ChatGPT</span></label><label><input type="radio" name="herramienta" value="antigravity"><span>Gemini</span></label><label><input type="radio" name="herramienta" value="copilot"><span>Copilot</span></label><label><input type="radio" name="herramienta" value="otra"><span>Otro</span></label></div></fieldset>
+    <p class="medida-otra" data-medida-otra hidden>Aún no hay líneas para otros asistentes. <a data-contar-otra>Contar cuál se usa</a> ayuda a añadirlo: el mensaje se publica en GitHub y lo puede leer cualquiera.</p>
+    <fieldset class="medida-fila"><legend>¿Se usa para programar?</legend><div class="medida-opciones"><label><input type="radio" name="programar" value="si"><span>Sí</span></label><label><input type="radio" name="programar" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>¿Se usa a menudo?</legend><div class="medida-opciones"><label><input type="radio" name="menudo" value="si"><span>Sí</span></label><label><input type="radio" name="menudo" value="no"><span>No</span></label></div></fieldset>
+    <fieldset class="medida-fila"><legend>Temas preferidos, si los hay</legend><div class="medida-opciones"><label><input type="checkbox" name="temas" value="modelos-y-benchmarks"><span>Modelos y sus notas</span></label><label><input type="checkbox" name="temas" value="prompting-y-contexto"><span>Cómo pedir las cosas</span></label><label><input type="checkbox" name="temas" value="agentes-y-orquestadores"><span>Agentes</span></label><label><input type="checkbox" name="temas" value="coding-y-devtools"><span>Programar con IA</span></label><label><input type="checkbox" name="temas" value="eficiencia-y-costes"><span>Coste y velocidad</span></label><label><input type="checkbox" name="temas" value="open-source-y-local"><span>Modelos abiertos</span></label><label><input type="checkbox" name="temas" value="evaluacion-y-seguridad"><span>Seguridad y fiabilidad</span></label><label><input type="checkbox" name="temas" value="herramientas-y-dia-a-dia"><span>Día a día</span></label></div></fieldset>
+    <p class="medida-pie"><button type="submit" class="boton-lleno">Guardar en este navegador</button><button type="button" class="boton" data-medida-borrar>Quitar las respuestas</button><button type="button" class="boton" data-medida-cerrar>Cerrar</button><span>Las respuestas no salen de este navegador.</span></p>
+  </form>
+</div>
+<div class="paisaje" data-desde="0.5" aria-hidden="true"><i class="paisaje-lejos"></i><i class="paisaje-medio"></i><i class="paisaje-cerca"></i></div>
+<div class="senal" aria-hidden="true"><i class="senal-halo"></i><i class="senal-haz"></i><i class="senal-charco"></i></div>
+<div class="pie-mar" aria-hidden="true"></div>
+<footer class="hoja colofon">
+  <p><span class="colofon-nombre">Faro <span>de Alejandría</span></span>. Resúmenes en español de lo que se publica sobre IA; cada pieza enlaza a su original.</p>
+  <p class="acciones"><button type="button" class="boton" data-medida aria-expanded="false" aria-controls="medida">A la medida</button><button type="button" class="boton" data-privacidad>Privacidad</button><button type="button" class="boton" data-informar data-titulo="Pieza">Informar de un problema</button></p>
+</footer>
+<script src="../assets/glosario.js?v=aa1e685ff3"></script>
+<script src="../assets/tinta.js?v=c2d5cb247f"></script>
+<script src="../assets/medida.js?v=e344dd150a"></script>
+<script src="../assets/paisaje.js?v=bd81bb47ab"></script>
+<script src="../assets/luz.js?v=be13949e72"></script>
+<script src="../assets/faro.js?v=23b1eb5ae0"></script>
+</body>
+</html>
